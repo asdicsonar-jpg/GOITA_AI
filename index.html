@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v237.0「GE・GC′（5し続行の局の伏せ）」base=v235.1。エンジンの便。
+       指示: Sonar 2026-11-29（Fable 5.2 の検証の勧めどおり・し攻めの規範 C-11・C-13 を書き換えてよい）。事前登録: docs/exp_JK/gx2/PREREG_GX2_5しの局の伏せ_確かめ直し_v235.1.md（規範はし攻めプロトコル 1.7 版）。
+       変更: harness/spec/v237_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v235.1 と同じ。
+       CACHE_NAME: goita-v235.1 → goita-v237.0. -->
   <!-- build: v235.1「PM（処理時間の記録）」base=v235.0。UI の便。
        指示: Sonar 2026-11-27（推奨があれば実施・改訂計画 Ver.4.1 §5 伺い 5 の勧め）。手順書: docs/exp_P1/PROCEDURE_実機の計測_v235.1.md。
        変更: harness/spec/v235_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v235.0 と同じ。
@@ -2333,7 +2337,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v235.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v235.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v237.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v237.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -3228,7 +3232,7 @@ const G = (() => {
     // 公開確定情報なので伏せMCより優先。ただし自陣のし攻め中/発動予定は消費して攻める。
     {
       const enemyGoshi = KEEP_SHI_ESHI && (view.goshiHolders || []).some(h => team(h) !== team(seat));   /* v220.48: 上の注釈の「受け用に」は「逆し攻めに使うため」(C-13 v1.4) */
-      if (enemyGoshi && (c["し"] || 0) >= 1 && !shiStarted(hist, seat) &&
+      if (enemyGoshi && !(o && o.mc && !o.noMC) && (c["し"] || 0) >= 1 && !shiStarted(hist, seat) &&
           !(isFirstAttackForMe(hist, seat) && canShiAttackC(c)) &&
           !shouldShiAttack(hist, seat, c, view, st) && !partnerSignaledShi(hist, seat)) {
         if ((c["香"] || 0) >= 1)
@@ -3272,7 +3276,7 @@ const G = (() => {
       const remAtk0 = Math.floor(hand.length / 2);
       if (nShi0 > remAtk0)
         return {koma: "し", why: "し攻め進行中 — 余剰のしを伏せて消費(し" + nShi0 + "枚>残り攻め" + remAtk0 + "回)"};
-      if (nShi0 >= 1) {
+      if (o && o.mc && !o.noMC && (nShi0 === 2 || nShi0 === remAtk0) && hand.some(k => k !== "し") && (view.goshiHolders || []).some(h => team(h) === team(seat))) return {koma: "し", why: "5しの局のし攻め — しを1枚伏せて非しを残す(し" + nShi0 + "枚・残り攻め" + remAtk0 + "回)", src: "rule"}; if (nShi0 >= 1) {
         const nonShi = hand.filter(k => k !== "し");
         if (nonShi.length) {
           const dispos = nonShi.filter(k => !["王", "飛", "角", "香"].includes(k));
@@ -25576,6 +25580,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v237.0", d: "2026-11-29", tag: "read", tagJa: "読みが良くなった", t: "5し続行の局の伏せ方を直しました", p: [
+      "強いAIは、相方か自分が5しを宣言して続けた局で、しが2枚（または、しの枚数が残りの攻めの回数と同じ）の時は、しを1枚伏せて、上がりに使う駒を残すようにしました。",
+      "敵が5しを宣言して続けた局では、宣言だけを見てしを残す決まりをやめ、ふつうの伏せ方にしました（敵がしで攻めている間は今までどおりしを残します）。",
+      "AIどうしの対局では、マッチの勝率は下がりませんでした。"]},
     {v: "v235.1", d: "2026-11-28", tag: "ui", tagJa: "使いやすくなった", t: "AIの考える時間を記録できるようにしました", p: [
       "調整の ⑥ に処理時間の記録を足しました。AIが1手を決めるのにかかった時間を、強さと決め方（定石・読み切り・受けMC・NN など）ごとにまとめて、写して送れます。",
       "記録はこの端末の中だけに置き、保存も送信もしません。AIの打ち方は変わりません。"]},
