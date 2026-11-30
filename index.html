@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v239.0「5しの相方とのし攻め（最初の攻め）と理由の文の直し」base=v238.0。エンジンの便。
+       指示: Sonar 2026-11-30（Fable の残りを進める・C-01 に例外）。事前登録: docs/exp_JK/pa/PREREG_PA_5しの相方の最初の攻め_v238.0.md（規範はし攻めプロトコル 1.10 版）。
+       変更: harness/spec/v239_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v238.0 と同じ。
+       CACHE_NAME: goita-v238.0 → goita-v239.0. -->
+  <!-- build: v238.0「SKeq（し＝残りの攻めの時のしの伏せ）」base=v237.0。エンジンの便。
+       指示: Sonar 2026-11-29（SKeq を進める）。事前登録: docs/exp_JK/skq/PREREG_SKQ_し＝残り攻めのしの伏せ_確かめ直し_v237.0.md（規範はし攻めプロトコル 1.8 版）。
+       変更: harness/spec/v238_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v237.0 と同じ。
+       CACHE_NAME: goita-v237.0 → goita-v238.0. -->
   <!-- build: v237.0「GE・GC′（5し続行の局の伏せ）」base=v235.1。エンジンの便。
        指示: Sonar 2026-11-29（Fable 5.2 の検証の勧めどおり・し攻めの規範 C-11・C-13 を書き換えてよい）。事前登録: docs/exp_JK/gx2/PREREG_GX2_5しの局の伏せ_確かめ直し_v235.1.md（規範はし攻めプロトコル 1.7 版）。
        変更: harness/spec/v237_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v235.1 と同じ。
@@ -2337,7 +2345,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v237.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v237.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v239.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v239.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -3276,7 +3284,7 @@ const G = (() => {
       const remAtk0 = Math.floor(hand.length / 2);
       if (nShi0 > remAtk0)
         return {koma: "し", why: "し攻め進行中 — 余剰のしを伏せて消費(し" + nShi0 + "枚>残り攻め" + remAtk0 + "回)"};
-      if (o && o.mc && !o.noMC && (nShi0 === 2 || nShi0 === remAtk0) && hand.some(k => k !== "し") && (view.goshiHolders || []).some(h => team(h) === team(seat))) return {koma: "し", why: "5しの局のし攻め — しを1枚伏せて非しを残す(し" + nShi0 + "枚・残り攻め" + remAtk0 + "回)", src: "rule"}; if (nShi0 >= 1) {
+      if (o && o.mc && !o.noMC && (nShi0 === 2 || nShi0 === remAtk0) && hand.some(k => k !== "し") && (view.goshiHolders || []).some(h => team(h) === team(seat))) return {koma: "し", why: "5しの局のし攻め — しを1枚伏せて非しを残す(し" + nShi0 + "枚・残り攻め" + remAtk0 + "回)", src: "rule"}; if (o && o.mc && !o.noMC && nShi0 >= 2 && nShi0 === remAtk0 && hand.some(k => k !== "し") && !(view.goshiHolders || []).length) return {koma: "し", why: "し攻め継続 — 上がりは非しで打てるので、しを1枚伏せる(し" + nShi0 + "枚＝残り攻め" + remAtk0 + "回)", src: "rule"}; if (nShi0 >= 1) {
         const nonShi = hand.filter(k => k !== "し");
         if (nonShi.length) {
           const dispos = nonShi.filter(k => !["王", "飛", "角", "香"].includes(k));
@@ -3511,7 +3519,7 @@ const G = (() => {
         "枚(自" + (c["し"] || 0) + "+相方推定" + pShiT2 + ")で継続"};
     }
     // 自発し攻め
-    if (rl >= 1 && isFirstAttackForMe(hist, seat) && !shiCommitReleased(hist, seat) &&   // build v220.0: C-17 中止後は発動しない
+    if (o && o.mc && !o.noMC && rl >= 1 && isFirstAttackForMe(hist, seat) && (view.goshiHolders || []).includes(partnerOf(seat)) && !(st.rejShi && st.rejShi[seat]) && !shiCommitReleased(hist, seat) && shouldShiAttack(hist, seat, c, view, st) && [...new Set(legalAttacks(hand, hist, seat))].includes("し") && !shiUkiagariCertain(view)) return {koma: "し", why: "5しの相方とのし攻め — 最初の攻めでチームし合計" + ((c["し"] || 0) + estimatePartnerShi(hist, seat, c, view, st)) + "枚(自" + (c["し"] || 0) + "+相方" + estimatePartnerShi(hist, seat, c, view, st) + ")", src: "rule"}; if (rl >= 1 && isFirstAttackForMe(hist, seat) && !shiCommitReleased(hist, seat) &&   // build v220.0: C-17 中止後は発動しない
         (canShiAttackC(c) || (view.parent === seat && canShiAttackAfterBuryC(c))))
       return {koma: "し", why: "し攻め発動 — し4枚・ペアなしで局面支配"};
     // 【拡張符丁】王持ち合図のし (送り手)
@@ -3565,7 +3573,7 @@ const G = (() => {
       if (cands.length >= 2) {
         const best = attackMC(st, seat, view, cands, o);
         if (best !== null && hand.includes(best))
-          return {koma: best, why: "MC評価 — 48決定化のペアワイズ比較で最良", src: "mc"};
+          return {koma: best, why: "MC評価 — 決定化のペアワイズ比較で最良", src: "mc"};
       }
     }
     // フォールバック: 占有率スコア (m/(m+o)·王切不可1.3·複数1+0.2m)
@@ -25580,6 +25588,14 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v239.0", d: "2026-11-30", tag: "read", tagJa: "読みが良くなった", t: "5しを宣言した相方との、し攻めの始め方を直しました", p: [
+      "相方が5しを宣言した局で、強いAIは、自分の最初の攻めの時に、自分のしと相方の5枚を合わせて7枚以上あれば、しで攻めるようにしました。",
+      "AIの考えの理由の文で、実際と合っていなかった数（48決定化）を外しました。",
+      "AIどうしの対局では、マッチの勝率は下がりませんでした。"]},
+    {v: "v238.0", d: "2026-11-29", tag: "read", tagJa: "読みが良くなった", t: "し攻めの途中の伏せ方を直しました", p: [
+      "強いAIは、し攻めの途中で、しの枚数が残りの攻めの回数と同じ時は、しを1枚伏せて、非しを残すようにしました。上がりの攻めはしでなくてよいので、しで攻める回数は変わりません。",
+      "5しを宣言した局の伏せ方は前のままです。",
+      "AIどうしの対局では、マッチの勝率は下がりませんでした。"]},
     {v: "v237.0", d: "2026-11-29", tag: "read", tagJa: "読みが良くなった", t: "5し続行の局の伏せ方を直しました", p: [
       "強いAIは、相方か自分が5しを宣言して続けた局で、しが2枚（または、しの枚数が残りの攻めの回数と同じ）の時は、しを1枚伏せて、上がりに使う駒を残すようにしました。",
       "敵が5しを宣言して続けた局では、宣言だけを見てしを残す決まりをやめ、ふつうの伏せ方にしました（敵がしで攻めている間は今までどおりしを残します）。",
