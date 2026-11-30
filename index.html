@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v239.1「GW（強い AI を Web Worker で考えさせ、1 手の時間に上限）」base=v239.0。UI の便（OBL の Phase 1b）。
+       指示: Sonar 2026-11-30 21:58（Worker と時間の上限を先に作る）。計画: docs/exp_JK/obl/PLAN_Phase1b_Worker_時間の上限_rev0.md。
+       変更: harness/spec/v239_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v239.0 と同じ。
+       CACHE_NAME: goita-v239.0 → goita-v239.1. -->
   <!-- build: v239.0「5しの相方とのし攻め（最初の攻め）と理由の文の直し」base=v238.0。エンジンの便。
        指示: Sonar 2026-11-30（Fable の残りを進める・C-01 に例外）。事前登録: docs/exp_JK/pa/PREREG_PA_5しの相方の最初の攻め_v238.0.md（規範はし攻めプロトコル 1.10 版）。
        変更: harness/spec/v239_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v238.0 と同じ。
@@ -2345,7 +2349,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v239.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v239.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v239.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v239.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -12389,9 +12393,12 @@ const GOITA_ENGINE_REGISTRY = (() => {
     if (typeof fn !== "function") throw new Error(`Unknown goita engine method: ${id}.${method}`);
     return fn;
   }
+  const setLog = [];   /* v239.1 GW: "standard"（G）の set… の呼び出しを順に覚える（Worker の G に同じ順で当てる） */
+  function logSet(id, method, args) { if (id === "standard" && /^set/.test(method)) setLog.push([method, args.slice()]); }
   function invoke(id, method, ...args) {
     const engine = get(id), fn = ownMethod(engine, id, method);
-    return Reflect.apply(fn, engine, args);
+    const r = Reflect.apply(fn, engine, args); logSet(id, method, args);
+    return r;
   }
   function invokeAll(method, ...args) {
     
@@ -12399,9 +12406,11 @@ const GOITA_ENGINE_REGISTRY = (() => {
       const engine = get(id), fn = ownMethod(engine, id, method);
       return {engine, fn};
     });
-    return calls.map(({engine, fn}) => Reflect.apply(fn, engine, args));
+    const r = calls.map(({engine, fn}) => Reflect.apply(fn, engine, args)); logSet("standard", method, args);
+    return r;
   }
-  return Object.freeze({ids, get, invoke, invokeAll});
+  function standardSetLog() { return setLog; }
+  return Object.freeze({ids, get, invoke, invokeAll, standardSetLog});
 })();
  
  
@@ -12827,6 +12836,7 @@ if (typeof document !== "undefined") (() => {
       "端末: " + (navigator.userAgent || "?"),
       "画面: " + innerWidth + "×" + innerHeight + "・CPU " + (navigator.hardwareConcurrency || "?") + "・メモリ " + (navigator.deviceMemory ? navigator.deviceMemory + "GB" : "?"),
       "ページの読み込み: " + (nav ? "文書 " + Math.round(nav.domContentLoadedEventEnd) + " ms・全部 " + Math.round(nav.loadEventEnd) + " ms" : "?"),
+      "考える場所（強い）: " + (() => { try { return GW.label(); } catch (e) { return "?"; } })(),
       "強さ\t決め方\t回数\t中央(ms)\t95%点(ms)\t最大(ms)\t200ms超\t1秒超"];
     const rows = perfSegRows();
     if (!rows.length) L.push("（まだ記録がありません。AI が手を決めると増えます）");
@@ -13830,6 +13840,75 @@ if (typeof document !== "undefined") (() => {
     else if (t === "naive") { o.naive = true; o.solver = false; }
     return o;
   };
+  /* v239.1 GW（OBL の Phase 1b）: 「強い」の 1 手を Web Worker の中の G で決める。エンジンの文字は変えない（ページの G の script を Blob に）。上限を越えたら MC なしで同じ糸で決める */
+  const GW = (() => {
+    const hashN = (re, d) => { try { const m = re.exec(location.hash || ""); return m ? +m[1] : d; } catch (e) { return d; } };
+    const ON = hashN(/[#&]gw=([01])/, 1) === 1, CHK = hashN(/[#&]gwchk=([01])/, 0) === 1;
+    const TMAX = Math.max(1, hashN(/[#&]gwt=(\d{1,6})/, 5000));
+    const POLICY0 = G.policyAction;
+    const SHIM = "\n;(function () { var __n = 0; self.onmessage = function (e) { var m = e.data; if (!m || !m.id) return; var t0 = Date.now(); try { var L = m.log || []; for (var i = 0; i < L.length; i++) { var f = G[L[i][0]]; if (typeof f === \"function\") f.apply(G, L[i][1]); } __n += L.length; var st = m.st, ks = Object.keys(st), b = {}; for (var j = 0; j < ks.length; j++) b[ks[j]] = JSON.stringify(st[ks[j]]); var a = G.policyAction(st, m.seat, m.opts); var ch = {}, del = [], k2 = Object.keys(st); for (var q = 0; q < k2.length; q++) { var k = k2[q]; if (JSON.stringify(st[k]) !== b[k]) ch[k] = st[k]; } for (var r = 0; r < ks.length; r++) if (!(ks[r] in st)) del.push(ks[r]); self.postMessage({id: m.id, ok: true, a: a, ch: ch, del: del, n: __n, ms: Date.now() - t0}); } catch (err) { self.postMessage({id: m.id, ok: false, err: String((err && err.message) || err)}); } }; })();\n";
+    const diag = {spawn: 0, sent: 0, ok: 0, timeout: 0, error: 0, stale: 0, cloneFail: 0, checked: 0, mismatch: 0, ex: [], tmax: TMAX, on: ON, chk: CHK};
+    let url = null, w = null, sent = 0, seq = 0, job = null, broken = false, errs = 0;
+    function kill() { if (job && job.timer) clearTimeout(job.timer); job = null; if (w) { try { w.terminate(); } catch (e) {} } w = null; sent = 0; }
+    function spawn() {
+      if (broken || typeof Worker !== "function") return;
+      try {
+        if (!url) {
+          const s = Array.prototype.find.call(document.scripts, x => x.text.indexOf("const G = (() => {") >= 0 && x.text.indexOf("module.exports = G") >= 0);
+          if (!s) { broken = true; return; }
+          url = URL.createObjectURL(new Blob([s.text, SHIM], {type: "text/javascript"}));
+        }
+        w = new Worker(url); sent = 0; diag.spawn++;
+        w.onmessage = onMsg;
+        w.onerror = ev => { try { ev.preventDefault(); } catch (e) {} diag.error++; broken = true; const j = job; kill(); if (j && j.live()) j.cb(POLICY0.call(G, j.st, j.seat, j.opts)); else if (j && j.drop) j.drop(); };
+      } catch (e) { broken = true; w = null; }
+    }
+    function onMsg(e) {
+      const m = e.data; if (!m || !job || m.id !== job.id) return;
+      const j = job; clearTimeout(j.timer); job = null;
+      if (!m.ok) { diag.error++; if (++errs >= 3) { broken = true; kill(); } if (j.live()) j.cb(POLICY0.call(G, j.st, j.seat, j.opts)); else if (j.drop) j.drop(); return; }
+      if (!j.live()) { diag.stale++; if (j.drop) j.drop(); return; }   /* 番が変わった・止めた・振り返りを開いた: 局面に書かず手も打たない（戻った時の step() で決め直す） */
+      for (const k in m.ch) j.st[k] = m.ch[k];
+      for (const k of m.del) delete j.st[k];
+      diag.ok++;
+      if (j.pre) {
+        let ma = null; try { ma = POLICY0.call(G, j.pre, j.seat, j.opts); } catch (err) {}
+        diag.checked++;
+        if (JSON.stringify(ma) !== JSON.stringify(m.a) || JSON.stringify(j.pre) !== JSON.stringify(j.st)) { diag.mismatch++; if (diag.ex.length < 3) diag.ex.push({seat: j.seat, n: j.st.history.length, worker: m.a, main: ma}); }
+      }
+      j.cb(m.a);
+    }
+    function onTimeout() {
+      const j = job; if (!j) return; job = null; kill(); diag.timeout++;
+      if (!j.live()) { if (j.drop) j.drop(); return; }
+      j.cb(POLICY0.call(G, j.st, j.seat, Object.assign({}, j.opts, {mc: false})));
+    }
+    function usable(eng, o) { return ON && !broken && typeof Worker === "function" && eng === G && G.policyAction === POLICY0 && !!(o && o.mc && !o.naive); }
+    function decide(st, seat, opts, cb, live, drop) {
+      if (job) kill();
+      if (!w) spawn();
+      if (!w) { cb(POLICY0.call(G, st, seat, opts)); return; }
+      const lg = GOITA_ENGINE_REGISTRY.standardSetLog(), id = ++seq;
+      let pre = null;
+      try { if (CHK) pre = structuredClone(st); w.postMessage({id, st, seat, opts, log: lg.slice(sent)}); }
+      catch (e) { diag.cloneFail++; broken = true; kill(); cb(POLICY0.call(G, st, seat, opts)); return; }
+      sent = lg.length; diag.sent++;
+      job = {id, st, seat, opts, cb, live, drop, pre, timer: setTimeout(onTimeout, TMAX)};
+    }
+    function label() {
+      if (!ON) return "同じ糸（#gw=0 で切っている）";
+      if (broken || typeof Worker !== "function") return "同じ糸（Worker を使えない）";
+      return "別の糸（Worker）・" + diag.ok + " 回・時間切れ " + diag.timeout + " 回・上限 " + (TMAX / 1000) + " 秒";
+    }
+    return {usable, decide, label, diag, snap: () => JSON.parse(JSON.stringify(Object.assign({broken, busy: !!job}, diag)))};
+  })();
+  app._gw = GW;
+  function aiDecide(actor, tok, cb) {   /* v239.1 GW: T1・強い以外・使えない時は今までどおり同じ糸で、すぐ cb を呼ぶ */
+    if (app.tiers[actor] === "t1") { cb(T1AD.policyAction(app.st, actor, engineFor(actor))); return; }
+    const eng = engineFor(actor), o = tierOpts(actor);
+    if (!GW.usable(eng, o)) { cb(eng.policyAction(app.st, actor, o)); return; }
+    GW.decide(app.st, actor, o, cb, () => isCurrentTurnToken(tok) && !app.stopped && !app.review, () => { const c = cardOf[actor]; if (c) c.classList.remove("pondering"); });
+  }
 
    
 
@@ -17680,9 +17759,7 @@ if (typeof document !== "undefined") (() => {
         if (app.stopped || app.review) return;
         if (!app.st || app.st.phase === "over" || app.matchOver) return;
         const _dT0 = perfNow();
-        const a = (app.tiers[actor] === "t1")
-          ? T1AD.policyAction(app.st, actor, engineFor(actor))
-          : engineFor(actor).policyAction(app.st, actor, tierOpts(actor));
+        aiDecide(actor, _turnToken, a => {
         const _d = perfNow() - _dT0;
         recordPerf("decision", _d); recordPerfSeg(actor, a, _d);
         if (!isCurrentTurnToken(_turnToken)) { card.classList.remove("pondering"); return; }
@@ -17711,7 +17788,7 @@ if (typeof document !== "undefined") (() => {
           }
           proceed();
         }, _tail);
-      }, TEMPO_BUDGET_PRE_MS);
+      }); }, TEMPO_BUDGET_PRE_MS);
       return;
     }
     scheduleAppTimer(() => {
@@ -17722,9 +17799,7 @@ if (typeof document !== "undefined") (() => {
       if (!app.st || app.st.phase === "over" || app.matchOver) return;   
        
       const _decisionT0 = perfNow();
-      const a = (app.tiers[actor] === "t1")
-        ? T1AD.policyAction(app.st, actor, engineFor(actor))
-        : engineFor(actor).policyAction(app.st, actor, tierOpts(actor));   
+      aiDecide(actor, _turnToken, a => {
       const __dms = perfNow() - _decisionT0; recordPerf("decision", __dms); recordPerfSeg(actor, a, __dms);
       if (!isCurrentTurnToken(_turnToken)) { card.classList.remove("pondering"); return; }
       const proceed = () => {
@@ -17738,7 +17813,7 @@ if (typeof document !== "undefined") (() => {
         if (sig) { showPredictionThen(sig, app.st, actor, a, proceed); return; }
       }
       proceed();
-    }, _stepMs);
+    }); }, _stepMs);
   }
 
   
@@ -25588,6 +25663,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v239.1", d: "2026-11-30", tag: "ui", tagJa: "使いやすくなった", t: "強いAIが考えている間も、画面が止まらないようにしました", p: [
+      "強いAIは、画面とは別の所（Web Worker）で手を考えるようにしました。考えている間もボタンやスクロールが効きます。打つ手は前と同じです。",
+      "1手を考える時間が5秒を越えたときは、その手だけ読み（MC）を使わない決め方で打ちます。調整の ⑥ 処理時間の記録に、別の所で考えた回数と時間切れの回数が出ます。",
+      "最強（NN）や、ほかの強さのAI、推奨と振り返りの計算は、今までどおりです。"]},
     {v: "v239.0", d: "2026-11-30", tag: "read", tagJa: "読みが良くなった", t: "5しを宣言した相方との、し攻めの始め方を直しました", p: [
       "相方が5しを宣言した局で、強いAIは、自分の最初の攻めの時に、自分のしと相方の5枚を合わせて7枚以上あれば、しで攻めるようにしました。",
       "AIの考えの理由の文で、実際と合っていなかった数（48決定化）を外しました。",
