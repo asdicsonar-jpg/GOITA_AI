@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v241.0「エンジンの死んだコードの整理 2 回目（挙動は変えない）」base=v240.0。エンジンの便（G の行の数が 123 行減る）。
+       v241.0 指示: Sonar 2026-12-01 22:15（外部の整理計画書）。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理2_v241.0.md。
+       変更: harness/spec/v241_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v240.0 と同じ。
+       CACHE_NAME: goita-v240.0 → goita-v241.0. -->
   <!-- build: v240.0「エンジンの死んだコードの整理（挙動は変えない）」base=v239.2。エンジンの便（G の行の数が 155 行減る）。
        v240.0 指示: Sonar 2026-12-01 15:24（改訂計画 Ver.4.1 の伺い 13）。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理_v240.0.md。
        変更: harness/spec/v240_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v239.2 と同じ。
@@ -2357,7 +2361,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v240.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v240.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v241.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v241.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2814,8 +2818,7 @@ const G = (() => {
   // buryCoverPick()本体はrecvWidthOf直後に定義する。
   let BURY_COVER = true;
   function setBuryCover(on) { BURY_COVER = !!on; }
-  let COOP_SIGNAL = false;   // dead since v145 (coop UI removed): 常にfalse・呼び出し元も到達不能のため無害。対人協調: でか順/バラバラ宣言など人間が読みやすい正直符丁(engine BのみON)
-  function setCoopSignal(on) { COOP_SIGNAL = !!on; }
+  function setCoopSignal(on) { }   // v241.0: 画面が honest に呼ぶ口だけ残す（旧 COOP_SIGNAL の枝は v145 から死んでいたので消した）
   function recvWidthOf(hand) {
     let w = 0;
     for (const k of ["王","飛","角","金","銀","馬","香","し"])
@@ -3494,23 +3497,9 @@ const G = (() => {
     // 【拡張符丁】王持ち合図のし (送り手)
     if (ouOn(seat) && (c["王"] || 0) >= 1 && (c["し"] || 0) >= 1 && (c["し"] || 0) <= 3 &&
         !shiStarted(hist, seat) && !partnerSignaledShi(hist, seat) &&
-        ouSignalContextNow(hist, seat) && ouMixDraw(hist, seat) &&
+        ouSignalContextNow(hist, seat) &&
         !(OU_SIG_SHI_GUARD && enemyLikelyHoldsUncut(hist, seat, c, "し")) && !(SEATS.some(s => team(s) !== team(seat) && view.sizes[s] === 2) && (unseenCounts(view.hand, view.hist)["し"] || 0) > 0))   /* v220.45 UAG: 残り2枚(リーチ)だけ。次の注釈の「残り1枚は受け上がり」はルールに無い */   /* v220.44 OSR: 敵が残り2枚以下で見えないしがあれば、しを受けて上がられる(残り2枚は受けて攻め・残り1枚は受け上がり)ので合図を見送る(C-14・C-08・K-19) */   // 敵がし攻め中(受け可)なら合図を見送り主導権保持
       return {koma: "し", why: "王持ちの合図 — しを早捨てし王での高得点上がりへ", src: "rule"};
-    // バラバラ宣言/でか順(coop・honest符丁): 非しペアなしの初攻めは最大の合法攻め(飛角優先)を先打ちし
-    // 「ペア無し」を人間の相方が読みやすい形で伝える。し先打ち(ごめんなさいのし)は人間にし攻めと誤読
-    // されやすいため、coop AIではこちらを優先する(legibility>EV・engine B限定)。
-    // dead since v145 (coop UI removed): COOP_SIGNALは常にfalseのためこの分岐は到達不能・無害。
-    if (COOP_SIGNAL && isFirstAttackForMe(hist, seat) && !canShiAttackC(c) &&
-        !["王", "飛", "角", "金", "銀", "馬", "香"].some(k => (c[k] || 0) >= 2)) {
-      let _bara = [...new Set(legalAttacks(hand, hist, seat))].filter(k => k !== "し");
-      // 王温存: でか順の合図に王を使わない（王は受け不能の締め駒＝大会定石どおり飛角から）。非王があれば王を除外
-      if (BARA_OU_HIDE && _bara.some(k => k !== "王")) _bara = _bara.filter(k => k !== "王");
-      if (_bara.length) {
-        _bara.sort((a, b) => (POINTS[b] || 0) - (POINTS[a] || 0) || ("飛角金銀馬香".indexOf(a) - "飛角金銀馬香".indexOf(b)));
-        return {koma: _bara[0], why: "バラバラ宣言 — ペア無しを大駒(でか順・王温存)で相方に伝える", src: "coop"};
-      }
-    }
     // ごめんなさいのし (相方が王持ち合図済みならしを温存して送らない)
     // v151: 下段の !(ouOn && 王なし && …) 節は恒真(到達不能)。shouldGomenShiがisFirstAttackForMe
     // かつisFirstRound(totalAttackCount<=4)を要求するため next<=5 で3巡目枝は不成立、
@@ -3595,16 +3584,6 @@ const G = (() => {
           betaori = true;
         }
       }
-    }
-    // 角符丁の発信: 単騎角×香2なら1巡目に角を攻めて相方に伝える
-    if (KAKU_SIGNAL && !_forcePairLead && totalAttackCount(hist) <= 4 && (c["角"] || 0) === 1 &&
-        (c["香"] || 0) >= 2 && legalAttacks(hand, hist, seat).includes("角"))
-      return {koma: "角", why: "角符丁 — 単騎角の1巡目攻めで香2を相方に伝える"};
-    // 角符丁の抑制: 香2なしの単騎角は1巡目に攻めない (偽信号防止)
-    if (KAKU_SIGNAL && totalAttackCount(hist) <= 4 && (c["角"] || 0) === 1 &&
-        (c["香"] || 0) < 2 && cfb.length > 1) {
-      const ki = cfb.indexOf("角");
-      if (ki >= 0) cfb.splice(ki, 1);
     }
     const score = k => {
       const m = c[k] || 0, ot = remaining[k] || 0;
@@ -4516,17 +4495,11 @@ const G = (() => {
     const t = TBL_TRUST[seat] !== undefined ? TBL_TRUST[seat] : 1.0;
     return 1 - t * (1 - f);
   };
-  // ===== 合図証拠 (CFR搾取者): 打ち止め合図を世界サンプリングの証拠にする =====
-  // 敵の合図も読む = 決定的な符丁の情報漏洩を突く搾取能力。既定OFF (setSigReadで切替)。
   // ===== 定石強度レベル: 2=全定石(現行) / 1=連携符丁のみ / 0=完全計算 (最上位判断のみ適用) =====
   let RULE_LEVEL = 2;
   function setRuleLevel(v) { RULE_LEVEL = (v == null) ? 2 : Math.max(0, Math.min(2, v)); }
   let DIAG = null;
   function setDiag(d) { DIAG = d; }
-  let SIG_READ = false;
-  // CFR混合: 打ち止め合図の送信確率 (null=常時送信=従来動作)。シード決定的に抽選。
-  let OU_MIX = null;
-  function setOuMix(p) { OU_MIX = (p == null) ? null : Math.max(0, Math.min(1, p)); }
   // 騙し香の混合率 (null=常時発火=従来)。伏せと攻めの2サイトを同一抽選でゲートし、
   // 鍵を「この席の最初の伏せのhist添字」に取ることで連動判断の整合を保証する。
   // し・香の扱い改善 (2026-06): 1巡目香の温存条件 + し攻め拒否の検出。既定ON、トグルは測定用。
@@ -4800,8 +4773,6 @@ const G = (() => {
   let SHI_REJ_OU_HIDE = true;
   // し支持優先: し3枚以上あり相方がし攻め中なら「非し手が強い」拒否をせず相方のし攻めを支持し、王等の強手は温存。既定ON
   let SHI_REJ_SUPPORT_SHI = true;
-  // 王温存(でか順): バラバラ宣言の合図に王を使わず、王は受け不能の締め駒として温存する。既定ON
-  let BARA_OU_HIDE = true;
   // 相方のし攻めに「乗る」(受ける)とき、受け後も自分でし攻めを継続できるよう手元にし1枚以上を残す要件。
   // 1=要件あり(=し2枚以上のときだけ乗る・既定) / 0=従来(最後の1枚でも乗る→直後の攻めでし切れ→非しに逸れる)
   // 最後の1枚で乗ると相方のリードを切ったうえ継続不能になり、能登・宇出津の「し薄で続行は敵に塩」に反する。
@@ -4858,28 +4829,9 @@ const G = (() => {
       if (hist[i].seat === seat && hist[i].act === "bury") return i;
     return hist.length;   // 未伏せ = これから書かれる位置
   }
-  function ouMixDraw(hist, seat) {
-    if (OU_MIX === null) return true;
-    const r = mulberry32((0xCF12 ^ (hist.length * 2654435761) ^ (SEATS.indexOf(seat) * 40503)) >>> 0);
-    return r() < OU_MIX;
-  }
   const LAMBDA_SIG = 0.15;     // P(合図 | 王なし) — 規約下では合図はほぼ真
-  function setSigRead(on) { SIG_READ = !!on; }
   function signalEvidence(view) {
-    if (!SIG_READ) return [];
-    const out = [];
-    for (const s of SEATS) {
-      if (s === view.seat) continue;
-      const idxs = detectOuSignals(view.hist, s);
-      if (!idxs.length) continue;
-      // 鮮度ガード: 合図後に王を見せた家は証拠を消費済み
-      const last = idxs[idxs.length - 1];
-      let shown = false;
-      for (let i = 0; i < view.hist.length; i++)
-        if (view.hist[i].seat === s && view.hist[i].koma === "王") { shown = true; break; }
-      if (!shown) out.push({seat: s, kind: "ou"});
-    }
-    return out;
+    return [];   // v241.0: 王の合図の読み（SIG_READ・既定 false）を消した。読み手の口だけ残す
   }
 
   // ===== パス違反判定の方針鏡映: 1巡目の温存定石 (香温存・王温存・飛角の狭広) を考慮 =====
@@ -4895,12 +4847,6 @@ const G = (() => {
   // であり、王(UNCUTTABLEを除く全攻めを受けられる唯一の万能駒)の温存局面だけを緩和する。
   // 相方経路は OPP_PROFILE 未注入時 evLambda=1.0 で死値だが、実機では人間席に profile が
   // 注入され lamP≈0.60 で有効化されるため、実害があるのはむしろ実機側である。
-  //   0 = 現行(NULL等価・既定)
-  //   1 = 採用案: 敵は2巡目以降、相方は全巡、王切り経路のみ緩和
-  //   2 = 切り分け用: 敵の2巡目以降のみ (相方は現行)
-  //   3 = 切り分け用: 相方の全巡のみ (敵は現行)
-  let PASS_OU_KEEP = 0;
-  function setPassOuKeep(m) { PASS_OU_KEEP = m | 0; }
   // 王切り経路 = 「同駒を持たず、王を持ち、その攻めが王で切れる」局面。ここだけを緩和対象にする。
   function ouKeepPath(held, e) {
     const a = e.attack;
@@ -4911,11 +4857,6 @@ const G = (() => {
     return ou >= 1;
   }
   function passViolates(held, e) {
-    // ★build v183: 王温存の鏡映拡張 (PASS_OU_KEEP=0 では条件が短絡し1文字も挙動が変わらない)
-    if (PASS_MIRROR && PASS_OU_KEEP && e.round && ouKeepPath(held, e) &&
-        (e.byPartner ? (PASS_OU_KEEP === 1 || PASS_OU_KEEP === 3)
-                     : (e.round >= 2 && (PASS_OU_KEEP === 1 || PASS_OU_KEEP === 2))))
-      return false;
     if (!PASS_MIRROR || e.byPartner || !e.round || e.round >= 2)
       return held.some(r => validReceive(r, e.attack));
     const a = e.attack;
@@ -4940,10 +4881,6 @@ const G = (() => {
     c["王"]--;
     const hasPair2 = Object.keys(c).some(k => k !== "し" && c[k] >= 2);
     if (!hasPair2 && (c["し"] || 0) < 4) return false;
-    // 香リスク王切りの鏡映: 有効時は該当条件の手は切るはず → パスは違反
-    if (OU_KYORISK > 0 && (c["香"] || 0) === 0 && e.kyoVis !== undefined &&
-        4 - e.kyoVis >= 2 && kyoRiskStrength(c) >= (OU_KYORISK >= 2 ? 2 : 1))
-      return true;
     if (a === "金" || a === "銀" || a === "馬") return false;   // 1巡目は無条件王温存
     // 飛角: 手が狭く敵に残りがあれば王切り → パスは違反
     const narrow = new Set(held).size <= 3;
@@ -5213,10 +5150,6 @@ const G = (() => {
   // 死蔵回避の相方受け: 受けが狭く強い攻め駒を持つ手は、相方の同駒攻めを受けて攻め番を確保
   // モード 0=なし(従来=通す) / 1=王なしのみ / 2=王問わず。条件: 種類≤4×手5枚以上×受け後も強度維持
   // 上家様子見: 1巡目の上家(直前手番)からの金銀馬攻めは1回スルーして様子を見る (能登熟練者定石)
-  // 角符丁: 単騎角の1巡目攻め=香2保有 (自チーム運用の自作符丁・測定用)。
-  // 発信(単騎角×香2→角攻め)+抑制(香2なし単騎角は1巡目角攻め禁止)+受信(相方の読みλ=0.05)
-  let KAKU_SIGNAL = false;
-  function setKakuSignal(on) { KAKU_SIGNAL = !!on; }
   // ペア信号 (1巡目): 金銀馬ペア保有時は単騎でなくペアを攻めて「ペアあり」を相方に伝える。既定ON。
   let PAIR_SIGNAL = true;
   // 受けられ減点 (v952-25): 占有率フォールバックは枚数のみで保有者を区別しないため、敵が同駒(または
@@ -5226,30 +5159,7 @@ const G = (() => {
   let RECV_RISK_DISCOUNT = true;
   let RECV_RISK_W = 0.55;
   function kakuSigEvidence(view) {
-    if (!KAKU_SIGNAL) return [];
-    const p = partnerOf(view.seat);
-    let ac = 0, evt = null, pFirst = -1, pSecond = -1, pN = 0, pThird = -1;
-    view.hist.forEach((h, i) => {
-      if (h.act !== "attack") return;
-      ac++;
-      if (h.seat === p && pFirst < 0) pFirst = i;
-      if (h.seat === p) { pN++; if (pN === 2) pSecond = i; if (pN === 3) pThird = i; }
-      if (h.seat === p && h.koma === "角" && ac <= 4 && !evt) evt = {afterIdx: i};
-    });
-    if (!evt) return [];
-    if (evt.afterIdx === pFirst) return []; // H6置換: 相方初攻め分は統一表に置換済み
-    if (evt.afterIdx === pSecond) return []; // ④置換
-    if (evt.afterIdx === pThird) return []; // ⑤置換
-    // 後の公開状況: 2枚目の角を見せた→ペア攻め(非信号) / 香の公開枚数は香2判定に算入
-    let kakuShown = 0, kyoShown = 0;
-    for (let i = evt.afterIdx + 1; i < view.hist.length; i++) {
-      const h = view.hist[i];
-      if (h.seat !== p) continue;
-      if (h.koma === "角" && (h.act === "attack" || h.act === "receive")) kakuShown++;
-      if (h.koma === "香" && (h.act === "attack" || h.act === "receive")) kyoShown++;
-    }
-    if (kakuShown >= 1) return [];
-    return [{seat: p, kyoShown}];
+    return [];   // v241.0: 角符丁（KAKU_SIGNAL・既定 false）を消した。読み手の口だけ残す
   }
   let KAMIZA_WAIT = 0;   // 0=なし(即受け=従来) / 1=金銀馬 / 2=銀のみ
   // build v115(2026-08-05、Sonar依頼「香の使い方の深堀り」・Opus5計画PLAN_香の使い方深堀り_Opus5_v2.md
@@ -5290,14 +5200,6 @@ const G = (() => {
   function setOuTtMargin(v) { OU_TT_MARGIN = v; }
   function setOuTtDets(n) { OU_TT_DETS = n | 0; }
   let _OU_TT_BUSY = false;   // 再入ガード(v111型のMC多重ネスト事故の再発防止・belt-and-braces)
-  let OU_KYORISK = 0;
-  function setOuKyoRisk(m) { OU_KYORISK = m | 0; }
-  function visibleKyou(hist) {
-    let n = 0;
-    for (const h of hist)
-      if (h.koma === "香" && (h.act === "attack" || h.act === "receive")) n++;
-    return n;
-  }
   function kyoRiskStrength(c) {   // 王を除いた続きの強さ: 0=なし 1=ペア 2=強
     const pairs = ["金", "銀", "馬", "飛", "角"].filter(k => (c[k] || 0) >= 2);
     if (!pairs.length) return 0;
@@ -5960,12 +5862,6 @@ const G = (() => {
         u.rejShiPrevVal = st.rejShi[actor];
         st.rejShi[actor] = true;
       }
-      if (hand.length === 0) {   /* v220.45 UAG: 来ない(手駒1枚では受けられない) */
-        ev.gameOver = {winner: actor, pts: POINTS[st.pendingAttack], dbl: false,
-                       koma: st.pendingAttack, recvFinish: true};
-        st.phase = "over";
-        return {ev, u};
-      }
       st.pendingAttack = null;
       st.phase = "attack";
     }
@@ -6266,7 +6162,6 @@ const G = (() => {
       const hit = termCache.get(ck); if (hit !== undefined) return hit;
       let res;
       if (kind===2) res = {winner:null, pts:0, draw:true, nextParent:SEATS[nextParent]};
-      else if (kind===1) res = {winner:SEATS[winner], pts, dbl:false, koma:TYPES[komaT], recvFinish:true};
       else res = {winner:SEATS[winner], pts, dbl:!!dbl, koma:TYPES[komaT]};
       const v = evalFn(res); termCache.set(ck, v); return v;
     }
@@ -6339,7 +6234,6 @@ const G = (() => {
       }
       if (t===0) kingPub=1;                             // receive
       openKind[actor]=2; openKoma[actor]=t;
-      if (hlen[actor]===0){ phase=3; TERMV = termVal(1,actor,PTS[pending],0,pending,-1); return 1; }   /* v220.45 UAG: 来ない(手駒2枚未満は受けの手を作らない) */  // 受け上がり
       pending = -1; phase = 1;
       return 0;
     }
@@ -6860,10 +6754,6 @@ const G = (() => {
   }
   /* = passViolates(held, e) の語版。分岐構造を1対1で保存し、係数計算のみ語演算化(PLAN §2.8-1a)。 */
   function passViolatesC(w, e, pe) {
-    if (PASS_MIRROR && PASS_OU_KEEP && e.round && ouKeepPathC(w, pe) &&
-        (e.byPartner ? (PASS_OU_KEEP === 1 || PASS_OU_KEEP === 3)
-                     : (e.round >= 2 && (PASS_OU_KEEP === 1 || PASS_OU_KEEP === 2))))
-      return false;
     if (!PASS_MIRROR || e.byPartner || !e.round || e.round >= 2) {
       // held.some(r => validReceive(r, attack)) ⟺ cnt(attack)≥1 ∨ (attack≠王 ∧ ¬UNCUTTABLE ∧ cnt(王)≥1)
       if (((w >>> (4 * pe.at)) & 15) >= 1) return true;
@@ -6892,10 +6782,6 @@ const G = (() => {
     let hasPair2 = ouDec >= 2;
     if (!hasPair2) for (let t = 1; t <= 6; t++) if (((w >>> (4 * t)) & 15) >= 2) { hasPair2 = true; break; }
     if (!hasPair2 && ((w >>> 28) & 15) < 4) return false;
-    // 香リスク王切りの鏡映: 有効時は該当条件の手は切るはず → パスは違反
-    if (OU_KYORISK > 0 && ((w >>> 24) & 15) === 0 && e.kyoVis !== undefined &&
-        4 - e.kyoVis >= 2 && kyoRiskStrengthC(w) >= (OU_KYORISK >= 2 ? 2 : 1))
-      return true;
     if (a === "金" || a === "銀" || a === "馬") return false;   // 1巡目は無条件王温存
     // 飛角: 手が狭く敵に残りがあれば王切り → パスは違反
     const narrow = distinctC(w) <= 3;
@@ -7980,11 +7866,6 @@ const G = (() => {
         const hasShiAtk = (after["し"] || 0) >= 4;
         if (!hasPair && !hasShiAtk)
           return {koma: null, why: "弱い手 — 1巡目の王切りは温存（受けても続かない）"};
-        // 香リスク王切り: 香0で敵香優勢なら、強い続きを条件に1巡目でも切って攻める
-        if (OU_KYORISK > 0 && (c["香"] || 0) === 0 &&
-            4 - visibleKyou(view.hist) >= 2 &&
-            kyoRiskStrength(after) >= (OU_KYORISK >= 2 ? 2 : 1))
-          return {koma: "王", why: "香リスク王切り — 香0で敵香優勢、早く手番を取って攻める"};
       }
       if (attack === "飛" || attack === "角") {
         if (round >= 2) return {koma: "王", why: `2巡目以降の${attack} — 王切りでリーチ阻止`};
@@ -9910,7 +9791,7 @@ const G = (() => {
     }
     return decided ? nsWins / decided : null;
   }
-  return {setDeterminizationV2, worldV2Metadata, diagnosticCloneStateForRollout: cloneStateForRollout, setTblTrust, tblFactorAt, setOuSignal, setAtkCwFlat, atkCwDiag, setGoshiModel, goshiModelDiag, isUnblockable, solveAttackTurn, setOuTrust, detectOuSignals, partnerSignaledOu, partnerSignaledShi, kakariGotae, shiStarted, canShiAttackC, setOppProfile, oppRatesFromCounts, setEvLambdaGate, inferPartnerHoldings, setSigRead, setOuMix, setKyouMix, setShiKyoFix, setShiCommit, setShiCommitReal, setKakariEv, kakariEvidence, setPassMirror, setShiPairEv, shiPairEvidence, setKPairEv, pairAttackEvidence, setKyoNeg, setKyoNegScope, setKyoNegClosed, kyoNegAttackEvidence, _kyClsProbe, setOuKyoRisk, setLedgerCal, calP, setKamizaWait, setKakuSignal, kakuSigEvidence, setKyoCode, kyoCodeEvidence, setKyoRetention, kyoBiasOf, setBeliefSharpen, setFaTemper, setBuryPairShi, setKeepShiEshi, setBuryCover, buryCoverPick, setCoopSignal, setConvTrust, convTrustOf, moveHint, coopContext, setShiRejectStrong, setShiRideKeep, setFlowbackYield, setFlowbackTh, setFlowbackPreMc, flowbackYieldPass, setShiAtkAvoid, setShiAtkAvoidMin, setUncutAtkAvoid, setOuSigShiGuard, strongNonShi, setKyoR1Wait, setKyoCertainRecv, setRuleLevel, setDiag, setRolloutOpp, modelRespAction, setLeafDd, setLeafDdLimit, setLeafDdCap, matchEquity, ddSolve, ddSolveNaive, ddRootValues, ddParAnalyze, sampleWorldW, makePassEvCache, readingNotes, komaLedger, setCountRead, setCountGate, setCountPlanConf, setCountPlanRisk, planRisk, unseenMinusPartnerLedger, sampleWorldC, setCountSample, setCountRecvp, setCountBelief, setCountBeliefMaxHand, setCountBeliefMinHist, setCountBeliefMinEss, minEssDiag, setBeliefEst, beliefEstDiag, ledgerRefine, komaLedgerMaybeRefine, setSoloSig, setOuTakeTurn, setOuTtMaxHand, setOuTtMinChain, setOuTtMargin, setOuTtDets, ouTakeTurnPick, ouChainThroughP, mcDecideReceive, pCanReceive, setRecv8OuVeto, recv8OuVetoDiag, setOukH8, oukH8Diag, setOukH2, oukH2Diag, setOukH6, oukH6Diag, setAtkConsW, setAtkConsTrust, atkConsDiag, setShiProto, shiProtoDiag, shiCommitLive, shiCommitReleased, shiProtoDeviation, shiSelfCommitted, recvWidthNonShi, partnerFinishPtsEst, enemyShiRemaining, partnerFinishPLess, shiProtoC18OkNC, shiImmune, enemyShiExhausted, pEnemyReceives, isFirstRound, SEATS, KOMA_COUNT, POINTS, UNCUTTABLE, team, nextSeat, partnerOf, mcEvalReceive, gameEquityMC, countsFor, freshSolverProbe, puzzleTruthProbe, beliefExact, beliefMC,
+  return {setDeterminizationV2, worldV2Metadata, diagnosticCloneStateForRollout: cloneStateForRollout, setTblTrust, tblFactorAt, setOuSignal, setAtkCwFlat, atkCwDiag, setGoshiModel, goshiModelDiag, isUnblockable, solveAttackTurn, setOuTrust, detectOuSignals, partnerSignaledOu, partnerSignaledShi, kakariGotae, shiStarted, canShiAttackC, setOppProfile, oppRatesFromCounts, setEvLambdaGate, inferPartnerHoldings, setKyouMix, setShiKyoFix, setShiCommit, setShiCommitReal, setKakariEv, kakariEvidence, setPassMirror, setShiPairEv, shiPairEvidence, setKPairEv, pairAttackEvidence, setKyoNeg, setKyoNegScope, setKyoNegClosed, kyoNegAttackEvidence, _kyClsProbe, setLedgerCal, calP, setKamizaWait, kakuSigEvidence, setKyoCode, kyoCodeEvidence, setKyoRetention, kyoBiasOf, setBeliefSharpen, setFaTemper, setBuryPairShi, setKeepShiEshi, setBuryCover, buryCoverPick, setCoopSignal, setConvTrust, convTrustOf, moveHint, coopContext, setShiRejectStrong, setShiRideKeep, setFlowbackYield, setFlowbackTh, setFlowbackPreMc, flowbackYieldPass, setShiAtkAvoid, setShiAtkAvoidMin, setUncutAtkAvoid, setOuSigShiGuard, strongNonShi, setKyoR1Wait, setKyoCertainRecv, setRuleLevel, setDiag, setRolloutOpp, modelRespAction, setLeafDd, setLeafDdLimit, setLeafDdCap, matchEquity, ddSolve, ddSolveNaive, ddRootValues, ddParAnalyze, sampleWorldW, makePassEvCache, readingNotes, komaLedger, setCountRead, setCountGate, setCountPlanConf, setCountPlanRisk, planRisk, unseenMinusPartnerLedger, sampleWorldC, setCountSample, setCountRecvp, setCountBelief, setCountBeliefMaxHand, setCountBeliefMinHist, setCountBeliefMinEss, minEssDiag, setBeliefEst, beliefEstDiag, ledgerRefine, komaLedgerMaybeRefine, setSoloSig, setOuTakeTurn, setOuTtMaxHand, setOuTtMinChain, setOuTtMargin, setOuTtDets, ouTakeTurnPick, ouChainThroughP, mcDecideReceive, pCanReceive, setRecv8OuVeto, recv8OuVetoDiag, setOukH8, oukH8Diag, setOukH2, oukH2Diag, setOukH6, oukH6Diag, setAtkConsW, setAtkConsTrust, atkConsDiag, setShiProto, shiProtoDiag, shiCommitLive, shiCommitReleased, shiProtoDeviation, shiSelfCommitted, recvWidthNonShi, partnerFinishPtsEst, enemyShiRemaining, partnerFinishPLess, shiProtoC18OkNC, shiImmune, enemyShiExhausted, pEnemyReceives, isFirstRound, SEATS, KOMA_COUNT, POINTS, UNCUTTABLE, team, nextSeat, partnerOf, mcEvalReceive, gameEquityMC, countsFor, freshSolverProbe, puzzleTruthProbe, beliefExact, beliefMC,
           mulberry32, shuffle, fullDeck, counter,
           newGameState, advance, canAttackKing, validReceive, legalReceives, legalAttacks,
           maskHistoryFor, makeView, unseenCounts, solveWin, checkKingAtkOk,
@@ -9920,7 +9801,7 @@ const G = (() => {
           setDdAdapt, setDdAdaptMax, setDdAdaptBlock, setDdAdaptZ,
           setMcAdapt, setMcAdaptBase, setMcAdaptBlock, setMcAdaptMax, setMcAdaptZ, setMcAdaptMinDets,
           setAtkDdAdapt, setAtkDdAdaptMax, setAtkDdAdaptBlock, setAtkDdAdaptZ,
-          setOuSigMirror, ouSigAvoidNow, setPassOuKeep, setPassOuLam, setPassOuHum,
+          setOuSigMirror, ouSigAvoidNow, setPassOuLam, setPassOuHum,
           certainCore, aiVoteAsPartner, dealOnce, goshiCheck,
           estimatePartnerShi, shouldShiAttack, partnerShiSignalAt,
           setShiTeam, setShiTeamTh, setShiTeamThGoshi, setShiTeamDefault,
@@ -9959,7 +9840,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = G;
 const G_B = (function () {
   // v220.39（P2・harness/lib/gbpack.py）: B の文は、ブロック 1 のエンジン A の文に下の差を当てて組み立てる（組み立てた文は v220.38 までの B と byte で同じ）。
   // 差: [A の行の番号, 消す行（中身も照らす）, 入れる行]。合わなければ止まる（黙って違う B を作らない）。
-  const D = [[0,["const G = (() => {"],["const G_B = (() => {"]],[609,[],["  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }"]],[635,["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],[760,[],["      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"]],[791,[],["    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"]]];
+  const D = [[0,["const G = (() => {"],["const G_B = (() => {"]],[608,[],["  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }"]],[634,["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],[745,[],["      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"]],[776,[],["    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"]]];
   function build(text) {
     const L = text.split('\n'), s = L.indexOf('const G = (() => {');
     let e = -1; for (let i = s + 1; s >= 0 && i < L.length; i++) if (L[i] === '})();') { e = i; break; }
@@ -25521,6 +25402,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v241.0", d: "2026-12-01", tag: "", tagJa: "内部のみ", t: "AIの中の使っていない部分をさらに片づけました", p: [
+      "強いAIの中に残っていた、使われていない合図の切り替え（角符丁・王の合図の読みなど）と、来ない受け上がりの処理を外しました。",
+      "AIの打ち方・考えの理由の文・保存の形は変わりません。"]},
     {v: "v240.0", d: "2026-12-01", tag: "", tagJa: "内部のみ", t: "AIの中の使っていない部分を片づけました", p: [
       "強いAIの中に残っていた、使われていない実験の切り替えと、どこからも呼ばれない処理を外しました。",
       "AIの打ち方・考えの理由の文・保存の形は変わりません。"]},
