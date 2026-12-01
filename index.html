@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v239.2「PT・GC（処理時間の記録を足す・考え中の Worker を止める）」base=v239.1。UI の便。
+       v239.2 指示: Sonar 2026-12-01 09:37（改善プラン docs/exp_JK/obl/PLAN_改善_外部レビューの取り入れ_rev0.md の v239.2）。
+       変更: harness/spec/v239_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v239.1 と同じ。
+       CACHE_NAME: goita-v239.1 → goita-v239.2. -->
   <!-- build: v239.1「GW（強い AI を Web Worker で考えさせ、1 手の時間に上限）」base=v239.0。UI の便（OBL の Phase 1b）。
        指示: Sonar 2026-11-30 21:58（Worker と時間の上限を先に作る）。計画: docs/exp_JK/obl/PLAN_Phase1b_Worker_時間の上限_rev0.md。
        変更: harness/spec/v239_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v239.0 と同じ。
@@ -2349,7 +2353,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v239.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v239.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v239.2 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v239.2</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -12837,6 +12841,7 @@ if (typeof document !== "undefined") (() => {
       "画面: " + innerWidth + "×" + innerHeight + "・CPU " + (navigator.hardwareConcurrency || "?") + "・メモリ " + (navigator.deviceMemory ? navigator.deviceMemory + "GB" : "?"),
       "ページの読み込み: " + (nav ? "文書 " + Math.round(nav.domContentLoadedEventEnd) + " ms・全部 " + Math.round(nav.loadEventEnd) + " ms" : "?"),
       "考える場所（強い）: " + (() => { try { return GW.label(); } catch (e) { return "?"; } })(),
+      "注: 別の糸（Worker）の時、強いの行の時間は答えを待った時間で、画面が止まった時間ではない。「間の計算」「時間切れの予備」は画面の糸で走る",
       "強さ\t決め方\t回数\t中央(ms)\t95%点(ms)\t最大(ms)\t200ms超\t1秒超"];
     const rows = perfSegRows();
     if (!rows.length) L.push("（まだ記録がありません。AI が手を決めると増えます）");
@@ -13847,7 +13852,7 @@ if (typeof document !== "undefined") (() => {
     const TMAX = Math.max(1, hashN(/[#&]gwt=(\d{1,6})/, 5000));
     const POLICY0 = G.policyAction;
     const SHIM = "\n;(function () { var __n = 0; self.onmessage = function (e) { var m = e.data; if (!m || !m.id) return; var t0 = Date.now(); try { var L = m.log || []; for (var i = 0; i < L.length; i++) { var f = G[L[i][0]]; if (typeof f === \"function\") f.apply(G, L[i][1]); } __n += L.length; var st = m.st, ks = Object.keys(st), b = {}; for (var j = 0; j < ks.length; j++) b[ks[j]] = JSON.stringify(st[ks[j]]); var a = G.policyAction(st, m.seat, m.opts); var ch = {}, del = [], k2 = Object.keys(st); for (var q = 0; q < k2.length; q++) { var k = k2[q]; if (JSON.stringify(st[k]) !== b[k]) ch[k] = st[k]; } for (var r = 0; r < ks.length; r++) if (!(ks[r] in st)) del.push(ks[r]); self.postMessage({id: m.id, ok: true, a: a, ch: ch, del: del, n: __n, ms: Date.now() - t0}); } catch (err) { self.postMessage({id: m.id, ok: false, err: String((err && err.message) || err)}); } }; })();\n";
-    const diag = {spawn: 0, sent: 0, ok: 0, timeout: 0, error: 0, stale: 0, cloneFail: 0, checked: 0, mismatch: 0, ex: [], tmax: TMAX, on: ON, chk: CHK};
+    const diag = {spawn: 0, sent: 0, ok: 0, timeout: 0, timeoutStale: 0, cancel: 0, error: 0, stale: 0, cloneFail: 0, checked: 0, mismatch: 0, ex: [], tmax: TMAX, on: ON, chk: CHK};
     let url = null, w = null, sent = 0, seq = 0, job = null, broken = false, errs = 0;
     function kill() { if (job && job.timer) clearTimeout(job.timer); job = null; if (w) { try { w.terminate(); } catch (e) {} } w = null; sent = 0; }
     function spawn() {
@@ -13879,9 +13884,11 @@ if (typeof document !== "undefined") (() => {
       j.cb(m.a);
     }
     function onTimeout() {
-      const j = job; if (!j) return; job = null; kill(); diag.timeout++;
-      if (!j.live()) { if (j.drop) j.drop(); return; }
-      j.cb(POLICY0.call(G, j.st, j.seat, Object.assign({}, j.opts, {mc: false})));
+      const j = job; if (!j) return; job = null; kill();
+      if (!j.live()) { diag.timeoutStale++; if (j.drop) j.drop(); return; }   /* v239.2 GC: 使わない答えの時間切れは別に数える */
+      diag.timeout++;
+      const _fT0 = perfNow(); const _fa = POLICY0.call(G, j.st, j.seat, Object.assign({}, j.opts, {mc: false})); recordPerfSeg(j.seat, {src: "gwfb"}, perfNow() - _fT0);
+      j.cb(_fa);
     }
     function usable(eng, o) { return ON && !broken && typeof Worker === "function" && eng === G && G.policyAction === POLICY0 && !!(o && o.mc && !o.naive); }
     function decide(st, seat, opts, cb, live, drop) {
@@ -13900,7 +13907,8 @@ if (typeof document !== "undefined") (() => {
       if (broken || typeof Worker !== "function") return "同じ糸（Worker を使えない）";
       return "別の糸（Worker）・" + diag.ok + " 回・時間切れ " + diag.timeout + " 回・上限 " + (TMAX / 1000) + " 秒";
     }
-    return {usable, decide, label, diag, snap: () => JSON.parse(JSON.stringify(Object.assign({broken, busy: !!job}, diag)))};
+    function cancel() { if (!job) return; diag.cancel++; kill(); }   /* v239.2 GC: 考え中の Worker を止める（次の手で作り直す） */
+    return {usable, decide, label, cancel, diag, snap: () => JSON.parse(JSON.stringify(Object.assign({broken, busy: !!job}, diag)))};
   })();
   app._gw = GW;
   function aiDecide(actor, tok, cb) {   /* v239.1 GW: T1・強い以外・使えない時は今までどおり同じ糸で、すぐ cb を呼ぶ */
@@ -16795,7 +16803,7 @@ if (typeof document !== "undefined") (() => {
     sp.textContent = a.text;
   }
   
-  function srcJa(s){ return ({solver:"読み切り", rule:"定石", mc:"受けMC", basic:"定石", naive:"初級", forced:"強制", coop:"協調", human:"人間", t1:"NN"})[s] || (s ? s : "判断"); }
+  function srcJa(s){ return ({solver:"読み切り", rule:"定石", mc:"受けMC", basic:"定石", naive:"初級", forced:"強制", coop:"協調", human:"人間", t1:"NN", tempo:"間の計算（画面の糸）", gwfb:"時間切れの予備（画面の糸）"})[s] || (s ? s : "判断"); }
   
   function declareGoshi(hands) {
     if (!app.st) return;
@@ -17737,7 +17745,7 @@ if (typeof document !== "undefined") (() => {
     setMyTurn(false);
     renderHandTray(null);   
     status(`${seatDisp(actor)}（${TIER_LABEL[app.tiers[actor]]}）が考えています…`);
-    const tempo = aiTempo(app.st, actor);                 
+    const _tmT0 = perfNow(); const tempo = aiTempo(app.st, actor); if (app.cfg.tempo) recordPerfSeg(actor, {src: "tempo"}, perfNow() - _tmT0);   /* v239.2 PT: 間の計算（画面の糸）を ⑥ に */                 
     const card = cardOf[actor], th = card.querySelector("[data-think]");
     if (th) th.textContent = "";   
     if (tempo.level !== "snap") showThinking(actor, tempo.level);   
@@ -22431,6 +22439,7 @@ if (typeof document !== "undefined") (() => {
     startGame();
   }
   function stopToSetup() {
+    try { GW.cancel(); } catch (e) {}   /* v239.2 GC */
     hideCountOverlay();
     app._dealingSt = null;   
     settleDealing("keep");   
@@ -25663,6 +25672,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v239.2", d: "2026-12-01", tag: "ui", tagJa: "使いやすくなった", t: "処理時間の記録を詳しくしました", p: [
+      "調整の ⑥ 処理時間の記録に、AIの番の「間の計算」と「時間切れの予備」の時間を足しました。強いAIの時間は、別の所で考えた時の答えを待った時間であることも書き添えました。",
+      "「はじめへ」で戻った時に、考え中だった強いAIの計算をすぐ止めるようにしました。AIの打ち方は変わりません。"]},
     {v: "v239.1", d: "2026-11-30", tag: "ui", tagJa: "使いやすくなった", t: "強いAIが考えている間も、画面が止まらないようにしました", p: [
       "強いAIは、画面とは別の所（Web Worker）で手を考えるようにしました。考えている間もボタンやスクロールが効きます。打つ手は前と同じです。",
       "1手を考える時間が5秒を越えたときは、その手だけ読み（MC）を使わない決め方で打ちます。調整の ⑥ 処理時間の記録に、別の所で考えた回数と時間切れの回数が出ます。",
