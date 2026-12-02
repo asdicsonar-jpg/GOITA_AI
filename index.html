@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.0「規範 C-08 の守り・G_B の組み立ての照らし」base=v242.0。エンジンの便（G の行の数が 1 行増える）。
+       v243.0 指示: Sonar 2026-12-02 15:06「改善案に従って実施せよ」。計画と事前登録: docs/exp_C08/PLAN_PREREG_C08とG_B照らし_v243.0.md。
+       変更: harness/spec/v243_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。敵が確実に し で受けて上がる局面だけ AI の攻めが変わる。保存の形は v242.0 と同じ。
+       CACHE_NAME: goita-v242.0 → goita-v243.0. -->
+  <!-- build: v242.0「エンジンの死んだコードの整理 3 回目（挙動は変えない）」base=v241.1。エンジンの便（G の行の数が 64 行減る）。
+       v242.0 指示: Sonar 2026-12-02 08:49。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理3_v242.0.md。
+       変更: harness/spec/v242_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v241.1 と同じ。
+       CACHE_NAME: goita-v241.1 → goita-v242.0. -->
+  <!-- build: v241.1「遊び方と定石の文から受け上がりを外す」base=v241.0。UI の便（エンジンは変えない）。
+       v241.1 指示: Sonar 2026-12-02 08:49。今のルール（v220.45 から）では手駒1枚では受けられず、上がりは最後の攻めだけ。
+       変更: harness/spec/v241_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v241.0 と同じ。
+       CACHE_NAME: goita-v241.0 → goita-v241.1. -->
   <!-- build: v241.0「エンジンの死んだコードの整理 2 回目（挙動は変えない）」base=v240.0。エンジンの便（G の行の数が 123 行減る）。
        v241.0 指示: Sonar 2026-12-01 22:15（外部の整理計画書）。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理2_v241.0.md。
        変更: harness/spec/v241_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v240.0 と同じ。
@@ -2361,7 +2373,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v241.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v241.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -3384,7 +3396,7 @@ const G = (() => {
     return {koma: sorted[0], why: "最小コストの駒を伏せる"};
   }
   // 例外(b): しを打つと敵が確実に受け上がりするか(100%確度のみ)。
-  // 未見の非し駒が0(隠れ駒は全てし) かつ 敵の誰かが残1 → その残1はし確定 → 受け上がり確定。
+  // 未見の非し駒が0(隠れ駒は全てし) かつ 敵の誰かがリーチ(残2) → その2枚はしし → しで受けて最後のしで攻めて上がる(規範 C-08 例外 B・v1.4)。
   function shiUkiagariCertain(view) {
     const u = unseenCounts(view.hand, view.hist);
     for (const k in u) { if (k !== "し" && u[k] > 0) return false; }
@@ -3423,7 +3435,7 @@ const G = (() => {
     // build v220.2(Q5・C-04・SHI_PROTO >= 4): し受け直後の攻めはC-04の符丁がかかり応えより優先(M5bの残も1件)
     if (SHI_PROTO >= 4) {
       const c04w = shiProtoC04Want(view, c);
-      if (c04w === "し" && (c["し"] || 0) >= 1 && legalAttacks(hand, hist, seat).includes("し")) {
+      if (c04w === "し" && (c["し"] || 0) >= 1 && legalAttacks(hand, hist, seat).includes("し") && !shiUkiagariCertain(view)) {   /* v243.0 C08: 敵が確実に し で受けて上がる時は し で攻めない(C-08) */
         SHI_PROTO4_DIAG.c04AtkPriority++;
         return {koma: "し", why: "C-04優先(SHI_PROTO段4) — し受け直後は乗った符丁のためかかり応えより先にしで攻める"};
       }
@@ -3439,10 +3451,10 @@ const G = (() => {
     if (rl >= 2 && (c["王"] || 0) === 2 && !isFirstRound(hist))
       return {koma: "王", why: "王ペア — 2巡目以降は王連打で上がりに行く"};
     // し攻めスタート確定
-    if (rl >= 1 && shiStarted(hist, seat) && (c["し"] || 0) >= 1 && !(st.rejShi && st.rejShi[seat]) && !shiCommitReleased(hist, seat))
+    if (rl >= 1 && shiStarted(hist, seat) && (c["し"] || 0) >= 1 && !(st.rejShi && st.rejShi[seat]) && !shiCommitReleased(hist, seat) && !shiUkiagariCertain(view))   /* v243.0 C08: 上の「し攻め継続(コミット)」と同じ守り */
       return {koma: "し", why: "し攻め進行中 — 続行"};
     // 味方し合図への応答 (し3枚での参加拡張つき)
-    if (rl >= 1 && partnerSignaledShi(hist, seat) && isFirstAttackForMe(hist, seat) && !shiCommitReleased(hist, seat)) {   // build v220.0: C-17 中止後は参加しない
+    if (rl >= 1 && partnerSignaledShi(hist, seat) && isFirstAttackForMe(hist, seat) && !shiCommitReleased(hist, seat) && !shiUkiagariCertain(view)) {   /* v243.0 C08: C-08 の守り */   // build v220.0: C-17 中止後は参加しない
       const teamOkSig = shouldShiAttack(hist, seat, c, view, st);
       if (teamOkSig || canShiAttackC(c))
         return {koma: "し", why: (teamOkSig && !canShiAttackC(c))
@@ -3454,11 +3466,11 @@ const G = (() => {
     // 【し攻め継続】自陣のし攻め確定 かつ 敵のし枯渇(信念推定)時のみ、し枚数不問でし攻めを継続。
     // 勝っているし攻めだけ継続し、勝っていない局面では非し切替の余地を残す。
     if (rl >= 1 && shiStarted(hist, seat) && !shiCommitReleased(hist, seat) && (c["し"] || 0) >= 1 && enemyShiExhausted(hist, seat, c) &&
-        [...new Set(legalAttacks(hand, hist, seat))].includes("し"))
+        [...new Set(legalAttacks(hand, hist, seat))].includes("し") && !shiUkiagariCertain(view))   /* v243.0 C08: C-08 の守り */
       return {koma: "し", why: "し攻め継続 — 敵のし枯渇(信念推定)で確定勝ち筋、しで攻め続ける"};
     // build v220.4(Q11・C-13 逆し攻め): 敵の し攻めを受け続けて枯らした後は、自軍が し攻めに転じる(自軍が未開始で し を持つとき)
     if (SHI_PROTO >= 6 && rl >= 1 && !shiStarted(hist, seat) && shiStarted(hist, nextSeat(seat)) && (c["し"] || 0) >= 1 &&
-        enemyShiExhausted(hist, seat, c) && [...new Set(legalAttacks(hand, hist, seat))].includes("し")) {
+        enemyShiExhausted(hist, seat, c) && [...new Set(legalAttacks(hand, hist, seat))].includes("し") && !shiUkiagariCertain(view)) {   /* v243.0 C08: C-08 の守り */
       SHI_PROTO6_DIAG.c13Reverse++;
       return {koma: "し", why: "逆し攻め(C-13) — 敵のし が枯れた(推定)ので、しで攻めに転じる"};
     }
@@ -3492,7 +3504,7 @@ const G = (() => {
     }
     // 自発し攻め
     if (o && o.mc && !o.noMC && rl >= 1 && isFirstAttackForMe(hist, seat) && (view.goshiHolders || []).includes(partnerOf(seat)) && !(st.rejShi && st.rejShi[seat]) && !shiCommitReleased(hist, seat) && shouldShiAttack(hist, seat, c, view, st) && [...new Set(legalAttacks(hand, hist, seat))].includes("し") && !shiUkiagariCertain(view)) return {koma: "し", why: "5しの相方とのし攻め — 最初の攻めでチームし合計" + ((c["し"] || 0) + estimatePartnerShi(hist, seat, c, view, st)) + "枚(自" + (c["し"] || 0) + "+相方" + estimatePartnerShi(hist, seat, c, view, st) + ")", src: "rule"}; if (rl >= 1 && isFirstAttackForMe(hist, seat) && !shiCommitReleased(hist, seat) &&   // build v220.0: C-17 中止後は発動しない
-        (canShiAttackC(c) || (view.parent === seat && canShiAttackAfterBuryC(c))))
+        (canShiAttackC(c) || (view.parent === seat && canShiAttackAfterBuryC(c))) && !shiUkiagariCertain(view))   /* v243.0 C08: C-08 の守り */
       return {koma: "し", why: "し攻め発動 — し4枚・ペアなしで局面支配"};
     // 【拡張符丁】王持ち合図のし (送り手)
     if (ouOn(seat) && (c["王"] || 0) >= 1 && (c["し"] || 0) >= 1 && (c["し"] || 0) <= 3 &&
@@ -3501,11 +3513,7 @@ const G = (() => {
         !(OU_SIG_SHI_GUARD && enemyLikelyHoldsUncut(hist, seat, c, "し")) && !(SEATS.some(s => team(s) !== team(seat) && view.sizes[s] === 2) && (unseenCounts(view.hand, view.hist)["し"] || 0) > 0))   /* v220.45 UAG: 残り2枚(リーチ)だけ。次の注釈の「残り1枚は受け上がり」はルールに無い */   /* v220.44 OSR: 敵が残り2枚以下で見えないしがあれば、しを受けて上がられる(残り2枚は受けて攻め・残り1枚は受け上がり)ので合図を見送る(C-14・C-08・K-19) */   // 敵がし攻め中(受け可)なら合図を見送り主導権保持
       return {koma: "し", why: "王持ちの合図 — しを早捨てし王での高得点上がりへ", src: "rule"};
     // ごめんなさいのし (相方が王持ち合図済みならしを温存して送らない)
-    // v151: 下段の !(ouOn && 王なし && …) 節は恒真(到達不能)。shouldGomenShiがisFirstAttackForMe
-    // かつisFirstRound(totalAttackCount<=4)を要求するため next<=5 で3巡目枝は不成立、
-    // 自分の攻めが履歴に無いためfirstAttackKyouR1も常にfalse。Phase0-Eで発火0件を実測確認済み。
-    { const _bb = rl >= 1 && BRB_BIG ? baraBigPick(view, c, hand) : null; if (_bb) return {koma: _bb, why: "バラバラの合図 — ペア無し・大駒1枚の手は、その大駒で攻めて相方に伝える(§1・v1.4)", src: "rule"}; }   /* v220.46 BRB */ if (rl >= 1 && shouldGomenShi(view, c) && !shiCommitReleased(hist, seat) && !(ouOn(seat) && partnerSignaledOu(hist, partnerOf(seat))) &&   // build v220.0: C-17 中止後は送らない
-        !(ouOn(seat) && !(c["王"] || 0) && ouSigAvoidNow(hist, seat)))
+    { const _bb = rl >= 1 && BRB_BIG ? baraBigPick(view, c, hand) : null; if (_bb) return {koma: _bb, why: "バラバラの合図 — ペア無し・大駒1枚の手は、その大駒で攻めて相方に伝える(§1・v1.4)", src: "rule"}; }   /* v220.46 BRB */ if (rl >= 1 && shouldGomenShi(view, c) && !shiCommitReleased(hist, seat) && !(ouOn(seat) && partnerSignaledOu(hist, partnerOf(seat))))   // build v220.0: C-17 中止後は送らない。v242.0: 下の恒真の守り（v151 の注）を消した（shouldGomenShi の下では ouSigAvoidNow が恒に偽・docs/exp_DC/PLAN_PREREG_死んだコードの整理3_v242.0.md）
       return {koma: "し", why: "ごめんなさいのし — バラバラの手を味方に誤読させない"};
     // ペア信号 (1巡目): 金銀馬ペアを持つ1巡目は、通りやすい単騎(角・飛等)でなくペアを攻めて「ペアあり」を
     // 相方へ伝える(単騎先導=「バラバラ」の偽信号を防ぐ)。敵リーチ時は生存優先(ベタオリ)のため適用外。
@@ -3541,6 +3549,7 @@ const G = (() => {
     let cfb = [...new Set(nonOu)].filter(k => !(k === "し" && (c[k] || 0) === 1));
     if (!cfb.length) cfb = [...new Set(nonOu)];
     if (shiCommitReleased(hist, seat)) { const nz = cfb.filter(k => k !== "し"); if (nz.length && nz.length < cfb.length) { SHI_PROTO_DIAG.atkFilter++; cfb = nz; } }   // build v220.0: C-17 中止後は し で攻めない
+    if (cfb.includes("し") && shiUkiagariCertain(view)) { const nz = cfb.filter(k => k !== "し"); if (nz.length) cfb = nz; else if (legalAttacks(hand, hist, seat).includes("王")) return {koma: "王", why: "C-08 — 敵が確実に し で受けて上がるので、し でなく王で攻める", src: "rule"}; }   /* v243.0 C08: 占有率の後ろ盾でも し を候補から外す(下の C-04 の絞りより先)。し のほかが王だけなら王で攻める */
     if (SHI_PROTO >= 3) { const w = shiProtoC04Want(view, c); if (w) { const nz = w === "し" ? cfb.filter(k => k === "し") : cfb.filter(k => k !== "し"); if (nz.length && nz.length < cfb.length) { SHI_PROTO3_DIAG.c04Atk++; cfb = nz; } } }   // build v220.1: C-04 の符丁の意味
     // [UNCUT除外を撤廃 (旧 #2修正 をリバート)] enemyLikelyHoldsUncut は「敵が一度でも露呈+未見>0」で発火する
     // 粗い述語で過剰除外し、実枚数を見る占有率スコア(m/(m+o)·1.3)の判断を上書きして損なう。本番head-to-head検証で
@@ -4093,14 +4102,6 @@ const G = (() => {
   let COUNT_PLAN_RISK = 0.35;   // この確率を超えたら連携前提プランを危険とみなす(敵の受け確率)
   function setCountPlanConf(v) { COUNT_PLAN_CONF = v; }
   function setCountPlanRisk(v) { COUNT_PLAN_RISK = v; }
-  // build v117(2026-08-05、Sonar依頼「香の使い方の深堀り」・Opus5計画PLAN_香の使い方深堀り_Opus5_v4.md
-  // 提案2 KYO_UNBLOCK_P): isUnblockableの二値最悪ケース判定(unseen[k]===0)を、
-  // pEnemyReceives(香)による高信頼度の確率的緩和で補う(連携プランsrが不成立の場合のみ)。
-  // C-1(α)実測: 生pEnemyReceives(香)<=0.15の的中率99.5%(n=1,737)。既定THはこの実測に基づく確定値。
-  let KYO_UNBLOCK_P = 0;     // 0=OFF(既定) / 1=香のみ / 2=香と「し」(同一THを流用、専用THは設けない)
-  let KYO_UNBLOCK_TH = 0.15; // pEnemyReceives(香)がこの値以下なら「事実上受け不能」とみなす閾値
-  function setKyoUnblockP(n) { KYO_UNBLOCK_P = n | 0; }
-  function setKyoUnblockTh(v) { KYO_UNBLOCK_TH = v; }
   // build v163(PLAN_香forced証拠修正_Phase1_Fable5.md・C'案): H3(ledgerNoHold由来のパス証拠)のみに
   // 由来するforced/impossible主張が、算術的確定(H1)と同格のpHold=1/0断定としてバッジ・AI判断に
   // 直結していた過剰確信を、cap/floorで較正的に妥当な範囲へ抑える(ledgerProb・ledgerRefineの
@@ -8124,32 +8125,6 @@ const G = (() => {
           return {type: "bury", koma: sr.first, src: "solverTeam",
                   why: "Solver — " + sr.score + "点の上がり筋" + pTxt};
         }
-        // build v117(香深堀り提案2 KYO_UNBLOCK_P): 連携プランsrが不成立の場合のみ発火。
-        // isUnblockableの二値最悪ケース判定を、pEnemyReceives(香)の高信頼度緩和で補う(実装方針1-6)。
-        if (KYO_UNBLOCK_P > 0 && COUNT_GATE && (unseenB["香"] || 0) > 0 &&
-            pEnemyReceives(LBury, seat, "香") <= KYO_UNBLOCK_TH) {
-          const unseenP = Object.assign({}, unseenB);
-          const safeP = enemyNoRecvUncut(seat, view.hist, unseenB);
-          for (const X of safeP) unseenP[X] = 0;
-          unseenP["香"] = 0;
-          if (KYO_UNBLOCK_P >= 2 && (unseenB["し"] || 0) > 0 &&
-              pEnemyReceives(LBury, seat, "し") <= KYO_UNBLOCK_TH) {
-            unseenP["し"] = 0;
-          }
-          const srP = solveWin(view.hand, true, null, unseenP, checkKingAtkOk(view.hand, unseenP));
-          if (srP && view.hand.includes(srP.first) && shiProtoPlanOk(view, srP, "bury", st)) {
-            const riskP = planRisk(LBury, seat, srP);
-            const firstNeedsCheck = srP.first === "香" || (KYO_UNBLOCK_P >= 2 && srP.first === "し");
-            const firstOk = !firstNeedsCheck || pEnemyReceives(LBury, seat, srP.first) <= KYO_UNBLOCK_TH;
-            if (riskP <= COUNT_PLAN_RISK && firstOk) {
-              st.solverCache[seat] = {k: srP.second, c: false, n: st.history.length, f: srP.first};
-              return {type: "bury", koma: srP.first, src: "solverKyoP",
-                      why: "Solver — " + srP.score + "点の上がり筋（敵の香受け確率" +
-                           Math.round(pEnemyReceives(LBury, seat, "香") * 100) +
-                           "%・枚数読み・確定ではない）"};
-            }
-          }
-        }
       }
       const bc = buryChoice(view, st, o);
       return {type: "bury", koma: bc.koma, src: bc.src || "rule", why: bc.why};
@@ -8298,32 +8273,6 @@ const G = (() => {
             : "（相方の連携前提・確定ではない）";
           return {type: "receive", koma: sr.first, src: "solverTeam",
                   why: "Solver — 受けて" + sr.score + "点の上がり筋" + pTxt};
-        }
-        // build v117(香深堀り提案2 KYO_UNBLOCK_P): 連携プランsrが不成立の場合のみ発火。
-        // isUnblockableの二値最悪ケース判定を、pEnemyReceives(香)の高信頼度緩和で補う(実装方針1-6)。
-        if (KYO_UNBLOCK_P > 0 && COUNT_GATE && (unseen["香"] || 0) > 0 &&
-            pEnemyReceives(LResp, seat, "香") <= KYO_UNBLOCK_TH) {
-          const unseenP = Object.assign({}, unseen);
-          const safeP = enemyNoRecvUncut(seat, view.hist, unseen);
-          for (const X of safeP) unseenP[X] = 0;
-          unseenP["香"] = 0;
-          if (KYO_UNBLOCK_P >= 2 && (unseen["し"] || 0) > 0 &&
-              pEnemyReceives(LResp, seat, "し") <= KYO_UNBLOCK_TH) {
-            unseenP["し"] = 0;
-          }
-          const srP = solveWin(view.hand, false, attack, unseenP, checkKingAtkOk(view.hand, unseenP));
-          if (srP && lr.includes(srP.first) && shiProtoPlanOk(view, srP, "respond", st) && (SHI_PROTO < 4 || shiProtoC18OkNC(view, srP, attack, st, o))) {   // build v220.2(H8・E-5・rev.4): C-18 ゲートを solverKyoP 経路にも適用(段4限定)
-            const riskP = planRisk(LResp, seat, srP);
-            const firstNeedsCheck = srP.first === "香" || (KYO_UNBLOCK_P >= 2 && srP.first === "し");
-            const firstOk = !firstNeedsCheck || pEnemyReceives(LResp, seat, srP.first) <= KYO_UNBLOCK_TH;
-            if (riskP <= COUNT_PLAN_RISK && firstOk) {
-              st.solverCache[seat] = {k: srP.second, c: false, n: st.history.length, f: srP.first};
-              return {type: "receive", koma: srP.first, src: "solverKyoP",
-                      why: "Solver — 受けて" + srP.score + "点の上がり筋（敵の香受け確率" +
-                           Math.round(pEnemyReceives(LResp, seat, "香") * 100) +
-                           "%・枚数読み・確定ではない）"};
-            }
-          }
         }
       }
       // build v220.0(C-10・SHI_PROTO ≥ 2): コミット中の敵の非し攻めは、し以外の受け駒があれば受けて手番を取り返し し で攻め続ける
@@ -9796,7 +9745,7 @@ const G = (() => {
           newGameState, advance, canAttackKing, validReceive, legalReceives, legalAttacks,
           maskHistoryFor, makeView, unseenCounts, solveWin, checkKingAtkOk,
           policyAction, sampleWorld, setOuHide, setOuDeferAttack, setP4bC, setPassCal, passLR, setPassComb, setGoshiHard, goshiHardDiag, resetGoshiHardDiag, sampleWorldGoshi, setGoshiTries,
-          setDominanceMaxpts, enemyNoRecvUncut, setKyoUnblockP, setKyoUnblockTh,
+          setDominanceMaxpts, enemyNoRecvUncut,
           setLedgerPolicyEvid, setLedgerPolicyKoma, setSamplerUnify, setBuryFix, setLedgerH3Soft,
           setDdAdapt, setDdAdaptMax, setDdAdaptBlock, setDdAdaptZ,
           setMcAdapt, setMcAdaptBase, setMcAdaptBlock, setMcAdaptMax, setMcAdaptZ, setMcAdaptMinDets,
@@ -9839,15 +9788,16 @@ if (typeof module !== "undefined" && module.exports) module.exports = G;
  * ================================================================ */
 const G_B = (function () {
   // v220.39（P2・harness/lib/gbpack.py）: B の文は、ブロック 1 のエンジン A の文に下の差を当てて組み立てる（組み立てた文は v220.38 までの B と byte で同じ）。
-  // 差: [A の行の番号, 消す行（中身も照らす）, 入れる行]。合わなければ止まる（黙って違う B を作らない）。
-  const D = [[0,["const G = (() => {"],["const G_B = (() => {"]],[608,[],["  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }"]],[634,["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],[745,[],["      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"]],[776,[],["    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"]]];
+  // 差: [A の行の番号, 消す行（中身も照らす）, 入れる行, 入れるだけの項目は入れる場所の前後の行（v243.0・null は端）]。合わなければ止まる（黙って違う B を作らない）。
+  const D = [[0,["const G = (() => {"],["const G_B = (() => {"]],[608,[],["  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }"],["  }","  function attackChoice(st, seat, view, o) {"]],[634,["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],[741,[],["      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"],["      if (_forcePairLead) { const pp = cands.filter(k => (c[k] || 0) >= 2); if (pp.length) cands = pp; }","      if (cands.length >= 2) {"]],[773,[],["    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"],["    if (_forcePairLead) { const pp = cfb.filter(k => (c[k] || 0) >= 2); if (pp.length) { _excludedSingles = cfb.filter(k => (c[k] || 0) < 2); cfb = pp; } }","    // 【拡張】危険度モデル (麻雀ベタオリ): 敵が残2枚=受ければ受け→最終攻めで即上がりの致死文脈。"]]];
   function build(text) {
     const L = text.split('\n'), s = L.indexOf('const G = (() => {');
     let e = -1; for (let i = s + 1; s >= 0 && i < L.length; i++) if (L[i] === '})();') { e = i; break; }
     if (s < 0 || e < 0) throw new Error('G_B: エンジン A の文が見つからない');
     const A = L.slice(s, e + 1), out = []; let p = 0;
-    for (const [at, del, ins] of D) {
+    for (const [at, del, ins, ctx] of D) {
       while (p < at) out.push(A[p++]);
+      if (ctx && ((ctx[0] !== null && A[p - 1] !== ctx[0]) || (ctx[1] !== null && A[p] !== ctx[1]))) throw new Error('G_B: 差の入れる場所の前後が A と合わない（' + p + ' 行）');
       for (const x of del) { if (A[p] !== x) throw new Error('G_B: 差が A と合わない（' + p + ' 行）'); p++; }
       for (const y of ins) out.push(y);
     }
@@ -15251,7 +15201,7 @@ if (typeof document !== "undefined") (() => {
       "name": "王持ち合図",
       "sum": "相方が王を保持し上がり間近",
       "send": "規定の合図し・1巡目の挙動で『王を持っている』と伝える",
-      "recv": "点を渡さず相方の上がりを通す。受け上がりも譲る",
+      "recv": "点を渡さず相方の上がりを通す",
       "when": "規定の合図し・1巡目の挙動",
       "cnt": "終盤の偽装は稀。基本は信じてよい",
       "detail": ""
@@ -15387,7 +15337,7 @@ if (typeof document !== "undefined") (() => {
       "sum": "親は伏せ1枚＋初手選択で有利",
       "send": "親は不要な駒を1枚伏せて消せ、かつ最初に好きな駒で攻められる。親でなければ上がり点を下げてでも親を取りに行く価値がある",
       "recv": "—",
-      "when": "親でない局面での受け上がり判断",
+      "when": "親でない局面での上がり判断",
       "cnt": "点数状況次第。大量リード時は無理な親取りより安全に",
       "detail": "由来: 大会定石。エンジンはmatchEquityで残点を勘案するが、明示的な親取りヒューリスティックは未実装。"
     },
@@ -15622,7 +15572,7 @@ if (typeof document !== "undefined") (() => {
     teki_kyo: "脅威モデル: 敵が香を固め持つ気配で即受けすると、敵は香を温存でき終盤に切れない香で上がられる。相方の予想応手: 最後の香を自分が握れると確定した時のみ温存し確実に止める。やりすぎ注意: 素朴な無条件温存はEVを落とす(実測)。全香判明後は温存無意味。",
     agari_cnt: "脅威モデル: 角角で上がる計画は途中で香などを止められた瞬間に破綻する — 角は場に2枚しかなく相手から出て来ないため『止めて上がる』が成立しない。回避: 上がりに使う駒が場にまだ残っているか、種類ごとの残枚数を数える。",
     signal_honesty: "脅威モデル: 受けも攻めも相手に手の内を教える行為。嘘の合図(騙し香・偽し攻め・偽ペア)は一度は欺けるが、読まれると二度と信用されず相方も混乱する。対人プレイでは読める符丁だけを出すのが基本。熟練した相手では裏をかくこともある。",
-    ou_signal: "脅威モデル: 相方が王を持ち上がり間近なのにこちらが点を取りに動くと相方の上がりを潰す。相方の予想応手: 王合図を読んだら点を渡さず(受け上がりも譲り)相方の上がりを通す。やらないと: 二人で競合し敵に付け込まれる。",
+    ou_signal: "脅威モデル: 相方が王を持ち上がり間近なのにこちらが点を取りに動くと相方の上がりを潰す。相方の予想応手: 王合図を読んだら点を渡さず相方の上がりを通す。やらないと: 二人で競合し敵に付け込まれる。",
   };
   function showJosekiExample(key) {
     const j = JOSEKI[key], jx = JK_EXTRA[key]; if (!j || !jx || !jx.deal) return;
@@ -25402,6 +25352,15 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.0", d: "2026-12-02", tag: "", tagJa: "AI", t: "AIが、相手に上がりを渡すしの攻めをしなくなりました", p: [
+      "見えない駒が全部しで、相手がリーチ（残り2枚）のとき、しで攻めると相手にしで受けられて上がられます。この形でAIがしで攻めることがあったのを直しました。",
+      "ほかの局面のAIの打ち方と、保存の形は変わりません。"]},
+    {v: "v242.0", d: "2026-12-02", tag: "", tagJa: "内部のみ", t: "AIの中の使っていない部分をもう少し片づけました", p: [
+      "強いAIの中に残っていた、使われていない香の読みの切り替えと、いつも成り立つ条件の確かめを外しました。",
+      "AIの打ち方・考えの理由の文・保存の形は変わりません。"]},
+    {v: "v241.1", d: "2026-12-02", tag: "fix", tagJa: "直した", t: "遊び方と定石の説明を今のルールに合わせました", p: [
+      "遊び方と定石の説明に、最後の1枚で受けて上がるという、今のルールに無い文が残っていたので直しました。",
+      "上がりは最後の1枚を攻めで出したときだけで、手駒が1枚のときは受けられません。"]},
     {v: "v241.0", d: "2026-12-01", tag: "", tagJa: "内部のみ", t: "AIの中の使っていない部分をさらに片づけました", p: [
       "強いAIの中に残っていた、使われていない合図の切り替え（角符丁・王の合図の読みなど）と、来ない受け上がりの処理を外しました。",
       "AIの打ち方・考えの理由の文・保存の形は変わりません。"]},
@@ -26198,7 +26157,7 @@ if (typeof document !== "undefined") (() => {
       <h3 class="serif" style="margin-top:14px">竹駒の話</h3>
       <p class="note">手にしている竹駒は、ただの記号ではありません。ごいたは2008年に能登町の無形文化財に登録された、宇出津だけの伝承遊戯です。能登ごいた保存会は駒づくり教室も開いており、竹を削るところから自分の駒を作る体験ができます。<button type="button" class="title-link" id="h-ushitsu-link" style="font-size:inherit;padding:0">宇出津とごいたの詳しい話 →</button></p>
       <p class="note">打ち場は各プレイヤーの正面向きに表示されます（奥段＝受け・伏せ、手前段＝攻め）。
-      <b>伏せ駒</b>は斜め縞の裏地で表示され、表向きの駒と一目で区別できます — 自分の伏せ駒（と終局公開時）は裏地に金文字＋「伏」札、他家の伏せは「伏」のみ。受け駒は緑枠、攻め駒は金枠です。最後の1枚で受けると<b>受け上がり</b>（攻め駒の点数を獲得・2倍なし）です。局が終わると「振り返り」から全ての手を再現でき、任意の手の直前から再プレイもできます。AIの各手には、コードが実際に通った判断根拠（Solver読み切り・受けMC期待値・定石名）が記録されます。
+      <b>伏せ駒</b>は斜め縞の裏地で表示され、表向きの駒と一目で区別できます — 自分の伏せ駒（と終局公開時）は裏地に金文字＋「伏」札、他家の伏せは「伏」のみ。受け駒は緑枠、攻め駒は金枠です。上がりは最後の1枚を<b>攻め</b>で出したときだけで、手駒が1枚のときは受けられません。局が終わると「振り返り」から全ての手を再現でき、任意の手の直前から再プレイもできます。AIの各手には、コードが実際に通った判断根拠（Solver読み切り・受けMC期待値・定石名）が記録されます。
       振り返りの<b>パー</b>ボタンは、全員の手を公開した神視点で各合法手の厳密値を表示します（ブリッジの事後解析と同形式）。情報的に正しい手がパー損失を示すこともある点に注意してください。終盤（総駒20以下）で計算可能です。</p>
       <div class="row"><button class="btn primary" id="h-close">閉じる</button></div>
       <h3 class="serif" style="margin-top:14px">コーチ機能の見かた</h3>
