@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.2「MP4（動画を X に上げられる MP4（H.264・AAC）にする）」base=v243.1。UI の便（エンジンは変えない）。
+       v243.2 指示: Sonar 2026-12-04「H.264 / AAC動画にしないとXにあっぷできないので動画出力形式を変更して」。
+       変更: harness/spec/v243_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.1 と同じ。
+       CACHE_NAME: goita-v243.1 → goita-v243.2. -->
   <!-- build: v243.1「VID（対局を動画や GIF にして渡す・PC は打っている画面の録画）」base=v243.0。UI の便（エンジンは変えない）。
        v243.1 指示: Sonar 2026-12-03 20:15・21:16・22:35・23:21、2026-12-04 05:55。計画: docs/exp_VID/PLAN_対局の動画と共有_VID_v243.0基準_Fable5.2.md。
        変更: harness/spec/v243_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.0 と同じ。
@@ -2377,7 +2381,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.2 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.2</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -20976,7 +20980,7 @@ if (typeof document !== "undefined") (() => {
   /* v243.1 VID: 終わった局を、棋譜から 1 手ずつ canvas に描いて動画（canvas.captureStream＋MediaRecorder）か GIF にする。PC では、打っている画面をそのまま録る事もできる（getDisplayMedia）。
      対局・成績・保存・乱数には触れない（読むのは rec と app.humanSeat だけ。作り直しは rebuildState。音の雑音も自前の数列で、Math.random は引かない）。
      できた物は端末のメモリの中だけに在り、「共有」「保存」を押すまで外へは出ない。 */
-  const VID = {W: 720, H: 800, SC: 1.5, GIF_SC: 0.75, FPS: 30, BPS: 2500000, SPEED: {slow: 1.35, normal: 1, fast: 0.6},
+  const VID = {W: 720, H: 800, SC: 1.25, GIF_SC: 0.75, FPS: 30, BPS: 5000000, SPEED: {slow: 1.35, normal: 1, fast: 0.6},   /* v243.2 MP4: 900×1000（X の上限 1280×1024 の中）・5 Mbps（X の勧め） */
     T_INTRO: 1400, T_MOVE: 820, T_PASS: 520, T_END: 2800, T_TAIL: 400, LIVE_MAX: 600000};
   function vidRecOk(rec) { return !!(rec && rec.initialHands && Array.isArray(rec.moves) && rec.moves.length && (rec.result || rec.imported)); }   /* 終わった局か、読み込んだ記録だけ（対局の途中の局は全公開になるので作らない） */
   function vidMime(audio) {
@@ -21212,6 +21216,181 @@ if (typeof document !== "undefined") (() => {
   /* 動画を映す所と「閉じる」は、作る窓と録画の窓で同じ id を使う。id の文字列を 1 か所に置く（置換の表の NEWID は id の数で照らされる）。出る HTML は前と同じ。 */
   function vidTagVideo(hidden) { return '<video id="vm-video" controls playsinline' + (hidden ? ' loop style="display:none;' : ' style="') + 'width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0"></video>'; }
   function vidBtnClose(primary) { return '<button class="btn' + (primary ? ' primary' : '') + '" id="vm-close">閉じる</button>'; }
+  /* v243.2 MP4: X などに上げられる普通の MP4（H.264・AAC-LC・moov が先・断片にしない・30 fps の一定の間隔）を作る。
+     作る動画は WebCodecs（VideoEncoder・AudioEncoder）で 1 コマずつ作って詰める。画面の録画は、録画の機能が作った断片の MP4 を詰め直す。
+     どちらも使えないブラウザでは、前のまま（録画の機能が作った物）を渡す。 */
+  const VMP4 = {GOP: 60, SR: 48000, ABPS: 128000, AFR: 1024,
+    VC: ["avc1.640028", "avc1.4d0028", "avc1.42e028"]};   /* 大きさは VID.W×VID.SC＝900×1000（X の上限 1280×1024 の中）。High → Main → Baseline の順に試す */
+  const vidMp4Box = (type, parts) => { let n = 8; for (const p of parts) n += p.length; const b = new Uint8Array(n), v = new DataView(b.buffer); v.setUint32(0, n);
+    for (let i = 0; i < 4; i++) b[4 + i] = type.charCodeAt(i); let o = 8; for (const p of parts) { b.set(p, o); o += p.length; } return b; };
+  const vidMp4Bytes = (spec) => { const b = []; for (const [k, x] of spec) { if (k === 8) b.push(x & 255); else if (k === 16) b.push((x >>> 8) & 255, x & 255);
+    else if (k === 24) b.push((x >>> 16) & 255, (x >>> 8) & 255, x & 255); else if (k === 32) b.push((x >>> 24) & 255, (x >>> 16) & 255, (x >>> 8) & 255, x & 255);
+    else if (k === "s") for (let i = 0; i < x.length; i++) b.push(x.charCodeAt(i) & 255); else if (k === "z") for (let i = 0; i < x; i++) b.push(0); else if (k === "u") for (const y of x) b.push(y); }
+    return new Uint8Array(b); };
+  const VMP4_MTX = [[32, 0x10000], [32, 0], [32, 0], [32, 0], [32, 0x10000], [32, 0], [32, 0], [32, 0], [32, 0x40000000]];
+  function vidMp4EntryAvc(w, h, avcC) {   /* avc1 の見本（中に avcC） */
+    return vidMp4Box("avc1", [vidMp4Bytes([["z", 6], [16, 1], ["z", 16], [16, w], [16, h], [32, 0x480000], [32, 0x480000], [32, 0], [16, 1], ["z", 32], [16, 0x18], [16, 0xffff]]), vidMp4Box("avcC", [avcC])]);
+  }
+  function vidMp4EntryAac(sr, ch, asc, bps) {   /* mp4a の見本（中に esds・AAC-LC） */
+    const dsi = vidMp4Bytes([[8, 5], [8, asc.length], ["u", asc]]), dcd = vidMp4Bytes([[8, 4], [8, 13 + dsi.length], [8, 0x40], [8, 0x15], [24, 0], [32, bps], [32, bps], ["u", dsi]]);
+    const esd = vidMp4Bytes([[8, 3], [8, 3 + dcd.length + 3], [16, 0], [8, 0], ["u", dcd], [8, 6], [8, 1], [8, 2]]);
+    return vidMp4Box("mp4a", [vidMp4Bytes([["z", 6], [16, 1], ["z", 8], [16, ch], [16, 16], [16, 0], [16, 0], [32, sr * 65536 >>> 0]]), vidMp4Box("esds", [vidMp4Bytes([[32, 0]]), esd])]);
+  }
+  function vidMp4Asc(sr, ch) {   /* AAC-LC の AudioSpecificConfig（ブラウザが渡さない時だけ自分で作る） */
+    const fi = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000].indexOf(sr);
+    return new Uint8Array([(2 << 3) | (fi >> 1), ((fi & 1) << 7) | (ch << 3)]);
+  }
+  /* tracks: [{hd: "vide"|"soun", ts, entry, w, h, s: [{d: Uint8Array, dur, key, cto}]}] → 普通の MP4 の Blob（ftyp・moov・mdat の順） */
+  function vidMp4Mux(tracks) {
+    tracks = tracks.filter(t => t.s.length);
+    if (!tracks.length) return null;
+    const order = []; tracks.forEach((t, ti) => { let dt = 0; t.s.forEach((s, si) => { order.push({ti, si, at: dt / t.ts}); dt += s.dur; }); });
+    order.sort((a, b) => a.at - b.at || a.ti - b.ti);   /* 時刻の順に交互に並べる */
+    const ftyp = vidMp4Box("ftyp", [vidMp4Bytes([["s", "isom"], [32, 0x200], ["s", "isomiso2avc1mp41"]])]);
+    const durOf = t => t.s.reduce((a, s) => a + s.dur, 0), movDur = Math.max(...tracks.map(t => Math.round(durOf(t) * 1000 / t.ts)));
+    const build = offs => {
+      const traks = tracks.map((t, ti) => {
+        const vid = t.hd === "vide", n = t.s.length, dur = durOf(t), mdur = Math.round(dur * 1000 / t.ts);
+        const stts = []; for (const s of t.s) { const L = stts[stts.length - 1]; if (L && L[1] === s.dur) L[0]++; else stts.push([1, s.dur]); }
+        const sttsB = vidMp4Box("stts", [vidMp4Bytes([[32, 0], [32, stts.length], ...stts.flatMap(e => [[32, e[0]], [32, e[1]]])])]);
+        const stsz = vidMp4Box("stsz", [vidMp4Bytes([[32, 0], [32, 0], [32, n], ...t.s.map(s => [32, s.d.length])])]);
+        const stsc = vidMp4Box("stsc", [vidMp4Bytes([[32, 0], [32, 1], [32, 1], [32, 1], [32, 1]])]);
+        const stco = vidMp4Box("stco", [vidMp4Bytes([[32, 0], [32, n], ...offs[ti].map(o => [32, o])])]);
+        const stsd = vidMp4Box("stsd", [vidMp4Bytes([[32, 0], [32, 1]]), t.entry]);
+        const parts = [stsd, sttsB];
+        if (vid && t.s.some(s => !s.key)) { const ks = []; t.s.forEach((s, i) => { if (s.key) ks.push([32, i + 1]); }); parts.push(vidMp4Box("stss", [vidMp4Bytes([[32, 0], [32, ks.length], ...ks])])); }
+        if (t.s.some(s => s.cto)) { const c = []; for (const s of t.s) { const L = c[c.length - 1], v = (s.cto | 0) >>> 0; if (L && L[1] === v) L[0]++; else c.push([1, v]); }
+          parts.push(vidMp4Box("ctts", [vidMp4Bytes([[32, t.s.some(s => s.cto < 0) ? 0x01000000 : 0], [32, c.length], ...c.flatMap(e => [[32, e[0]], [32, e[1]]])])])); }
+        parts.push(stsc, stsz, stco);
+        const mhd = vid ? vidMp4Box("vmhd", [vidMp4Bytes([[32, 1], ["z", 8]])]) : vidMp4Box("smhd", [vidMp4Bytes([[32, 0], [32, 0]])]);
+        const dinf = vidMp4Box("dinf", [vidMp4Box("dref", [vidMp4Bytes([[32, 0], [32, 1]]), vidMp4Box("url ", [vidMp4Bytes([[32, 1]])])])]);
+        const minf = vidMp4Box("minf", [mhd, dinf, vidMp4Box("stbl", parts)]);
+        const hdlr = vidMp4Box("hdlr", [vidMp4Bytes([[32, 0], [32, 0], ["s", t.hd], ["z", 12], ["s", vid ? "VideoHandler" : "SoundHandler"], [8, 0]])]);
+        const mdhd = vidMp4Box("mdhd", [vidMp4Bytes([[32, 0], [32, 0], [32, 0], [32, t.ts], [32, dur], [16, 0x55c4], [16, 0]])]);
+        const tkhd = vidMp4Box("tkhd", [vidMp4Bytes([[32, 3], [32, 0], [32, 0], [32, ti + 1], [32, 0], [32, mdur], ["z", 8], [16, 0], [16, 0], [16, vid ? 0 : 0x100], [16, 0], ...VMP4_MTX, [32, vid ? t.w * 65536 >>> 0 : 0], [32, vid ? t.h * 65536 >>> 0 : 0]])]);
+        return vidMp4Box("trak", [tkhd, vidMp4Box("mdia", [mdhd, hdlr, minf])]);
+      });
+      const mvhd = vidMp4Box("mvhd", [vidMp4Bytes([[32, 0], [32, 0], [32, 0], [32, 1000], [32, movDur], [32, 0x10000], [16, 0x100], ["z", 10], ...VMP4_MTX, ["z", 24], [32, tracks.length + 1]])]);
+      return vidMp4Box("moov", [mvhd, ...traks]);
+    };
+    const zero = tracks.map(t => t.s.map(() => 0)), mlen = build(zero).length;   /* stco の数は変わらないので、moov の長さは先に決まる */
+    let pos = ftyp.length + mlen + 8, total = 0; const offs = tracks.map(t => new Array(t.s.length));
+    for (const o of order) { const d = tracks[o.ti].s[o.si].d; offs[o.ti][o.si] = pos; pos += d.length; total += d.length; }
+    if (pos > 0xffffffff) return null;
+    const moov = build(offs), mh = new Uint8Array(8); new DataView(mh.buffer).setUint32(0, total + 8); mh.set([0x6d, 0x64, 0x61, 0x74], 4);
+    return new Blob([ftyp, moov, mh, ...order.map(o => tracks[o.ti].s[o.si].d)], {type: "video/mp4"});
+  }
+  /* 録画の機能が作った断片の MP4（moov＋moof/mdat の繰り返し）を、普通の MP4 に詰め直す。中身（符号）はそのまま。読めない形なら null。 */
+  async function vidMp4Remux(blob) {
+    const u = new Uint8Array(await blob.arrayBuffer()), v = new DataView(u.buffer);
+    const kids = (s, e) => { const r = []; let o = s; while (o + 8 <= e) { let n = v.getUint32(o); const ty = String.fromCharCode(u[o + 4], u[o + 5], u[o + 6], u[o + 7]); let h = 8;
+      if (n === 1) { n = Number(v.getBigUint64(o + 8)); h = 16; } else if (n === 0) n = e - o; if (n < h || o + n > e) break; r.push({ty, s: o, h: o + h, e: o + n}); o += n; } return r; };
+    const one = (list, ty) => list.find(b => b.ty === ty), sub = (b) => kids(b.h, b.e);
+    const top = kids(0, u.length), moov = one(top, "moov"); if (!moov || !top.some(b => b.ty === "moof")) return null;
+    const T = {}, trex = {};
+    for (const b of sub(moov)) {
+      if (b.ty === "mvex") for (const x of sub(b)) if (x.ty === "trex") { const id = v.getUint32(x.h + 4); trex[id] = {dur: v.getUint32(x.h + 12), size: v.getUint32(x.h + 16), flags: v.getUint32(x.h + 20)}; }
+      if (b.ty !== "trak") continue;
+      const tk = one(sub(b), "tkhd"), md = one(sub(b), "mdia"); if (!tk || !md) return null;
+      const tv = u[tk.h], id = v.getUint32(tk.h + (tv === 1 ? 20 : 12)), mk = sub(md), mh = one(mk, "mdhd"), hd = one(mk, "hdlr"), mi = one(mk, "minf");
+      const st = mi && one(sub(mi), "stbl"), sd = st && one(sub(st), "stsd"); if (!mh || !hd || !sd) return null;
+      const hdt = String.fromCharCode(u[hd.h + 8], u[hd.h + 9], u[hd.h + 10], u[hd.h + 11]); if (hdt !== "vide" && hdt !== "soun") continue;
+      const entry = kids(sd.h + 8, sd.e)[0]; if (!entry) return null;
+      const tw = v.getUint32(tk.e - 8) >>> 16, th = v.getUint32(tk.e - 4) >>> 16;
+      T[id] = {hd: hdt, ts: v.getUint32(mh.h + (u[mh.h] === 1 ? 20 : 12)), entry: u.slice(entry.s, entry.e), w: tw, h: th, s: [], fmt: entry.ty};
+    }
+    for (const mf of top.filter(b => b.ty === "moof")) {
+      let prevEnd = null;
+      for (const tf of sub(mf).filter(b => b.ty === "traf")) {
+        const tk = sub(tf), fh = one(tk, "tfhd"); if (!fh) return null;
+        const ff = v.getUint32(fh.h) & 0xffffff, id = v.getUint32(fh.h + 4); let o = fh.h + 8, base = null, dd = trex[id] ? trex[id].dur : 0, ds = trex[id] ? trex[id].size : 0, dfl = trex[id] ? trex[id].flags : 0;
+        if (ff & 1) { base = Number(v.getBigUint64(o)); o += 8; } if (ff & 2) o += 4; if (ff & 8) { dd = v.getUint32(o); o += 4; } if (ff & 0x10) { ds = v.getUint32(o); o += 4; } if (ff & 0x20) { dfl = v.getUint32(o); o += 4; }
+        if (base === null) base = (ff & 0x20000) || prevEnd === null ? mf.s : prevEnd;
+        const t = T[id];
+        for (const tr of tk.filter(b => b.ty === "trun")) {
+          const ver = u[tr.h], fl = v.getUint32(tr.h) & 0xffffff, n = v.getUint32(tr.h + 4); let p = tr.h + 8, data = base, ffl = null;
+          if (fl & 1) { data = base + v.getInt32(p); p += 4; } if (fl & 4) { ffl = v.getUint32(p); p += 4; }
+          for (let i = 0; i < n; i++) {
+            let dur = dd, size = ds, sf = (i === 0 && ffl !== null) ? ffl : dfl, cto = 0;
+            if (fl & 0x100) { dur = v.getUint32(p); p += 4; } if (fl & 0x200) { size = v.getUint32(p); p += 4; } if (fl & 0x400) { sf = v.getUint32(p); p += 4; } if (fl & 0x800) { cto = ver ? v.getInt32(p) : v.getUint32(p); p += 4; }
+            if (data + size > u.length) return null;
+            if (t) t.s.push({d: u.subarray(data, data + size), dur, key: !(sf & 0x10000), cto});
+            data += size;
+          }
+          prevEnd = data;
+        }
+      }
+    }
+    const tracks = Object.keys(T).map(Number).sort((a, b) => a - b).map(k => T[k]).filter(t => t.s.length);
+    for (const t of tracks) { const L = t.s[t.s.length - 1]; if (!L.dur) L.dur = t.s.length > 1 ? t.s[t.s.length - 2].dur : 1; }   /* 終わりの 1 コマの長さが 0 の時は前と同じにする */
+    return vidMp4Mux(tracks);
+  }
+  /* WebCodecs で H.264（と、言われれば AAC-LC）を作れるか。作れる設定を返す（作れなければ null）。 */
+  async function vidMp4Cfg(audio, w, h) {
+    try { if (typeof VideoEncoder !== "function" || typeof VideoFrame !== "function") return null; } catch (e) { return null; }
+    let vc = null;
+    for (const codec of VMP4.VC) { const c = {codec, width: w, height: h, bitrate: VID.BPS, framerate: VID.FPS, avc: {format: "avc"}};
+      try { if ((await VideoEncoder.isConfigSupported(c)).supported) { vc = c; break; } } catch (e) {} }
+    if (!vc) return null;
+    let ac = null;
+    if (audio) { const c = {codec: "mp4a.40.2", sampleRate: VMP4.SR, numberOfChannels: 2, bitrate: VMP4.ABPS, aac: {format: "aac"}};
+      try { if (typeof AudioEncoder === "function" && typeof AudioData === "function" && typeof OfflineAudioContext === "function" && (await AudioEncoder.isConfigSupported(c)).supported) ac = c; } catch (e) {} }
+    return {v: vc, a: ac};
+  }
+  /* 時間割どおりに 1 コマずつ描いて符号にし、普通の MP4 にする。o: {me, redact, snd, cv, cfg, dead} → {blob, snd}（止めた時は null） */
+  async function vidMp4(recs, plan, o, onProg) {
+    const C = vidColors(), cv = o.cv, w = cv.width, h = cv.height, ctx = cv.getContext("2d"), cfg = o.cfg;
+    const base = document.createElement("canvas"); base.width = w; base.height = h; const bctx = base.getContext("2d");
+    const rest = () => new Promise(r => setTimeout(r, 0));
+    const vs = []; let avcC = null, err = null;
+    const ve = new VideoEncoder({output: (ch, md) => { if (!avcC && md && md.decoderConfig && md.decoderConfig.description) { const d = md.decoderConfig.description; avcC = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }
+      const b = new Uint8Array(ch.byteLength); ch.copyTo(b); vs.push({d: b, ts: ch.timestamp, key: ch.type === "key"}); }, error: e => { err = e; }});
+    const stopAll = () => { try { if (ve.state !== "closed") ve.close(); } catch (e) {} };
+    try { ve.configure(cfg.v); } catch (e) { stopAll(); throw e; }
+    const N = Math.max(1, Math.ceil(plan.total * VID.FPS / 1000)), fus = 1e6 / VID.FPS;
+    let si = -1, hi = null;
+    for (let f = 0; f < N; f++) {
+      if (err) { stopAll(); throw err; }
+      if (o.dead && o.dead()) { stopAll(); return null; }
+      const t = f * 1000 / VID.FPS;
+      let i = Math.max(si, 0); while (i < plan.seg.length - 1 && t >= plan.seg[i].t1) i++;
+      const s = plan.seg[i];
+      if (i !== si) { si = i; bctx.setTransform(w / VID.W, 0, 0, h / VID.H, 0, 0); hi = vidFrame(bctx, C, recs[s.ri], s.upto, {me: o.me, redact: o.redact, kind: s.kind, nRecs: recs.length, ri: s.ri}); }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(base, 0, 0); ctx.setTransform(w / VID.W, 0, 0, h / VID.H, 0, 0);
+      vidOverlay(ctx, C, hi, Math.min(1, (t - s.t0) / 360), Math.min(1, t / plan.total));
+      const fr = new VideoFrame(cv, {timestamp: Math.round(f * fus), duration: Math.round(fus)});
+      try { ve.encode(fr, {keyFrame: f % VMP4.GOP === 0}); } finally { fr.close(); }
+      while (ve.encodeQueueSize > 4 && !err) await new Promise(r => setTimeout(r, 4));
+      if (f % 10 === 9) { if (onProg) onProg((f + 1) / N * (cfg.a ? 0.85 : 0.97)); await rest(); }
+    }
+    await ve.flush(); stopAll(); if (err) throw err;
+    if (!avcC || !vs.length) throw new Error("no avcC");
+    if (o.dead && o.dead()) return null;
+    const vts = 90000, vd = Math.round(vts / VID.FPS);   /* 90 kHz の目盛りで 1 コマ 3000 */
+    const vtrack = {hd: "vide", ts: vts, entry: vidMp4EntryAvc(w, h, avcC), w, h, s: vs.map((x, i) => ({d: x.d, dur: vd, key: x.key || i === 0, cto: (Math.round(x.ts / fus) - i) * vd}))};   /* B コマが無ければ 0 */
+    const tracks = [vtrack];
+    if (cfg.a) {
+      const len = Math.ceil(plan.total / 1000 * VMP4.SR), oc = new OfflineAudioContext(2, len, VMP4.SR);
+      vidSfxPlan(oc, oc.destination, recs, plan, o.me, 0);
+      const buf = await oc.startRendering(); if (o.dead && o.dead()) return null;
+      const as = []; let asc = null, aerr = null;
+      const ae = new AudioEncoder({output: (ch, md) => { if (!asc && md && md.decoderConfig && md.decoderConfig.description) { const d = md.decoderConfig.description; asc = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }
+        const b = new Uint8Array(ch.byteLength); ch.copyTo(b); as.push(b); }, error: e => { aerr = e; }});
+      ae.configure(cfg.a);
+      const L = buf.getChannelData(0), R = buf.getChannelData(1), F = VMP4.AFR;
+      for (let p = 0, k = 0; p < len; p += F, k++) {
+        const n = Math.min(F, len - p), pl = new Float32Array(n * 2); pl.set(L.subarray(p, p + n), 0); pl.set(R.subarray(p, p + n), n);
+        const ad = new AudioData({format: "f32-planar", sampleRate: VMP4.SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(p * 1e6 / VMP4.SR), data: pl});
+        try { ae.encode(ad); } finally { ad.close(); }
+        if (k % 50 === 49) { if (aerr) break; if (onProg) onProg(0.85 + 0.12 * p / len); await rest(); if (o.dead && o.dead()) { try { ae.close(); } catch (e) {} return null; } }
+      }
+      await ae.flush(); try { ae.close(); } catch (e) {}
+      if (aerr) throw aerr;
+      if (as.length) tracks.push({hd: "soun", ts: VMP4.SR, entry: vidMp4EntryAac(VMP4.SR, 2, asc || vidMp4Asc(VMP4.SR, 2), VMP4.ABPS), s: as.map(d => ({d, dur: F, key: true, cto: 0}))});
+    }
+    if (onProg) onProg(1);
+    return {blob: vidMp4Mux(tracks), snd: tracks.length > 1};
+  }
   function showVideoModal(recs) {
     recs = (recs || []).filter(vidRecOk);
     if (!recs.length) { toast("動画にできる局がありません"); return; }
@@ -21260,10 +21439,13 @@ if (typeof document !== "undefined") (() => {
     q("#vm-close").onclick = closeModal;
     const isGif = () => q("#vm-kind").value === "gif";
     const est = () => { const sec = Math.round(vidPlan(recs, q("#vm-speed").value).total / 1000); show("#vm-sndrow", !isGif());
-      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）"; };
-    q("#vm-speed").onchange = est; q("#vm-kind").onchange = est; est();
+      if (!isGif() && mp4ok && !mp4ok.a) show("#vm-sndrow", false);   /* v243.2 MP4: AAC の音を作れないブラウザ（Linux・Firefox など）は、音なしの MP4 にする */
+      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : mp4ok ? "作るのに少し待ちます。その間はこの画面のままにしてください" + (mp4ok.a ? "" : "。このブラウザでは駒の音は入りません") : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）"; };
+    q("#vm-speed").onchange = est; q("#vm-kind").onchange = est;
+    let mp4ok = null, cfgP = (ok ? vidMp4Cfg(true, Math.round(VID.W * VID.SC), Math.round(VID.H * VID.SC)) : Promise.resolve(null)).catch(() => null);   /* v243.2 MP4: 普通の MP4 を作れるか、先に聞いておく */
+    est(); cfgP.then(c => { mp4ok = c; if (!dead) est(); });
     const refreshOs = vidShareWire(q, {get: () => ({blob, url: blobUrl, fname}), one, recs, desc, url, lineShareText: "能登・宇出津の伝承遊戯「ごいた」" + (one ? " 第" + (one.gameNo || 1) + "局" + resOf(one) + "（URLから1手ずつ見られます）" : "")});
-    const done = (bl, type) => {
+    const done = (bl, type, note) => {
       halt(); if (dead) return;
       if (!bl || bl.size < 1000) { backToOpt("作れませんでした（中身が空でした）。局面の画像・URL・QRコードは「この局を共有」から渡せます。"); return; }
       drop(); blob = bl; blobUrl = URL.createObjectURL(bl);
@@ -21273,7 +21455,7 @@ if (typeof document !== "undefined") (() => {
       if (ext === "gif") { q("#vm-img").src = blobUrl; show("#vm-img", true); }
       else { const v = q("#vm-video"); v.onerror = () => stat("できた動画を、この画面では再生できませんでした。保存や共有は試せます。"); v.src = blobUrl; show("#vm-video", true); }
       show("#vm-share", true); refreshOs();
-      stat("できました（" + ext.toUpperCase().replace("WEBM", "WebM") + "・" + (bl.size / 1048576).toFixed(1) + " MB）。下のボタンで渡せます。");
+      stat("できました（" + ext.toUpperCase().replace("WEBM", "WebM") + "・" + (bl.size / 1048576).toFixed(1) + " MB）。" + (note || "") + "下のボタンで渡せます。");
     };
     const start = () => {
       halt(); drop();
@@ -21285,7 +21467,22 @@ if (typeof document !== "undefined") (() => {
           .then(bl => { if (bl && my === job) done(bl, "image/gif"); }, () => { if (my === job) backToOpt("この記録からは GIF を作れませんでした。"); });
         return;
       }
-      const wantSnd = !!(q("#vm-snd") && q("#vm-snd").checked);
+      const wantSnd = !!(q("#vm-snd") && q("#vm-snd").checked), my0 = job;
+      busy = true; stat("動画を作る用意をしています…");
+      cfgP.then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan); else rtGo(wantSnd, redact, plan, C); });   /* v243.2 MP4 */
+    };
+    /* v243.2 MP4: WebCodecs で 1 コマずつ作り、普通の MP4（H.264・AAC）に詰める。再生より短く済む */
+    const mp4Go = (c, wantSnd, redact, plan) => {
+      const cv = q("#vm-cv"), my = job, cfg = {v: c.v, a: wantSnd ? c.a : null};
+      cv.width = c.v.width; cv.height = c.v.height; show("#vm-cv", true); busy = true;
+      try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (my === job && busy) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
+      stat("動画を作っています…");
+      vidMp4(recs, plan, {me, redact, cv, cfg, dead: () => dead || my !== job}, p => { const bar = q("#vm-bar"); if (bar && my === job) bar.value = p; })
+        .then(r => { if (r && my === job) done(r.blob, "video/mp4", cfg.a ? "X などにそのまま上げられる形（H.264・AAC）です。" : wantSnd ? "このブラウザでは駒の音を入れられないので、音なしの MP4（H.264）です。" : "X などにそのまま上げられる形（H.264）です。"); },
+          () => { if (my !== job) return; mp4ok = null; cfgP = Promise.resolve(null); backToOpt("この端末では MP4 を作れませんでした。もう一度「作る」を押すと、別の作り方（再生と同じだけ時間が掛かります）で作ります。"); });
+    };
+    /* v243.1 の作り方: 録画の機能（MediaRecorder）で、再生と同じ時間を掛けて録る。WebCodecs が無いブラウザで使う */
+    const rtGo = (wantSnd, redact, plan, C) => {
       const cv = q("#vm-cv"), pw = Math.round(VID.W * VID.SC), phh = Math.round(VID.H * VID.SC);
       cv.width = pw; cv.height = phh; const ctx = cv.getContext("2d");
       const base = document.createElement("canvas"); base.width = pw; base.height = phh; const bctx = base.getContext("2d");
@@ -21298,7 +21495,8 @@ if (typeof document !== "undefined") (() => {
       const mr0 = mr;
       mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onerror = () => backToOpt("動画を作る途中で止まりました。もう一度試すか、形を GIF にしてください。");
-      mr.onstop = () => { const type = mr0.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm"; done(new Blob(chunks, {type: type.split(";")[0]}), type); };   /* 形は、録り終えた時にブラウザが言う物を使う */
+      mr.onstop = () => { const type = mr0.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm", bl = new Blob(chunks, {type: type.split(";")[0]}), my = job;
+        (/mp4/.test(type) ? vidMp4Remux(bl).catch(() => null) : Promise.resolve(null)).then(r => { if (my === job) done(r || bl, type); }); };   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す */   /* 形は、録り終えた時にブラウザが言う物を使う */
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (mr === mr0) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       show("#vm-cv", true);
       stat("作っています…（約 " + Math.round(plan.total / 1000) + " 秒）");
@@ -21360,7 +21558,7 @@ if (typeof document !== "undefined") (() => {
     if (vidLive.mr) return;
     vidLiveDiscard();
     let stream = null;
-    try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
+    try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS, max: 60}, width: {max: 1280}, height: {max: 1024}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
     catch (e) {
       if (e && (e.name === "NotAllowedError" || e.name === "AbortError")) toast("録画を始めませんでした");
       else if (!vidLive.noAudio) { vidLive.noAudio = true; toast("画面の音を取れず、録画を始められませんでした。もう一度押すと、音なしで録ります"); }   /* 画面を録る口は 1 回の押しで 1 回しか呼べないので、やり直しは次の押しで */
@@ -21374,12 +21572,13 @@ if (typeof document !== "undefined") (() => {
     mr.ondataavailable = e => { if (e.data && e.data.size) vidLive.chunks.push(e.data); };
     mr.onstop = () => {
       const type = mr.mimeType || mime || (vidLive.chunks[0] && vidLive.chunks[0].type) || "video/webm";
-      const bl = new Blob(vidLive.chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.chunks = []; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
-      if (bl.size < 1000) { vidLivePill(""); toast("録画できませんでした"); return; }
+      const bl0 = new Blob(vidLive.chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.chunks = []; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
+      if (bl0.size < 1000) { vidLivePill(""); toast("録画できませんでした"); return; }
+      (/mp4/.test(type) ? vidMp4Remux(bl0).catch(() => null) : Promise.resolve(null)).then(r => { if (vidLive.mr || vidLive.blob) return; const bl = r || bl0;   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す（X は断片の MP4 を受け付けない） */
       vidLive.blob = bl; vidLive.url = URL.createObjectURL(bl); vidLive.fname = "goita_play_" + vidStamp() + (/mp4/.test(type) ? ".mp4" : ".webm");
       const p = vidLivePill('<button class="btn small primary" type="button" id="vrec-open">録画を開く</button><button class="btn small" type="button" id="vrec-drop" aria-label="録画を捨てる" title="録画を捨てる">✕</button>');
       p.querySelector("#vrec-open").onclick = showRecordingModal; p.querySelector("#vrec-drop").onclick = () => { vidLiveDiscard(); toast("録画を捨てました"); };
-      toast((why === "max" ? "録画が長くなったので止めました。" : "") + "録画ができました（" + (bl.size / 1048576).toFixed(1) + " MB）。上の「録画を開く」から、見る・保存・共有ができます");
+      toast((why === "max" ? "録画が長くなったので止めました。" : "") + "録画ができました（" + (bl.size / 1048576).toFixed(1) + " MB）。上の「録画を開く」から、見る・保存・共有ができます"); });
     };
     stream.getVideoTracks().forEach(t => t.addEventListener("ended", vidLiveStop));   /* ブラウザの「共有を停止」でも終わる */
     try { mr.start(1000); } catch (e) { vidLive.mr = null; vidLive.stream = null; try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
@@ -25790,6 +25989,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.2", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "作った動画をXにそのまま上げられるようにしました", p: [
+      "「この局を動画にする」で作る動画を、X（旧Twitter）などにそのまま上げられる形（MP4・H.264・AAC）にしました。大きさは900×1000です。",
+      "ブラウザが対応していれば、作り方を変えたので、作るのに再生と同じだけ待たなくてよくなりました。音（AAC）を作れないブラウザでは音なしの動画になり、その時は作る前にそう表示します。",
+      "パソコンで打っている画面を録画した動画も、Xに上げられる形に詰め直します。",
+      "AIの打ち方・ルール・得点・保存の形は変わりません。"]},
     {v: "v243.1", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "対局を動画やGIFにして渡せるようになりました", p: [
       "局が終わった後の「この局を共有」で開く窓に、「この局を動画にする」を足しました。配られた所から1手ずつ進む動画（駒の音つき）かGIFを、この端末の中で作ります。見せ方は「全公開」と「自分の目線」から選べます。",
       "できた物は、スマホなら「他のアプリで共有」でLINE・X・メールなどへそのまま渡せます。「保存」のほか、URL・QRコード・X・LINE・棋譜でも渡せます。勝負が終わった後は、「局を選んで共有」から全局を通しで1本にもできます。",
