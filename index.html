@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.1「VID（対局を動画や GIF にして渡す・PC は打っている画面の録画）」base=v243.0。UI の便（エンジンは変えない）。
+       v243.1 指示: Sonar 2026-12-03 20:15・21:16・22:35・23:21、2026-12-04 05:55。計画: docs/exp_VID/PLAN_対局の動画と共有_VID_v243.0基準_Fable5.2.md。
+       変更: harness/spec/v243_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.0 と同じ。
+       CACHE_NAME: goita-v243.0 → goita-v243.1. -->
   <!-- build: v243.0「規範 C-08 の守り・G_B の組み立ての照らし」base=v242.0。エンジンの便（G の行の数が 1 行増える）。
        v243.0 指示: Sonar 2026-12-02 15:06「改善案に従って実施せよ」。計画と事前登録: docs/exp_C08/PLAN_PREREG_C08とG_B照らし_v243.0.md。
        変更: harness/spec/v243_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。敵が確実に し で受けて上がる局面だけ AI の攻めが変わる。保存の形は v242.0 と同じ。
@@ -2373,7 +2377,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -20883,7 +20887,7 @@ if (typeof document !== "undefined") (() => {
       '<h3 class="serif">共有する局を選ぶ</h3>' +
       '<p class="note">このマッチの' + games.length + '局から選べます。</p>' +
       '<div style="max-height:52vh;overflow:auto;margin:8px 0">' + rows + '</div>' +
-      '<div class="row"><button class="btn" id="mg-close">閉じる</button></div>'
+      '<div class="row">' + (games.every(vidRecOk) ? '<button class="btn small" id="mg-video">全局を通しで動画にする</button>' : "") + '<button class="btn" id="mg-close">閉じる</button></div>'   /* v243.1 VID */
     );
     mb.querySelectorAll(".mg-row").forEach((btn) => {
       btn.onclick = () => {
@@ -20895,6 +20899,7 @@ if (typeof document !== "undefined") (() => {
     });
     const closeBtn = mb.querySelector("#mg-close");
     if (closeBtn) closeBtn.onclick = closeModal;
+    { const vb = mb.querySelector("#mg-video"); if (vb) vb.onclick = () => { closeModal(); showVideoModal(games); }; }   /* v243.1 VID */
   }
   function showShareModal(o) {
     const dataUrl = o.canvas ? o.canvas.toDataURL("image/png") : "";
@@ -20912,6 +20917,7 @@ if (typeof document !== "undefined") (() => {
         (o.rec && o.rec.initialHands && o.rec.moves ? '<button class="btn small" id="sm-summary">サマリー画像を保存</button>' : "") +
         (canOsShare ? '<button class="btn small" id="sm-os">他のアプリで共有</button>' : "") +
       '</div>' +
+      ((vidRecOk(o.rec) || vidLiveSupported()) ? '<div class="row vid-row" style="gap:8px;flex-wrap:wrap;margin-top:6px">' + (vidRecOk(o.rec) ? '<button class="btn small" id="sm-video">この局を動画にする</button>' : "") + (vidLiveSupported() ? '<button class="btn small" id="sm-live">' + (vidLive.mr ? "画面の録画を止める" : "打っている画面を録画する") + '</button>' : "") + '</div>' : "") +   /* v243.1 VID */
       '<div class="row sm-r2" style="gap:8px;flex-wrap:wrap;margin-top:6px">' +
         '<button class="btn small" id="sm-kifu">棋譜だけコピー</button>' +
         '<button class="btn small" id="sm-url">URLをコピー</button>' +
@@ -20963,7 +20969,439 @@ if (typeof document !== "undefined") (() => {
       try { const file = new File([o.blob], "goita.png", {type: "image/png"}); await navigator.share({files: [file], text: (o.desc || "") + "\n" + o.url, title: o.title || "ごいたの局面"}); }
       catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); }
     };
+    if (q("#sm-video")) q("#sm-video").onclick = () => { const r = o.rec; closeModal(); showVideoModal([r]); };   /* v243.1 VID */
+    if (q("#sm-live")) q("#sm-live").onclick = () => { closeModal(); if (vidLive.mr) vidLiveStop(); else vidLiveStart(); };   /* v243.1 VID: 画面を録る口は、押したその場で呼ぶ（後からは呼べない） */
     q("#sm-close").onclick = closeModal;
+  }
+  /* v243.1 VID: 終わった局を、棋譜から 1 手ずつ canvas に描いて動画（canvas.captureStream＋MediaRecorder）か GIF にする。PC では、打っている画面をそのまま録る事もできる（getDisplayMedia）。
+     対局・成績・保存・乱数には触れない（読むのは rec と app.humanSeat だけ。作り直しは rebuildState。音の雑音も自前の数列で、Math.random は引かない）。
+     できた物は端末のメモリの中だけに在り、「共有」「保存」を押すまで外へは出ない。 */
+  const VID = {W: 720, H: 800, SC: 1.5, GIF_SC: 0.75, FPS: 30, BPS: 2500000, SPEED: {slow: 1.35, normal: 1, fast: 0.6},
+    T_INTRO: 1400, T_MOVE: 820, T_PASS: 520, T_END: 2800, T_TAIL: 400, LIVE_MAX: 600000};
+  function vidRecOk(rec) { return !!(rec && rec.initialHands && Array.isArray(rec.moves) && rec.moves.length && (rec.result || rec.imported)); }   /* 終わった局か、読み込んだ記録だけ（対局の途中の局は全公開になるので作らない） */
+  function vidMime(audio) {
+    if (typeof MediaRecorder !== "function") return null;
+    const c = audio ? ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1,opus", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+                    : ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    try { if (typeof MediaRecorder.isTypeSupported === "function") { for (const m of c) if (MediaRecorder.isTypeSupported(m)) return m; return null; } } catch (e) {}
+    return "";   /* 調べる口が無い時は、ブラウザの既定の形に任せる */
+  }
+  function vidSupported() { try { return typeof HTMLCanvasElement !== "undefined" && typeof HTMLCanvasElement.prototype.captureStream === "function" && vidMime(false) !== null; } catch (e) { return false; } }
+  function vidMoveCount(rec) { try { rebuildState(rec, rec.moves.length); return (_rebuildLast && _rebuildLast.rec === rec) ? _rebuildLast.applied : rec.moves.length; } catch (e) { return 0; } }
+  function vidPlan(recs, speed) {   /* 時間割（ms）: 局ごとに 始め → 1 手ずつ → 結果 */
+    const k = VID.SPEED[speed] || 1, seg = []; let t = 0;
+    recs.forEach((rec, ri) => {
+      const n = vidMoveCount(rec);
+      seg.push({kind: "intro", ri, upto: 0, t0: t, t1: (t += VID.T_INTRO)});
+      for (let i = 1; i <= n; i++) seg.push({kind: "move", ri, upto: i, t0: t, t1: (t += (rec.moves[i - 1].action.type === "pass" ? VID.T_PASS : VID.T_MOVE) * k)});
+      seg.push({kind: "end", ri, upto: n, t0: t, t1: (t += VID.T_END)});
+    });
+    return {seg, total: t + VID.T_TAIL};
+  }
+  function vidColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const v = (n, d) => { const x = (cs.getPropertyValue(n) || "").trim(); return x || d; };
+    return {bg: v("--ink1", "#1b211c"), panel: v("--ink2", "#222a23"), line: v("--line", "#3a463b"), hair: v("--hair", "#2a332b"), fg: v("--fg", "#e7e2d4"),
+      gin: v("--gin", "#b9b4a3"), gind: v("--gin-d", "#8a8576"), kinari: v("--kinari", "#e8dcc0"), kin: v("--kin", "#c2a35d"), shu: v("--shu", "#c0563a"), aoi: v("--aoi", "#5b7aa8"), ink: "#1b140f"};
+  }
+  function vidStamp() { const d = new Date(), p2 = n => String(n).padStart(2, "0"); return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()); }
+  /* 1 コマ分の盤を描く。o = {me, redact, kind, nRecs, ri}。戻り値は、直前の 1 手の駒（か「なし」の札）の場所（強調の輪に使う）。
+     並びは drawBoard と同じ（上＝北・中＝西と東・下＝南、上段＝受け・伏せ／下段＝攻め）で、駒をスマホで読める大きさにしてある。 */
+  function vidFrame(ctx, C, rec, upto, o) {
+    const W = VID.W, me = o.me, redact = o.kind === "end" ? null : o.redact;   /* 結果のコマは全公開 */
+    const st = rebuildState(rec, upto);
+    const seatLabel = s => seatDispFor(me, s), mine = s => G.team(s) === G.team(me);
+    const last = (o.kind === "move" && upto > 0) ? rec.moves[upto - 1] : null;
+    const passed = new Set(); { const h = st.history || []; for (let i = h.length - 1; i >= 0 && h[i].act === "pass"; i--) passed.add(h[i].seat); }
+    let hi = null;
+    const SERIF = '"Hiragino Mincho ProN", serif';
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, VID.H);
+    ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    ctx.fillStyle = C.kin; ctx.font = "700 26px " + SERIF; ctx.fillText("ごいた", 20, 30);
+    const sb = rec.scoresBefore || {NS: 0, EW: 0}, myT = G.team(me), opT = myT === "NS" ? "EW" : "NS";
+    ctx.fillStyle = C.gin; ctx.font = "18px sans-serif"; ctx.textAlign = "right";
+    ctx.fillText((o.nRecs > 1 ? (o.ri + 1) + "/" + o.nRecs + "　" : "") + "第" + (rec.gameNo || 1) + "局　親:" + (seatLabel(st.parent) || "-") + "　あなた組 " + (sb[myT] || 0) + " – " + (sb[opT] || 0) + " 相手組", W - 20, 30);
+    const seatBox = (seat, x, y, w, h, wide) => {
+      ctx.fillStyle = C.panel; _rr(ctx, x, y, w, h, 10); ctx.fill();
+      const border = (st.pendingAttack && seat === st.attacker) ? C.shu : (seat === st.actor && st.phase !== "over") ? C.kin : null;
+      if (border) { ctx.strokeStyle = border; ctx.lineWidth = 3; _rr(ctx, x, y, w, h, 10); ctx.stroke(); }
+      ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+      ctx.fillStyle = C.fg; ctx.font = "700 22px " + SERIF;
+      const nm = seatLabel(seat); ctx.fillText(nm, x + 14, y + 30);
+      let tx = x + 14 + ctx.measureText(nm).width + 10;
+      ctx.font = "16px sans-serif";
+      if (seat === st.parent) { ctx.fillStyle = C.kin; ctx.fillText("親", tx, y + 29); tx += ctx.measureText("親").width + 8; }
+      const tm = mine(seat) ? "あなた組" : "相手組";
+      ctx.fillStyle = mine(seat) ? C.aoi : C.shu; ctx.fillText(tm, tx, y + 29); tx += ctx.measureText(tm).width + 10;
+      const hn = "手" + (st.hands[seat] || []).length;
+      ctx.fillStyle = C.gind; ctx.fillText(hn, tx, y + 29); tx += ctx.measureText(hn).width + 12;
+      if (passed.has(seat)) {
+        const pw = 50, ph = 24, px = tx, py = y + 11;
+        ctx.fillStyle = C.hair; _rr(ctx, px, py, pw, ph, 6); ctx.fill(); ctx.strokeStyle = C.gind; ctx.lineWidth = 1; _rr(ctx, px, py, pw, ph, 6); ctx.stroke();
+        ctx.fillStyle = C.fg; ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.fillText("なし", px + pw / 2, py + 17); ctx.textAlign = "left";
+        if (last && last.seat === seat && last.action.type === "pass") hi = {x: px, y: py, w: pw, h: ph};
+      }
+      const kw = 46, kh = 50, gap = 6, gx = x + 40, defY = y + 42, atkY = defY + kh + 4;
+      ctx.fillStyle = C.gind; ctx.font = "15px sans-serif";
+      ctx.fillText("受", x + 14, defY + kh / 2 + 5); ctx.fillText("攻", x + 14, atkY + kh / 2 + 5);
+      const rows = st.board[seat] || [];
+      rows.forEach((row, ci) => {
+        const cx = gx + ci * (kw + gap), tail = ci === rows.length - 1;
+        if (row.def) {
+          const hide = (row.def.koma == null) || (redact && seat !== redact && row.def.type === "bury");
+          _drawKoma(ctx, cx, defY, kw, kh, hide ? "" : row.def.koma, (hide || row.def.type === "bury") ? "down" : "up", C);
+          if (last && last.seat === seat && tail && !row.atk && (last.action.type === "bury" || last.action.type === "receive")) hi = {x: cx, y: defY, w: kw, h: kh};
+        }
+        if (row.atk) {
+          _drawKoma(ctx, cx, atkY, kw, kh, row.atk, (st.pendingAttack && seat === st.attacker && tail) ? "atk" : "up", C);
+          if (last && last.seat === seat && tail && last.action.type === "attack") hi = {x: cx, y: atkY, w: kw, h: kh};
+          if (o.kind === "end" && tail && rec.result && !rec.result.draw && rec.result.winner === seat && st.phase === "over") hi = {x: cx, y: atkY, w: kw, h: kh};   /* 上がりの駒 */
+        }
+      });
+      const hand = st.hands[seat] || [], hidden = !!(redact && seat !== redact);
+      const hw = wide ? 44 : 34, hh = wide ? 48 : 40, hg = wide ? 4 : 3;
+      const hx0 = wide ? gx + 4 * (kw + gap) + 22 : x + 30, hy = wide ? defY + (2 * kh + 4 - hh) / 2 : atkY + kh + 12;
+      ctx.fillStyle = C.gind; ctx.font = "15px sans-serif"; ctx.fillText("手", wide ? hx0 - 20 : x + 14, hy + hh / 2 + 5);
+      (hidden ? hand.map(() => "") : hand.slice().sort(byPts)).forEach((k, j) => _drawKoma(ctx, hx0 + j * (hw + hg), hy, hw, hh, k, hidden ? "down" : "up", C));
+    };
+    seatBox("N", 16, 60, W - 32, 160, true);
+    ctx.fillStyle = C.hair; _rr(ctx, 16, 228, W - 32, 52, 10); ctx.fill();
+    ctx.textBaseline = "middle"; ctx.textAlign = "center";
+    const res = rec.result;
+    if (o.kind === "intro") { ctx.fillStyle = C.kin; ctx.font = "700 26px " + SERIF; ctx.fillText("第" + (rec.gameNo || 1) + "局　　親：" + (seatLabel(st.parent) || "-"), W / 2, 254); }
+    else if (o.kind === "end") { ctx.fillStyle = C.kin; ctx.font = "700 26px " + SERIF;
+      ctx.fillText(res && res.draw ? "流局" : (res && res.winner) ? "上がり　" + (seatLabel(res.winner) || "") + (res.koma ? "「" + res.koma + "」" : "") + "　" + (res.pts || 0) + "点" + (res.dbl ? "（同駒二倍）" : "") : "ここまで", W / 2, 254); }
+    else if (st.pendingAttack) { ctx.fillStyle = C.shu; ctx.font = "700 22px " + SERIF;
+      ctx.fillText("▶ " + (seatLabel(st.attacker) || "") + " の攻め「" + st.pendingAttack + "」　—　" + (seatLabel(st.actor) || "") + " が受け番", W / 2, 254); }
+    else { ctx.fillStyle = C.gin; ctx.font = "20px sans-serif";
+      const ph = {bury: "伏せ", attack: "攻め", respond: "受け"}[st.phase] || "";
+      ctx.fillText(st.phase === "over" ? "終局" : (seatLabel(st.actor) || "") + " の番（" + ph + "）", W / 2, 254); }
+    seatBox("W", 16, 288, (W - 40) / 2, 212, false);
+    seatBox("E", 24 + (W - 40) / 2, 288, (W - 40) / 2, 212, false);
+    seatBox("S", 16, 508, W - 32, 160, true);
+    ctx.fillStyle = C.hair; _rr(ctx, 16, 676, W - 32, 58, 10); ctx.fill();
+    ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = C.fg; ctx.font = "700 24px " + SERIF;
+    let cap = "";
+    if (o.kind === "intro") cap = "配られた所から、1 手ずつ進みます";
+    else if (o.kind === "end") { const a = {NS: sb.NS || 0, EW: sb.EW || 0}; if (res && res.winner && !res.draw) a[G.team(res.winner)] += (res.pts || 0);
+      cap = "あなた組 " + a[myT] + " – " + a[opT] + " 相手組" + (o.redact ? "　（ここからは全公開）" : ""); }
+    else if (last) { const a = last.action, sec = redact && last.seat !== redact && a.type === "bury";
+      cap = "第" + upto + "手　" + (seatLabel(last.seat) || "") + "：" + (ACT_JA[a.type] || a.type) + (a.type === "pass" ? "" : sec ? "（伏せ駒）" : "「" + (a.koma || "") + "」"); }
+    ctx.fillText(cap, W / 2, 705);
+    ctx.fillStyle = C.gind; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("能登・宇出津の伝承遊戯「ごいた」　棋譜の動画（" + (o.redact ? "自分の目線・ほかの 3 人の手駒と伏せ駒は伏せています" : "全公開") + "）", 20, 778);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    return hi;
+  }
+  function vidOverlay(ctx, C, hi, u, p) {   /* 直前の 1 手の輪（u: 0→1 で広がって消える）と、進み具合の線（p: 0〜1） */
+    if (hi) { const g = 3 + 11 * u;
+      ctx.strokeStyle = C.kin; ctx.lineWidth = 2; ctx.globalAlpha = .9; _rr(ctx, hi.x - 2, hi.y - 2, hi.w + 4, hi.h + 4, 6); ctx.stroke();
+      if (u < 1) { ctx.globalAlpha = 1 - u; ctx.lineWidth = 3; _rr(ctx, hi.x - g, hi.y - g, hi.w + 2 * g, hi.h + 2 * g, 6 + g); ctx.stroke(); }
+      ctx.globalAlpha = 1; }
+    ctx.fillStyle = C.hair; ctx.fillRect(16, 746, VID.W - 32, 6); ctx.fillStyle = C.kin; ctx.fillRect(16, 746, (VID.W - 32) * p, 6);
+  }
+  /* 動画に入れる駒の音。アプリの効果音（sound）と同じ数字で、録画用の出口 out へ時刻 t に並べる。雑音は自前の数列（Math.random は引かない）。 */
+  function vidSfx(c, out, kind, koma, t) {
+    const w = koma != null ? G.POINTS[koma] / 50 : 1;
+    const wf = {pitchMul: (1150 - 320 * w) / 1050, pitchEndMul: (260 - 120 * w) / 210, gainMul: (0.8 + 0.5 * w) / 1.3, bandMul: (2900 - 500 * w) / 2900};
+    const tone = (type, f0, f1, tf, peak, ta, td, t0) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + tf);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + ta); g.gain.exponentialRampToValueAtTime(0.0001, t0 + td); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + td + 0.02); };
+    const noise = (len, pow, bpF, q, hpF, lvl, dec) => { const n = Math.max(1, Math.floor(c.sampleRate * len)), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0); let s = 0x2545F491;
+      for (let i = 0; i < n; i++) { s = (Math.imul(s, 1664525) + 1013904223) | 0; d[i] = ((s >>> 8) / 8388608 - 1) * Math.pow(1 - i / n, pow); }
+      const src = c.createBufferSource(); src.buffer = buf; const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = bpF; bp.Q.value = q;
+      const ng = c.createGain(); ng.gain.setValueAtTime(lvl, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+      src.connect(bp); if (hpF) { const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = hpF; bp.connect(hp); hp.connect(ng); } else bp.connect(ng);
+      ng.connect(out); src.start(t); src.stop(t + len + 0.03); };
+    if (kind === "attack") { noise(0.025, 3, 2900 * wf.bandMul, 4, 1600, 0.5, 0.018); tone("triangle", 1050 * wf.pitchMul, 210 * wf.pitchEndMul, 0.03, 0.22, 0.001, 0.06, t); tone("sine", 2100 * wf.pitchMul, 430 * wf.pitchEndMul, 0.026, 0.075 * wf.gainMul, 0.001, 0.045, t); }
+    else if (kind === "receive" || kind === "bury") { const b = kind === "receive" ? [2200, 0.42, 200] : [1150, 0.34, 140], lv = b[1] * (1 + (wf.gainMul - 1) * 0.5);
+      noise(0.06, 1, b[0] * (1 + (wf.bandMul - 1) * 0.5), 6, 0, lv * 0.5, 0.05); tone("sine", b[2] * (1 + (wf.pitchMul - 1) * 0.5), 0, 0, lv * 0.2, 0.004, 0.05, t); }
+    else if (kind === "pass") tone("sine", 300, 0, 0, 0.07, 0.005, 0.05, t);
+    else if (kind === "win") [587, 659, 784, 988, 1175].forEach((f, i) => tone("sine", f, 0, 0, 0.12, 0.005, 0.18, t + i * 0.088));
+    else if (kind === "lose") tone("sawtooth", 190, 0, 0, 0.11, 0.005, 0.16, t);
+  }
+  function vidSfxPlan(c, out, recs, plan, me, a0) {   /* 時間割どおりに、全部の手の音を先に並べる */
+    for (const s of plan.seg) { const rec = recs[s.ri], t = a0 + s.t0 / 1000 + 0.08;   /* 絵が変わった少し後に鳴らす（音が絵より先に出ると気付かれやすいので、後ろへ寄せてある） */
+      if (s.kind === "move") { const a = rec.moves[s.upto - 1].action; vidSfx(c, out, a.type, a.koma, t); }
+      else if (s.kind === "end" && rec.result && rec.result.winner && !rec.result.draw) vidSfx(c, out, G.team(rec.result.winner) === G.team(me) ? "win" : "lose", null, t + 0.05); }
+  }
+  /* GIF（GIF89a・256 色・繰り返し）。1 手 1 コマで、前のコマと同じ所は透明にして小さくする。 */
+  function vidGifLzw(px, out) {
+    const clear = 256, eoi = 257; let size = 9, next = 258, cur = 0, bits = 0, dict = new Map();
+    const emit = c => { cur |= c << bits; bits += size; while (bits >= 8) { out.push(cur & 255); cur >>>= 8; bits -= 8; } };
+    emit(clear); let p = px[0];
+    for (let i = 1; i < px.length; i++) { const k = px[i], key = (p << 8) | k, v = dict.get(key);
+      if (v !== undefined) { p = v; continue; }
+      emit(p);
+      if (next === 4096) { emit(clear); next = 258; size = 9; dict = new Map(); }
+      else { if (next >= (1 << size)) size++; dict.set(key, next++); }
+      p = k; }
+    emit(p); emit(eoi); if (bits > 0) out.push(cur & 255);
+  }
+  async function vidGif(recs, plan, o, onProg) {
+    const w = Math.round(VID.W * VID.GIF_SC), h = Math.round(VID.H * VID.GIF_SC), C = vidColors();
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const ctx = cv.getContext("2d", {willReadFrequently: true});
+    const draw = (s, i) => { ctx.setTransform(VID.GIF_SC, 0, 0, VID.GIF_SC, 0, 0); const hi = vidFrame(ctx, C, recs[s.ri], s.upto, {me: o.me, redact: o.redact, kind: s.kind, nRecs: recs.length, ri: s.ri}); vidOverlay(ctx, C, hi, 1, (i + 1) / plan.seg.length); return ctx.getImageData(0, 0, w, h).data; };
+    const key = (d, j) => ((d[j] >> 3) << 10) | ((d[j + 1] >> 3) << 5) | (d[j + 2] >> 3);
+    const hist = new Uint32Array(32768), samp = [0, Math.floor(plan.seg.length / 3), Math.floor(plan.seg.length * 2 / 3), plan.seg.length - 1];
+    const rest = () => new Promise(r => setTimeout(r, 0));   /* 画面を止めないよう、1 コマごとに一息 */
+    for (const i of samp) { const d = draw(plan.seg[i], i); for (let j = 0; j < d.length; j += 4) hist[key(d, j)]++; await rest(); if (o.dead && o.dead()) return null; }
+    const top = []; for (let k = 0; k < 32768; k++) if (hist[k]) top.push(k); top.sort((a, b) => hist[b] - hist[a]); top.length = Math.min(top.length, 255);
+    const pal = new Uint8Array(768), lut = new Int16Array(32768).fill(-1);
+    top.forEach((k, i) => { const r = (k >> 10) & 31, g = (k >> 5) & 31, b = k & 31; pal[i * 3] = (r << 3) | (r >> 2); pal[i * 3 + 1] = (g << 3) | (g >> 2); pal[i * 3 + 2] = (b << 3) | (b >> 2); lut[k] = i; });
+    const near = k => { let v = lut[k]; if (v >= 0) return v; const r = ((k >> 10) & 31) << 3, g = ((k >> 5) & 31) << 3, b = (k & 31) << 3; let best = 0, bd = 1e9;
+      for (let i = 0; i < top.length; i++) { const dr = pal[i * 3] - r, dg = pal[i * 3 + 1] - g, db = pal[i * 3 + 2] - b, dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; best = i; } } lut[k] = best; return best; };
+    const out = [], u16 = n => { out.push(n & 255, (n >> 8) & 255); };
+    for (const ch of "GIF89a") out.push(ch.charCodeAt(0));
+    u16(w); u16(h); out.push(0xF7, 0, 0); for (let i = 0; i < 768; i++) out.push(pal[i]);
+    out.push(0x21, 0xFF, 11); for (const ch of "NETSCAPE2.0") out.push(ch.charCodeAt(0)); out.push(3, 1, 0, 0, 0);
+    let prev = null, pend = null;
+    const flush = () => { if (!pend) return; out.push(0x21, 0xF9, 4, pend.first ? 0x04 : 0x05); u16(Math.max(2, Math.round(pend.ms / 10))); out.push(255, 0);
+      out.push(0x2C); u16(pend.x); u16(pend.y); u16(pend.w); u16(pend.h); out.push(0, 8);
+      const data = []; vidGifLzw(pend.px, data); for (let i = 0; i < data.length; i += 255) { const n = Math.min(255, data.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(data[i + j]); } out.push(0); pend = null; };
+    for (let i = 0; i < plan.seg.length; i++) {
+      const s = plan.seg[i], d = draw(s, i), idx = new Uint8Array(w * h);
+      for (let j = 0, q = 0; q < idx.length; j += 4, q++) idx[q] = near(key(d, j));
+      const ms = (s.t1 - s.t0) + (i === plan.seg.length - 1 ? VID.T_TAIL + 1200 : 0);
+      if (!prev) pend = {first: true, x: 0, y: 0, w, h, px: idx, ms};
+      else { let x0 = w, y0 = h, x1 = -1, y1 = -1; for (let y = 0, q = 0; y < h; y++) for (let x = 0; x < w; x++, q++) if (idx[q] !== prev[q]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 < 0) { pend.ms += ms; }   /* 前のコマと同じ → 見せる時間を足すだけ */
+        else { flush(); const bw = x1 - x0 + 1, bh = y1 - y0 + 1, px = new Uint8Array(bw * bh); for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { const q = (y0 + y) * w + x0 + x; px[y * bw + x] = idx[q] === prev[q] ? 255 : idx[q]; }
+          pend = {first: false, x: x0, y: y0, w: bw, h: bh, px, ms}; } }
+      prev = idx;
+      if (onProg) onProg((i + 1) / plan.seg.length);
+      await rest();
+      if (o.dead && o.dead()) return null;
+    }
+    flush(); out.push(0x3B);
+    return new Blob([new Uint8Array(out)], {type: "image/gif"});
+  }
+  /* できた物を渡すボタン（動画・GIF・画面の録画で共通）。o = {get: () => ({blob, url, fname}), one, recs, desc, url, redo} */
+  function vidLineShare(text, url) {
+    const u = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url || location.href.split("#")[0]) + "&text=" + encodeURIComponent(text || "");
+    try { window.open(u, "_blank", "noopener"); } catch (e) { location.href = u; }
+  }
+  function vidShareHtml(o) {
+    return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:2px">' +
+        '<button class="btn small primary" id="vm-os" style="display:none">他のアプリで共有</button>' +
+        '<button class="btn small" id="vm-save">保存</button>' +
+        (o.redo ? '<button class="btn small" id="vm-redo">作り直す</button>' : "") +
+      '</div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px">' +
+        (o.one ? '<button class="btn small" id="vm-url">URLをコピー</button><button class="btn small" id="vm-qr">QRコードで共有</button>' : "") +
+        '<button class="btn small" id="vm-x">Xで共有</button>' +
+        '<button class="btn small" id="vm-line">LINEで送る</button>' +
+        (o.recs ? '<button class="btn small" id="vm-kifu">棋譜をコピー</button>' : "") +
+      '</div>' +
+      (o.one ? '<div id="vm-qrwrap" style="display:none;text-align:center;margin-top:8px"></div>' : "") +
+      '<p class="note" style="font-size:.62rem;margin-top:6px">スマホは「他のアプリで共有」で、LINE・X・メール・写真の保存などへそのまま渡せます。パソコンは「保存」→ 渡したい所で添付。「Xで共有」「LINEで送る」は文' + (o.one ? "とURL" : "とアプリのURL") + 'だけが入るので、動画や GIF は投稿・トークの画面で添付してください。' + (o.one ? "URL・QRコードを受け取った人は、このアプリでこの局を 1 手ずつ見られます。" : "") + '</p>';
+  }
+  function vidShareWire(q, o) {
+    const fileOf = g => new File([g.blob], g.fname, {type: /\.mp4$/.test(g.fname) ? "video/mp4" : /\.gif$/.test(g.fname) ? "image/gif" : "video/webm"});
+    q("#vm-save").onclick = () => { const g = o.get(); if (!g.url) return; const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); toast("保存しました"); };
+    q("#vm-os").onclick = async () => { const g = o.get(); if (!g.blob) return;
+      try { await navigator.share({files: [fileOf(g)], text: o.desc + (o.url ? "\n" + o.url : ""), title: "ごいたの対局の動画"}); } catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); } };
+    if (o.one) {
+      q("#vm-url").onclick = async () => { const r = await copyText(o.url); toast(r ? "URLをコピーしました" : "コピーできませんでした"); };
+      q("#vm-qr").onclick = () => { const wrap = q("#vm-qrwrap"); if (wrap.style.display === "none") { if (showQrForRec(o.one, o.one.moves.length - 1, wrap)) wrap.style.display = ""; } else wrap.style.display = "none"; };
+    }
+    q("#vm-x").onclick = () => tweetIntent(o.desc + " #ごいた", o.url);
+    q("#vm-line").onclick = () => vidLineShare(o.lineShareText || o.desc, o.url);   /* LINE に渡るのは URL と文だけ（動画は載らない）ので、LINE の文は「動画」と言わない */
+    if (o.recs) q("#vm-kifu").onclick = async () => { const r = await copyText(o.recs.map(recToKifu).join("\n\n")); toast(r ? "棋譜をコピーしました" : "コピーできませんでした"); };
+    return () => { const g = o.get(), b = q("#vm-os"); let can = false; try { can = !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { can = false; } if (b) b.style.display = can ? "" : "none"; };   /* できた後に呼ぶ: 共有のボタンを出すか決める */
+  }
+  /* 動画を映す所と「閉じる」は、作る窓と録画の窓で同じ id を使う。id の文字列を 1 か所に置く（置換の表の NEWID は id の数で照らされる）。出る HTML は前と同じ。 */
+  function vidTagVideo(hidden) { return '<video id="vm-video" controls playsinline' + (hidden ? ' loop style="display:none;' : ' style="') + 'width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0"></video>'; }
+  function vidBtnClose(primary) { return '<button class="btn' + (primary ? ' primary' : '') + '" id="vm-close">閉じる</button>'; }
+  function showVideoModal(recs) {
+    recs = (recs || []).filter(vidRecOk);
+    if (!recs.length) { toast("動画にできる局がありません"); return; }
+    const one = recs.length === 1 ? recs[0] : null, me = app.humanSeat || "S";
+    const resOf = r => r.result ? (r.result.draw ? "（流局）" : "（" + (seatDispFor(me, r.result.winner) || "") + " " + r.result.pts + "点）") : "";
+    const desc = "能登・宇出津の伝承遊戯「ごいた」 " + (one ? "第" + (one.gameNo || 1) + "局" + resOf(one) : recs.length + "局") + "の動画";
+    const url = one ? shareUrl(one, one.moves.length - 1) : "";
+    const ok = vidSupported();
+    const mb = modal(
+      '<h3 class="serif">対局の動画を作る</h3>' +
+      '<canvas id="vm-cv" role="img" aria-label="作っている動画の画面" style="display:none;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0"></canvas>' +
+      vidTagVideo(true) +
+      '<img id="vm-img" alt="できた GIF" style="display:none;width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0">' +
+      '<div id="vm-opt">' +
+        '<p class="note">' + (one ? "この局" : "このマッチの " + recs.length + " 局") + 'を、配られた所から 1 手ずつ進む動画か GIF にします。できた物はこの端末の中だけに在り、「共有」か「保存」を押すまで外へは出ません。' + (ok ? "" : "このブラウザには録画の機能が無いため、GIF だけ作れます。") + '</p>' +
+        '<label class="note" style="display:block;margin:6px 0">形<select id="vm-kind" style="display:block;width:100%;max-width:100%;margin-top:4px">' + (ok ? '<option value="video">動画（音つき・作るのに少し待つ）</option>' : "") + '<option value="gif">GIF（音なし・すぐできる）</option></select></label>' +
+        '<label class="note" style="display:block;margin:6px 0">見せ方<select id="vm-view" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="open">全公開（4 人の手駒が見える）</option><option value="me">自分の目線（ほかの 3 人の手駒と伏せ駒は伏せる）</option></select></label>' +
+        '<label class="note" style="display:block;margin:6px 0">速さ<select id="vm-speed" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="slow">ゆっくり</option><option value="normal" selected>ふつう</option><option value="fast">速い</option></select></label>' +
+        (ok ? '<label class="toggle" id="vm-sndrow"><input type="checkbox" id="vm-snd" checked><span>駒の音を入れる</span></label>' : "") +
+        '<p class="note" id="vm-est"></p>' +
+      '</div>' +
+      '<p class="note" id="vm-stat" role="status" aria-live="polite"></p>' +
+      '<progress id="vm-bar" max="1" value="0" style="display:none;width:100%"></progress>' +
+      '<div id="vm-share" style="display:none">' + vidShareHtml({one, recs, redo: true}) + '</div>' +
+      '<div class="row"><button class="btn primary" id="vm-start">作る</button><button class="btn" id="vm-stop" style="display:none">やめる</button>' + vidBtnClose(false) + '</div>'
+    );
+    const q = sel => mb.querySelector(sel), show = (sel, on) => { const e = q(sel); if (e) e.style.display = on ? "" : "none"; };
+    let timer = null, mr = null, stream = null, actx = null, wl = null, blobUrl = "", blob = null, fname = "", dead = false, busy = false, job = 0, mo = null;
+    const stat = t => { const e = q("#vm-stat"); if (e) e.textContent = t; };
+    const drop = () => { if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} blobUrl = ""; } blob = null; };
+    const halt = () => {   /* 作るのを止めて片づける（できた物は残す） */
+      busy = false; job++;   /* job: 走っている GIF 作りに「もう要らない」と伝える番号 */
+      if (timer) { clearInterval(timer); timer = null; }
+      try { if (mr && mr.state !== "inactive") { mr.ondataavailable = null; mr.onstop = null; mr.onerror = null; mr.stop(); } } catch (e) {} mr = null;
+      try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) {} stream = null;
+      try { if (actx) actx.close(); } catch (e) {} actx = null;
+      try { if (wl) wl.release(); } catch (e) {} wl = null;
+    };
+    const cleanup = () => { dead = true; halt(); document.removeEventListener("visibilitychange", onVis); drop(); if (mo) { try { mo.disconnect(); } catch (e) {} mo = null; } };
+    const backToOpt = msg => { halt(); show("#vm-cv", false); show("#vm-bar", false); show("#vm-stop", false); show("#vm-start", true); show("#vm-opt", true); stat(msg || ""); };
+    const onVis = () => { if (document.hidden && (timer || busy)) backToOpt("画面を離れたので、作るのを止めました。もう一度「作る」を押してください。"); };
+    document.addEventListener("visibilitychange", onVis);
+    _modalOnClose = cleanup;
+    { const anchor = q("#vm-close");   /* 「閉じる」を通らずに別の窓へ置き替わった時（modal() は前の窓の _modalOnClose を呼ばない）も片づける */
+      try { mo = new MutationObserver(() => { if (!anchor.isConnected) cleanup(); }); mo.observe(mb, {childList: true}); } catch (e) { mo = null; } }
+    q("#vm-close").onclick = closeModal;
+    const isGif = () => q("#vm-kind").value === "gif";
+    const est = () => { const sec = Math.round(vidPlan(recs, q("#vm-speed").value).total / 1000); show("#vm-sndrow", !isGif());
+      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）"; };
+    q("#vm-speed").onchange = est; q("#vm-kind").onchange = est; est();
+    const refreshOs = vidShareWire(q, {get: () => ({blob, url: blobUrl, fname}), one, recs, desc, url, lineShareText: "能登・宇出津の伝承遊戯「ごいた」" + (one ? " 第" + (one.gameNo || 1) + "局" + resOf(one) + "（URLから1手ずつ見られます）" : "")});
+    const done = (bl, type) => {
+      halt(); if (dead) return;
+      if (!bl || bl.size < 1000) { backToOpt("作れませんでした（中身が空でした）。局面の画像・URL・QRコードは「この局を共有」から渡せます。"); return; }
+      drop(); blob = bl; blobUrl = URL.createObjectURL(bl);
+      const ext = /gif/.test(type) ? "gif" : /mp4/.test(type) ? "mp4" : "webm";
+      fname = "goita_" + (one ? "g" + (one.gameNo || 1) : "match") + "_" + vidStamp() + "." + ext;
+      show("#vm-cv", false); show("#vm-bar", false); show("#vm-stop", false); show("#vm-start", false);
+      if (ext === "gif") { q("#vm-img").src = blobUrl; show("#vm-img", true); }
+      else { const v = q("#vm-video"); v.onerror = () => stat("できた動画を、この画面では再生できませんでした。保存や共有は試せます。"); v.src = blobUrl; show("#vm-video", true); }
+      show("#vm-share", true); refreshOs();
+      stat("できました（" + ext.toUpperCase().replace("WEBM", "WebM") + "・" + (bl.size / 1048576).toFixed(1) + " MB）。下のボタンで渡せます。");
+    };
+    const start = () => {
+      halt(); drop();
+      const redact = q("#vm-view").value === "me" ? me : null, plan = vidPlan(recs, q("#vm-speed").value), C = vidColors();
+      show("#vm-opt", false); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); show("#vm-start", false); show("#vm-stop", true); show("#vm-bar", true);
+      if (isGif()) {
+        busy = true; const my = job; stat("GIF を作っています…");
+        vidGif(recs, plan, {me, redact, dead: () => dead || my !== job}, p => { const bar = q("#vm-bar"); if (bar && my === job) bar.value = p; })
+          .then(bl => { if (bl && my === job) done(bl, "image/gif"); }, () => { if (my === job) backToOpt("この記録からは GIF を作れませんでした。"); });
+        return;
+      }
+      const wantSnd = !!(q("#vm-snd") && q("#vm-snd").checked);
+      const cv = q("#vm-cv"), pw = Math.round(VID.W * VID.SC), phh = Math.round(VID.H * VID.SC);
+      cv.width = pw; cv.height = phh; const ctx = cv.getContext("2d");
+      const base = document.createElement("canvas"); base.width = pw; base.height = phh; const bctx = base.getContext("2d");
+      let adest = null;
+      if (wantSnd) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") actx.resume(); } catch (e) { actx = null; adest = null; } }
+      const mime = vidMime(!!adest), chunks = [];
+      try { stream = cv.captureStream(VID.FPS); if (adest) adest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        mr = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
+      catch (e) { backToOpt("このブラウザでは動画を作れませんでした。形を GIF にすると作れます。"); return; }
+      const mr0 = mr;
+      mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onerror = () => backToOpt("動画を作る途中で止まりました。もう一度試すか、形を GIF にしてください。");
+      mr.onstop = () => { const type = mr0.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm"; done(new Blob(chunks, {type: type.split(";")[0]}), type); };   /* 形は、録り終えた時にブラウザが言う物を使う */
+      try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (mr === mr0) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
+      show("#vm-cv", true);
+      stat("作っています…（約 " + Math.round(plan.total / 1000) + " 秒）");
+      let si = -1, hi = null; const T0 = performance.now();
+      const tick = () => {
+        if (!cv.isConnected) { cleanup(); return; }   /* 窓がほかの窓に替わった時 */
+        const t = performance.now() - T0;
+        if (t >= plan.total) { if (timer) { clearInterval(timer); timer = null; } try { mr.stop(); } catch (e) { backToOpt("動画を作る途中で止まりました。"); } return; }
+        let i = Math.max(si, 0); while (i < plan.seg.length - 1 && t >= plan.seg[i].t1) i++;
+        const s = plan.seg[i];
+        if (i !== si) { si = i; bctx.setTransform(VID.SC, 0, 0, VID.SC, 0, 0);
+          try { hi = vidFrame(bctx, C, recs[s.ri], s.upto, {me, redact, kind: s.kind, nRecs: recs.length, ri: s.ri}); } catch (e) { backToOpt("この記録からは動画を作れませんでした。"); return; } }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(base, 0, 0); ctx.setTransform(VID.SC, 0, 0, VID.SC, 0, 0);
+        const p = Math.min(1, t / plan.total); vidOverlay(ctx, C, hi, Math.min(1, (t - s.t0) / 360), p);
+        const bar = q("#vm-bar"); if (bar) bar.value = p;
+      };
+      tick(); if (!mr) return;   /* 最初の 1 コマが描けなかった時は、tick の中で止めてある */
+      try { mr.start(); } catch (e) { backToOpt("このブラウザでは動画を作れませんでした。形を GIF にすると作れます。"); return; }
+      if (adest) { try { vidSfxPlan(actx, adest, recs, plan, me, actx.currentTime); } catch (e) {} }
+      timer = setInterval(tick, Math.round(1000 / VID.FPS));
+    };
+    q("#vm-start").onclick = start;
+    q("#vm-stop").onclick = () => backToOpt("止めました。");
+    q("#vm-redo").onclick = () => { const v = q("#vm-video"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
+  }
+  /* 打っている画面をそのまま録る（PC のブラウザだけ。スマホのブラウザには画面を録る口が無い）。録った物は「捨てる」か次の録画まで、端末のメモリの中に置く。 */
+  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: ""};
+  function vidLiveSupported() { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && typeof MediaRecorder === "function" && !matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; } }
+  /* 録画中・録画できた事を知らせる小さな札。対局の画面では、上の帯の題の隣へ「帯の流れの中に」置く（画面に被せないので、手駒や操作のボタンに重ならない。幅が狭い時は題を隠して場所を空ける）。
+     上の帯が見えない画面（はじめの画面など）では、画面の左上に被せて置く。1 秒ごとに置き場を見直す。 */
+  function vidLivePlace() {
+    const p = vidLive.pill, bar = document.getElementById("topbar"), ttl = bar && bar.querySelector(".ttl");
+    const inBar = !!(p && bar && bar.getClientRects().length);
+    if (ttl) ttl.style.display = (inBar && matchMedia("(max-width:619px)").matches) ? "none" : "";
+    if (!p) return;
+    const base = "display:inline-flex;gap:6px;align-items:center;flex:0 0 auto;white-space:nowrap;font-size:.72rem;color:var(--fg)";
+    if (inBar) { if (p.parentNode !== bar) { if (ttl) ttl.insertAdjacentElement("afterend", p); else bar.insertBefore(p, bar.firstChild); } p.style.cssText = base; }
+    else { if (p.parentNode !== document.body) document.body.appendChild(p); p.style.cssText = base + ";position:fixed;left:8px;top:8px;z-index:80;padding:4px 10px;border-radius:999px;background:var(--ink2);border:1px solid var(--line)"; }   /* 窓（.overlay は 90）よりは下: 窓が開いている間は窓の後ろに隠れ、窓のボタンを塞がない */
+  }
+  function vidLiveTick() {
+    if (vidLive.mr) { const s = Math.floor((Date.now() - vidLive.t0) / 1000), e = document.getElementById("vrec-t"); if (e) e.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      if (Date.now() - vidLive.t0 >= VID.LIVE_MAX) { vidLive.why = "max"; vidLiveStop(); } }
+    vidLivePlace();
+  }
+  function vidLivePill(html) {
+    let p = vidLive.pill;
+    if (!html) { if (p) p.remove(); vidLive.pill = null; if (vidLive.timer) { clearInterval(vidLive.timer); vidLive.timer = null; } vidLivePlace(); return null; }
+    if (!p) { p = document.createElement("span"); p.id = "vrec-pill"; vidLive.pill = p; }   /* 始まり・終わりは toast が読み上げる。毎秒変わる時間は読み上げさせない */
+    if (!vidLive.timer) vidLive.timer = setInterval(vidLiveTick, 1000);
+    p.innerHTML = html; vidLivePlace(); return p;
+  }
+  function vidLiveDiscard() { if (vidLive.url) { try { URL.revokeObjectURL(vidLive.url); } catch (e) {} } vidLive.blob = null; vidLive.url = ""; vidLive.fname = ""; if (!vidLive.mr) vidLivePill(""); }
+  function vidLiveStop() {
+    const mr = vidLive.mr; if (!mr) return;
+    try { if (mr.state !== "inactive") mr.stop(); } catch (e) {}
+    try { if (vidLive.stream) vidLive.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  }
+  async function vidLiveStart() {
+    if (vidLive.mr) return;
+    vidLiveDiscard();
+    let stream = null;
+    try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
+    catch (e) {
+      if (e && (e.name === "NotAllowedError" || e.name === "AbortError")) toast("録画を始めませんでした");
+      else if (!vidLive.noAudio) { vidLive.noAudio = true; toast("画面の音を取れず、録画を始められませんでした。もう一度押すと、音なしで録ります"); }   /* 画面を録る口は 1 回の押しで 1 回しか呼べないので、やり直しは次の押しで */
+      else toast("このブラウザでは画面を録画できませんでした");
+      return;
+    }
+    const mime = vidMime(stream.getAudioTracks().length > 0); let mr = null;
+    try { mr = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
+    catch (e) { try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
+    vidLive.mr = mr; vidLive.stream = stream; vidLive.chunks = []; vidLive.t0 = Date.now();
+    mr.ondataavailable = e => { if (e.data && e.data.size) vidLive.chunks.push(e.data); };
+    mr.onstop = () => {
+      const type = mr.mimeType || mime || (vidLive.chunks[0] && vidLive.chunks[0].type) || "video/webm";
+      const bl = new Blob(vidLive.chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.chunks = []; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
+      if (bl.size < 1000) { vidLivePill(""); toast("録画できませんでした"); return; }
+      vidLive.blob = bl; vidLive.url = URL.createObjectURL(bl); vidLive.fname = "goita_play_" + vidStamp() + (/mp4/.test(type) ? ".mp4" : ".webm");
+      const p = vidLivePill('<button class="btn small primary" type="button" id="vrec-open">録画を開く</button><button class="btn small" type="button" id="vrec-drop" aria-label="録画を捨てる" title="録画を捨てる">✕</button>');
+      p.querySelector("#vrec-open").onclick = showRecordingModal; p.querySelector("#vrec-drop").onclick = () => { vidLiveDiscard(); toast("録画を捨てました"); };
+      toast((why === "max" ? "録画が長くなったので止めました。" : "") + "録画ができました（" + (bl.size / 1048576).toFixed(1) + " MB）。上の「録画を開く」から、見る・保存・共有ができます");
+    };
+    stream.getVideoTracks().forEach(t => t.addEventListener("ended", vidLiveStop));   /* ブラウザの「共有を停止」でも終わる */
+    try { mr.start(1000); } catch (e) { vidLive.mr = null; vidLive.stream = null; try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
+    const p = vidLivePill('<span style="color:var(--shu)" aria-hidden="true">●</span><span id="vrec-t" aria-hidden="true">0:00</span><button class="btn small" type="button" id="vrec-stop" aria-label="録画を止める">止める</button>');
+    p.querySelector("#vrec-stop").onclick = vidLiveStop;
+    toast("録画を始めました（上の「止める」で終わります）");
+  }
+  function showRecordingModal() {
+    if (!vidLive.blob) { toast("録画がありません"); return; }
+    const desc = "能登・宇出津の伝承遊戯「ごいた」の対局の動画";
+    const mb = modal(
+      '<h3 class="serif">録画ができました</h3>' +
+      vidTagVideo(false) +
+      '<p class="note">打っている画面をそのまま録った動画です（' + (vidLive.blob.size / 1048576).toFixed(1) + ' MB）。この端末の中だけに在り、「共有」か「保存」を押すまで外へは出ません。「捨てる」か次の録画で消えます。</p>' +
+      vidShareHtml({}) +
+      '<div class="row"><button class="btn" id="vm-drop">捨てる</button>' + vidBtnClose(true) + '</div>'
+    );
+    const q = sel => mb.querySelector(sel);
+    q("#vm-video").src = vidLive.url;
+    vidShareWire(q, {get: () => ({blob: vidLive.blob, url: vidLive.url, fname: vidLive.fname}), desc, url: "", lineShareText: "能登・宇出津の伝承遊戯「ごいた」"})();
+    q("#vm-drop").onclick = () => { closeModal(); vidLiveDiscard(); toast("録画を捨てました"); };
+    q("#vm-close").onclick = closeModal;
   }
   function enterReviewFromShare(rec, idx) {
     try { readSetup(false); } catch (e) {}
@@ -25352,6 +25790,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.1", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "対局を動画やGIFにして渡せるようになりました", p: [
+      "局が終わった後の「この局を共有」で開く窓に、「この局を動画にする」を足しました。配られた所から1手ずつ進む動画（駒の音つき）かGIFを、この端末の中で作ります。見せ方は「全公開」と「自分の目線」から選べます。",
+      "できた物は、スマホなら「他のアプリで共有」でLINE・X・メールなどへそのまま渡せます。「保存」のほか、URL・QRコード・X・LINE・棋譜でも渡せます。勝負が終わった後は、「局を選んで共有」から全局を通しで1本にもできます。",
+      "パソコンでは、打っている画面をそのまま録画することもできます（対局中にメニュー「⋯」の「共有」で開く窓の「打っている画面を録画する」・10分まで）。",
+      "AIの打ち方・ルール・得点・保存の形は変わりません。"]},
     {v: "v243.0", d: "2026-12-02", tag: "", tagJa: "AI", t: "AIが、相手に上がりを渡すしの攻めをしなくなりました", p: [
       "見えない駒が全部しで、相手がリーチ（残り2枚）のとき、しで攻めると相手にしで受けられて上がられます。この形でAIがしで攻めることがあったのを直しました。",
       "ほかの局面のAIの打ち方と、保存の形は変わりません。"]},
