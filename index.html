@@ -21180,8 +21180,17 @@ if (typeof document !== "undefined") (() => {
     return new Blob([new Uint8Array(out)], {type: "image/gif"});
   }
   /* できた物を渡すボタン（動画・GIF・画面の録画で共通）。o = {get: () => ({blob, url, fname}), one, recs, desc, url, redo} */
+  /* v243.2 rev2: X・LINE に渡す URL は http(s) の公開の URL でないと通らない（LINE は「URL が不正」）。ファイルとして開いた時（file://・content://）や手元の試し（localhost）は、公開の置き場の URL に付け替える */
+  const VID_PUB = "https://asdicsonar-jpg.github.io/GOITA_AI/";
+  function vidPubUrl(u) {
+    const here = location.href.split("#")[0];
+    let ok = false; try { ok = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname) && !/\.(localhost|test)$/.test(location.hostname); } catch (e) { ok = false; }
+    if (ok) return u || here;
+    if (!u) return VID_PUB;
+    return u.indexOf(here) === 0 ? VID_PUB + u.slice(here.length) : /^https:\/\//.test(u) ? u : VID_PUB;   /* 付け替え済みの URL は、そのまま */
+  }
   function vidLineShare(text, url) {
-    const u = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url || location.href.split("#")[0]) + "&text=" + encodeURIComponent(text || "");
+    const u = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(vidPubUrl(url)) + "&text=" + encodeURIComponent(text || "");
     try { window.open(u, "_blank", "noopener"); } catch (e) { location.href = u; }
   }
   function vidShareHtml(o) {
@@ -21197,7 +21206,7 @@ if (typeof document !== "undefined") (() => {
         (o.recs ? '<button class="btn small" id="vm-kifu">棋譜をコピー</button>' : "") +
       '</div>' +
       (o.one ? '<div id="vm-qrwrap" style="display:none;text-align:center;margin-top:8px"></div>' : "") +
-      '<p class="note" style="font-size:.62rem;margin-top:6px">スマホは「他のアプリで共有」で、LINE・X・メール・写真の保存などへそのまま渡せます。パソコンは「保存」→ 渡したい所で添付。「Xで共有」「LINEで送る」は文' + (o.one ? "とURL" : "とアプリのURL") + 'だけが入るので、動画や GIF は投稿・トークの画面で添付してください。' + (o.one ? "URL・QRコードを受け取った人は、このアプリでこの局を 1 手ずつ見られます。" : "") + '</p>';
+      '<p class="note" style="font-size:.62rem;margin-top:6px">スマホで「Xで共有」「LINEで送る」を押すと共有の一覧が出るので、X や LINE を選ぶと動画が付いた形で渡せます。パソコンでは動画を保存してから X・LINE の画面を開くので、そこで保存した動画を添付してください（X・LINE はほかのサイトから動画を直接受け取らないため）。' + (o.one ? "URL・QRコードを受け取った人は、このアプリでこの局を 1 手ずつ見られます。" : "") + '</p>';
   }
   function vidShareWire(q, o) {
     const fileOf = g => new File([g.blob], g.fname, {type: /\.mp4$/.test(g.fname) ? "video/mp4" : /\.gif$/.test(g.fname) ? "image/gif" : "video/webm"});
@@ -21208,8 +21217,20 @@ if (typeof document !== "undefined") (() => {
       q("#vm-url").onclick = async () => { const r = await copyText(o.url); toast(r ? "URLをコピーしました" : "コピーできませんでした"); };
       q("#vm-qr").onclick = () => { const wrap = q("#vm-qrwrap"); if (wrap.style.display === "none") { if (showQrForRec(o.one, o.one.moves.length - 1, wrap)) wrap.style.display = ""; } else wrap.style.display = "none"; };
     }
-    q("#vm-x").onclick = () => tweetIntent(o.desc + " #ごいた", o.url);
-    q("#vm-line").onclick = () => vidLineShare(o.lineShareText || o.desc, o.url);   /* LINE に渡るのは URL と文だけ（動画は載らない）ので、LINE の文は「動画」と言わない */
+    /* v243.2 rev2: X・LINE の共有の口（intent・lineit）は文と URL しか受けない。スマホは端末の共有で動画ごと渡し、パソコンは動画を保存してから投稿の画面を開く */
+    const vidCoarse = () => { try { return !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); } catch (e) { return false; } };
+    const vidCanFile = g => { try { return !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { return false; } };
+    const vidHand = to => { const g = o.get(); if (!g.blob) return;
+      const pu = o.url ? vidPubUrl(o.url) : "", isX = to === "x";
+      const open = () => { if (isX) tweetIntent(o.desc + " #ごいた", pu); else vidLineShare(o.lineShareText || o.desc, pu); };
+      if (vidCoarse() && vidCanFile(g)) {
+        navigator.share({files: [fileOf(g)], text: (isX ? o.desc + " #ごいた" : (o.lineShareText || o.desc)) + (pu ? "\n" + pu : ""), title: "ごいたの対局の動画"})
+          .then(() => {}, e => { if (!(e && e.name === "AbortError")) toast("共有できませんでした。「保存」してから" + (isX ? " X" : " LINE") + " で添付してください"); });
+        toast("共有の一覧から" + (isX ? " X " : " LINE ") + "を選んでください"); return; }
+      if (g.url) { const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); }
+      open(); toast("動画を保存しました。開いた" + (isX ? " X の投稿" : " LINE") + "の画面で、保存した動画（" + g.fname + "）を添付してください"); };
+    q("#vm-x").onclick = () => vidHand("x");
+    q("#vm-line").onclick = () => vidHand("line");   /* LINE に渡るのは URL と文だけ（動画は載らない）ので、LINE の文は「動画」と言わない */
     if (o.recs) q("#vm-kifu").onclick = async () => { const r = await copyText(o.recs.map(recToKifu).join("\n\n")); toast(r ? "棋譜をコピーしました" : "コピーできませんでした"); };
     return () => { const g = o.get(), b = q("#vm-os"); let can = false; try { can = !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { can = false; } if (b) b.style.display = can ? "" : "none"; };   /* できた後に呼ぶ: 共有のボタンを出すか決める */
   }
@@ -26016,6 +26037,7 @@ if (typeof document !== "undefined") (() => {
       "「この局を動画にする」で作る動画を、X（旧Twitter）などにそのまま上げられる形（MP4・H.264・AAC）にしました。大きさは900×1000です。",
       "ブラウザが対応していれば、作り方を変えたので、作るのに再生と同じだけ待たなくてよくなりました。音（AAC）を作れないブラウザでは音なしの動画になり、その時は作る前にそう表示します。",
       "パソコンで打っている画面を録画した動画も、Xに上げられる形に詰め直します。録る途中で画面の大きさが変わると、緑色の画面が点滅する動画になることがあったのも直しました。",
+      "「Xで共有」「LINEで送る」を押すと、スマホでは共有の一覧から動画ごと渡せるようにしました。パソコンでは動画を保存してから投稿の画面を開くので、保存した動画を添付してください。ファイルとして開いた時もLINEに正しいURLが渡るようにしました。",
       "AIの打ち方・ルール・得点・保存の形は変わりません。"]},
     {v: "v243.1", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "対局を動画やGIFにして渡せるようになりました", p: [
       "局が終わった後の「この局を共有」で開く窓に、「この局を動画にする」を足しました。配られた所から1手ずつ進む動画（駒の音つき）かGIFを、この端末の中で作ります。見せ方は「全公開」と「自分の目線」から選べます。",
