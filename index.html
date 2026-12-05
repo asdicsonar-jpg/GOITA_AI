@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.5「録画から保存・共有までの流れ・観戦を始める前からの録画」base=v243.4。UI の便（エンジンは変えない）。
+       v243.5 指示: Sonar 2026-12-05 21:55・22:00（勧めどおり 1 便で全部）。案: 録画から共有までの流れの改善案（v243.4 基準）の B1・A1〜A7。
+       変更: harness/spec/v243_5_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.4 と同じ。
+       CACHE_NAME: goita-v243.4 → goita-v243.5. -->
   <!-- build: v243.4「UI の便 2（U1 推奨は自分で開くまで出さない・U2 定石だけなら…の対比）」base=v243.3。UI の便（エンジンは変えない）。
        v243.4 指示: Sonar 2026-12-03 18:27・2026-12-04 10:56。指示書: TASK_UIの改善_U1-U5_rev0.md（2 便の便 2）。仕様: REPORT_U1-U5_UIの試作と確かめ_v241.0_Fable5.2.md。
        変更: harness/spec/v243_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.3 と同じ（設定に adviceAsk・adviceContrast を足す）。
@@ -2403,7 +2407,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.4 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.4</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.5 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.5</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2496,6 +2500,8 @@ body.bigtext #stage .idle .passed{font-size:1em}
     <!-- v220.12 D-b（判断 7・T-6b）: 今日の一局。「対局をはじめる」「観戦」の行には足さず、下に 1 行（処理を付けるまで押せない・F-13 と同じ） -->
     <div class="actions" id="daily-row"><button class="btn" id="btn-daily" disabled>今日の一局</button></div>
     <p class="desc" id="daily-note">日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。</p>
+    <div class="actions" id="watchrec-row" style="display:none"><button class="btn" id="btn-watchrec">録画して観戦</button></div>
+    <p class="desc" id="watchrec-note" style="display:none">画面の録画が始まってから、観戦（全席AI）を配ります。最初の1手から録れ、1局が終わると録画を自動で止めて、保存・共有の窓を開きます（パソコンのブラウザだけ）。<span id="watchrec-reveal"></span></p>
     <p class="desc">席の構成・先取点・AIと表示は下の「詳しい設定」で変えられます。</p>
   </div>
   <div class="panel setup-card ent-card" id="ent-panel" role="group" aria-labelledby="ent-ttl">
@@ -2654,6 +2660,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
     <span class="round" id="round-label"></span>
     <button class="btn small ghost" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="analysis-sheet" title="AI分析（信念推定・読み筋・推奨手）を引き上げ"><span class="st-dot" aria-hidden="true"></span>AI分析<span class="st-chev" aria-hidden="true">▴</span></button>
     <span class="sp"></span>
+    <button class="btn small ghost" id="btn-rec" style="display:none;flex:0 0 auto" aria-label="打っている画面を録画する"><span style="color:var(--shu)" aria-hidden="true">●</span><span class="vrec-lbl"> 録画</span></button>
     <button class="btn small ghost" id="btn-settings">調整</button>
     <div id="topbar-more">
       <div class="tbm-label" aria-hidden="true">学ぶ</div>
@@ -21008,6 +21015,7 @@ if (typeof document !== "undefined") (() => {
   }
   function showShareModal(o) {
     const dataUrl = o.canvas ? o.canvas.toDataURL("image/png") : "";
+    const pubUrl = vidPubUrl(o.url);   /* v243.5 PU: 外へ渡す URL は、ファイルとして開いている時は公開の置き場の物に付け替える（https で開いている時は前と同じ） */
     let canOsShare = false;
     try { canOsShare = !!(o.blob && navigator.canShare && navigator.canShare({files: [new File([o.blob], "goita.png", {type: "image/png"})]})); } catch (e) { canOsShare = false; }
     let code = null;
@@ -21033,7 +21041,7 @@ if (typeof document !== "undefined") (() => {
       (o.rec ? '<div id="sm-qrwrap" style="display:none;text-align:center;margin-top:8px"></div>' : "") +
       '<details style="margin-top:8px"><summary class="note" style="cursor:pointer">棋譜・URLを表示</summary>' +
         '<pre style="white-space:pre-wrap;font-size:.66rem;line-height:1.5;max-height:170px;overflow:auto;background:var(--ink1);border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0">' + escKifu(o.kifu) + '</pre>' +
-        '<p class="note" style="word-break:break-all;font-size:.6rem;color:var(--gin-d)">' + o.url + '</p>' +
+        '<p class="note" style="word-break:break-all;font-size:.6rem;color:var(--gin-d)">' + pubUrl + '</p>' +
         (code ? '<p class="note" style="word-break:break-all;font-size:.6rem;color:var(--gin-d)">局面コード: ' + code + '</p>'
               : (o.rec ? '<p class="note" style="font-size:.6rem;color:var(--gin-d)">局面コードはこの記録では作れません（通常対局のみ）</p>' : "")) +
       '</details>' +
@@ -21046,7 +21054,7 @@ if (typeof document !== "undefined") (() => {
       const r = await copyImageAndKifu(o.blob, dataUrl, o.kifu);
       toast(r === true ? "画像＋棋譜をコピーしました（メモ／メール等にそのまま貼付け）" : r === "text" ? "この環境では棋譜のみコピーしました" : "コピーできませんでした");
     };
-    q("#sm-x").onclick = () => tweetIntent((o.desc || "ごいたの局面") + " #ごいた", o.url);
+    q("#sm-x").onclick = () => tweetIntent((o.desc || "ごいたの局面") + " #ごいた", pubUrl);
     
     if (o.rec && q("#sm-qr")) q("#sm-qr").onclick = () => {
       const wrap = q("#sm-qrwrap");
@@ -21059,7 +21067,7 @@ if (typeof document !== "undefined") (() => {
       a.download = "goita_position.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast("画像を保存しました");
     };
     q("#sm-kifu").onclick = async () => { const ok = await copyText(o.kifu); toast(ok ? "棋譜をコピーしました" : "コピーできませんでした"); };
-    q("#sm-url").onclick = async () => { const ok = await copyText(o.url); toast(ok ? "URLをコピーしました" : "コピーできませんでした"); };
+    q("#sm-url").onclick = async () => { const ok = await copyText(pubUrl); toast(ok ? "URLをコピーしました" : "コピーできませんでした"); };
     if (code && q("#sm-code")) q("#sm-code").onclick = async () => { const ok = await copyText(code); toast(ok ? "局面コードをコピーしました" : "コピーできませんでした"); };
     if (q("#sm-summary")) q("#sm-summary").onclick = () => {
       let cvs = null; try { cvs = drawSummaryCard(o.rec); } catch (e) { cvs = null; }
@@ -21071,7 +21079,7 @@ if (typeof document !== "undefined") (() => {
       }, "image/png");
     };
     if (canOsShare && q("#sm-os")) q("#sm-os").onclick = async () => {
-      try { const file = new File([o.blob], "goita.png", {type: "image/png"}); await navigator.share({files: [file], text: (o.desc || "") + "\n" + o.url, title: o.title || "ごいたの局面"}); }
+      try { const file = new File([o.blob], "goita.png", {type: "image/png"}); await navigator.share({files: [file], text: (o.desc || "") + "\n" + pubUrl, title: o.title || "ごいたの局面"}); }
       catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); }
     };
     if (q("#sm-video")) q("#sm-video").onclick = () => { const r = o.rec; closeModal(); showVideoModal([r]); };   /* v243.1 VID */
@@ -21082,7 +21090,7 @@ if (typeof document !== "undefined") (() => {
      対局・成績・保存・乱数には触れない（読むのは rec と app.humanSeat だけ。作り直しは rebuildState。音の雑音も自前の数列で、Math.random は引かない）。
      できた物は端末のメモリの中だけに在り、「共有」「保存」を押すまで外へは出ない。 */
   const VID = {W: 720, H: 800, SC: 1.25, GIF_SC: 0.75, FPS: 30, BPS: 5000000, SPEED: {slow: 1.35, normal: 1, fast: 0.6},   /* v243.2 MP4: 900×1000（X の上限 1280×1024 の中）・5 Mbps（X の勧め） */
-    T_INTRO: 1400, T_MOVE: 820, T_PASS: 520, T_END: 2800, T_TAIL: 400, LIVE_MAX: 600000};
+    T_INTRO: 1400, T_MOVE: 820, T_PASS: 520, T_END: 2800, T_TAIL: 400, LIVE_MAX: 600000, X_MAX: 140000, AUTO_TAIL: 3000};   /* v243.5: X_MAX＝X の Web の投稿の上限（Premium でない場合 140 秒）・AUTO_TAIL＝局の結果を映してから止めるまで */
   function vidRecOk(rec) { return !!(rec && rec.initialHands && Array.isArray(rec.moves) && rec.moves.length && (rec.result || rec.imported)); }   /* 終わった局か、読み込んだ記録だけ（対局の途中の局は全公開になるので作らない） */
   function vidMime(audio) {
     if (typeof MediaRecorder !== "function") return null;
@@ -21295,27 +21303,32 @@ if (typeof document !== "undefined") (() => {
     try { window.open(u, "_blank", "noopener"); } catch (e) { location.href = u; }
   }
   function vidShareHtml(o) {
-    return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:2px">' +
-        '<button class="btn small primary" id="vm-os" style="display:none">他のアプリで共有</button>' +
-        '<button class="btn small" id="vm-save">保存</button>' +
+    /* v243.5 SH: 上から「動画を見る → ① 保存する・送る → ② 投稿する」の順。押した結果は #vm-done に残す。ボタンの名前と下の説明は、できた後に vidShareWire が端末に合わせて書く */
+    return '<p class="note" style="font-weight:700;margin:8px 0 2px">① 保存する・送る</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:2px">' +
+        '<button class="btn small primary" id="vm-os" style="display:none">X・LINE などに送る</button>' +
+        '<button class="btn small" id="vm-save">保存する</button>' +
         (o.redo ? '<button class="btn small" id="vm-redo">作り直す</button>' : "") +
       '</div>' +
-      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px">' +
+      '<p class="note" style="font-weight:700;margin:10px 0 2px">② 投稿する</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:2px">' +
+        '<button class="btn small" id="vm-x">X に投稿する（保存して X を開く）</button>' +
+        '<button class="btn small" id="vm-line">LINE で URL を送る</button>' +
         (o.one ? '<button class="btn small" id="vm-url">URLをコピー</button><button class="btn small" id="vm-qr">QRコードで共有</button>' : "") +
-        '<button class="btn small" id="vm-x">Xで共有</button>' +
-        '<button class="btn small" id="vm-line">LINEで送る</button>' +
         (o.recs ? '<button class="btn small" id="vm-kifu">棋譜をコピー</button>' : "") +
       '</div>' +
+      '<p class="note" id="vm-done" role="status" aria-live="polite" style="margin-top:6px;min-height:1.2em"></p>' +
       (o.one ? '<div id="vm-qrwrap" style="display:none;text-align:center;margin-top:8px"></div>' : "") +
-      '<p class="note" style="font-size:.62rem;margin-top:6px">スマホで「Xで共有」「LINEで送る」を押すと共有の一覧が出るので、X や LINE を選ぶと動画が付いた形で渡せます。パソコンでは動画を保存してから X・LINE の画面を開くので、そこで保存した動画を添付してください（X・LINE はほかのサイトから動画を直接受け取らないため）。' + (o.one ? "URL・QRコードを受け取った人は、このアプリでこの局を 1 手ずつ見られます。" : "") + '</p>';
+      '<p class="note" style="font-size:.62rem;margin-top:6px"><span id="vm-note">「X に投稿する」を押すと、動画を保存してから X の投稿の画面を開きます。そこで保存した動画を添付してください。LINE に渡るのは URL と文だけです（X・LINE はほかのサイトから動画を直接受け取らないため）。</span>' + (o.one ? "URL・QRコードを受け取った人は、このアプリでこの局を 1 手ずつ見られます。" : "") + '</p>';
   }
   function vidShareWire(q, o) {
     const fileOf = g => new File([g.blob], g.fname, {type: /\.mp4$/.test(g.fname) ? "video/mp4" : /\.gif$/.test(g.fname) ? "image/gif" : "video/webm"});
-    q("#vm-save").onclick = () => { const g = o.get(); if (!g.url) return; const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); toast("保存しました"); };
+    const done = t => { const e = q("#vm-done"); if (e) e.textContent = t; };   /* v243.5 SH: 押した結果を窓の中に残す（toast は消える） */
+    q("#vm-save").onclick = () => { const g = o.get(); if (!g.url) return; const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); toast("保存しました"); done("保存しました: " + g.fname + "（ブラウザのダウンロードの置き場）"); };
     q("#vm-os").onclick = async () => { const g = o.get(); if (!g.blob) return;
       try { await navigator.share({files: [fileOf(g)], text: o.desc + (o.url ? "\n" + o.url : ""), title: "ごいたの対局の動画"}); } catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); } };
     if (o.one) {
-      q("#vm-url").onclick = async () => { const r = await copyText(o.url); toast(r ? "URLをコピーしました" : "コピーできませんでした"); };
+      q("#vm-url").onclick = async () => { const r = await copyText(vidPubUrl(o.url)); toast(r ? "URLをコピーしました" : "コピーできませんでした"); };
       q("#vm-qr").onclick = () => { const wrap = q("#vm-qrwrap"); if (wrap.style.display === "none") { if (showQrForRec(o.one, o.one.moves.length - 1, wrap)) wrap.style.display = ""; } else wrap.style.display = "none"; };
     }
     /* v243.2 rev2: X・LINE の共有の口（intent・lineit）は文と URL しか受けない。スマホは端末の共有で動画ごと渡し、パソコンは動画を保存してから投稿の画面を開く */
@@ -21327,13 +21340,22 @@ if (typeof document !== "undefined") (() => {
       if (vidCoarse() && vidCanFile(g)) {
         navigator.share({files: [fileOf(g)], text: (isX ? o.desc + " #ごいた" : (o.lineShareText || o.desc)) + (pu ? "\n" + pu : ""), title: "ごいたの対局の動画"})
           .then(() => {}, e => { if (!(e && e.name === "AbortError")) toast("共有できませんでした。「保存」してから" + (isX ? " X" : " LINE") + " で添付してください"); });
-        toast("共有の一覧から" + (isX ? " X " : " LINE ") + "を選んでください"); return; }
+        toast("共有の一覧から" + (isX ? " X " : " LINE ") + "を選んでください"); done("共有の一覧から" + (isX ? " X " : " LINE ") + "を選ぶと、動画が付いた形で渡せます"); return; }
       if (g.url) { const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); }
-      open(); toast("動画を保存しました。開いた" + (isX ? " X の投稿" : " LINE") + "の画面で、保存した動画（" + g.fname + "）を添付してください"); };
+      open();
+      { const t = isX ? "動画を保存しました。開いた X の投稿の画面で、保存した動画（" + g.fname + "）を添付してください"
+                      : "動画を保存しました（" + g.fname + "）。開いた LINE の画面に渡るのは URL と文だけです。動画は、LINE のトークで保存した動画を添付してください";
+        toast(t); done(t); } };
     q("#vm-x").onclick = () => vidHand("x");
     q("#vm-line").onclick = () => vidHand("line");   /* LINE に渡るのは URL と文だけ（動画は載らない）ので、LINE の文は「動画」と言わない */
     if (o.recs) q("#vm-kifu").onclick = async () => { const r = await copyText(o.recs.map(recToKifu).join("\n\n")); toast(r ? "棋譜をコピーしました" : "コピーできませんでした"); };
-    return () => { const g = o.get(), b = q("#vm-os"); let can = false; try { can = !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { can = false; } if (b) b.style.display = can ? "" : "none"; };   /* できた後に呼ぶ: 共有のボタンを出すか決める */
+    return () => { const g = o.get(), b = q("#vm-os"); let can = false; try { can = !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { can = false; } if (b) b.style.display = can ? "" : "none";
+      { const os = can && vidCoarse(), sv = q("#vm-save"), bx = q("#vm-x"), bl = q("#vm-line"), nt = q("#vm-note");   /* v243.5 SH: 端末の共有で動画ごと渡せる時と、保存してから開く時で、名前と説明を替える（分かれ目は vidHand と同じ） */
+        if (sv) sv.classList.toggle("primary", !can);
+        if (bx) bx.textContent = os ? "X に送る" : "X に投稿する（保存して X を開く）";
+        if (bl) bl.textContent = os ? "LINE に送る" : "LINE で URL を送る";
+        if (nt) nt.textContent = os ? "「X に送る」「LINE に送る」を押すと共有の一覧が出るので、X や LINE を選ぶと動画が付いた形で渡せます。"
+          : "「X に投稿する」を押すと、動画を保存してから X の投稿の画面を開きます。そこで保存した動画を添付してください。LINE に渡るのは URL と文だけです（X・LINE はほかのサイトから動画を直接受け取らないため）。"; } };   /* できた後に呼ぶ: 共有のボタンを出すか決める */
   }
   /* 動画を映す所と「閉じる」は、作る窓と録画の窓で同じ id を使う。id の文字列を 1 か所に置く（置換の表の NEWID は id の数で照らされる）。出る HTML は前と同じ。 */
   function vidTagVideo(hidden) { return '<video id="vm-video" controls playsinline' + (hidden ? ' loop style="display:none;' : ' style="') + 'width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0"></video>'; }
@@ -21583,7 +21605,7 @@ if (typeof document !== "undefined") (() => {
     const isGif = () => q("#vm-kind").value === "gif";
     const est = () => { const sec = Math.round(vidPlan(recs, q("#vm-speed").value).total / 1000); show("#vm-sndrow", !isGif());
       if (!isGif() && mp4ok && !mp4ok.a) show("#vm-sndrow", false);   /* v243.2 MP4: AAC の音を作れないブラウザ（Linux・Firefox など）は、音なしの MP4 にする */
-      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : mp4ok ? "作るのに少し待ちます。その間はこの画面のままにしてください" + (mp4ok.a ? "" : "。このブラウザでは駒の音は入りません") : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）"; };
+      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : mp4ok ? "作るのに少し待ちます。その間はこの画面のままにしてください" + (mp4ok.a ? "" : "。このブラウザでは駒の音は入りません") : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）" + (sec * 1000 > VID.X_MAX ? " X は Premium でない場合 2:20 までなので、この長さは X に上げられません（速さを「速い」にするか、1 局ずつ作ってください）。" : ""); };   /* v243.5 LN */
     q("#vm-speed").onchange = est; q("#vm-kind").onchange = est;
     let mp4ok = null, cfgP = (ok ? vidMp4Cfg(true, Math.round(VID.W * VID.SC), Math.round(VID.H * VID.SC)) : Promise.resolve(null)).catch(() => null);   /* v243.2 MP4: 普通の MP4 を作れるか、先に聞いておく */
     est(); cfgP.then(c => { mp4ok = c; if (!dead) est(); });
@@ -21666,12 +21688,13 @@ if (typeof document !== "undefined") (() => {
     q("#vm-redo").onclick = () => { const v = q("#vm-video"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
   }
   /* 打っている画面をそのまま録る（PC のブラウザだけ。スマホのブラウザには画面を録る口が無い）。録った物は「捨てる」か次の録画まで、端末のメモリの中に置く。 */
-  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: ""};
+  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0};   /* v243.5: auto＝「録画して観戦」で始めた録画（1 局で止める）・dur＝できた録画の長さ ms */
   function vidLiveSupported() { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && typeof MediaRecorder === "function" && !matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; } }
   /* 録画中・録画できた事を知らせる小さな札。対局の画面では、上の帯の題の隣へ「帯の流れの中に」置く（画面に被せないので、手駒や操作のボタンに重ならない。幅が狭い時は題を隠して場所を空ける）。
      上の帯が見えない画面（はじめの画面など）では、画面の左上に被せて置く。1 秒ごとに置き場を見直す。 */
   function vidLivePlace() {
     const p = vidLive.pill, bar = document.getElementById("topbar"), ttl = bar && bar.querySelector(".ttl");
+    { const rb = document.getElementById("btn-rec"); if (rb) { rb.style.display = (vidLiveSupported() && !vidLive.mr) ? "" : "none"; const l = rb.querySelector(".vrec-lbl"); if (l) l.style.display = matchMedia("(max-width:619px)").matches ? "none" : ""; } }   /* v243.5 RB: 録画中は札の「止める」に替わる。幅が狭い時は印（●）だけ */
     const inBar = !!(p && bar && bar.getClientRects().length);
     if (ttl) ttl.style.display = (inBar && matchMedia("(max-width:619px)").matches) ? "none" : "";
     if (!p) return;
@@ -21680,8 +21703,9 @@ if (typeof document !== "undefined") (() => {
     else { if (p.parentNode !== document.body) document.body.appendChild(p); p.style.cssText = base + ";position:fixed;left:8px;top:8px;z-index:80;padding:4px 10px;border-radius:999px;background:var(--ink2);border:1px solid var(--line)"; }   /* 窓（.overlay は 90）よりは下: 窓が開いている間は窓の後ろに隠れ、窓のボタンを塞がない */
   }
   function vidLiveTick() {
-    if (vidLive.mr) { const s = Math.floor((Date.now() - vidLive.t0) / 1000), e = document.getElementById("vrec-t"); if (e) e.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-      if (Date.now() - vidLive.t0 >= VID.LIVE_MAX) { vidLive.why = "max"; vidLiveStop(); } }
+    if (vidLive.mr) { const ms = Date.now() - vidLive.t0, s = Math.floor(ms / 1000), e = document.getElementById("vrec-t"); if (e) { e.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); vidLiveWarn(e, ms); }
+      if (ms >= VID.LIVE_MAX) { vidLive.why = "max"; vidLiveStop(); }
+      else if (vidLive.auto) vidLiveAutoTick(); }
     vidLivePlace();
   }
   function vidLivePill(html) {
@@ -21690,6 +21714,16 @@ if (typeof document !== "undefined") (() => {
     if (!p) { p = document.createElement("span"); p.id = "vrec-pill"; vidLive.pill = p; }   /* 始まり・終わりは toast が読み上げる。毎秒変わる時間は読み上げさせない */
     if (!vidLive.timer) vidLive.timer = setInterval(vidLiveTick, 1000);
     p.innerHTML = html; vidLivePlace(); return p;
+  }
+  /* v243.5 RB: 効果音が切のまま録ると駒の音が入らない動画になる。録った後で気づかないよう、録画を頼む前に聞く（どのボタンも押しなので、その中で画面を録る口を呼べる）。 */
+  function vidLiveAsk(go) {
+    if (app.cfg.sound) { go(); return; }
+    const m = modal('<h3 class="serif">効果音が OFF です</h3>' +
+      '<p class="note">このまま録ると、駒の音が入らない動画になります。</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" id="vra-on">効果音を入れて録る</button><button class="btn" id="vra-off">音なしで録る</button><button class="btn" id="vra-cancel">やめる</button></div>');
+    m.querySelector("#vra-on").onclick = () => { closeModal(); app.cfg.sound = true; try { sound.enable(); } catch (e) {} saveCfgToStorage(); go(); };
+    m.querySelector("#vra-off").onclick = () => { closeModal(); go(); };
+    m.querySelector("#vra-cancel").onclick = closeModal;
   }
   function vidLiveDiscard() { if (vidLive.url) { try { URL.revokeObjectURL(vidLive.url); } catch (e) {} } vidLive.blob = null; vidLive.url = ""; vidLive.fname = ""; if (!vidLive.mr) vidLivePill(""); }
   function vidLiveStop() {
@@ -21700,8 +21734,9 @@ if (typeof document !== "undefined") (() => {
   async function vidLiveStart() {
     if (vidLive.mr) return;
     vidLiveDiscard();
+    vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0;   /* v243.5 */
     let stream = null;
-    try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS, max: 60}, width: {max: 1280}, height: {max: 1024}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
+    try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS, max: VID.FPS}, width: {max: 1280}, height: {max: 1024}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
     catch (e) {
       if (e && (e.name === "NotAllowedError" || e.name === "AbortError")) toast("録画を始めませんでした");
       else if (!vidLive.noAudio) { vidLive.noAudio = true; toast("画面の音を取れず、録画を始められませんでした。もう一度押すと、音なしで録ります"); }   /* 画面を録る口は 1 回の押しで 1 回しか呼べないので、やり直しは次の押しで */
@@ -21717,29 +21752,59 @@ if (typeof document !== "undefined") (() => {
     mr.onstop = () => {
       const type = mr.mimeType || mime || (vidLive.chunks[0] && vidLive.chunks[0].type) || "video/webm";
       const bl0 = new Blob(vidLive.chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.chunks = []; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
+      const dur = Date.now() - vidLive.t0; vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0;   /* v243.5 */
       if (vidLive.lc) { vidLive.lc.stop(); vidLive.lc = null; }
       if (bl0.size < 1000) { vidLivePill(""); toast("録画できませんでした"); return; }
       (/mp4/.test(type) ? vidMp4Remux(bl0).catch(() => null) : Promise.resolve(null)).then(r => { if (vidLive.mr || vidLive.blob) return; const bl = r || bl0;   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す（X は断片の MP4 を受け付けない） */
       vidLive.blob = bl; vidLive.url = URL.createObjectURL(bl); vidLive.fname = "goita_play_" + vidStamp() + (/mp4/.test(type) ? ".mp4" : ".webm");
       const p = vidLivePill('<button class="btn small primary" type="button" id="vrec-open">録画を開く</button><button class="btn small" type="button" id="vrec-drop" aria-label="録画を捨てる" title="録画を捨てる">✕</button>');
       p.querySelector("#vrec-open").onclick = showRecordingModal; p.querySelector("#vrec-drop").onclick = () => { vidLiveDiscard(); toast("録画を捨てました"); };
-      toast((why === "max" ? "録画が長くなったので止めました。" : "") + "録画ができました（" + (bl.size / 1048576).toFixed(1) + " MB）。上の「録画を開く」から、見る・保存・共有ができます"); });
+      toast((why === "max" ? "録画が長くなったので止めました。" : "") + "録画ができました（" + (bl.size / 1048576).toFixed(1) + " MB）。上の「録画を開く」から、見る・保存・共有ができます");
+      vidLive.dur = dur;
+      if (why !== "max" && !$("ov-modal").classList.contains("show")) showRecordingModal(); });   /* v243.5 ST: 止めたら、そのまま保存・共有の窓へ。時間切れで止まった時と、ほかの窓が開いている時は、上の札のまま（打っている途中に窓を被せない・開いている窓を消さない） */
     };
     stream.getVideoTracks().forEach(t => t.addEventListener("ended", vidLiveStop));   /* ブラウザの「共有を停止」でも終わる */
     try { mr.start(1000); } catch (e) { vidLive.mr = null; vidLive.stream = null; if (vidLive.lc) { vidLive.lc.stop(); vidLive.lc = null; } try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
-    const p = vidLivePill('<span style="color:var(--shu)" aria-hidden="true">●</span><span id="vrec-t" aria-hidden="true">0:00</span><button class="btn small" type="button" id="vrec-stop" aria-label="録画を止める">止める</button>');
+    const p = vidLivePill('<span style="color:var(--shu)" aria-hidden="true">●</span><span id="vrec-t" aria-hidden="true">0:00</span><span id="vrec-lim" aria-hidden="true" title="X は Premium でない場合 2:20 まで" style="opacity:.7">/ 2:20</span><button class="btn small" type="button" id="vrec-stop" aria-label="録画を止める">止める</button>');
     p.querySelector("#vrec-stop").onclick = vidLiveStop;
-    toast("録画を始めました（上の「止める」で終わります）");
+    toast("録画を始めました（上の「止める」で終わります）" + (app.cfg.sound ? "" : "。効果音が OFF なので、駒の音は入りません"));   /* v243.5 RB */
   }
+  /* v243.5 WR: 「録画して観戦」で始めた録画は、1 局が終わったら結果を少し映してから止める。配りの前は前の局の局面が残っている事があるので、
+     「終わっていない局面を 1 度見た」後の「終わった」だけを数える。はじめの画面へ戻った時も止める。 */
+  function vidLiveWarn(e, ms) { const near = ms >= VID.X_MAX - 20000; e.style.color = near ? "var(--shu)" : ""; e.style.fontWeight = near ? "700" : ""; }   /* X の上限（2:20）の 20 秒前から朱色 */
+  function vidLiveAutoTick() {
+    const st = app.st, over = !!(st && st.phase === "over");
+    if (st && !over && !app.stopped) vidLive.armed = true;
+    if (vidLive.armed && (over || app.stopped) && !vidLive.autoAt) vidLive.autoAt = Date.now() + (app.stopped ? 0 : VID.AUTO_TAIL);
+    if (vidLive.autoAt && Date.now() >= vidLive.autoAt) { vidLive.why = "auto"; vidLiveStop(); }
+  }
+  /* v243.5 WR: 画面を録る許しが出て、録画が動き出してから配る（観戦は押すとすぐ打ち始めるので、後から録画を頼むと序盤が録れない）。
+     画面を録る口は押した操作の中でしか呼べないので、ここまでの道（保存の問い・最強AI の知らせ・効果音の問い）はどれもボタンの押しで続く。断ったら観戦を始めない。 */
+  function vidWatchRec() {
+    if (vidLive.mr) { toast("録画中です。上の「止める」で止めてから押してください"); return; }
+    app._swap = null;
+    readSetup(true);
+    const go = () => vidLiveAsk(async () => {
+      await vidLiveStart();
+      if (!vidLive.mr) return;
+      vidLive.auto = true; vidLive.armed = false; vidLive.autoAt = 0;
+      ensureGameScreen(); newMatch();
+    });
+    if (!T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(go); return; }   /* 知らせの窓が動画の頭に入らないよう、録画を頼む前に出す */
+    go();
+  }
+  function vidWatchRecNote() { const e = document.getElementById("watchrec-reveal"), c = document.getElementById("cfg-watchReveal"); if (e) e.textContent = c ? (c.checked ? "今の設定: 4席の手駒を公開して録ります。" : "今の設定: 手駒は伏せたまま録ります（公開するには「観戦時に4席の手駒を公開」をON）。") : ""; }
   function showRecordingModal() {
     if (!vidLive.blob) { toast("録画がありません"); return; }
     const desc = "能登・宇出津の伝承遊戯「ごいた」の対局の動画";
+    const sec = Math.round((vidLive.dur || 0) / 1000), long = (vidLive.dur || 0) > VID.X_MAX;   /* v243.5 LN */
     const mb = modal(
       '<h3 class="serif">録画ができました</h3>' +
       vidTagVideo(false) +
-      '<p class="note">打っている画面をそのまま録った動画です（' + (vidLive.blob.size / 1048576).toFixed(1) + ' MB）。この端末の中だけに在り、「共有」か「保存」を押すまで外へは出ません。「捨てる」か次の録画で消えます。</p>' +
+      (long ? '<p class="note" id="vm-long" style="color:var(--shu)">この動画は 2:20 を超えています。X は Premium でない場合、2:20（140 秒）までの動画しか上げられません。</p>' : "") +
+      '<p class="note">' + (sec ? "長さ " + Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0") + "。" : "") + '打っている画面をそのまま録った動画です（' + (vidLive.blob.size / 1048576).toFixed(1) + ' MB）。この端末の中だけに在り、「共有」か「保存」を押すまで外へは出ません。「捨てる」か次の録画で消えます。</p>' +
       vidShareHtml({}) +
-      '<div class="row"><button class="btn" id="vm-drop">捨てる</button>' + vidBtnClose(true) + '</div>'
+      '<div class="row"><button class="btn" id="vm-drop">捨てる</button>' + vidBtnClose(false) + '</div>'
     );
     const q = sel => mb.querySelector(sel);
     q("#vm-video").src = vidLive.url;
@@ -21892,7 +21957,7 @@ if (typeof document !== "undefined") (() => {
     let packed;
     try { packed = qrPack(rec, idx); }
     catch (e) { toast((e && e.message) || "QR化に失敗しました"); return false; }
-    const url = location.href.split("#")[0] + "#qpos=" + packed;
+    const url = vidPubUrl(location.href.split("#")[0] + "#qpos=" + packed);   /* v243.5 PU */
     containerEl.innerHTML = "";
     try {
       const qr = qrcode(0, "M");   
@@ -23135,7 +23200,12 @@ if (typeof document !== "undefined") (() => {
   }
   $("btn-start").addEventListener("click", () => guardNewMatch(() => enterGame(false)));   
   { const _bs = $("btn-start"); _bs.textContent = "対局をはじめる"; _bs.disabled = false; }   
-  $("btn-watch").addEventListener("click", () => guardNewMatch(() => enterGame(true)));   
+  $("btn-watch").addEventListener("click", () => guardNewMatch(() => enterGame(true)));
+  { const wr = $("btn-watchrec");   /* v243.5 WR: パソコンのブラウザ（画面を録る口が在る）だけに出す */
+    if (wr) { const on = vidLiveSupported(); $("watchrec-row").style.display = on ? "" : "none"; $("watchrec-note").style.display = on ? "" : "none";
+      wr.addEventListener("click", () => guardNewMatch(vidWatchRec)); vidWatchRecNote();
+      { const c = $("cfg-watchReveal"); if (c) c.addEventListener("change", vidWatchRecNote); } } }
+  { const rb = $("btn-rec"); if (rb) { rb.addEventListener("click", () => { if (!vidLive.mr) vidLiveAsk(vidLiveStart); }); vidLivePlace(); window.addEventListener("resize", vidLivePlace); } }   /* v243.5 RB */   
   { const _bd = $("btn-daily"); if (_bd) { _bd.addEventListener("click", () => enterGame(false, true)); _bd.disabled = false; } }   
   { const hb = $("count-hold"); if (hb) {
       const isKey = ev => ev.key === " " || ev.key === "Enter" || ev.key === "Spacebar";
@@ -26137,6 +26207,13 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.5", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "観戦を最初の1手から録画できるようにし、録画から保存・共有までを続けて進めるようにしました", p: [
+      "はじめの画面に「録画して観戦」を足しました（パソコンのブラウザだけ）。画面の録画が始まってから観戦を配るので、最初の1手から録れます。1局が終わると録画を自動で止めます。録画を断った時は観戦を始めません。",
+      "対局の画面の上に「録画」のボタンを置きました（パソコン）。効果音がOFFの時は、音を入れて録るかを先に聞きます。",
+      "録画を止めると、そのまま「録画ができました」の窓が開きます。窓は「保存する・送る → 投稿する」の順に並べ直し、押した結果を窓の中に残します。",
+      "X にはPremiumでない場合 2:20 までの動画しか上げられないので、録画中の時間に「/ 2:20」を出し、超えた動画にはその事を知らせます。長い録画は X にそのままは上げられません。",
+      "パソコンで X・LINE に渡す時は、動画を保存してから投稿の画面を開きます。LINE に渡るのは URL と文だけです（v243.2 の後の直しを含む）。ファイルとして開いた時の共有の URL・QR は、公開の置き場の URL になります。",
+      "AIの打ち方・ルール・得点・成績・保存の形は変わりません。"]},
     {v: "v243.4", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "推奨を自分で考えてから開けるようにしました", p: [
       "コーチの詳細に「推奨は自分で開くまで出さない」を足しました（既定OFF）。ONにすると、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・河の影・読みヒントの印を出しません。開かずに打った局は成績に入ります。",
       "コーチの詳細に「推奨に『定石だけなら…』の対比を添える」を足しました（既定OFF）。推奨を探索か読み切りが決め、定石だけで選ぶ手と違う時だけ、その違いを1行で添えます。",
