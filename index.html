@@ -21297,7 +21297,7 @@ if (typeof document !== "undefined") (() => {
       const hdt = String.fromCharCode(u[hd.h + 8], u[hd.h + 9], u[hd.h + 10], u[hd.h + 11]); if (hdt !== "vide" && hdt !== "soun") continue;
       const entry = kids(sd.h + 8, sd.e)[0]; if (!entry) return null;
       const tw = v.getUint32(tk.e - 8) >>> 16, th = v.getUint32(tk.e - 4) >>> 16;
-      T[id] = {hd: hdt, ts: v.getUint32(mh.h + (u[mh.h] === 1 ? 20 : 12)), entry: u.slice(entry.s, entry.e), w: tw, h: th, s: [], fmt: entry.ty};
+      T[id] = {hd: hdt, ts: v.getUint32(mh.h + (u[mh.h] === 1 ? 20 : 12)), entry: u.slice(entry.s, entry.e), w: tw, h: th, s: [], fmt: entry.ty, time: 0};
     }
     for (const mf of top.filter(b => b.ty === "moof")) {
       let prevEnd = null;
@@ -21306,7 +21306,10 @@ if (typeof document !== "undefined") (() => {
         const ff = v.getUint32(fh.h) & 0xffffff, id = v.getUint32(fh.h + 4); let o = fh.h + 8, base = null, dd = trex[id] ? trex[id].dur : 0, ds = trex[id] ? trex[id].size : 0, dfl = trex[id] ? trex[id].flags : 0;
         if (ff & 1) { base = Number(v.getBigUint64(o)); o += 8; } if (ff & 2) o += 4; if (ff & 8) { dd = v.getUint32(o); o += 4; } if (ff & 0x10) { ds = v.getUint32(o); o += 4; } if (ff & 0x20) { dfl = v.getUint32(o); o += 4; }
         if (base === null) base = (ff & 0x20000) || prevEnd === null ? mf.s : prevEnd;
-        const t = T[id];
+        const t = T[id], dt = one(tk, "tfdt");
+        if (t && dt) { const D = u[dt.h] === 1 ? Number(v.getBigUint64(dt.h + 4)) : v.getUint32(dt.h + 4), L = t.s[t.s.length - 1];   /* tfdt に合わせて、前の 1 コマの長さで間を埋める（音と映像がずれないように） */
+          if (L && D > t.time) L.dur += D - t.time; else if (L && D < t.time && L.dur > t.time - D) L.dur -= t.time - D;
+          if (L) t.time = D; }
         for (const tr of tk.filter(b => b.ty === "trun")) {
           const ver = u[tr.h], fl = v.getUint32(tr.h) & 0xffffff, n = v.getUint32(tr.h + 4); let p = tr.h + 8, data = base, ffl = null;
           if (fl & 1) { data = base + v.getInt32(p); p += 4; } if (fl & 4) { ffl = v.getUint32(p); p += 4; }
@@ -21314,7 +21317,8 @@ if (typeof document !== "undefined") (() => {
             let dur = dd, size = ds, sf = (i === 0 && ffl !== null) ? ffl : dfl, cto = 0;
             if (fl & 0x100) { dur = v.getUint32(p); p += 4; } if (fl & 0x200) { size = v.getUint32(p); p += 4; } if (fl & 0x400) { sf = v.getUint32(p); p += 4; } if (fl & 0x800) { cto = ver ? v.getInt32(p) : v.getUint32(p); p += 4; }
             if (data + size > u.length) return null;
-            if (t) t.s.push({d: u.subarray(data, data + size), dur, key: !(sf & 0x10000), cto});
+            if (t) { if (t.s.length && !t.s[t.s.length - 1].dur) { t.s[t.s.length - 1].dur = 1; t.time += 1; }   /* 長さ 0 のコマ（時刻が同じ 2 コマ）は 1 目盛りにする */
+              t.s.push({d: u.subarray(data, data + size), dur, key: !(sf & 0x10000), cto}); t.time += dur; }
             data += size;
           }
           prevEnd = data;
@@ -21390,6 +21394,23 @@ if (typeof document !== "undefined") (() => {
     }
     if (onProg) onProg(1);
     return {blob: vidMp4Mux(tracks), snd: tracks.length > 1};
+  }
+  /* 画面の録画: 画面の流れを、大きさの決まった canvas に描き直して録る。録る途中で画面の大きさが変わると（共有の帯が出る・窓の大きさを変える）、
+     録画の機能の MP4 は最初の大きさの設定のまま中身だけが変わり、緑のコマが点滅する壊れた動画になる事があった（2026-12-04 Sonar の録画）。canvas の流れは大きさが変わらない。
+     src の映像を、縦横比を保って canvas の真ん中に描く（余りは黒）。→ {stream（canvas の映像＋src の音）, stop} か null（使えない時は src をそのまま録る） */
+  async function vidLiveCanvas(src) {
+    const vt = src.getVideoTracks()[0]; if (!vt || typeof HTMLCanvasElement.prototype.captureStream !== "function") return null;
+    const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.srcObject = new MediaStream([vt]);
+    try { await v.play(); } catch (e) { v.srcObject = null; return null; }
+    for (let i = 0; i < 50 && !(v.videoWidth > 0); i++) await new Promise(r => setTimeout(r, 20));
+    const sw = v.videoWidth || 1280, sh = v.videoHeight || 720, k = Math.min(1, 1280 / sw, 1024 / sh);
+    const cv = document.createElement("canvas"); cv.width = Math.max(2, Math.round(sw * k / 2) * 2); cv.height = Math.max(2, Math.round(sh * k / 2) * 2);
+    const ctx = cv.getContext("2d");
+    const draw = () => { const w = v.videoWidth, h = v.videoHeight; if (!w || !h) return; const s = Math.min(cv.width / w, cv.height / h), dw = Math.round(w * s), dh = Math.round(h * s);
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(v, Math.round((cv.width - dw) / 2), Math.round((cv.height - dh) / 2), dw, dh); };
+    draw(); const timer = setInterval(draw, Math.round(1000 / VID.FPS));
+    const out = cv.captureStream(VID.FPS); src.getAudioTracks().forEach(t => out.addTrack(t));
+    return {stream: out, w: cv.width, h: cv.height, stop: () => { clearInterval(timer); try { out.getVideoTracks().forEach(t => t.stop()); } catch (e) {} try { v.pause(); v.srcObject = null; } catch (e) {} }};
   }
   function showVideoModal(recs) {
     recs = (recs || []).filter(vidRecOk);
@@ -21565,14 +21586,16 @@ if (typeof document !== "undefined") (() => {
       else toast("このブラウザでは画面を録画できませんでした");
       return;
     }
-    const mime = vidMime(stream.getAudioTracks().length > 0); let mr = null;
-    try { mr = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
-    catch (e) { try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
-    vidLive.mr = mr; vidLive.stream = stream; vidLive.chunks = []; vidLive.t0 = Date.now();
+    const lc = await vidLiveCanvas(stream).catch(() => null), rs = lc ? lc.stream : stream;   /* v243.2 MP4: 大きさの決まった canvas に描き直して録る（録る途中で画面の大きさが変わると緑のコマが点滅する動画になった） */
+    const mime = vidMime(rs.getAudioTracks().length > 0); let mr = null;
+    try { mr = new MediaRecorder(rs, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
+    catch (e) { if (lc) lc.stop(); try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
+    vidLive.mr = mr; vidLive.stream = stream; vidLive.lc = lc; vidLive.chunks = []; vidLive.t0 = Date.now();
     mr.ondataavailable = e => { if (e.data && e.data.size) vidLive.chunks.push(e.data); };
     mr.onstop = () => {
       const type = mr.mimeType || mime || (vidLive.chunks[0] && vidLive.chunks[0].type) || "video/webm";
       const bl0 = new Blob(vidLive.chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.chunks = []; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
+      if (vidLive.lc) { vidLive.lc.stop(); vidLive.lc = null; }
       if (bl0.size < 1000) { vidLivePill(""); toast("録画できませんでした"); return; }
       (/mp4/.test(type) ? vidMp4Remux(bl0).catch(() => null) : Promise.resolve(null)).then(r => { if (vidLive.mr || vidLive.blob) return; const bl = r || bl0;   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す（X は断片の MP4 を受け付けない） */
       vidLive.blob = bl; vidLive.url = URL.createObjectURL(bl); vidLive.fname = "goita_play_" + vidStamp() + (/mp4/.test(type) ? ".mp4" : ".webm");
@@ -21581,7 +21604,7 @@ if (typeof document !== "undefined") (() => {
       toast((why === "max" ? "録画が長くなったので止めました。" : "") + "録画ができました（" + (bl.size / 1048576).toFixed(1) + " MB）。上の「録画を開く」から、見る・保存・共有ができます"); });
     };
     stream.getVideoTracks().forEach(t => t.addEventListener("ended", vidLiveStop));   /* ブラウザの「共有を停止」でも終わる */
-    try { mr.start(1000); } catch (e) { vidLive.mr = null; vidLive.stream = null; try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
+    try { mr.start(1000); } catch (e) { vidLive.mr = null; vidLive.stream = null; if (vidLive.lc) { vidLive.lc.stop(); vidLive.lc = null; } try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
     const p = vidLivePill('<span style="color:var(--shu)" aria-hidden="true">●</span><span id="vrec-t" aria-hidden="true">0:00</span><button class="btn small" type="button" id="vrec-stop" aria-label="録画を止める">止める</button>');
     p.querySelector("#vrec-stop").onclick = vidLiveStop;
     toast("録画を始めました（上の「止める」で終わります）");
@@ -25992,7 +26015,7 @@ if (typeof document !== "undefined") (() => {
     {v: "v243.2", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "作った動画をXにそのまま上げられるようにしました", p: [
       "「この局を動画にする」で作る動画を、X（旧Twitter）などにそのまま上げられる形（MP4・H.264・AAC）にしました。大きさは900×1000です。",
       "ブラウザが対応していれば、作り方を変えたので、作るのに再生と同じだけ待たなくてよくなりました。音（AAC）を作れないブラウザでは音なしの動画になり、その時は作る前にそう表示します。",
-      "パソコンで打っている画面を録画した動画も、Xに上げられる形に詰め直します。",
+      "パソコンで打っている画面を録画した動画も、Xに上げられる形に詰め直します。録る途中で画面の大きさが変わると、緑色の画面が点滅する動画になることがあったのも直しました。",
       "AIの打ち方・ルール・得点・保存の形は変わりません。"]},
     {v: "v243.1", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "対局を動画やGIFにして渡せるようになりました", p: [
       "局が終わった後の「この局を共有」で開く窓に、「この局を動画にする」を足しました。配られた所から1手ずつ進む動画（駒の音つき）かGIFを、この端末の中で作ります。見せ方は「全公開」と「自分の目線」から選べます。",
