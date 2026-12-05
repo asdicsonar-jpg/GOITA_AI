@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.4「UI の便 2（U1 推奨は自分で開くまで出さない・U2 定石だけなら…の対比）」base=v243.3。UI の便（エンジンは変えない）。
+       v243.4 指示: Sonar 2026-12-03 18:27・2026-12-04 10:56。指示書: TASK_UIの改善_U1-U5_rev0.md（2 便の便 2）。仕様: REPORT_U1-U5_UIの試作と確かめ_v241.0_Fable5.2.md。
+       変更: harness/spec/v243_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.3 と同じ（設定に adviceAsk・adviceContrast を足す）。
+       CACHE_NAME: goita-v243.3 → goita-v243.4. -->
+  <!-- build: v243.3「UI の便 1（U3 候補手バッジの互角の線・U5 押してからの応答の記録・U4 文字を大きく）」base=v243.2。UI の便（エンジンは変えない）。
+       v243.3 指示: Sonar 2026-12-03 18:27・2026-12-04 10:41。指示書: TASK_UIの改善_U1-U5_rev0.md（2 便の便 1）。仕様: REPORT_U1-U5_UIの試作と確かめ_v241.0_Fable5.2.md。
+       変更: harness/spec/v243_3_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.2 と同じ（設定に bigText を足す）。
+       CACHE_NAME: goita-v243.2 → goita-v243.3. -->
   <!-- build: v243.2「MP4（動画を X に上げられる MP4（H.264・AAC）にする）」base=v243.1。UI の便（エンジンは変えない）。
        v243.2 指示: Sonar 2026-12-04「H.264 / AAC動画にしないとXにあっぷできないので動画出力形式を変更して」。
        変更: harness/spec/v243_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.1 と同じ。
@@ -2367,6 +2375,20 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){#count-bar .cgrid.pin{grid-template-columns:repeat(8,auto)}}
 .kft .kft-ent{display:flex;flex-wrap:wrap;align-items:center}
 #rv-kfe .kfe-res p{margin:2px 0}#rv-kfe .kfe-head{color:var(--kin)}#rv-kfe .kfe-res p:last-child{font-size:.8rem;margin-top:4px}#rv-kfe .btn.small{min-height:44px;margin:2px 6px 2px 0}
+
+/* v243.3 U4: 文字を大きく（対局画面の 9〜12px の字を 11.5〜13px に）。既定は切。上書きは元と同じ深さのセレクタで書く。対局画面だけ（D4）: 共通の部品の名は :where(#main-screen) と :not(:where(#review *)) で包む（重みは増やさない）。 */
+body.bigtext .pcard .phead .ainame{font-size:11px}
+body.bigtext .pcard .phead .cnt,body.bigtext .pcard .phead .oya,body.bigtext #tug-bar .tug-rd,body.bigtext #turn-token .serif,body.bigtext #log .ai-note{font-size:12px}
+body.bigtext :where(#main-screen) .tf-label:not(:where(#review *)){font-size:12px;line-height:1.05}
+body.bigtext :where(#main-screen) .tf-value:not(:where(#review *)){font-size:13px;line-height:1.15}
+body.bigtext #hand-hint,body.bigtext #hand-name,body.bigtext #legend-wrap .lg,body.bigtext :where(#main-screen) .panel .em:not(:where(#review *)){font-size:13px}
+body.bigtext #handarea .hd{line-height:1.1}
+body.bigtext :where(#main-screen) .btn.small:not(:where(#review *)){font-size:13px}
+body.bigtext :where(#main-screen) details>summary:not(:where(#review *)){font-size:13px}
+body.bigtext #declbox .decl-foot,body.bigtext #declbox .decl-rel,body.bigtext #readingbox .rd-rel,body.bigtext #readingbox .rd-foot,body.bigtext :where(#main-screen) .legend .pc-lg:not(:where(#review *)){font-size:12px}
+body.bigtext #readingbox .rd-head{font-size:13px}
+body.bigtext #stage .idle .passed{font-size:1em}
+@media (max-width:340px){body.bigtext :where(#main-screen) .btn.small:not(:where(#review *)),body.bigtext :where(#main-screen) .tf-value:not(:where(#review *)){font-size:12px}}
 </style>
 </head>
 <body>
@@ -2381,7 +2403,7 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.2 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.2</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.4 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.4</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2579,6 +2601,10 @@ body.rm *{animation:none!important;transition:none!important}body.rm .pts-fly,bo
           <span>推奨手の提案・パターンタグ<span class="desc">あなたの手番でAIの推奨手・理由・パターンタグ・「なぜ？」を表示。表示局は成績集計から除外。</span></span></label>
         <label class="toggle"><input type="checkbox" id="cfg-cand">
           <span>候補手・難度バッジ<span class="desc">受け局面で上位手と「明確／際どい／互角」を表示（推奨手ON時）。</span></span></label>
+        <label class="toggle"><input type="checkbox" id="cfg-adviceAsk">
+          <span>推奨は自分で開くまで出さない<span class="desc">推奨手の提案がONの時、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・河の影・読みヒントの印を出しません。開かずに打った局は成績に入ります（既定OFF）。コーチ濃度とは別に切り替えます。</span></span></label>
+        <label class="toggle"><input type="checkbox" id="cfg-adviceContrast">
+          <span>推奨に「定石だけなら…」の対比を添える<span class="desc">推奨を探索か読み切りが決め、定石だけで選ぶ手と違う時だけ、その違いを1行で添えます（既定OFF）。コーチ濃度とは別に切り替えます。</span></span></label>
         <label class="toggle"><input type="checkbox" id="cfg-assistHi">
           <span>推奨手をハイライト・ゴースト<span class="desc">おすすめの攻め/受け駒を手駒で光らせ、置き場所を河に半透明で先出し（なし推奨時は「なし」を強調）。表示局は成績集計から除外。</span></span></label>
         <label class="toggle"><input type="checkbox" id="cfg-readHint">
@@ -12228,6 +12254,8 @@ if (typeof document !== "undefined") (() => {
     reading: {label: "AIの読み筋", desc: "相手の手札推定を日本語で解説します。"},
     advice: {label: "推奨手の提案・パターンタグ・なぜ？", desc: "あなたの手番でAIの推奨手・理由・パターンタグ・「なぜ？」を表示。表示局は成績集計から除外。"},
     cand: {label: "候補手・難度バッジ", desc: "受け局面で上位手と「明確／際どい／互角」を表示（推奨手ON時）。"},
+    adviceAsk: {label: "推奨は自分で開くまで出さない", desc: "推奨手の提案がONの時、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・河の影・読みヒントの印を出しません。開かずに打った局は成績に入ります（既定OFF）。コーチ濃度とは別に切り替えます。"},   /* v243.4 U1 */
+    adviceContrast: {label: "推奨に「定石だけなら…」の対比を添える", desc: "推奨を探索か読み切りが決め、定石だけで選ぶ手と違う時だけ、その違いを1行で添えます（既定OFF）。コーチ濃度とは別に切り替えます。"},   /* v243.4 U2 */
     assistHi: {label: "推奨手をハイライト・ゴースト", desc: "おすすめの攻め/受け駒を手駒で光らせ、置き場所を河に半透明で先出し（なし推奨時は「なし」を強調）。表示局は成績集計から除外。"},
     readHint: {label: "読みヒント（通る目安・保有推定）", desc: "あなたの手番のみ表示。攻め候補には「この攻めが通る目安」のバッジ（敵2席とも受けられないと推定される割合（推定・誤差あり）。受けられても見送る場合があります）、受け候補にはAIの推奨バッジ。駒を長押しすると相手の保有推定(pHold)も見られます。数値は推定であり断定ではありません。"},
     missGuard: {label: "受けの助言（明確な局面だけ・確認つき）", desc: "明確な最善受けがあるのに別の駒を選んだときだけ、AIの推奨を示して確認します（戦術の助言です。誤タップ防止ではありません）。表示した局は成績集計から除外。操作ヒントがOFFのときは働きません。"},
@@ -12290,7 +12318,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, watchReveal: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong"},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, watchReveal: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong"},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -12500,6 +12528,32 @@ if (typeof document !== "undefined") (() => {
     if (a.length > 256) a.shift();
   }
   const PERF_SEG = new Map(); let PERF_SEG_T0 = Date.now();
+  /* v243.3 U5: 押してから画面が応えるまでの時間（Event Timing）。1 回の操作（タップ・キー）ごとに一番長い時間を取る。記録はこの端末の中だけ（保存も送信もしない）。 */
+  const PERF_INP = {ok: false, byId: new Map()};
+  (function () {
+    try {
+      if (typeof PerformanceObserver !== "function" || !(PerformanceObserver.supportedEntryTypes || []).includes("event")) return;
+      if (typeof PerformanceEventTiming !== "function" || !("interactionId" in PerformanceEventTiming.prototype)) return;   /* 操作ごとにまとめる印（interactionId）が無いブラウザは「未対応」にする */
+      const po = new PerformanceObserver(l => {
+        for (const e of l.getEntries()) {
+          if (!e.interactionId) continue;
+          const prev = PERF_INP.byId.get(e.interactionId) || 0;
+          if (e.duration > prev) PERF_INP.byId.set(e.interactionId, e.duration);
+          if (PERF_INP.byId.size > 3000) PERF_INP.byId.delete(PERF_INP.byId.keys().next().value);
+        }
+      });
+      po.observe({type: "event", durationThreshold: 16, buffered: true});
+      PERF_INP.ok = true;
+    } catch (e) {}
+  })();
+  function perfInpLine() {
+    if (!PERF_INP.ok) return "押してからの応答: この端末は未対応（記録できません）";
+    const s = Array.from(PERF_INP.byId.values()).sort((x, y) => x - y);
+    if (!s.length) return "押してからの応答: まだ記録がありません（16 ms 未満の操作は数えません）";
+    const q = p => s[Math.min(s.length - 1, Math.floor((s.length - 1) * p))];
+    return "押してからの応答（タップ・キー）: " + s.length + " 回・中央 " + Math.round(q(.5)) + " ms・75%点 " + Math.round(q(.75)) + " ms・98%点 " + Math.round(q(.98)) + " ms・最大 " + Math.round(s[s.length - 1]) +
+      " ms・200ms超 " + s.filter(x => x > 200).length + "・500ms超 " + s.filter(x => x > 500).length + "（良い目安は 200 ms 以下。16 ms 未満の操作は数えません）";
+  }
   function recordPerfSeg(actor, a, elapsed) {
     try {
       if (!Number.isFinite(elapsed) || elapsed < 0) return;
@@ -12529,6 +12583,7 @@ if (typeof document !== "undefined") (() => {
       "画面: " + innerWidth + "×" + innerHeight + "・CPU " + (navigator.hardwareConcurrency || "?") + "・メモリ " + (navigator.deviceMemory ? navigator.deviceMemory + "GB" : "?"),
       "ページの読み込み: " + (nav ? "文書 " + Math.round(nav.domContentLoadedEventEnd) + " ms・全部 " + Math.round(nav.loadEventEnd) + " ms" : "?"),
       "考える場所（強い）: " + (() => { try { return GW.label(); } catch (e) { return "?"; } })(),
+      perfInpLine(),   /* v243.3 U5 */
       "注: 別の糸（Worker）の時、強いの行の時間は答えを待った時間で、画面が止まった時間ではない。「間の計算」「時間切れの予備」は画面の糸で走る",
       "強さ\t決め方\t回数\t中央(ms)\t95%点(ms)\t最大(ms)\t200ms超\t1秒超"];
     const rows = perfSegRows();
@@ -12536,7 +12591,7 @@ if (typeof document !== "undefined") (() => {
     for (const r of rows) L.push([TIER_LABEL[r.tier] || r.tier, r.src === "?" ? "?" : srcJa(r.src), r.n, r1(r.p50), r1(r.p95), r1(r.max), r.over200, r.over1000].join("\t"));
     return L.join("\n");
   }
-  function perfSegReset() { PERF_SEG.clear(); PERF_SEG_T0 = Date.now(); }
+  function perfSegReset() { PERF_SEG.clear(); PERF_SEG_T0 = Date.now(); PERF_INP.byId.clear(); }   /* v243.3 U5: 「消す」で一緒に消す */
   function perfSegWire(m) {
     const out = m.querySelector("#s-perf-out"); if (!out) return;
     const paint = () => { out.textContent = perfSegText(); };
@@ -12970,6 +13025,7 @@ if (typeof document !== "undefined") (() => {
     document.body.classList.toggle("theme-kinari", app.cfg.theme === "kinari");
     document.body.classList.toggle("theme-hc", app.cfg.theme === "hc");
     document.body.classList.toggle("cud", app.cfg.cud);
+    document.body.classList.toggle("bigtext", !!app.cfg.bigText);   /* v243.3 U4 */
     document.body.classList.toggle("rm", !!app.cfg.reduceMotion);
     document.body.classList.toggle("nashi-left", app.cfg.nashiSide === "left");
     document.body.classList.toggle("noto", app.cfg.notoAccent !== false);
@@ -13614,7 +13670,7 @@ if (typeof document !== "undefined") (() => {
   const _cardRenderSignatures = Object.create(null);
   function cardGhostKoma(s, st) {
     if (!st || app.review || !isHuman(s) || st.actor !== app.humanSeat ||
-        st.phase !== "attack" || !app.cfg.assistHi) return "";
+        st.phase !== "attack" || !app.cfg.assistHi || adviceHiddenNow(st)) return "";   /* v243.4 U1 */
     try {
       const rec = getRec(st, s);
       return rec && rec.type === "attack" && rec.koma ? rec.koma : "";
@@ -14650,7 +14706,7 @@ if (typeof document !== "undefined") (() => {
     
     
     let recKoma = null;
-    const _wantRec = mode === "pick" && (app.cfg.assistHi || app.cfg.readHint) && st.actor === app.humanSeat
+    const _wantRec = mode === "pick" && (app.cfg.assistHi || app.cfg.readHint) && !adviceHiddenNow(st) && st.actor === app.humanSeat   /* v243.4 U1 */
         && st.phase !== "over" && !(app.tutorial && app.tutorial.awaiting);
     if (_wantRec) {
       try {
@@ -14668,7 +14724,7 @@ if (typeof document !== "undefined") (() => {
     
     
     let _ledgerForHint = null;
-    if (mode === "pick" && app.cfg.readHint && st.actor === app.humanSeat && st.phase === "attack") {
+    if (mode === "pick" && app.cfg.readHint && !adviceHiddenNow(st) && st.actor === app.humanSeat && st.phase === "attack") {   /* v243.4 U1: 読みヒントの印も、開くまで出さない（出すと「印は出るのに成績に入る」穴になる） */
       try { _ledgerForHint = Object.assign({}, G.komaLedger(G.makeView(st, app.humanSeat))); } catch (e) { _ledgerForHint = null; }   
     }
     
@@ -16121,6 +16177,9 @@ if (typeof document !== "undefined") (() => {
   
   
   
+  /* v243.3 U3: 候補手バッジの「互角」は、探索の差が実測でも 0 と区別できない幅だけにする（X4: 模擬は 0.02 未満・全読みは 0.05 未満）。
+     「明確」の線 0.25 は変えない（受けの助言・☆明確局面での逸脱の判定に使うため）。振り返りの「実戦レンズ際どさ」は別の目盛りなので触らない。 */
+  function candClarityOf(margin, note) { const viaDD = /^受け全読み/.test(note || ""); const evenTh = viaDD ? 0.05 : 0.02; return margin < evenTh ? "互角" : margin < 0.25 ? "際どい" : "明確"; }
   function candidateRanking(st, seat) {
     if (!st || st.phase !== "respond" || st.actor !== seat) return null;
     
@@ -16136,7 +16195,7 @@ if (typeof document !== "undefined") (() => {
     if (!r.ok || !Array.isArray(r.means) || !r.means.length) { app._crKey = ck; app._cr = null; return null; }
     const ms = r.means.slice().sort((a, b) => b.m - a.m);
     const margin = ms.length >= 2 ? (ms[0].m - ms[1].m) : 1;
-    const clarity = margin < 0.10 ? "互角" : margin < 0.25 ? "際どい" : "明確";
+    const clarity = candClarityOf(margin, r.note);   /* v243.3 U3 */
     const out = {list: ms.slice(0, 3).map(x => ({label: x.c === null ? "なし" : ("受" + x.c), m: x.m})), margin, clarity};
     app._crKey = ck; app._cr = out;
     return out;
@@ -16155,7 +16214,7 @@ if (typeof document !== "undefined") (() => {
         (isRec ? ' <span class="cd-recmark">推</span>' : "") +
         ' <span class="cd-m">' + x.m.toFixed(2) + '</span></span>';
     }).join("");
-    const tip = r.clarity === "明確" ? "1位が明確。決断してよい。" : r.clarity === "互角" ? "どれも近い。悩みすぎ無用。" : "僅差。慎重に。";
+    const tip = r.clarity === "明確" ? "1位が明確。決断してよい。" : r.clarity === "互角" ? "どれも近い。悩みすぎ無用。" : r.margin < 0.10 ? "差は小さいが、1位がやや良い。" : "僅差。慎重に。";   /* v243.3 U3（D3） */
     return '<details class="av-cand"><summary>候補手・際どさ <span class="cd-cl ' + cls + '">' + r.clarity + '</span></summary>' +
       '<div class="cd-list">' + rows + '</div>' +
       '<div class="cd-note">数字はMC評価(高いほど有利)。1・2位差 ' + (r.margin * 100).toFixed(0) + 'pt — ' + tip + '</div>' +
@@ -16211,12 +16270,52 @@ if (typeof document !== "undefined") (() => {
     return "※通る目安では" + bestK + "(通" + rhPct(bestPct / 100) + "%)が上。この推奨は占有率(手駒構成)基準で、" +
       "AIの実際の打ち筋と一致させています。";
   }
+  /* v243.4 U1: 「考えてから見る」。adviceAsk が入っている時、その手番の推奨（文・手駒の光り・河の影・読みヒントの印）は、自分で開くまで出さない。
+     数えはこの端末の中だけ（保存も送信もしない・開き直すと消える）。 */
+  const ADV_ASK = {turns: 0, shown: 0, solo: []};
+  const ADV_REC = new WeakMap(); let ADV_REC_N = 0;   /* 局の記録（app.rec）ごとの番号。次の勝負の同じ局・同じ手数で、開いた印を持ち越さない */
+  function adviceRecTag() { const r = app.rec; if (!r || typeof r !== "object") return 0; if (!ADV_REC.has(r)) ADV_REC.set(r, ++ADV_REC_N); return ADV_REC.get(r); }
+  function adviceKeyOf(st) { return "a" + adviceRecTag() + "-" + aiGameNo() + "-" + st.history.length + "-" + st.phase; }
+  function adviceHiddenNow(st) { try { return !!(app.cfg.adviceAsk && app.cfg.advice && st && st.phase !== "over" && st.actor === app.humanSeat &&
+    !app.review && (!(app.rec && app.rec.practice) || (app.tutorial && app.tutorial.free)) &&   /* 推奨の箱を出す時と同じ条件（練習の局・振り返りでは箱が無いので隠さない） */
+    app.adviceRevealKey !== adviceKeyOf(st)); } catch (e) { return false; } }
+  function advAskLine() {
+    const s = ADV_ASK.solo.slice().sort((x, y) => x - y), med = s.length ? Math.round(s[Math.floor((s.length - 1) / 2)] / 100) / 10 : null;
+    return "この回の記録: 出番 " + ADV_ASK.turns + "・推奨を見た " + ADV_ASK.shown + (med !== null ? "・見るまでの中央 " + med + " 秒" : "");
+  }
+  /* v243.4 U2: 対比の 1 行。定石だけで選ぶ手（「AI・定石」の段と同じ設定の手）と推奨が違う時だけ添える。推奨を探索か読み切りが決めた時だけ（規則・占有率の手どうしの違いでは出さない）。
+     「人が選びがちな手」のデータは無いので、その代わりに定石の段の手を使う。判断に使うのは自視点の観測だけ（G.moveHint・局面は変えない）。 */
+  function adviceContrast(st, hint) {
+    if (!app.cfg.adviceContrast || !hint || !st || st.phase === "over") return "";
+    if (!(hint.solver === true || hint.src === "mc" || /^solver/.test(hint.src || ""))) return "";
+    let f = null; try { f = G.moveHint(st, app.humanSeat, {mc: false, solver: false, mcDets: 24, mcSeed: aiGameNo() + 1}); } catch (e) { f = null; }
+    if (!f || !f.type) return "";
+    const fk = f.type === "pass" ? null : (f.koma || null), hk = hint.type === "pass" ? null : (hint.koma || null);
+    if (f.type === hint.type && fk === hk) return "";
+    return "定石だけなら「" + recLabel(f.type, fk) + "」になりやすい所です。ここは「" + hint.label + "」を推します。";
+  }
   function renderAdvice(st) {
     const el = $("advicebox");
     if (!el) return;
     const on = app.cfg.advice && app.humanSeat && st && st.phase !== "over" &&
                st.actor === app.humanSeat && !app.review && (!(app.rec && app.rec.practice) || (app.tutorial && app.tutorial.free));
     if (!on) { el.classList.remove("show"); el.innerHTML = ""; app.adviceKey = null; const pl0 = $("advice-pill"); if (pl0) { pl0.classList.remove("show"); pl0.innerHTML = ""; } return; }
+    if (adviceHiddenNow(st)) {   /* v243.4 U1: 開くまで、推奨の計算も呼ばない・hinted も立てない */
+      const k0 = adviceKeyOf(st);
+      if (app.adviceAskKey !== k0) { app.adviceAskKey = k0; app.adviceAskT0 = Date.now(); ADV_ASK.turns++; app.adviceKey = null; }
+      if (app.adviceKey !== "ask:" + k0) {
+        app.adviceKey = "ask:" + k0;
+        el.innerHTML = "<div class=\"av-head\">推奨手</div><div class=\"av-why\">まず自分で考えてみましょう。見たい時だけ開けます。</div>" +
+          "<button class=\"btn small av-reveal\" type=\"button\">推奨を見る</button><div class=\"av-foot\">" + advAskLine() + "</div>";
+        const plA = $("advice-pill");
+        if (plA) { plA.innerHTML = '<span class="ap-k">推奨</span><span class="ap-m">自分で考え中</span><button class="ap-why ap-reveal" type="button">推奨を見る</button>'; plA.classList.add("show"); }
+        const rv = () => { ADV_ASK.shown++; ADV_ASK.solo.push(Date.now() - app.adviceAskT0); if (ADV_ASK.solo.length > 500) ADV_ASK.solo.shift(); app.adviceRevealKey = k0; app.adviceKey = null; renderAll(); const _t0 = app.turnT0; try { if (app.st && isHuman(app.st.actor) && !app.review) humanTurn(); } catch (e) {} app.turnT0 = _t0; };   /* 考えた時間（thinkMs）は手番の初めから数えたまま */
+        el.querySelectorAll(".av-reveal").forEach(b => b.addEventListener("click", rv));
+        if (plA) plA.querySelectorAll(".ap-reveal").forEach(b => b.addEventListener("click", rv));
+      }
+      el.classList.add("show");
+      return;
+    }
     if (app.rec && !app.rec.practice && !app.rec.hinted) {
       app.rec.hinted = true;   
       log("推奨手を表示 — この局は成績の集計から除外されます", false, "ai-note");
@@ -16229,10 +16328,12 @@ if (typeof document !== "undefined") (() => {
     
     
     let _occNote = ""; try { _occNote = atkOccNote(st, hint); } catch (e) { _occNote = ""; }
+    let _ct = ""; try { _ct = adviceContrast(st, hint); } catch (e) { _ct = ""; }   /* v243.4 U2 */
     el.innerHTML = "<div class=\"av-head\">推奨手</div>" +
       "<div class=\"av-move\">" + hint.label + "</div>" +
       (hint.why ? "<div class=\"av-why\">" + linkifyJoseki(hint.why) + "</div>" : "") +
       (_occNote ? "<div class=\"av-occnote\">" + _occNote + "</div>" : "") +
+      (_ct ? "<div class=\"av-occnote av-contrast\">" + _ct + "</div>" : "") +   /* v243.4 U2 */
       (hint.coop ? "<div class=\"av-coop\">連携：" + hint.coop + "</div>" : "") +
       candHtml(st, hint) +
       "<div class=\"av-foot\">AIの推奨です。最終判断はご自身で。</div>";
@@ -16245,10 +16346,10 @@ if (typeof document !== "undefined") (() => {
       if (pat) ph2 += '<span class="ap-tag">' + pat.tag + '</span>';
       if (cr) {
         const bc = cr.clarity === "明確" ? "cl-clear" : cr.clarity === "際どい" ? "cl-close" : "cl-even";
-        const bt = cr.clarity === "明確" ? "決めてよい" : cr.clarity === "互角" ? "悩み無用" : "慎重に";
+        const bt = cr.clarity === "明確" ? "決めてよい" : cr.clarity === "互角" ? "悩み無用" : cr.margin < 0.10 ? "1位がやや良い" : "慎重に";   /* v243.3 U3（D3） */
         ph2 += '<span class="ap-badge ' + bc + '">' + cr.clarity + " " + bt + '</span>';
       }
-      const rz = (hint.why || (pat && pat.tip) || "") + (_occNote ? " " + _occNote : "");
+      const rz = (hint.why || (pat && pat.tip) || "") + (_occNote ? " " + _occNote : "") + (_ct ? " " + _ct : "");   /* v243.4 U2 */
       pl.innerHTML = '<span class="ap-k">推奨</span><span class="ap-m">' + hint.label + '</span>' + ph2 +
         '<button class="ap-why" type="button" aria-expanded="false">なぜ？</button>' +
         '<button class="ap-more" type="button">詳細 ▴</button>' +
@@ -22898,6 +22999,7 @@ if (typeof document !== "undefined") (() => {
     setChk("cfg-reading", app.cfg.reading);
     setChk("cfg-advice", app.cfg.advice);
     setChk("cfg-cand", app.cfg.cand);
+    setChk("cfg-adviceAsk", app.cfg.adviceAsk); setChk("cfg-adviceContrast", app.cfg.adviceContrast);   /* v243.4 U1・U2 */
     setChk("cfg-assistHi", app.cfg.assistHi);
     setChk("cfg-readHint", app.cfg.readHint);
     setChk("cfg-missGuard", app.cfg.missGuard);
@@ -22925,6 +23027,8 @@ if (typeof document !== "undefined") (() => {
     app.cfg.undo = $("cfg-undo") ? $("cfg-undo").checked : app.cfg.undo;   
     app.cfg.autoWorstTour = $("cfg-autoWorstTour") ? $("cfg-autoWorstTour").checked : app.cfg.autoWorstTour;
     app.cfg.cand = $("cfg-cand").checked;
+    app.cfg.adviceAsk = $("cfg-adviceAsk") ? $("cfg-adviceAsk").checked : app.cfg.adviceAsk;   /* v243.4 U1 */
+    app.cfg.adviceContrast = $("cfg-adviceContrast") ? $("cfg-adviceContrast").checked : app.cfg.adviceContrast;   /* v243.4 U2 */
     app.cfg.reading = $("cfg-reading") ? $("cfg-reading").checked : app.cfg.reading;
     app.cfg.counts = $("cfg-counts") ? $("cfg-counts").checked : app.cfg.counts;
     app.cfg.assistHi = $("cfg-assistHi") ? $("cfg-assistHi").checked : app.cfg.assistHi;
@@ -23008,7 +23112,7 @@ if (typeof document !== "undefined") (() => {
     if (!watch && app.humanSeat && !_adviceSeen && adviceActive(app.cfg)) {   
       const m = modal(
         `<h2 class="serif">助言が ON です</h2>` +
-        `<p class="mg-p">推奨手・ハイライト・読みヒント・受けの助言のいずれかが ON です。<br>助言が表示された局は成績集計の対象外になります（過去の成績は変わりません）。</p>` +
+        `<p class="mg-p">推奨手・ハイライト・読みヒント・受けの助言のいずれかが ON です。<br>${(app.cfg.adviceAsk && app.cfg.advice) ? "助言を開いた局（受けの助言が出た局を含む）は成績集計の対象外になります。開かずに打った局は成績に入ります" : "助言が表示された局は成績集計の対象外になります"}（過去の成績は変わりません）。</p>` +   /* v243.4 U1（D5 b） */
         `<div class="mg-btns"><button class="btn primary" id="an-go">このまま始める</button>` +
         `<button class="btn" id="an-off">助言を切って始める</button>` +
         `<button class="btn" id="an-cancel">やめる</button></div>`);
@@ -25274,7 +25378,7 @@ if (typeof document !== "undefined") (() => {
   }
   /* v223.12 ENT: はじめの画面の「学ぶ・記録」の枠。逃し復習は逃しが在る時だけ、復習は期日の札が在る時だけ出す */
   /* v223.15 ADJ: はじめの画面から開く調整の窓。「詳しい設定」に同じ項目が在る物は隠す（はじめの画面の編集中の値と食い違わせない） */
-  const ADJ_IN_SETUP = ["hints", "reading", "advice", "cand", "assistHi", "readHint", "missGuard", "counts", "sighonest", "pvPreview", "undo", "autoWorstTour",
+  const ADJ_IN_SETUP = ["hints", "reading", "advice", "cand", "adviceAsk", "adviceContrast", "assistHi", "readHint", "missGuard", "counts", "sighonest", "pvPreview", "undo", "autoWorstTour",
     "mc", "solver", "explain", "speed", "tempo", "livebar", "riverseq", "passHist", "watchReveal", "countsHold"];
   function openAdjustFromSetup() {
     const b = $("btn-settings"); if (!b) return;
@@ -26033,6 +26137,15 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.4", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "推奨を自分で考えてから開けるようにしました", p: [
+      "コーチの詳細に「推奨は自分で開くまで出さない」を足しました（既定OFF）。ONにすると、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・河の影・読みヒントの印を出しません。開かずに打った局は成績に入ります。",
+      "コーチの詳細に「推奨に『定石だけなら…』の対比を添える」を足しました（既定OFF）。推奨を探索か読み切りが決め、定石だけで選ぶ手と違う時だけ、その違いを1行で添えます。",
+      "どちらもコーチ濃度とは別に切り替えます。AIの打ち方・ルール・得点・保存の形は変わりません。"]},
+    {v: "v243.3", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "候補手バッジの言葉を読みの差に合わせ、文字を大きくできるようにしました", p: [
+      "推奨手の「候補手・難度バッジ」で「互角 悩み無用」と出す所を、AIの読みでも差がほとんど無い所（模擬は差0.02未満、全読みは0.05未満）だけにしました。それより少し差がある所は「際どい 1位がやや良い」と出ます。「明確」の線は変えていません。",
+      "調整の「⑤ テーマ・演出・アクセシビリティ」に「文字を大きく」を足しました（既定OFF）。対局画面の小さい字を12〜13pxに大きくします。",
+      "調整の「⑥ 処理時間の記録」に、押してから画面が応えるまでの時間の行を足しました。記録はこの端末の中だけです。",
+      "AIの打ち方・ルール・得点・保存の形は変わりません。"]},
     {v: "v243.2", d: "2026-12-04", tag: "ui", tagJa: "使いやすくなった", t: "作った動画をXにそのまま上げられるようにしました", p: [
       "「この局を動画にする」で作る動画を、X（旧Twitter）などにそのまま上げられる形（MP4・H.264・AAC）にしました。大きさは900×1000です。",
       "ブラウザが対応していれば、作り方を変えたので、作るのに再生と同じだけ待たなくてよくなりました。音（AAC）を作れないブラウザでは音なしの動画になり、その時は作る前にそう表示します。",
@@ -26599,6 +26712,10 @@ if (typeof document !== "undefined") (() => {
                 <span>${toggleLabelHtml("advice")}</span></label>
               <label class="toggle"><input type="checkbox" id="s-cand" ${app.cfg.cand ? "checked" : ""}>
                 <span>${toggleLabelHtml("cand")}</span></label>
+              <label class="toggle"><input type="checkbox" id="s-adviceAsk" ${app.cfg.adviceAsk ? "checked" : ""}>
+                <span>${toggleLabelHtml("adviceAsk")}</span></label>
+              <label class="toggle"><input type="checkbox" id="s-adviceContrast" ${app.cfg.adviceContrast ? "checked" : ""}>
+                <span>${toggleLabelHtml("adviceContrast")}</span></label>
               <label class="toggle"><input type="checkbox" id="s-assistHi" ${app.cfg.assistHi ? "checked" : ""}>
                 <span>${toggleLabelHtml("assistHi")}</span></label>
               <label class="toggle"><input type="checkbox" id="s-readHint" ${app.cfg.readHint ? "checked" : ""}>
@@ -26712,6 +26829,8 @@ if (typeof document !== "undefined") (() => {
             <span>対局中は画面を消灯させない<span class="desc">電池消費がわずかに増えます。非対応の端末では無効です（既定ON）。</span></span></label>
           <label class="toggle"><input type="checkbox" id="s-cud" ${app.cfg.cud ? "checked" : ""}>
             <span>色覚サポート（CUD）<span class="desc">相方（●）と敵（◆）を色だけでなく形でも区別し、明度差を強めます。形勢バーにも斜線パターンを追加します。</span></span></label>
+          <label class="toggle"><input type="checkbox" id="s-bigtext" ${app.cfg.bigText ? "checked" : ""}>
+            <span>文字を大きく<span class="desc">対局画面の小さい字（席の名・残り枚数・手番の札・凡例など）を 12〜13px に大きくします（既定OFF）。</span></span></label>
           <label class="toggle">読み上げ詳細度（スクリーンリーダー）
             <select id="s-srverbosity" style="margin-top:4px">
               <option value="key" ${app.cfg.srVerbosity === "key" ? "selected" : ""}>要所のみ（自分の操作結果・手番・上がり等）</option>
@@ -26769,6 +26888,7 @@ if (typeof document !== "undefined") (() => {
       app.cfg.fxLen = m.querySelector("#s-fxlen") ? m.querySelector("#s-fxlen").value : app.cfg.fxLen;   
       app.cfg.cud = m.querySelector("#s-cud").checked;
       document.body.classList.toggle("cud", app.cfg.cud);
+      { const _bt = m.querySelector("#s-bigtext"); if (_bt) { app.cfg.bigText = _bt.checked; document.body.classList.toggle("bigtext", !!app.cfg.bigText); } }   /* v243.3 U4 */
       app.cfg.reduceMotion = m.querySelector("#s-reducemotion") ? m.querySelector("#s-reducemotion").checked : app.cfg.reduceMotion;
       document.body.classList.toggle("rm", !!app.cfg.reduceMotion);
       app.cfg.notoAccent = m.querySelector("#s-noto") ? m.querySelector("#s-noto").checked : app.cfg.notoAccent;
@@ -26785,13 +26905,15 @@ if (typeof document !== "undefined") (() => {
       document.body.classList.toggle("readHint", app.cfg.readHint);   
       app.cfg.missGuard = m.querySelector("#s-missGuard") ? m.querySelector("#s-missGuard").checked : app.cfg.missGuard;
       app.cfg.cand = m.querySelector("#s-cand") ? m.querySelector("#s-cand").checked : app.cfg.cand;
+      app.cfg.adviceAsk = m.querySelector("#s-adviceAsk") ? m.querySelector("#s-adviceAsk").checked : app.cfg.adviceAsk;   /* v243.4 U1 */
+      app.cfg.adviceContrast = m.querySelector("#s-adviceContrast") ? m.querySelector("#s-adviceContrast").checked : app.cfg.adviceContrast;   /* v243.4 U2 */
       app.cfg.pvPreview = m.querySelector("#s-pvPreview") ? m.querySelector("#s-pvPreview").checked : app.cfg.pvPreview;   
       app.cfg.undo = m.querySelector("#s-undo") ? m.querySelector("#s-undo").checked : app.cfg.undo;   
       app.cfg.sighonest = m.querySelector("#s-sighonest") ? m.querySelector("#s-sighonest").checked : app.cfg.sighonest;
       app.cfg.autoWorstTour = m.querySelector("#s-autoWorstTour") ? m.querySelector("#s-autoWorstTour").checked : app.cfg.autoWorstTour;
       clearPendingSelection();   
       opGuideRefresh(_opBefore);   
-      if (ADVICE_FLAGS.some(k => k === "missGuard" ? (!missGuardActive(_advBefore) && missGuardActive(app.cfg)) : (!_advBefore[k] && app.cfg[k]))) { try { toast("助言をONにしました — 助言が表示された局は成績集計の対象外になります"); } catch (e) {} }   
+      if (ADVICE_FLAGS.some(k => k === "missGuard" ? (!missGuardActive(_advBefore) && missGuardActive(app.cfg)) : (!_advBefore[k] && app.cfg[k]))) { try { toast("助言をONにしました — " + ((app.cfg.adviceAsk && app.cfg.advice) ? "助言を開いた局は" : "助言が表示された局は") + "成績集計の対象外になります"); } catch (e) {} }   /* v243.4 U1（D5 b） */   
       
       
       

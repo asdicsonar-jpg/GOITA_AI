@@ -1,5 +1,5 @@
 // ごいた — Service Worker
-// 対象: index.html (build v243.2, SHA-256 c6f10ce8155e8112ff5a29f3185191d4b17d18a9e0682567479b44364dc655ce)
+// 対象: index.html (build v243.4, SHA-256 382429cb35a7f5c5f3136978514febb3ecf5bae6eb6d4303c746e7cc7684a623)
 //
 // v205: A-1「ddSolve の Packed 化(PACKED_SOLVE、既定0=legacy)」。出荷既定では1行も
 // 実行されない基盤整備であり、着手列SHA-256 は v204 と完全一致することを機械確認済み。
@@ -149,6 +149,8 @@
 // v243.0: 規範 C-08 の守り・G_B の組み立ての照らし（v243_0_apply.py）。エンジンの便。保存の形は v242.0 と同じ。
 // v243.1: VID 対局を動画や GIF にして渡す・PC は打っている画面の録画（v243_1_apply.py）。UI の便。保存の形は v243.0 と同じ。
 // v243.2: MP4 動画を X に上げられる MP4（H.264・AAC）にする（v243_2_apply.py）。UI の便。保存の形は v243.1 と同じ。
+// v243.3: UI の便 1（U3 互角の線・U5 応答の記録・U4 文字を大きく・v243_3_apply.py）。保存の形は v243.2 と同じ。
+// v243.4: UI の便 2（U1 推奨は開くまで出さない・U2 定石だけなら…の対比・v243_4_apply.py）。保存の形は v243.3 と同じ。
 //
 // このファイルは index.html と同じディレクトリに配置すること。index.html 側は
 // すでに以下の登録コードを持っている(http(s)配信時のみ有効。file://や未配置時は
@@ -161,7 +163,7 @@
 // アプリを開いたことがある端末には古いキャッシュが残り続け、新しい index.html が
 // 配信されない(PWAの典型的な事故)。
 
-// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 368ecf8da25eedd1ef515fce93063a75e09759288b669993979c0fa3584a481e、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
+// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 12c98131905ef2b4bbf8dce3f9a26a3d920298720245d7b42dbaaabd878d876e、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
 
 // ===== Web 公開版（harness/kit/mkweb.py が作る・軽量化 W1b）=====
 // W1 との違い（Web 版の直しの提案 2026-11-07 の P1〜P3・7.1〜7.3）:
@@ -173,10 +175,10 @@
 //   - キャッシュへの書き込みは event.waitUntil で待つ。
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v243.2+368ecf8da25e";
+const BUILD = "v243.4+12c98131905e";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "368ecf8da25eedd1ef515fce93063a75e09759288b669993979c0fa3584a481e";
+const INDEX_SHA = "12c98131905ef2b4bbf8dce3f9a26a3d920298720245d7b42dbaaabd878d876e";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
 const PRECACHE_OPTIONAL = [
