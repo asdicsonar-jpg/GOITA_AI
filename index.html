@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.8「スマホの横向きで『縦にしてください』の帯」base=v243.7。UI の便（エンジンは変えない・JS も変えない）。
+       v243.8 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便3（C3・決め D-C3 は (b)）。
+       変更: harness/spec/v243_8_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.7 と同じ。
+       CACHE_NAME: goita-v243.7 → goita-v243.8. -->
+  <!-- build: v243.7「PC の AI分析を右の列に・PC のキーで打つ」base=v243.6。UI の便（エンジンは変えない）。
+       v243.7 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便2（C2・C4）。
+       変更: harness/spec/v243_7_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.6 と同じ（設定の鍵を 2 つ足すだけ）。
+       CACHE_NAME: goita-v243.6 → goita-v243.7. -->
+  <!-- build: v243.6「勝負の終わりの局ごとの点・テーマ『端末に合わせる』」base=v243.5。UI の便（エンジンは変えない）。
+       v243.6 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便1（C1・C5・T0）。
+       変更: harness/spec/v243_6_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.5 と同じ。
+       CACHE_NAME: goita-v243.5 → goita-v243.6. -->
   <!-- build: v243.5「録画から保存・共有までの流れ・観戦を始める前からの録画」base=v243.4。UI の便（エンジンは変えない）。
        v243.5 指示: Sonar 2026-12-05 21:55・22:00（勧めどおり 1 便で全部）。案: 録画から共有までの流れの改善案（v243.4 基準）の B1・A1〜A7。
        変更: harness/spec/v243_5_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.4 と同じ。
@@ -363,6 +375,12 @@
 <link rel="manifest" href="manifest.json">
 <script>
   // PWA: http(s)配信時のみService Workerを登録。ローカルファイル/単体では何もしない(安全)。
+  // v243.6 TH: 初めの一瞬に違う色のテーマが出ないよう、保存したテーマ（端末に合わせる＝auto を含む）を本体より先に読み、<html> に印を付ける。本体がテーマを付けた所で外す。
+  try {
+    var _gc = JSON.parse(localStorage.getItem("goita_cfg_v1") || "null"), _gt = _gc && _gc.theme;
+    if (_gt === "auto") _gt = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "kinari" : "yoai";
+    if (_gt === "kinari" || _gt === "hc") document.documentElement.classList.add("pre-" + _gt);
+  } catch (e) {}
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("sw.js").catch(() => {});  // sw.js未配置でも静かに無視
@@ -432,6 +450,8 @@ body.theme-kinari .coach-tier-wrap .lbl2{color:#7a6221}
 body.theme-kinari .kin-em{color:#7a6221}
 body.theme-kinari .pcard{background:rgba(255,255,255,.3)}
 body.theme-kinari .koma{filter:drop-shadow(0 1px 1px rgba(80,60,20,.28))}
+html.pre-kinari{background:#ddd3bb}
+html.pre-kinari body:not(.theme-kinari),html.pre-hc body:not(.theme-hc){visibility:hidden}
 body.theme-hc{
   --kinari:#ffffff; --gin:#dbe4ee; --gin-d:#c4cede;
   --hair:rgba(242,234,218,.3); --hair2:rgba(242,234,218,.52);
@@ -714,6 +734,9 @@ button:focus:not(:focus-visible){outline:none}
 #main-screen.show{display:flex}
 
 #topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#rot-band{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#main-screen.show>#rot-band{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border:1px solid var(--shu);border-radius:10px;background:rgba(224,85,58,.14);color:var(--kinari);font-size:.8rem;line-height:1.4;text-align:center}}
+#rot-band .rb-i{font-size:1.1rem;color:var(--shu)}
 #topbar-more{display:contents}
 #btn-more{display:none}
 #btn-joseki{display:none!important}    
@@ -1551,6 +1574,12 @@ body:not(.theme-kinari):not(.theme-hc) .tf-step[data-active="true"] .tf-label{co
 #sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   padding:8px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 #sheet-body #beliefbox,#sheet-body #readingbox,#sheet-body #advicebox{margin:0}
+#side-ai[hidden]{display:none!important}#side-ai{padding:0;overflow:hidden}
+.side-ai-h{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:8px 12px;border:0;background:none;color:var(--gin);font:inherit;font-size:.8rem;text-align:left;cursor:pointer}
+.side-ai-h .st-dot{width:7px;height:7px;border-radius:50%;background:var(--shu);opacity:0}.side-ai-h.fresh .st-dot{opacity:1}
+.side-ai-h .sa-chev{margin-left:auto;color:var(--gin-d);font-size:.7rem}.side-ai-h[aria-expanded="true"] .sa-chev{transform:rotate(180deg)}
+#side-ai-body{display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;max-height:min(60dvh,560px);overflow-y:auto;border-top:1px solid var(--hair)}
+#side-ai-body[hidden]{display:none}#side-ai-body #beliefbox,#side-ai-body #readingbox,#side-ai-body #advicebox{margin:0}
 body.sheet-open{overflow:hidden}
 @media(min-width:760px){#sheet-body{width:100%;max-width:720px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){#analysis-sheet,#sheet-scrim,#sheet-toggle .st-chev{transition:none}}
@@ -1775,6 +1804,12 @@ body.tut-quickstart #hand.norecv .koma:hover,body.tut-quickstart #hand.norecv .k
 .mg-btns{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
 .mg-off{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--gin-d);margin-top:12px;justify-content:flex-end}
 .mg-off input{width:15px;height:15px;accent-color:var(--kin)}
+.mf-h{font-size:.74rem;color:var(--gin);margin:10px 0 4px}
+.mf-list{list-style:none;margin:0 0 10px;padding:0;max-height:min(16rem,30dvh);overflow-y:auto;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.mf-row{display:grid;grid-template-columns:3.6em 1fr auto;gap:8px;align-items:center;width:100%;min-height:32px;padding:5px 6px;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--kinari);font:inherit;font-size:.8rem;text-align:left}
+button.mf-row{cursor:pointer}button.mf-row:hover,button.mf-row:focus-visible{background:rgba(255,255,255,.06)}
+.mf-g{color:var(--gin-d);font-variant-numeric:tabular-nums}.mf-sc{font-variant-numeric:tabular-nums;color:var(--gin)}
+.mf-a{color:var(--aoi)}.mf-f{color:var(--shu)}
  
 .koma.armed{outline:3px solid var(--kin);outline-offset:3px;transform:translateY(-6px);
   box-shadow:0 6px 14px rgba(0,0,0,.4)}
@@ -1994,7 +2029,7 @@ body.reviewing #turn-focus{display:none!important}
   #main-screen.show>*{grid-column:1 / -1}
   #main-screen.show>#board{grid-column:1;grid-row:2 / span 8}
   #main-screen.show>#equity-bar,#main-screen.show>#mode-banner,#main-screen.show>#turn-focus,#main-screen.show>#watch-info,
-  #main-screen.show>#quickstart-instruction,#main-screen.show>#handarea,#main-screen.show>#actionbar,#main-screen.show>#advice-pill{grid-column:2}
+  #main-screen.show>#quickstart-instruction,#main-screen.show>#handarea,#main-screen.show>#actionbar,#main-screen.show>#advice-pill,#main-screen.show>#side-ai{grid-column:2}
   #turn-focus:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   body.reviewing #turn-focus,body.tut-quickstart #turn-focus{display:none!important}
   #handarea{position:static!important}
@@ -2407,7 +2442,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.5 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.5</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.8 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.8</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2655,6 +2690,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 
 <!-- ================= 対局画面 ================= -->
 <div id="main-screen">
+  <div id="rot-band" role="note"><span class="rb-i" aria-hidden="true">↻</span><span>画面を縦にしてください。横向きでは盤の下が手駒の欄に隠れます。</span></div>
   <div id="topbar" role="banner">
     <span class="ttl serif">ごいた</span>
     <span class="round" id="round-label"></span>
@@ -2747,6 +2783,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 
   <div id="actionbar"></div>
   <div id="advice-pill"></div>
+  <section id="side-ai" class="panel" hidden aria-label="AI分析（右の列）"><button type="button" id="side-ai-btn" class="side-ai-h" aria-expanded="false" aria-controls="side-ai-body"><span class="st-dot" aria-hidden="true"></span>AI分析<span class="sa-chev" aria-hidden="true">▾</span></button><div id="side-ai-body" hidden></div></section>
 
   <div id="sheet-scrim" aria-hidden="true"></div>
   <aside id="analysis-sheet" role="dialog" aria-modal="true" aria-labelledby="analysis-sheet-title" aria-hidden="true" inert>
@@ -12325,7 +12362,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, watchReveal: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong"},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, watchReveal: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -12990,6 +13027,7 @@ if (typeof document !== "undefined") (() => {
       if (Number.isSafeInteger(d.matchNo) && d.matchNo > _matchNoTop) _matchNoTop = d.matchNo;   
       app.stopped = false; app.matchOver = false; app.review = null; app._fromSetup = false;   
       app.kifuLines = []; app.lastRec = null; app.coachHistory = [];
+      { const _up = d.phase === "live" ? d.gameNo - 1 : d.gameNo; app.matchFlow = _up >= 1 ? [{kind: "resume", g: _up, NS: d.scores.NS, EW: d.scores.EW}] : []; }   /* v243.6 MF: 再開の前の局は 1 行 */
       midLeave(); app.matchId = (_midSaved && _midSaved.at === d.savedAt && _midSaved.no === d.matchNo) ? _midSaved.mid : ++_midSeq;   
       midCtxStart();   
       app.coachHistory = app.career.filter(c => _midOf.get(c) === app.matchId && c.g <= d.gameNo).map(c => { const o = {...c}; delete o.matchNo; return o; });   
@@ -13026,11 +13064,21 @@ if (typeof document !== "undefined") (() => {
       }
     } catch (e) { fail(); }
   }
+  /* v243.6 TH（C5）: 「端末に合わせる」（auto）は、端末が明るい時は生成り・暗い時は夜藍。開いたまま端末の設定が変わっても追う。
+     頭の script が付けた pre-* の印は、ここでテーマを付けた後に外す（付けたまま別のテーマにすると本体が隠れたままになる）。 */
+  const THEME_MQ = (typeof window !== "undefined" && typeof window.matchMedia === "function") ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function themeEff() { const t = app.cfg.theme || "yoai"; return t === "auto" ? ((THEME_MQ && THEME_MQ.matches) ? "kinari" : "yoai") : t; }
+  function applyTheme() {
+    const t = themeEff();
+    document.body.classList.toggle("theme-kinari", t === "kinari");
+    document.body.classList.toggle("theme-hc", t === "hc");
+    document.documentElement.classList.remove("pre-kinari", "pre-hc");
+  }
+  if (THEME_MQ) { const _thc = () => { if (app.cfg.theme === "auto") applyTheme(); }; if (THEME_MQ.addEventListener) THEME_MQ.addEventListener("change", _thc); else if (THEME_MQ.addListener) THEME_MQ.addListener(_thc); }
   function applyCfgSideEffects() {
     
     
-    document.body.classList.toggle("theme-kinari", app.cfg.theme === "kinari");
-    document.body.classList.toggle("theme-hc", app.cfg.theme === "hc");
+    applyTheme();   /* v243.6 TH */
     document.body.classList.toggle("cud", app.cfg.cud);
     document.body.classList.toggle("bigtext", !!app.cfg.bigText);   /* v243.3 U4 */
     document.body.classList.toggle("rm", !!app.cfg.reduceMotion);
@@ -16375,6 +16423,36 @@ if (typeof document !== "undefined") (() => {
   
   
    
+  /* v243.7 SA: PC の 2 列の時は、AI分析の中身を右の列の欄に出す（覆い・scrim・inert・フォーカスの閉じ込めは使わない）。既定は畳む */
+  const SIDE_BOXES = ["declbox", "beliefbox", "readingbox", "advicebox"];
+  function sideMQ() { if (sideMQ._m === undefined) { try { sideMQ._m = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"); } catch (e) { sideMQ._m = null; } } return sideMQ._m; }
+  function sideMode() {
+    const mq = sideMQ(), b = document.body;
+    return !!(mq && mq.matches) && !app.review && !app.tutorial && !b.classList.contains("tut") && !b.classList.contains("tut-quickstart");
+  }
+  function sideSync() {
+    const box = $("side-ai"), sb = $("side-ai-body"), hb = $("sheet-body"), btn = $("side-ai-btn"), tg = $("sheet-toggle");
+    if (!box || !sb || !hb) return;
+    if (!sideSync._w) { sideSync._w = true; const mq = sideMQ(); try { if (mq && mq.addEventListener) mq.addEventListener("change", () => { try { sideSync(); } catch (e) {} }); } catch (e) {} }
+    const on = sideMode();
+    if (on && Sheet.isOpen) Sheet.setOpen(false);
+    box.hidden = !on;
+    document.body.classList.toggle("side-ai-on", on);
+    const host = on ? sb : hb;
+    SIDE_BOXES.forEach(id => { const e = $(id); if (e && e.parentNode !== host) host.appendChild(e); });
+    const open = on && !!app.cfg.sideAi;
+    sb.hidden = !open;
+    if (btn) { btn.setAttribute("aria-expanded", open ? "true" : "false"); if (open) btn.classList.remove("fresh"); }
+    if (tg) {
+      if (on) { tg.setAttribute("aria-controls", "side-ai-body"); tg.setAttribute("aria-expanded", open ? "true" : "false"); tg.classList.toggle("active", open); if (open) tg.classList.remove("fresh"); }
+      else if (tg.getAttribute("aria-controls") !== "analysis-sheet") { tg.setAttribute("aria-controls", "analysis-sheet"); tg.setAttribute("aria-expanded", Sheet.isOpen ? "true" : "false"); tg.classList.toggle("active", Sheet.isOpen); }
+    }
+  }
+  function sideSetOpen(v) {
+    app.cfg.sideAi = !!v;
+    try { saveCfgToStorage(); } catch (e) {}
+    sideSync();
+  }
   const Sheet = {
     isOpen: false, _drag: null, _returnFocus: null, _bgState: [],
     _setInert(el, on) {
@@ -16417,6 +16495,7 @@ if (typeof document !== "undefined") (() => {
       const sheet = $("analysis-sheet"), toggle = $("sheet-toggle"), scrim = $("sheet-scrim");
       if (!sheet) return;
       v = !!v;
+      if (v && sideMode()) { sideSetOpen(true); return; }   /* v243.7 SA */
       if (v === this.isOpen) return;
       if (v) this._returnFocus = document.activeElement;
       this.isOpen = v;
@@ -16435,7 +16514,7 @@ if (typeof document !== "undefined") (() => {
         if (back && typeof back.focus === "function") back.focus();
       }
     },
-    markFresh() { const t = $("sheet-toggle"); if (t && !this.isOpen) t.classList.add("fresh"); },
+    markFresh() { const t = $("sheet-toggle"); if (t && !this.isOpen && !(sideMode() && app.cfg.sideAi)) t.classList.add("fresh"); if (sideMode() && !app.cfg.sideAi) { const sb = $("side-ai-btn"); if (sb) sb.classList.add("fresh"); } },   /* v243.7 SA */
     refresh() {
       const any = ["beliefbox", "readingbox", "advicebox"].some(id => { const e = $(id); return e && e.classList.contains("show"); });
       const t = $("sheet-toggle"); if (t) t.classList.toggle("avail", any);
@@ -16444,7 +16523,8 @@ if (typeof document !== "undefined") (() => {
     wire() {
       const toggle = $("sheet-toggle"), scrim = $("sheet-scrim"), grab = $("sheet-grab"), sheet = $("analysis-sheet");
       if (!toggle || toggle._wired) return; toggle._wired = true;
-      toggle.addEventListener("click", () => this.setOpen(!this.isOpen));
+      toggle.addEventListener("click", () => { if (sideMode()) { sideSetOpen(!app.cfg.sideAi); return; } this.setOpen(!this.isOpen); });   /* v243.7 SA */
+      { const sbt = $("side-ai-btn"); if (sbt) sbt.addEventListener("click", () => sideSetOpen(!app.cfg.sideAi)); }
       if (scrim) scrim.addEventListener("click", () => this.setOpen(false));
       document.addEventListener("keydown", e => {
         if (e.key === "Escape" && this.isOpen) { e.preventDefault(); this.setOpen(false); return; }
@@ -16462,6 +16542,7 @@ if (typeof document !== "undefined") (() => {
   };
    
   function updateSheet(st) {
+    sideSync();   /* v243.7 SA */
     Sheet.refresh();
     const sig = (app.beliefKey || "") + "|" + (app.readKey || "") + "|" + (app.adviceKey || "");
     if (sig !== app._sheetSig) { app._sheetSig = sig; if (sig.replace(/\|/g, "")) Sheet.markFresh(); }
@@ -17622,6 +17703,48 @@ if (typeof document !== "undefined") (() => {
 
   
   
+  /* v243.7 KB: PC のキーで打つ。数字 1〜8 で手駒の左から n 枚目に焦点（選ぶだけ）・出すのは Enter／Space（今までの焦点の操作）。
+     N か 0 で「なし」に焦点。振り返りでは ← → で 1 手ずつ。? で一覧。窓・覆い・駒の札・入力欄・修飾キー・入門では効かない。調整 ④ で切れる */
+  function kbdOn() { if (app.cfg.kbd === false) return false; try { return matchMedia("(pointer:fine)").matches; } catch (e) { return false; } }
+  function kbdHelp() {
+    const m = modal(`<h2 class="serif">キーで打つ</h2>
+      <ul>
+        <li><b>1〜8</b>　手駒の左から n 枚目を選ぶ</li>
+        <li><b>Enter</b>／<b>Space</b>　選んだ駒を出す（操作モードが 2タップの時はもう一度で確定）</li>
+        <li><b>N</b>／<b>0</b>　「なし」を選ぶ（Enter で押す）</li>
+        <li><b>←</b>／<b>→</b>　振り返りで 1 手ずつ戻る・進む</li>
+        <li><b>Esc</b>　窓・AI分析を閉じる</li>
+        <li><b>?</b>　この一覧</li>
+      </ul>
+      <p class="note">調整の「④ 操作」で切れます。</p>
+      <div class="row"><button class="btn primary" id="kb-close">閉じる</button></div>`);
+    m.querySelector("#kb-close").onclick = closeModal;
+  }
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || !kbdOn()) return;
+    const ov = $("ov-modal"); if (ov && ov.classList.contains("show")) return;
+    if (Sheet.isOpen || _kcPin || app.tutorial || document.body.classList.contains("tut-quickstart")) return;
+    const ms = $("main-screen"); if (!ms || !ms.classList.contains("show")) return;
+    const t = e.target; if (t && t.closest && t.closest("input, select, textarea, [contenteditable]")) return;
+    const k = e.key;
+    if (k === "?") { e.preventDefault(); kbdHelp(); return; }
+    if (app.review) {
+      if (k === "ArrowLeft" || k === "ArrowRight") { const b = $(k === "ArrowLeft" ? "rv-back" : "rv-fwd"); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+      return;
+    }
+    if (/^[1-8]$/.test(k)) {
+      const el = document.querySelectorAll("#hand .koma")[+k - 1];
+      if (!el) return;
+      e.preventDefault();
+      if (el.getAttribute("role") === "button" && !el.classList.contains("dis")) { try { el.focus({preventScroll: true}); } catch (x) { el.focus(); } }
+      else announce(k + "枚目の駒は今は出せません");
+      return;
+    }
+    if (k === "n" || k === "N" || k === "0") {
+      const b = [...document.querySelectorAll("#actionbar .btn")].find(x => x.textContent.trim() === "なし" && !x.disabled);
+      if (b) { e.preventDefault(); try { b.focus({preventScroll: true}); } catch (x) { b.focus(); } }
+    }
+  });
   let _kbdPlay = false;
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " " || e.key === "Spacebar") && e.target && e.target.closest && e.target.closest("#hand, #actionbar")) _kbdPlay = true; }, true);
   document.addEventListener("pointerdown", () => { _kbdPlay = false; }, true);
@@ -18619,6 +18742,7 @@ if (typeof document !== "undefined") (() => {
     app.scores[sp.team] += sp.pts;
     renderScores();
     const teamJa = teamDisp(sp.team);   
+    mfPush({kind: "yaku", seat: sp.seat, team: sp.team, reason: sp.reason || "", pts: sp.pts || 0});   /* v243.6 MF */
     log(`―― 第${app.gameNo}局 配牌手役 ――`, true);
     log(`${sp.reason} ${sp.pts}点 → ${teamJa}`, true);
     kifu(`―― 第${app.gameNo}局 手役 ${sp.reason} ${sp.pts}点  [${teamDisp("NS")}${app.scores.NS} ${teamDisp("EW")}${app.scores.EW}] ――`);
@@ -19051,6 +19175,7 @@ if (typeof document !== "undefined") (() => {
     if (res.draw) {
       log("流局 — 攻めが流れ、伏せと攻めに必要な2枚が残っていません（無得点）", true);
       kifu(`流局（無得点）  [${teamDisp("NS")}${app.scores.NS} ${teamDisp("EW")}${app.scores.EW}]`);
+      mfPush({kind: "draw", rec: finishedRec});   /* v243.6 MF */
       $("stamp-pts").textContent = 0;
       $("stamp-txt").textContent = "流局";
       $("stamp").classList.add("show");
@@ -19074,7 +19199,8 @@ if (typeof document !== "undefined") (() => {
     const teamJa = teamDisp(t);   
     const agari = res.recvFinish ? "受け上がり" : "上がり";
     log(`${seatDisp(res.winner)} ${agari}「${res.koma}」${res.dbl ? "（同駒2倍）" : ""} ${res.pts}点 → ${teamJa}`, true);
-    kifu(`${agari} ${seatDisp(res.winner)}「${res.koma}」${res.dbl ? "×2" : ""} ${res.pts}点  [${teamDisp("NS")}${app.scores.NS} ${teamDisp("EW")}${app.scores.EW}]`);   
+    kifu(`${agari} ${seatDisp(res.winner)}「${res.koma}」${res.dbl ? "×2" : ""} ${res.pts}点  [${teamDisp("NS")}${app.scores.NS} ${teamDisp("EW")}${app.scores.EW}]`);
+    mfPush({kind: "win", seat: res.winner, koma: res.koma || "", pts: res.pts || 0, dbl: !!res.dbl, recv: !!res.recvFinish, rec: finishedRec});   /* v243.6 MF */   
     $("stamp").classList.remove("show");   
     
     
@@ -19262,6 +19388,34 @@ if (typeof document !== "undefined") (() => {
     actionbar(verdict, btns);
     status("練習終了" + (verdict ? `: ${verdict}` : ""));
   }
+  /* v243.6 MF（C1）: 勝負の中の局ごとの点。覚えるだけで保存はしない（勝負の保存の形は前のまま）。今日の一局・研究の配りは数えない。 */
+  function mfPush(o) {
+    if (app.daily || (app.research && app.research.active)) return;
+    if (!Array.isArray(app.matchFlow)) app.matchFlow = [];
+    o.g = app.gameNo; o.NS = app.scores.NS; o.EW = app.scores.EW;
+    if (o.rec && !(o.rec.moves && o.rec.moves.length)) o.rec = null;
+    app.matchFlow.push(o);
+  }
+  function mfHtml() {
+    const f = Array.isArray(app.matchFlow) ? app.matchFlow : [];
+    if (!f.length) return "";
+    const myT = app.humanSeat ? G.team(app.humanSeat) : "NS";
+    const cls = t => t === myT ? "mf-a" : "mf-f";
+    const rows = f.map((r, i) => {
+      let what;
+      if (r.kind === "resume") what = (r.g > 1 ? `第1〜${r.g}局` : "第1局") + "（再開の前）";
+      else if (r.kind === "draw") what = "流局（無得点）";
+      else if (r.kind === "yaku") what = `<span class="${cls(r.team)}">${escapeHtml(seatDisp(r.seat) || "")} 手役 ${escapeHtml(r.reason)}</span> ${r.pts}点`;
+      else what = `<span class="${cls(G.team(r.seat))}">${escapeHtml(seatDisp(r.seat) || "")}「${escapeHtml(r.koma)}」${r.recv ? "受け上がり" : ""}${r.dbl ? "（同駒2倍）" : ""}</span> ${r.pts}点`;
+      const g = r.kind === "resume" ? "" : `第${r.g}局`;
+      const sc = `${r.NS}–${r.EW}`;
+      const inner = `<span class="mf-g">${g}</span><span class="mf-w">${what}</span><span class="mf-sc">${sc}</span>`;
+      return r.rec ? `<li><button type="button" class="mf-row" data-i="${i}" aria-label="${g}を振り返る（${what.replace(/<[^>]+>/g, "")}・${teamDisp("NS")} ${r.NS}・${teamDisp("EW")} ${r.EW}）">${inner}</button></li>`
+                   : `<li><div class="mf-row">${inner}</div></li>`;
+    }).join("");
+    const any = f.some(r => r.rec);
+    return `<p class="mf-h" id="mf-h">局ごとの点（右は ${escapeHtml(teamDisp("NS"))}–${escapeHtml(teamDisp("EW"))} の合計）${any ? "。押すとその局を振り返ります" : ""}</p><ul class="mf-list" id="mf-list" aria-labelledby="mf-h">${rows}</ul>`;
+  }
   function showMatchEnd() {
     if (app.daily) return;   
     
@@ -19304,6 +19458,7 @@ if (typeof document !== "undefined") (() => {
     const m = modal(`
       <h2 class="serif">${(youWin === null ? "" : (youWin ? "勝利 — " : "敗北 — ")) + teamDisp(winTeam) + "の勝ち"}</h2>
       <p>最終得点　${teamDisp("NS")} ${app.scores.NS} ／ ${teamDisp("EW")} ${app.scores.EW}（第${app.gameNo}局まで）</p>
+      ${mfHtml()}
       ${app.coachHistory.length ? `<p class="note">コーチ推移（AI一致／読み切り逃し）: ` +
         app.coachHistory.map(c => `${c.hinted ? (c.undone ? "戻" : "推") : ""}第${c.g}局 ${c.agree}/${c.h}・逃し${c.miss}`).join(" → ") +
         `<br>一致は参考指標、「読み切り逃し」はSolver証明に基づく正解基準です。</p>` : ""}
@@ -19321,6 +19476,7 @@ if (typeof document !== "undefined") (() => {
     m.querySelector("#m-setup").onclick = () => { closeModal(); stopToSetup(); };
     m.querySelector("#m-kifu").onclick = downloadKifu;
     m.querySelector("#m-review").onclick = () => { closeModal(); openReview(); };
+    m.querySelectorAll("button.mf-row[data-i]").forEach(b => { b.onclick = () => { const r = (app.matchFlow || [])[+b.dataset.i]; if (r && r.rec && r.rec.moves && r.rec.moves.length) { closeModal(); openReviewOn(r.rec); } }; });   /* v243.6 MF */
     { const ms = m.querySelector("#m-share"); if (ms) ms.onclick = shareGameFromMatchEnd; }   
     const mb = m.querySelector("#m-miss");
     if (mb) mb.onclick = () => { closeModal(); openMissDrill(); };
@@ -22618,8 +22774,10 @@ if (typeof document !== "undefined") (() => {
     
     
     const _mid = _midOf.has(rec) ? _midOf.get(rec) : (rec === app.rec ? midCur() : 0);
+    const _mfKeep = !!_mid && _mid === midCur();   /* v243.6 MF */
     if (_mid && _mid !== midCur()) midSwitch(_mid, rec);
     else if (_mid) app.coachHistory = app.coachHistory.filter(c => c.g < rec.gameNo);
+    app.matchFlow = (_mfKeep && Array.isArray(app.matchFlow)) ? app.matchFlow.filter(r => r.g < rec.gameNo) : [];   /* v243.6 MF */
     let _del = 0;
     if (_mid) {
       if (Number.isSafeInteger(rec.matchNo)) app.matchNo = rec.matchNo;   
@@ -22946,7 +23104,7 @@ if (typeof document !== "undefined") (() => {
     closeReview();
     app.scores = {NS: 0, EW: 0};
     app.matchOver = false; app.stopped = false; app._fromSetup = false;   
-    app.gameNo = 0; app.kifuLines = []; app.lastRec = null; app.coachHistory = []; app.matchNo = matchNoNext(); _matchNoTop = app.matchNo;   
+    app.gameNo = 0; app.kifuLines = []; app.lastRec = null; app.coachHistory = []; app.matchNo = matchNoNext(); _matchNoTop = app.matchNo; app.matchFlow = [];   /* v243.6 MF */   
     midLeave(); app.matchId = ++_midSeq;   
     app._tourWinRecorded = false;   
     app._matchUndone = false;   
@@ -26210,6 +26368,20 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.8", d: "2026-12-06", tag: "ui", tagJa: "使いやすくなった", t: "スマートフォンを横にした時に「縦にしてください」と出すようにしました", p: [
+      "スマートフォンを横向きにすると、盤の下が手駒の欄に隠れて見えなくなっていました。対局の画面を横向きで開いている間は、上に「画面を縦にしてください」の帯を出します。縦に戻すと消えます。",
+      "帯は押す所の無い表示だけで、横向きのままでも今までどおり打てます。タブレット・PC には出ません。",
+      "AIの打ち方・ルール・得点・成績・保存の形は変わりません。"]},
+    {v: "v243.7", d: "2026-12-06", tag: "ui", tagJa: "使いやすくなった", t: "PC ではAI分析を右の列に出せるようにし、キーで打てるようにしました", p: [
+      "マウスで使う広い画面（幅 1024 以上）では、AI分析（読み筋・持ち駒の推定・推奨手）を、下から出る覆いではなく右の列（手駒の下）に出します。上の「AI分析」か見出しで開け閉めでき、開いたまま盤を操作できます。初めは畳んであります。",
+      "PC のキーで打てるようにしました。数字 1〜8 で手駒の左から何枚目かを選び、Enter で出します。N か 0 で「なし」、振り返りでは ← → で 1 手ずつ、? でキーの一覧です。「調整」→「④ 操作」で切れます。",
+      "スマートフォン・タブレットの画面は今までどおりです。",
+      "AIの打ち方・ルール・得点・成績・保存の形は変わりません。"]},
+    {v: "v243.6", d: "2026-12-06", tag: "ui", tagJa: "使いやすくなった", t: "勝負の終わりに局ごとの点の流れを出し、テーマに「端末に合わせる」を足しました", p: [
+      "勝負が終わった時の窓に、局ごとに「誰が・何の駒で・何点」と、その時の合計を並べました。棋譜の在る局は、押すとその局を振り返れます（前は最終局だけでした）。",
+      "「調整」→「テーマ・演出・アクセシビリティ」のテーマに「端末に合わせる」を足しました。端末が明るい設定の時は生成り、暗い設定の時は夜藍になり、開いたまま端末の設定が変わっても追います。既定は今までどおり夜藍です。",
+      "生成り・高コントラストを選んでいる時、開いた直後に一瞬だけ夜藍が見えないようにしました。",
+      "AIの打ち方・ルール・得点・成績・保存の形は変わりません。"]},
     {v: "v243.5", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "観戦を最初の1手から録画できるようにし、録画から保存・共有までを続けて進めるようにしました", p: [
       "はじめの画面に「録画して観戦」を足しました（パソコンのブラウザだけ）。画面の録画が始まってから観戦を配るので、最初の1手から録れます。勝負がつく（先取点に届く）まで録り、結果を映してから自動で止めます（長くても20分まで）。録画を断った時は観戦を始めません。",
       "対局の画面の上に「録画」のボタンを置きました（パソコン）。効果音がOFFの時は、音を入れて録るかを先に聞きます。",
@@ -26874,6 +27046,8 @@ if (typeof document !== "undefined") (() => {
               <option value="confirm" ${app.cfg.opMode === "confirm" ? "selected" : ""}>2タップ（確定）</option>
               <option value="flick" ${app.cfg.opMode === "flick" ? "selected" : ""}>フリックのみ</option>
             </select></span></label>
+          <label class="toggle"><input type="checkbox" id="s-kbd" ${app.cfg.kbd !== false ? "checked" : ""}>
+            <span>キーで打つ（PC）<span class="desc">数字 1〜8 で手駒を選び Enter で出す・N か 0 で「なし」・振り返りは ← →・? で一覧。マウスの PC だけで効きます。オフにすると全部効きません。</span></span></label>
           <label class="toggle"><span>「なし」ボタンの位置<span class="desc">受け局面の「なし」等の操作ボタンを画面のどちら側へ寄せるか。既定は右下（天鳳・雀魂と同じ）。利き手に合わせて選べます。</span>
             <select id="s-nashiside" style="margin-top:4px">
               <option value="right" ${app.cfg.nashiSide === "right" ? "selected" : ""}>右下（既定）</option>
@@ -26894,6 +27068,7 @@ if (typeof document !== "undefined") (() => {
           <label class="toggle">テーマ（配色）
             <select id="s-theme" style="margin-top:4px">
               <option value="yoai" ${(app.cfg.theme || "yoai") === "yoai" ? "selected" : ""}>夜藍（既定）</option>
+              <option value="auto" ${app.cfg.theme === "auto" ? "selected" : ""}>端末に合わせる（明るい＝生成り・暗い＝夜藍）</option>
               <option value="kinari" ${app.cfg.theme === "kinari" ? "selected" : ""}>生成り（和紙・明るい）</option>
               <option value="hc" ${app.cfg.theme === "hc" ? "selected" : ""}>高コントラスト</option>
             </select></label>
@@ -26974,12 +27149,12 @@ if (typeof document !== "undefined") (() => {
       app.cfg.notoAccent = m.querySelector("#s-noto") ? m.querySelector("#s-noto").checked : app.cfg.notoAccent;
       app.cfg.srVerbosity = m.querySelector("#s-srverbosity") ? m.querySelector("#s-srverbosity").value : app.cfg.srVerbosity;
       document.body.classList.toggle("noto", app.cfg.notoAccent !== false);
+      app.cfg.kbd = m.querySelector("#s-kbd") ? m.querySelector("#s-kbd").checked : app.cfg.kbd;   /* v243.7 KB */
       app.cfg.nashiSide = m.querySelector("#s-nashiside") ? m.querySelector("#s-nashiside").value : app.cfg.nashiSide;
       document.body.classList.toggle("nashi-left", app.cfg.nashiSide === "left");
       app.cfg.autoPass = m.querySelector("#s-autopass") ? m.querySelector("#s-autopass").checked : app.cfg.autoPass;
       app.cfg.theme = m.querySelector("#s-theme") ? m.querySelector("#s-theme").value : app.cfg.theme;
-      document.body.classList.toggle("theme-kinari", app.cfg.theme === "kinari");
-      document.body.classList.toggle("theme-hc", app.cfg.theme === "hc");
+      applyTheme();   /* v243.6 TH */
       app.cfg.assistHi = m.querySelector("#s-assistHi") ? m.querySelector("#s-assistHi").checked : app.cfg.assistHi;
       app.cfg.readHint = m.querySelector("#s-readHint") ? m.querySelector("#s-readHint").checked : app.cfg.readHint;
       document.body.classList.toggle("readHint", app.cfg.readHint);   
@@ -27047,6 +27222,7 @@ if (typeof document !== "undefined") (() => {
         <li>王で攻めるには、王2枚を持つか、場に王が出ている必要があります。</li>
         <li>し5枚の配牌は、保持者の<strong>相方が自分の手だけを見て</strong>続行か配り直しを決めます。</li>
         <li>点数: 王50 ／ 飛・角40 ／ 金・銀30 ／ 馬・香20 ／ し10。</li>
+        <li>PC のキー: 数字 1〜8 で手駒を選び Enter で出す ／ N か 0 で「なし」／ 振り返りは ← → ／ ? で一覧（調整の ④ で切れます）。</li>
       </ul>
       <h3 class="serif" style="margin-top:14px">竹駒の話</h3>
       <p class="note">手にしている竹駒は、ただの記号ではありません。ごいたは2008年に能登町の無形文化財に登録された、宇出津だけの伝承遊戯です。能登ごいた保存会は駒づくり教室も開いており、竹を削るところから自分の駒を作る体験ができます。<button type="button" class="title-link" id="h-ushitsu-link" style="font-size:inherit;padding:0">宇出津とごいたの詳しい話 →</button></p>

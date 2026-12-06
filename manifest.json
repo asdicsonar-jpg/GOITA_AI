@@ -1,0 +1,17 @@
+{
+  "name": "ごいた — 能登の伝承遊戯",
+  "short_name": "ごいた",
+  "description": "能登・宇出津に伝わる竹駒の伝承遊戯「ごいた」をAIと打てる練習アプリ",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d131d",
+  "theme_color": "#0d131d",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
