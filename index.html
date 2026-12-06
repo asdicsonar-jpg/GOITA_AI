@@ -2501,7 +2501,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
     <div class="actions" id="daily-row"><button class="btn" id="btn-daily" disabled>今日の一局</button></div>
     <p class="desc" id="daily-note">日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。</p>
     <div class="actions" id="watchrec-row" style="display:none"><button class="btn" id="btn-watchrec">録画して観戦</button></div>
-    <p class="desc" id="watchrec-note" style="display:none">画面の録画が始まってから、観戦（全席AI）を配ります。最初の1手から録れ、1局が終わると録画を自動で止めて、保存・共有の窓を開きます（パソコンのブラウザだけ）。<span id="watchrec-reveal"></span></p>
+    <p class="desc" id="watchrec-note" style="display:none">画面の録画が始まってから、観戦（全席AI）を配ります。最初の1手から録れ、勝負がつく（先取点に届く）まで録り続けます。結果を映してから録画を自動で止めて、保存・共有の窓を開きます（パソコンのブラウザだけ・長くても20分まで）。<span id="watchrec-reveal"></span></p>
     <p class="desc">席の構成・先取点・AIと表示は下の「詳しい設定」で変えられます。</p>
   </div>
   <div class="panel setup-card ent-card" id="ent-panel" role="group" aria-labelledby="ent-ttl">
@@ -21090,7 +21090,7 @@ if (typeof document !== "undefined") (() => {
      対局・成績・保存・乱数には触れない（読むのは rec と app.humanSeat だけ。作り直しは rebuildState。音の雑音も自前の数列で、Math.random は引かない）。
      できた物は端末のメモリの中だけに在り、「共有」「保存」を押すまで外へは出ない。 */
   const VID = {W: 720, H: 800, SC: 1.25, GIF_SC: 0.75, FPS: 30, BPS: 5000000, SPEED: {slow: 1.35, normal: 1, fast: 0.6},   /* v243.2 MP4: 900×1000（X の上限 1280×1024 の中）・5 Mbps（X の勧め） */
-    T_INTRO: 1400, T_MOVE: 820, T_PASS: 520, T_END: 2800, T_TAIL: 400, LIVE_MAX: 600000, X_MAX: 140000, AUTO_TAIL: 3000};   /* v243.5: X_MAX＝X の Web の投稿の上限（Premium でない場合 140 秒）・AUTO_TAIL＝局の結果を映してから止めるまで */
+    T_INTRO: 1400, T_MOVE: 820, T_PASS: 520, T_END: 2800, T_TAIL: 400, LIVE_MAX: 600000, X_MAX: 140000, AUTO_TAIL: 3000, AUTO_MAX: 1200000, BPS_LONG: 2500000};   /* v243.5: X_MAX＝X の Web の投稿の上限（Premium でない場合 140 秒）・AUTO_TAIL＝勝負の結果を映してから止めるまで・rev1: AUTO_MAX＝「録画して観戦」の上限（20 分）・BPS_LONG＝その時のビット数（5 Mbps × 10 分と同じ大きさに収める） */
   function vidRecOk(rec) { return !!(rec && rec.initialHands && Array.isArray(rec.moves) && rec.moves.length && (rec.result || rec.imported)); }   /* 終わった局か、読み込んだ記録だけ（対局の途中の局は全公開になるので作らない） */
   function vidMime(audio) {
     if (typeof MediaRecorder !== "function") return null;
@@ -21336,9 +21336,10 @@ if (typeof document !== "undefined") (() => {
     const vidCanFile = g => { try { return !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { return false; } };
     const vidHand = to => { const g = o.get(); if (!g.blob) return;
       const pu = o.url ? vidPubUrl(o.url) : "", isX = to === "x";
-      const open = () => { if (isX) tweetIntent(o.desc + " #ごいた", pu); else vidLineShare(o.lineShareText || o.desc, pu); };
+      const txt = o.desc + " #ごいた";   /* v243.5 rev2: X も LINE も同じ文（前は LINE だけ lineShareText＝題の一言） */
+      const open = () => { if (isX) tweetIntent(txt, pu); else vidLineShare(txt, pu); };
       if (vidCoarse() && vidCanFile(g)) {
-        navigator.share({files: [fileOf(g)], text: (isX ? o.desc + " #ごいた" : (o.lineShareText || o.desc)) + (pu ? "\n" + pu : ""), title: "ごいたの対局の動画"})
+        navigator.share({files: [fileOf(g)], text: txt + (pu ? "\n" + pu : ""), title: "ごいたの対局の動画"})
           .then(() => {}, e => { if (!(e && e.name === "AbortError")) toast("共有できませんでした。「保存」してから" + (isX ? " X" : " LINE") + " で添付してください"); });
         toast("共有の一覧から" + (isX ? " X " : " LINE ") + "を選んでください"); done("共有の一覧から" + (isX ? " X " : " LINE ") + "を選ぶと、動画が付いた形で渡せます"); return; }
       if (g.url) { const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); }
@@ -21688,7 +21689,7 @@ if (typeof document !== "undefined") (() => {
     q("#vm-redo").onclick = () => { const v = q("#vm-video"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
   }
   /* 打っている画面をそのまま録る（PC のブラウザだけ。スマホのブラウザには画面を録る口が無い）。録った物は「捨てる」か次の録画まで、端末のメモリの中に置く。 */
-  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0};   /* v243.5: auto＝「録画して観戦」で始めた録画（1 局で止める）・dur＝できた録画の長さ ms */
+  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0, want: "", long: false};   /* v243.5: auto＝「録画して観戦」で始めた録画（勝負がついたら止める・rev1）・dur＝できた録画の長さ ms・long＝長く録る形（上限 AUTO_MAX・ビット数 BPS_LONG。want は次に始める録画への頼み） */
   function vidLiveSupported() { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && typeof MediaRecorder === "function" && !matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; } }
   /* 録画中・録画できた事を知らせる小さな札。対局の画面では、上の帯の題の隣へ「帯の流れの中に」置く（画面に被せないので、手駒や操作のボタンに重ならない。幅が狭い時は題を隠して場所を空ける）。
      上の帯が見えない画面（はじめの画面など）では、画面の左上に被せて置く。1 秒ごとに置き場を見直す。 */
@@ -21704,7 +21705,7 @@ if (typeof document !== "undefined") (() => {
   }
   function vidLiveTick() {
     if (vidLive.mr) { const ms = Date.now() - vidLive.t0, s = Math.floor(ms / 1000), e = document.getElementById("vrec-t"); if (e) { e.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); vidLiveWarn(e, ms); }
-      if (ms >= VID.LIVE_MAX) { vidLive.why = "max"; vidLiveStop(); }
+      if (ms >= (vidLive.long ? VID.AUTO_MAX : VID.LIVE_MAX)) { vidLive.why = "max"; vidLiveStop(); }
       else if (vidLive.auto) vidLiveAutoTick(); }
     vidLivePlace();
   }
@@ -21734,7 +21735,7 @@ if (typeof document !== "undefined") (() => {
   async function vidLiveStart() {
     if (vidLive.mr) return;
     vidLiveDiscard();
-    vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0;   /* v243.5 */
+    vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0; vidLive.long = vidLive.want === "long"; vidLive.want = "";   /* v243.5 */
     let stream = null;
     try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS, max: VID.FPS}, width: {max: 1280}, height: {max: 1024}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
     catch (e) {
@@ -21745,7 +21746,8 @@ if (typeof document !== "undefined") (() => {
     }
     const lc = await vidLiveCanvas(stream).catch(() => null), rs = lc ? lc.stream : stream;   /* v243.2 MP4: 大きさの決まった canvas に描き直して録る（録る途中で画面の大きさが変わると緑のコマが点滅する動画になった） */
     const mime = vidMime(rs.getAudioTracks().length > 0); let mr = null;
-    try { mr = new MediaRecorder(rs, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
+    const bps = vidLive.long ? VID.BPS_LONG : VID.BPS;   /* v243.5 rev1: 「録画して観戦」は勝負がつくまで録るので、ビット数を半分にして大きさを抑える */
+    try { mr = new MediaRecorder(rs, mime ? {mimeType: mime, videoBitsPerSecond: bps} : {videoBitsPerSecond: bps}); }
     catch (e) { if (lc) lc.stop(); try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
     vidLive.mr = mr; vidLive.stream = stream; vidLive.lc = lc; vidLive.chunks = []; vidLive.t0 = Date.now();
     mr.ondataavailable = e => { if (e.data && e.data.size) vidLive.chunks.push(e.data); };
@@ -21769,13 +21771,14 @@ if (typeof document !== "undefined") (() => {
     p.querySelector("#vrec-stop").onclick = vidLiveStop;
     toast("録画を始めました（上の「止める」で終わります）" + (app.cfg.sound ? "" : "。効果音が OFF なので、駒の音は入りません"));   /* v243.5 RB */
   }
-  /* v243.5 WR: 「録画して観戦」で始めた録画は、1 局が終わったら結果を少し映してから止める。配りの前は前の局の局面が残っている事があるので、
-     「終わっていない局面を 1 度見た」後の「終わった」だけを数える。はじめの画面へ戻った時も止める。 */
+  /* v243.5 WR: 「録画して観戦」で始めた録画は、勝負がついたら（どちらかが先取点に届いた局の終わり）結果を少し映してから止める。
+     rev1（Sonar 2026-12-06）: 前は 1 局の終わりで止めていて、次の局の配りの途中で切れた。局の間は止めない。配りの前は前の局の局面が残っている事があるので、
+     「終わっていない局面を 1 度見た」後だけを数える。はじめの画面へ戻った時も止める。 */
   function vidLiveWarn(e, ms) { const near = ms >= VID.X_MAX - 20000; e.style.color = near ? "var(--shu)" : ""; e.style.fontWeight = near ? "700" : ""; }   /* X の上限（2:20）の 20 秒前から朱色 */
   function vidLiveAutoTick() {
-    const st = app.st, over = !!(st && st.phase === "over");
+    const st = app.st, over = !!(st && st.phase === "over"), dec = app.matchOver || (over && (app.scores.NS >= app.cfg.target || app.scores.EW >= app.cfg.target));
     if (st && !over && !app.stopped) vidLive.armed = true;
-    if (vidLive.armed && (over || app.stopped) && !vidLive.autoAt) vidLive.autoAt = Date.now() + (app.stopped ? 0 : VID.AUTO_TAIL);
+    if (vidLive.armed && (dec || app.stopped) && !vidLive.autoAt) vidLive.autoAt = Date.now() + (app.stopped ? 0 : VID.AUTO_TAIL);
     if (vidLive.autoAt && Date.now() >= vidLive.autoAt) { vidLive.why = "auto"; vidLiveStop(); }
   }
   /* v243.5 WR: 画面を録る許しが出て、録画が動き出してから配る（観戦は押すとすぐ打ち始めるので、後から録画を頼むと序盤が録れない）。
@@ -21785,7 +21788,7 @@ if (typeof document !== "undefined") (() => {
     app._swap = null;
     readSetup(true);
     const go = () => vidLiveAsk(async () => {
-      await vidLiveStart();
+      vidLive.want = "long"; await vidLiveStart();
       if (!vidLive.mr) return;
       vidLive.auto = true; vidLive.armed = false; vidLive.autoAt = 0;
       ensureGameScreen(); newMatch();
@@ -26208,11 +26211,11 @@ if (typeof document !== "undefined") (() => {
 
   const APP_CHANGELOG = [
     {v: "v243.5", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "観戦を最初の1手から録画できるようにし、録画から保存・共有までを続けて進めるようにしました", p: [
-      "はじめの画面に「録画して観戦」を足しました（パソコンのブラウザだけ）。画面の録画が始まってから観戦を配るので、最初の1手から録れます。1局が終わると録画を自動で止めます。録画を断った時は観戦を始めません。",
+      "はじめの画面に「録画して観戦」を足しました（パソコンのブラウザだけ）。画面の録画が始まってから観戦を配るので、最初の1手から録れます。勝負がつく（先取点に届く）まで録り、結果を映してから自動で止めます（長くても20分まで）。録画を断った時は観戦を始めません。",
       "対局の画面の上に「録画」のボタンを置きました（パソコン）。効果音がOFFの時は、音を入れて録るかを先に聞きます。",
       "録画を止めると、そのまま「録画ができました」の窓が開きます。窓は「保存する・送る → 投稿する」の順に並べ直し、押した結果を窓の中に残します。",
       "X にはPremiumでない場合 2:20 までの動画しか上げられないので、録画中の時間に「/ 2:20」を出し、超えた動画にはその事を知らせます。長い録画は X にそのままは上げられません。",
-      "パソコンで X・LINE に渡す時は、動画を保存してから投稿の画面を開きます。LINE に渡るのは URL と文だけです（v243.2 の後の直しを含む）。ファイルとして開いた時の共有の URL・QR は、公開の置き場の URL になります。",
+      "パソコンで X・LINE に渡す時は、動画を保存してから投稿の画面を開きます。LINE に渡るのは URL と文だけです（v243.2 の後の直しを含む）。LINE に渡す文は X と同じ文にしました。ファイルとして開いた時の共有の URL・QR は、公開の置き場の URL になります。",
       "AIの打ち方・ルール・得点・成績・保存の形は変わりません。"]},
     {v: "v243.4", d: "2026-12-05", tag: "ui", tagJa: "使いやすくなった", t: "推奨を自分で考えてから開けるようにしました", p: [
       "コーチの詳細に「推奨は自分で開くまで出さない」を足しました（既定OFF）。ONにすると、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・河の影・読みヒントの印を出しません。開かずに打った局は成績に入ります。",

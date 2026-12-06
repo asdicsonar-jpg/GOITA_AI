@@ -1,5 +1,5 @@
 // ごいた — Service Worker
-// 対象: index.html (build v243.5, SHA-256 a3206028c8bcd8e46ff17c785a2ef6a00585fe1f60c7a5a7220326597d0dc0c1)
+// 対象: index.html (build v243.5, SHA-256 e0b147274378dd6a9c9b5782d79f1552df0a5f7f4d021396a0cb872f5e6fa149)
 //
 // v205: A-1「ddSolve の Packed 化(PACKED_SOLVE、既定0=legacy)」。出荷既定では1行も
 // 実行されない基盤整備であり、着手列SHA-256 は v204 と完全一致することを機械確認済み。
@@ -164,7 +164,7 @@
 // アプリを開いたことがある端末には古いキャッシュが残り続け、新しい index.html が
 // 配信されない(PWAの典型的な事故)。
 
-// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 1e55842307d4af218f73f2bc64e3418f1d0806fdd0e9be789c1626ca845b2ac7、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
+// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 d60c41d1c5b654f8098b4324ed9aa9941d7c0f8968df9d6d9c315c21611940ad、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
 
 // ===== Web 公開版（harness/kit/mkweb.py が作る・軽量化 W1b）=====
 // W1 との違い（Web 版の直しの提案 2026-11-07 の P1〜P3・7.1〜7.3）:
@@ -176,10 +176,10 @@
 //   - キャッシュへの書き込みは event.waitUntil で待つ。
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v243.5+1e55842307d4";
+const BUILD = "v243.5+d60c41d1c5b6";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "1e55842307d4af218f73f2bc64e3418f1d0806fdd0e9be789c1626ca845b2ac7";
+const INDEX_SHA = "d60c41d1c5b654f8098b4324ed9aa9941d7c0f8968df9d6d9c315c21611940ad";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
 const PRECACHE_OPTIONAL = [
