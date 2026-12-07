@@ -1,5 +1,5 @@
 // ごいた — Service Worker
-// 対象: index.html (build v243.8, SHA-256 53c4b9ddf7e8aaa3ba920886645dcb206bf51ea750d2cbd53b6d68b96f90e295)
+// 対象: index.html (build v243.10, SHA-256 d5294e062bcdf8bee3c67f12fecd205defeab1df03f00f4bd6794ba8e7a73451)
 //
 // v205: A-1「ddSolve の Packed 化(PACKED_SOLVE、既定0=legacy)」。出荷既定では1行も
 // 実行されない基盤整備であり、着手列SHA-256 は v204 と完全一致することを機械確認済み。
@@ -155,6 +155,8 @@
 // v243.6: 勝負の終わりの局ごとの点・テーマ「端末に合わせる」（v243_6_apply.py）。保存の形は v243.5 と同じ。
 // v243.7: PC の AI分析を右の列に・PC のキーで打つ（v243_7_apply.py）。保存の形は v243.6 と同じ。
 // v243.8: スマホの横向きで「縦にしてください」の帯（v243_8_apply.py）。保存の形は v243.7 と同じ。
+// v243.9: 設定の読み書きを 1 つの表から（v243_9_apply.py）。保存の形は v243.8 と同じ。
+// v243.10: 設定の入口を「調整」の窓に 1 つに（v243_10_apply.py）。保存の形は v243.9 と同じ。
 //
 // このファイルは index.html と同じディレクトリに配置すること。index.html 側は
 // すでに以下の登録コードを持っている(http(s)配信時のみ有効。file://や未配置時は
@@ -167,7 +169,7 @@
 // アプリを開いたことがある端末には古いキャッシュが残り続け、新しい index.html が
 // 配信されない(PWAの典型的な事故)。
 
-// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 a58947307442e738a151e73b2d43c8c20cc8e04d1fb0d95ff6adaa006fadabf9、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
+// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 4c7fb493576fecd73e48b07b642c426aede07464b27a98935c498e4090ad5fd0、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
 
 // ===== Web 公開版（harness/kit/mkweb.py が作る・軽量化 W1b）=====
 // W1 との違い（Web 版の直しの提案 2026-11-07 の P1〜P3・7.1〜7.3）:
@@ -179,10 +181,10 @@
 //   - キャッシュへの書き込みは event.waitUntil で待つ。
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v243.8+a58947307442";
+const BUILD = "v243.10+4c7fb493576f";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "a58947307442e738a151e73b2d43c8c20cc8e04d1fb0d95ff6adaa006fadabf9";
+const INDEX_SHA = "4c7fb493576fecd73e48b07b642c426aede07464b27a98935c498e4090ad5fd0";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
 const PRECACHE_OPTIONAL = [

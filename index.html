@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v243.10「設定の入口を『調整』の窓に 1 つに（C6 段 3）」base=v243.9。UI の便（エンジンは変えない）。
+       v243.10 指示: Sonar 2026-12-06「C6 の段 2・段 3を進めて」。段 3 の幅は決めのカードの勧め「移す（計画どおり）」。
+       変更: harness/spec/v243_10_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.9 と同じ。
+       CACHE_NAME: goita-v243.9 → goita-v243.10. -->
+  <!-- build: v243.9「設定の読み書きを 1 つの表から（C6 段 2）」base=v243.8。UI の便（エンジンは変えない・画面の見た目も変えない）。
+       v243.9 指示: Sonar 2026-12-06「C6 の段 2・段 3を進めて」。棚卸し: C6 段 1（設定の棚卸し v243.6 基準）。
+       変更: harness/spec/v243_9_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.8 と同じ。
+       CACHE_NAME: goita-v243.8 → goita-v243.9. -->
   <!-- build: v243.8「スマホの横向きで『縦にしてください』の帯」base=v243.7。UI の便（エンジンは変えない・JS も変えない）。
        v243.8 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便3（C3・決め D-C3 は (b)）。
        変更: harness/spec/v243_8_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.7 と同じ。
@@ -2442,7 +2450,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.8 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.8</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v243.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2537,7 +2545,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
     <p class="desc" id="daily-note">日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。</p>
     <div class="actions" id="watchrec-row" style="display:none"><button class="btn" id="btn-watchrec">録画して観戦</button></div>
     <p class="desc" id="watchrec-note" style="display:none">画面の録画が始まってから、観戦（全席AI）を配ります。最初の1手から録れ、勝負がつく（先取点に届く）まで録り続けます。結果を映してから録画を自動で止めて、保存・共有の窓を開きます（パソコンのブラウザだけ・長くても20分まで）。<span id="watchrec-reveal"></span></p>
-    <p class="desc">席の構成・先取点・AIと表示は下の「詳しい設定」で変えられます。</p>
+    <p class="desc">席の構成・先取点は下の「詳しい設定」で、AI・助言・盤面の表示は「調整」で変えられます。</p>
   </div>
   <div class="panel setup-card ent-card" id="ent-panel" role="group" aria-labelledby="ent-ttl">
     <h2 class="serif" id="ent-ttl">学ぶ・記録</h2>
@@ -2564,7 +2572,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
     <span>QRコード・局面コードから局面を開く</span>
   </button>
   <details id="setup-adv">
-    <summary>詳しい設定（席の構成・先取点・AIと表示）</summary>
+    <summary>詳しい設定（席の構成・先取点）</summary>
     <div class="setup-adv-body">
   <details class="panel setup-card" id="seat-detail">
     <summary>席の構成（細かく選ぶ）</summary>
@@ -2606,76 +2614,13 @@ body.bigtext #stage .idle .passed{font-size:1em}
         <option value="100">100点（短め）</option>
         <option value="300">300点（長丁場）</option>
       </select>
-      <span class="lbl">AIの間合い</span>
-      <select id="cfg-speed" aria-label="AIの間合い">
-        <option value="200">最速</option>
-        <option value="550">速い</option>
-        <option value="850" selected>ふつう</option>
-        <option value="1350">ゆっくり</option>
-      </select>
     </div>
   </div>
 
-  <div class="panel setup-card">
-    <h2>AIと表示の調整</h2>
-    <label class="toggle"><input type="checkbox" id="cfg-mc" checked>
-      <span>受けMC評価<span class="desc">受け/なしをモンテカルロ評価で判断（強い）。「強い」AIにのみ作用。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-solver" checked>
-      <span>終盤Solver<span class="desc">確実な上がり手順を厳密探索。オフで読み切りをしなくなる。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-explain" checked>
-      <span>AIの思考を表示<span class="desc">各手の根拠（Solver確定／受けMC／定石）を棋譜ログに添える。</span></span></label>
-    <div class="coach-tier-wrap">
-      <div class="lbl2">コーチ濃度<span id="cfg-coachbadge" class="coachbadge" style="display:none">カスタム</span></div>
-      <div class="coach-tier" id="cfg-coachtier">
-        <button type="button" data-tier="off">オフ</button>
-        <button type="button" data-tier="std">標準</button>
-        <button type="button" data-tier="full">詳しい</button>
-      </div>
-      <div class="desc" style="margin-top:7px">オフ＝案内なし／標準（既定）＝操作ヒントと読み筋／詳しい＝推奨手ハイライト・パターンタグ・候補手・カウント・受けの助言まで全部入り。<b class="kin-em">はじめての方は「詳しい」がおすすめ</b>（学習補助が一通り有効になります）。下の詳細で個別にも調整できます。</div>
-      <details class="coach-adv">
-        <summary>詳細（個別に調整）</summary>
-        <label class="toggle"><input type="checkbox" id="cfg-hints" checked>
-          <span>操作ヒント・切れない駒の注意<span class="desc">手番の案内、五し相談の参考値、王で切れない香/しや王攻め条件の注記。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-reading" checked>
-          <span>AIの読み筋<span class="desc">相手の手札推定を日本語で解説します。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-advice">
-          <span>推奨手の提案・パターンタグ<span class="desc">あなたの手番でAIの推奨手・理由・パターンタグ・「なぜ？」を表示。表示局は成績集計から除外。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-cand">
-          <span>候補手・難度バッジ<span class="desc">受け局面で上位手と「明確／際どい／互角」を表示（推奨手ON時）。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-adviceAsk">
-          <span>推奨は自分で開くまで出さない<span class="desc">推奨手の提案がONの時、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・河の影・読みヒントの印を出しません。開かずに打った局は成績に入ります（既定OFF）。コーチ濃度とは別に切り替えます。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-adviceContrast">
-          <span>推奨に「定石だけなら…」の対比を添える<span class="desc">推奨を探索か読み切りが決め、定石だけで選ぶ手と違う時だけ、その違いを1行で添えます（既定OFF）。コーチ濃度とは別に切り替えます。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-assistHi">
-          <span>推奨手をハイライト・ゴースト<span class="desc">おすすめの攻め/受け駒を手駒で光らせ、置き場所を河に半透明で先出し（なし推奨時は「なし」を強調）。表示局は成績集計から除外。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-readHint">
-          <span>読みヒント（通る目安・保有推定）<span class="desc">あなたの手番のみ表示。攻め候補には「この攻めが通る目安」のバッジ（敵2席とも受けられないと推定される割合（推定・誤差あり）。受けられても見送る場合があります）、受け候補にはAIの推奨バッジ。駒を長押しすると相手の保有推定(pHold)も見られます。数値は推定であり断定ではありません。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-missGuard">
-          <span>受けの助言（明確な局面だけ・確認つき）<span class="desc">明確な最善受けがあるのに別の駒を選んだときだけ、AIの推奨を示して確認します（戦術の助言です。誤タップ防止ではありません）。表示した局は成績集計から除外。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-counts">
-          <span>カウント表（王/香/しを強調）<span class="desc">自分の視点で場に出ていない駒数を表示します。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-sighonest">
-          <span>符丁の正直さコーチ<span class="desc">振り返りで、あなたの攻めが相方へ送った合図と手札の整合を点検します（学習向け）。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-pvPreview">
-          <span>打つ前に、相方への伝わり方を見る<span class="desc">稽古向け。手駒を長押しすると、その駒を打ったとき相方にどんな合図として伝わるかを、駒札に出します（合図の種類だけ。相方の手駒には触れません）。練習中は、この設定によらず出します。コーチ濃度とは別に切り替えます。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-undo">
-          <span>1手戻すボタンを使う<span class="desc">稽古向け。自分の直前の手と、その後のAIの応手をまとめて戻します。戻した局は補助ありとして成績と卒業の試しから除きます。判定のない練習（相方の席で打ち直すなど）では、この設定によらず使えます。コーチ濃度とは別に切り替えます。</span></span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-autoWorstTour">
-          <span>終局後に悪手を自動で振り返る<span class="desc">対局が終わった直後、この局で検出した悪手(⚠読み切り逃し・☆明確局面での逸脱)を悪手度の高い順に自動で巡回表示します（既定OFF）。オフでもアクションバーの「悪手を振り返る」から手動で開けます。</span></span></label>
-      </details>
-    </div>
-    <label class="toggle"><input type="checkbox" id="cfg-tempo" checked>
-      <span>難所で長考（相手の気配）<span class="desc">AIが難しいと判断した局面では考える間を延ばし、その席を微かに明滅。即断・長考のテンポから相手の迷いを読めます。受けられる駒が無いときは、すぐに『なし』を出します。間から、受けの可否など手の内の一部が分かることがあります。大会仕様ではこの演出を切ります。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-livebar">
-      <span>形勢バー（対局中の勝率）<span class="desc">対局中、この局のあなた組の勝率を盤上のバーで表示（将棋の評価バー風）。相手の手札は使わない自視点推定です。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-riverseq">
-      <span>河に手数の番号を表示<span class="desc">場に出た駒へ「何手目か」の通し番号を小さく重ねます。カウンティングや振り返りの読みに便利（既定OFF）。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-passHist">
-      <span>直前の「なし」を席カードに表示<span class="desc">各席が最近「なし」で通した攻め駒を名札の下に小さく並べます（青＝相方の攻め、朱＝敵の攻め。既定OFF）。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-watchReveal">
-      <span>観戦時に4席の手駒を公開<span class="desc">観戦（全席AI）のときだけ、全員の手駒と伏せ駒を表向きで表示します。人間が打つ対局では働きません（既定OFF）。</span></span></label>
-    <label class="toggle"><input type="checkbox" id="cfg-countsHold">
-      <span>駒数を長押しで表示<span class="desc">手駒欄の「駒数」ボタンを押している間だけ、まだ見えていない駒の数（自分の手駒を除く）を盤に重ねて表示します。競技どおりに遊ぶなら「カウント表」と両方OFF（既定OFF）。</span></span></label>
+  <div class="panel setup-card" id="setup-adj-card">
+    <h2>AI・助言・盤面の表示</h2>
+    <p class="desc">AIの間合い・受けMC・終盤Solver・コーチ濃度・助言・盤面の表示は「調整」の窓にまとめました。対局中も、上の帯の「調整」から同じ窓で変えられます。</p>
+    <div class="actions"><button type="button" class="btn" id="setup-adj-open">調整を開く</button></div>
   </div>
 
     </div><!-- /.setup-adv-body -->
@@ -21952,7 +21897,7 @@ if (typeof document !== "undefined") (() => {
     if (!T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(go); return; }   /* 知らせの窓が動画の頭に入らないよう、録画を頼む前に出す */
     go();
   }
-  function vidWatchRecNote() { const e = document.getElementById("watchrec-reveal"), c = document.getElementById("cfg-watchReveal"); if (e) e.textContent = c ? (c.checked ? "今の設定: 4席の手駒を公開して録ります。" : "今の設定: 手駒は伏せたまま録ります（公開するには「観戦時に4席の手駒を公開」をON）。") : ""; }
+  function vidWatchRecNote() { const e = document.getElementById("watchrec-reveal"), c = !!app.cfg.watchReveal; if (e) e.textContent = c ? "今の設定: 4席の手駒を公開して録ります。" : "今の設定: 手駒は伏せたまま録ります（公開するには「調整」の「観戦時に4席の手駒を公開」をON）。"; }
   function showRecordingModal() {
     if (!vidLive.blob) { toast("録画がありません"); return; }
     const desc = "能登・宇出津の伝承遊戯「ごいた」の対局の動画";
@@ -23190,6 +23135,11 @@ if (typeof document !== "undefined") (() => {
     }
     return "custom";
   }
+  /* v243.10 MV: コーチ濃度を app.cfg の値から決める（はじめの画面に濃度の欄が無くなったので、欄から読む detectCoachTier("cfg") の代わり） */
+  function coachTierOfCfg() {
+    for (const name in COACH_TIERS) if (COACH_FLAGS.every(f => !!COACH_TIERS[name][f] === !!app.cfg[f])) return name;
+    return "custom";
+  }
   function syncCoachTierUI(prefix) {
     const tier = detectCoachTier(prefix);
     const box = document.getElementById(prefix + "-coachtier");
@@ -23212,62 +23162,77 @@ if (typeof document !== "undefined") (() => {
       if (el) el.addEventListener("change", function() { syncCoachTierUI(prefix); });
     }
   }
+  /* v243.9 CF: 設定の読み書きの表（C6 段 2）。1 行 = [cfg の鍵, 型（b 入切・n 数・s 文字）, はじめの画面の id, 調整の窓の id]。id が null の所はその画面に無い。
+     画面の HTML・保存の形（goita_cfg_v1）は変えない。新しい設定は、画面に置いたうえでこの表に 1 行足せば、読み書きが揃う */
+  const CFG_FORM = [["target", "n", "cfg-target", null],
+    ["speed", "n", null, "s-speed"],
+    ["mc", "b", null, "s-mc"],
+    ["solver", "b", null, "s-solver"],
+    ["explain", "b", null, "s-explain"],
+    ["ouSignal", "b", null, "s-ousig"],
+    ["belief", "s", null, "s-belief"],
+    ["tempo", "b", null, "s-tempo"],
+    ["hints", "b", null, "s-hints"],
+    ["reading", "b", null, "s-reading"],
+    ["advice", "b", null, "s-advice"],
+    ["cand", "b", null, "s-cand"],
+    ["adviceAsk", "b", null, "s-adviceAsk"],
+    ["adviceContrast", "b", null, "s-adviceContrast"],
+    ["assistHi", "b", null, "s-assistHi"],
+    ["readHint", "b", null, "s-readHint"],
+    ["missGuard", "b", null, "s-missGuard"],
+    ["counts", "b", null, "s-counts"],
+    ["sighonest", "b", null, "s-sighonest"],
+    ["pvPreview", "b", null, "s-pvPreview"],
+    ["undo", "b", null, "s-undo"],
+    ["autoWorstTour", "b", null, "s-autoWorstTour"],
+    ["livebar", "b", null, "s-livebar"],
+    ["riverseq", "b", null, "s-riverseq"],
+    ["passHist", "b", null, "s-passHist"],
+    ["watchReveal", "b", null, "s-watchReveal"],
+    ["countsHold", "b", null, "s-countsHold"],
+    ["autoPass", "b", null, "s-autopass"],
+    ["opMode", "s", null, "s-opmode"],
+    ["kbd", "b", null, "s-kbd"],
+    ["nashiSide", "s", null, "s-nashiside"],
+    ["fxLen", "s", null, "s-fxlen"],
+    ["theme", "s", null, "s-theme"],
+    ["reduceMotion", "b", null, "s-reducemotion"],
+    ["haptics", "b", null, "s-haptics"],
+    ["sound", "b", null, "s-sound"],
+    ["sigEcho", "b", null, "s-sigecho"],
+    ["wakeLock", "b", null, "s-wakelock"],
+    ["cud", "b", null, "s-cud"],
+    ["bigText", "b", null, "s-bigtext"],
+    ["srVerbosity", "s", null, "s-srverbosity"],
+    ["notoAccent", "b", null, "s-noto"]];
+  function cfgFormRead(root, side) {
+    const col = side === "setup" ? 2 : 3;
+    for (const f of CFG_FORM) {
+      const id = f[col]; if (!id) continue;
+      const el = root.querySelector("#" + id); if (!el) continue;
+      app.cfg[f[0]] = f[1] === "b" ? el.checked : f[1] === "n" ? +el.value : el.value;
+    }
+  }
+  function cfgFormWrite(root, side) {
+    const col = side === "setup" ? 2 : 3;
+    for (const f of CFG_FORM) {
+      const id = f[col]; if (!id) continue;
+      const el = root.querySelector("#" + id); if (!el) continue;
+      const v = app.cfg[f[0]];
+      if (f[1] === "b") el.checked = f[0] === "autoWorstTour" ? v !== false : !!v;
+      else if (v != null) el.value = v;
+    }
+  }
   function syncSetupFormFromCfg() {
     
-    const setVal = (id, v) => { const el = $(id); if (el && v != null) el.value = v; };
-    const setChk = (id, v) => { const el = $(id); if (el) el.checked = !!v; };
-    setVal("cfg-target", app.cfg.target);
-    setVal("cfg-speed", app.cfg.speed);
-    setChk("cfg-mc", app.cfg.mc);
-    setChk("cfg-solver", app.cfg.solver);
-    setChk("cfg-explain", app.cfg.explain);
-    setChk("cfg-hints", app.cfg.hints);
-    setChk("cfg-reading", app.cfg.reading);
-    setChk("cfg-advice", app.cfg.advice);
-    setChk("cfg-cand", app.cfg.cand);
-    setChk("cfg-adviceAsk", app.cfg.adviceAsk); setChk("cfg-adviceContrast", app.cfg.adviceContrast);   /* v243.4 U1・U2 */
-    setChk("cfg-assistHi", app.cfg.assistHi);
-    setChk("cfg-readHint", app.cfg.readHint);
-    setChk("cfg-missGuard", app.cfg.missGuard);
-    setChk("cfg-counts", app.cfg.counts);
-    setChk("cfg-sighonest", app.cfg.sighonest); setChk("cfg-pvPreview", app.cfg.pvPreview); setChk("cfg-undo", app.cfg.undo);
-    setChk("cfg-autoWorstTour", app.cfg.autoWorstTour !== false);
-    setChk("cfg-tempo", app.cfg.tempo);
-    setChk("cfg-livebar", app.cfg.livebar);
-    setChk("cfg-riverseq", app.cfg.riverseq);
-    setChk("cfg-passHist", app.cfg.passHist);
-    setChk("cfg-watchReveal", app.cfg.watchReveal);
-    setChk("cfg-countsHold", app.cfg.countsHold);
-    syncCoachTierUI("cfg");
+    cfgFormWrite(document, "setup");   /* v243.9 CF: はじめの画面の欄へ書くのは表から */
+    renderSetupSummary();
   }
   function readSetup(watch) {
-    app.cfg.target = +$("cfg-target").value;
-    app.cfg.speed = +$("cfg-speed").value;
-    app.cfg.mc = $("cfg-mc").checked;
-    app.cfg.solver = $("cfg-solver").checked;
-    app.cfg.explain = $("cfg-explain").checked;
-    app.cfg.hints = $("cfg-hints").checked;
-    app.cfg.advice = $("cfg-advice").checked;
-    app.cfg.sighonest = $("cfg-sighonest").checked;
-    app.cfg.pvPreview = $("cfg-pvPreview") ? $("cfg-pvPreview").checked : app.cfg.pvPreview;   
-    app.cfg.undo = $("cfg-undo") ? $("cfg-undo").checked : app.cfg.undo;   
-    app.cfg.autoWorstTour = $("cfg-autoWorstTour") ? $("cfg-autoWorstTour").checked : app.cfg.autoWorstTour;
-    app.cfg.cand = $("cfg-cand").checked;
-    app.cfg.adviceAsk = $("cfg-adviceAsk") ? $("cfg-adviceAsk").checked : app.cfg.adviceAsk;   /* v243.4 U1 */
-    app.cfg.adviceContrast = $("cfg-adviceContrast") ? $("cfg-adviceContrast").checked : app.cfg.adviceContrast;   /* v243.4 U2 */
-    app.cfg.reading = $("cfg-reading") ? $("cfg-reading").checked : app.cfg.reading;
-    app.cfg.counts = $("cfg-counts") ? $("cfg-counts").checked : app.cfg.counts;
-    app.cfg.assistHi = $("cfg-assistHi") ? $("cfg-assistHi").checked : app.cfg.assistHi;
-    app.cfg.readHint = $("cfg-readHint") ? $("cfg-readHint").checked : app.cfg.readHint;
-    document.body.classList.toggle("readHint", app.cfg.readHint);   
-    app.cfg.missGuard = $("cfg-missGuard") ? $("cfg-missGuard").checked : app.cfg.missGuard;
-    app.cfg.coach = detectCoachTier("cfg");
-    app.cfg.tempo = $("cfg-tempo") ? $("cfg-tempo").checked : true;
-    app.cfg.livebar = $("cfg-livebar") ? $("cfg-livebar").checked : true;
-    app.cfg.riverseq = $("cfg-riverseq") ? $("cfg-riverseq").checked : app.cfg.riverseq;
-    app.cfg.passHist = $("cfg-passHist") ? $("cfg-passHist").checked : app.cfg.passHist;
-    app.cfg.watchReveal = $("cfg-watchReveal") ? $("cfg-watchReveal").checked : app.cfg.watchReveal;
-    app.cfg.countsHold = $("cfg-countsHold") ? $("cfg-countsHold").checked : app.cfg.countsHold;
+    cfgFormRead(document, "setup");   /* v243.9 CF: はじめの画面の欄から読むのは表から */
+    document.body.classList.toggle("readHint", app.cfg.readHint);   /* v243.9 CF: 読みヒントの印（前と同じ） */
+    app.cfg.coach = coachTierOfCfg();   /* v243.10 MV: コーチ濃度は app.cfg から決める（はじめの画面に欄が無い） */
     const sSel = $("cfg-S").value;
     app.cfg.tierN = $("cfg-N").value; app.cfg.tierEW = $("cfg-EW").value;   /* v223.5 STS */
     app.tiers = {
@@ -23306,8 +23271,8 @@ if (typeof document !== "undefined") (() => {
     
     const HELP = ["hints", "reading", "cand", "counts", "countsHold", "livebar", "riverseq", "explain", "sighonest", "pvPreview", "undo"];   
     mgIdleSync("cfg");   
-    const adv = adviceActive(Object.fromEntries([...ADVICE_FLAGS, "hints"].map(k => [k, on("cfg-" + k)]))) ? "助言あり（表示した局は成績対象外）"
-      : (HELP.some(k => on("cfg-" + k)) ? "推奨手なし（ヒント・読み筋などの補助あり）" : "補助なし");
+    const adv = adviceActive(Object.fromEntries([...ADVICE_FLAGS, "hints"].map(k => [k, !!app.cfg[k]]))) ? "助言あり（表示した局は成績対象外）"
+      : (HELP.some(k => !!app.cfg[k]) ? "推奨手なし（ヒント・読み筋などの補助あり）" : "補助なし");
     el.textContent = `${who}／相手 ${ew}・相方 ${n}／先取 ${v("cfg-target")} 点／${adv}。目的を選んだだけでは始まりません。「対局をはじめる」で開始。`;
     if (app._ladderReady) ladderSync();   /* v223.4 LMJ: 要約を書き直す時に、プリセットの印も今の設定から算出し直す */
   }
@@ -23350,7 +23315,7 @@ if (typeof document !== "undefined") (() => {
         for (const k of ADVICE_FLAGS) app.cfg[k] = false;
         document.body.classList.toggle("readHint", false);
         syncSetupFormFromCfg();
-        app.cfg.coach = detectCoachTier("cfg");   
+        app.cfg.coach = coachTierOfCfg();   
         saveCfgToStorage();
         closeModal(); ensureGameScreen(); newMatch(daily ? {daily: true} : undefined);
       };
@@ -23438,15 +23403,9 @@ if (typeof document !== "undefined") (() => {
     if ($("cfg-EW")) $("cfg-EW").value = p.EW;
     if ($("cfg-N")) $("cfg-N").value = p.N;
     if (p.target != null && $("cfg-target")) $("cfg-target").value = String(p.target);
-    applyCoachTier("cfg", p.coach);
-    if (p.livebar != null && $("cfg-livebar")) $("cfg-livebar").checked = p.livebar;
-    
-    if (p.explain  != null && $("cfg-explain"))  $("cfg-explain").checked  = p.explain;
-    if (p.tempo    != null && $("cfg-tempo"))    $("cfg-tempo").checked    = p.tempo;
-    if (p.riverseq != null && $("cfg-riverseq")) $("cfg-riverseq").checked = p.riverseq;
-    if (p.undo != null && $("cfg-undo")) $("cfg-undo").checked = p.undo;   
-    if (p.pvPreview != null && $("cfg-pvPreview")) $("cfg-pvPreview").checked = p.pvPreview;   
-    if (p.countsHold != null && $("cfg-countsHold")) $("cfg-countsHold").checked = p.countsHold;   
+    { const t = COACH_TIERS[p.coach]; if (t) { for (const f of COACH_FLAGS) app.cfg[f] = !!t[f]; app.cfg.coach = p.coach; } }   /* v243.10 MV: 欄でなく app.cfg に書く */
+    for (const k of LADDER_BOOLS) if (p[k] != null) app.cfg[k] = p[k];
+    document.body.classList.toggle("readHint", !!app.cfg.readHint);
     const note = $("ladder-note"); if (note) note.textContent = p.note;
     document.querySelectorAll(".ladder-btn").forEach(b => { const on = b.dataset.ladder === kind; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });   /* v223.3 LAP: 見た目の .on と読み上げの aria-pressed を同じに */
     renderSetupSummary();   
@@ -23462,8 +23421,8 @@ if (typeof document !== "undefined") (() => {
       const p = LADDER_PRESETS[kind], t = COACH_TIERS[p.coach];
       if (!t || val("cfg-EW") !== p.EW || val("cfg-N") !== p.N) continue;
       if (p.target != null && val("cfg-target") !== String(p.target)) continue;
-      if (!COACH_FLAGS.every(k => chk("cfg-" + k) === !!t[k])) continue;
-      if (!LADDER_BOOLS.every(k => p[k] == null || chk("cfg-" + k) === p[k])) continue;
+      if (!COACH_FLAGS.every(k => !!app.cfg[k] === !!t[k])) continue;
+      if (!LADDER_BOOLS.every(k => p[k] == null || !!app.cfg[k] === p[k])) continue;
       return kind;
     }
     return null;
@@ -25608,20 +25567,10 @@ if (typeof document !== "undefined") (() => {
     else if (qr && panel.nextElementSibling !== qr) qr.before(panel);
   }
   /* v223.12 ENT: はじめの画面の「学ぶ・記録」の枠。逃し復習は逃しが在る時だけ、復習は期日の札が在る時だけ出す */
-  /* v223.15 ADJ: はじめの画面から開く調整の窓。「詳しい設定」に同じ項目が在る物は隠す（はじめの画面の編集中の値と食い違わせない） */
-  const ADJ_IN_SETUP = ["hints", "reading", "advice", "cand", "adviceAsk", "adviceContrast", "assistHi", "readHint", "missGuard", "counts", "sighonest", "pvPreview", "undo", "autoWorstTour",
-    "mc", "solver", "explain", "speed", "tempo", "livebar", "riverseq", "passHist", "watchReveal", "countsHold"];
+  /* v223.15 ADJ・v243.10 MV: はじめの画面から開く調整の窓。v243.10 から「詳しい設定」に同じ項目は無いので、隠さずに全部見せる */
   function openAdjustFromSetup() {
     const b = $("btn-settings"); if (!b) return;
     b.click();
-    const mb = $("modal-body"); if (!mb || !mb.querySelector("#s-close")) return;
-    for (const k of ADJ_IN_SETUP) { const el = mb.querySelector("#s-" + k), lab = el ? el.closest("label.toggle") : null; if (lab) lab.style.display = "none"; }
-    mb.querySelectorAll("details.settings-group").forEach(d => {
-      const left = [...d.querySelectorAll("label.toggle")].some(l => l.style.display !== "none");
-      if (!left) d.style.display = "none"; else d.open = true;
-    });
-    const h = mb.querySelector("h2");
-    if (h) { const p = document.createElement("p"); p.className = "note"; p.id = "adj-setup-note"; p.textContent = "ここでは、操作・音・見た目を変えられます。相方と相手の強さ・助言・盤面の表示は、はじめの画面の「詳しい設定」で変えます。"; h.after(p); }
   }
   /* v223.15 PGL: 過去の局の一覧（新しい順）。選ぶと、その局の振り返りを初めの手で開く */
   const PGL_MAX = 40;
@@ -26368,6 +26317,13 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v243.10", d: "2026-12-07", tag: "ui", tagJa: "使いやすくなった", t: "AI・助言・盤面の表示の設定を「調整」の窓にまとめました", p: [
+      "これまで、はじめの画面の「詳しい設定」と「調整」の窓の両方に同じ設定（AIの間合い・コーチ濃度・助言・形勢バーなど 24 項目）が並んでいました。置き場を「調整」の窓 1 つにまとめ、はじめの画面には「調整を開く」の釦を置きました。対局中も同じ窓で変えられます。",
+      "席の構成・先取点・対局プリセットは、今までどおりはじめの画面で選べます。プリセットを選ぶと、「調整」の窓の中身もそれに替わります。",
+      "保存した設定はそのまま使えます。AIの打ち方・ルール・得点・成績は変わりません。"]},
+    {v: "v243.9", d: "2026-12-06", tag: "ui", tagJa: "使いやすくなった", t: "設定の読み書きの作りを整理しました（見た目・動きは同じです）", p: [
+      "はじめの画面の「詳しい設定」と「調整」の窓で、設定を読み書きする所を 1 つの表にまとめました。次に設定の置き場を整理するための下ごしらえです。",
+      "画面の見た目・設定の中身・保存した設定はそのまま使えます。AIの打ち方・ルール・得点・成績も変わりません。"]},
     {v: "v243.8", d: "2026-12-06", tag: "ui", tagJa: "使いやすくなった", t: "スマートフォンを横にした時に「縦にしてください」と出すようにしました", p: [
       "スマートフォンを横向きにすると、盤の下が手駒の欄に隠れて見えなくなっていました。対局の画面を横向きで開いている間は、上に「画面を縦にしてください」の帯を出します。縦に戻すと消えます。",
       "帯は押す所の無い表示だけで、横向きのままでも今までどおり打てます。タブレット・PC には出ません。",
@@ -26933,7 +26889,7 @@ if (typeof document !== "undefined") (() => {
   $("btn-career").addEventListener("click", openCareer);
   { const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };   /* v223.12 ENT */
     on("ent-career", () => openCareer()); on("ent-puzzle", () => openPuzzle()); on("ent-joseki", () => { const jb = $("btn-joseki"); if (jb) jb.click(); });
-    on("ent-drill", () => openDrillList()); on("ent-adjust", () => openAdjustFromSetup()); on("ent-games", () => openPastGames()); on("ent-miss", () => openMissDrill()); on("ent-srs", () => srsReviewStart()); }
+    on("ent-drill", () => openDrillList()); on("ent-adjust", () => openAdjustFromSetup()); on("setup-adj-open", () => openAdjustFromSetup()); on("ent-games", () => openPastGames()); on("ent-miss", () => openMissDrill()); on("ent-srs", () => srsReviewStart()); }
   $("file-career").addEventListener("change", ev => {
     if (ev.target.files[0]) loadCareer(ev.target.files[0]);
     ev.target.value = "";
@@ -27110,62 +27066,20 @@ if (typeof document !== "undefined") (() => {
     const commitAdjust = () => {   
       const _opBefore = app.cfg.opMode || "tap";   
       const _advBefore = {advice: app.cfg.advice, assistHi: app.cfg.assistHi, readHint: app.cfg.readHint, missGuard: app.cfg.missGuard, hints: app.cfg.hints};   
-      app.cfg.mc = m.querySelector("#s-mc").checked;
-      app.cfg.ouSignal = m.querySelector("#s-ousig").checked;
+      cfgFormRead(m, "adj");   /* v243.9 CF: 読むのは表から。読んだ後の働きは前と同じ順 */
       GOITA_ENGINE_REGISTRY.invokeAll("setOuSignal", app.cfg.ouSignal);
-      app.cfg.solver = m.querySelector("#s-solver").checked;
-      app.cfg.explain = m.querySelector("#s-explain").checked;
-      app.cfg.hints = m.querySelector("#s-hints").checked;
-      app.cfg.advice = m.querySelector("#s-advice") ? m.querySelector("#s-advice").checked : app.cfg.advice;
-      app.adviceKey = null;
-      app.cfg.counts = m.querySelector("#s-counts").checked;
-      app.cfg.reading = m.querySelector("#s-reading") ? m.querySelector("#s-reading").checked : app.cfg.reading;
+      app.adviceKey = null; app.readKey = null; app.beliefKey = null; app._lbKey = null;
       app.cfg.coach = detectCoachTier("s");
-      app.readKey = null;
-      app.cfg.belief = m.querySelector("#s-belief").value;
-      app.beliefKey = null;
-      app.cfg.speed = +m.querySelector("#s-speed").value;
-      app.cfg.tempo = m.querySelector("#s-tempo") ? m.querySelector("#s-tempo").checked : app.cfg.tempo;
-      app.cfg.livebar = m.querySelector("#s-livebar") ? m.querySelector("#s-livebar").checked : app.cfg.livebar;
-      app.cfg.riverseq = m.querySelector("#s-riverseq") ? m.querySelector("#s-riverseq").checked : app.cfg.riverseq;
-      app.cfg.passHist = m.querySelector("#s-passHist") ? m.querySelector("#s-passHist").checked : app.cfg.passHist;
-      app.cfg.watchReveal = m.querySelector("#s-watchReveal") ? m.querySelector("#s-watchReveal").checked : app.cfg.watchReveal;
-      app.cfg.countsHold = m.querySelector("#s-countsHold") ? m.querySelector("#s-countsHold").checked : app.cfg.countsHold;
-      app._lbKey = null;
-      app.cfg.opMode = m.querySelector("#s-opmode").value;
-      syncOpModeClass();   
-      app.cfg.haptics = m.querySelector("#s-haptics").checked;
-      app.cfg.sound = m.querySelector("#s-sound").checked;
+      syncOpModeClass();
       if (app.cfg.sound) { sound.enable(); setTimeout(function () { try { sound.place(); } catch (e) {} }, 90); }
-      app.cfg.sigEcho = m.querySelector("#s-sigecho") ? m.querySelector("#s-sigecho").checked : app.cfg.sigEcho;   
-      app.cfg.wakeLock = m.querySelector("#s-wakelock") ? m.querySelector("#s-wakelock").checked : app.cfg.wakeLock;
-      if (app.cfg.wakeLock === false) wakeLockRelease(); else wakeLockAcquire();   
-      app.cfg.fxLen = m.querySelector("#s-fxlen") ? m.querySelector("#s-fxlen").value : app.cfg.fxLen;   
-      app.cfg.cud = m.querySelector("#s-cud").checked;
+      if (app.cfg.wakeLock === false) wakeLockRelease(); else wakeLockAcquire();
       document.body.classList.toggle("cud", app.cfg.cud);
-      { const _bt = m.querySelector("#s-bigtext"); if (_bt) { app.cfg.bigText = _bt.checked; document.body.classList.toggle("bigtext", !!app.cfg.bigText); } }   /* v243.3 U4 */
-      app.cfg.reduceMotion = m.querySelector("#s-reducemotion") ? m.querySelector("#s-reducemotion").checked : app.cfg.reduceMotion;
+      if (m.querySelector("#s-bigtext")) document.body.classList.toggle("bigtext", !!app.cfg.bigText);
       document.body.classList.toggle("rm", !!app.cfg.reduceMotion);
-      app.cfg.notoAccent = m.querySelector("#s-noto") ? m.querySelector("#s-noto").checked : app.cfg.notoAccent;
-      app.cfg.srVerbosity = m.querySelector("#s-srverbosity") ? m.querySelector("#s-srverbosity").value : app.cfg.srVerbosity;
       document.body.classList.toggle("noto", app.cfg.notoAccent !== false);
-      app.cfg.kbd = m.querySelector("#s-kbd") ? m.querySelector("#s-kbd").checked : app.cfg.kbd;   /* v243.7 KB */
-      app.cfg.nashiSide = m.querySelector("#s-nashiside") ? m.querySelector("#s-nashiside").value : app.cfg.nashiSide;
       document.body.classList.toggle("nashi-left", app.cfg.nashiSide === "left");
-      app.cfg.autoPass = m.querySelector("#s-autopass") ? m.querySelector("#s-autopass").checked : app.cfg.autoPass;
-      app.cfg.theme = m.querySelector("#s-theme") ? m.querySelector("#s-theme").value : app.cfg.theme;
-      applyTheme();   /* v243.6 TH */
-      app.cfg.assistHi = m.querySelector("#s-assistHi") ? m.querySelector("#s-assistHi").checked : app.cfg.assistHi;
-      app.cfg.readHint = m.querySelector("#s-readHint") ? m.querySelector("#s-readHint").checked : app.cfg.readHint;
-      document.body.classList.toggle("readHint", app.cfg.readHint);   
-      app.cfg.missGuard = m.querySelector("#s-missGuard") ? m.querySelector("#s-missGuard").checked : app.cfg.missGuard;
-      app.cfg.cand = m.querySelector("#s-cand") ? m.querySelector("#s-cand").checked : app.cfg.cand;
-      app.cfg.adviceAsk = m.querySelector("#s-adviceAsk") ? m.querySelector("#s-adviceAsk").checked : app.cfg.adviceAsk;   /* v243.4 U1 */
-      app.cfg.adviceContrast = m.querySelector("#s-adviceContrast") ? m.querySelector("#s-adviceContrast").checked : app.cfg.adviceContrast;   /* v243.4 U2 */
-      app.cfg.pvPreview = m.querySelector("#s-pvPreview") ? m.querySelector("#s-pvPreview").checked : app.cfg.pvPreview;   
-      app.cfg.undo = m.querySelector("#s-undo") ? m.querySelector("#s-undo").checked : app.cfg.undo;   
-      app.cfg.sighonest = m.querySelector("#s-sighonest") ? m.querySelector("#s-sighonest").checked : app.cfg.sighonest;
-      app.cfg.autoWorstTour = m.querySelector("#s-autoWorstTour") ? m.querySelector("#s-autoWorstTour").checked : app.cfg.autoWorstTour;
+      applyTheme();
+      document.body.classList.toggle("readHint", app.cfg.readHint);
       clearPendingSelection();   
       opGuideRefresh(_opBefore);   
       if (ADVICE_FLAGS.some(k => k === "missGuard" ? (!missGuardActive(_advBefore) && missGuardActive(app.cfg)) : (!_advBefore[k] && app.cfg[k]))) { try { toast("助言をONにしました — " + ((app.cfg.adviceAsk && app.cfg.advice) ? "助言を開いた局は" : "助言が表示された局は") + "成績集計の対象外になります"); } catch (e) {} }   /* v243.4 U1（D5 b） */   
@@ -27178,6 +27092,7 @@ if (typeof document !== "undefined") (() => {
         }
       }
       saveCfgToStorage();   
+      renderSetupSummary(); vidWatchRecNote();   /* v243.10 MV: はじめの画面の概要・プリセットの印・録画の一言を今の設定に */
       renderAll();
     };
     _modalBeforeClose = commitAdjust;
