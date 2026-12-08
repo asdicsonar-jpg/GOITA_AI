@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
   <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
+  <!-- build: v244.4「局面エディタ（デュプリケート便4）」base=v244.3。UI の便（エンジン G・G_B・T1 は変えない）。
+       v244.4 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便4。
+       変更: harness/spec/v244_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v244.3 と同じ（局面は保存しない・URL の #study= で渡す）。
+       CACHE_NAME: goita-v244.3 → goita-v244.4. -->
+  <!-- build: v244.3「振り返りで仮説を試す（デュプリケート便3）」base=v244.2。UI の便（エンジン G・G_B・T1 は変えない）。
+       v244.3 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便3。
+       変更: harness/spec/v244_3_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v244.2 と同じ（仮説は保存しない・URL の #study= で渡す）。
+       CACHE_NAME: goita-v244.2 → goita-v244.3. -->
+  <!-- build: v244.2「仲間内のセット対戦（デュプリケート便2）」base=v244.1。UI の便（エンジン G・G_B・T1 は変えない）。
+       v244.2 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便2。
+       変更: harness/spec/v244_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。新しい保存: goita_dup_state_v1・goita_dup_hist_v1・goita_dup_rank_v1・goita_dup_nick_v1（ほかの保存の形は v244.1 と同じ）。
+       CACHE_NAME: goita-v244.1 → goita-v244.2. -->
+  <!-- build: v244.1「今日の一局を AI の基準卓と比べる（デュプリケート便1）」base=v244.0。UI の便（エンジン G・G_B・T1 は変えない）。
+       v244.1 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便1。
+       変更: harness/spec/v244_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v244.0 と同じ。
+       CACHE_NAME: goita-v244.0 → goita-v244.1. -->
+  <!-- build: v244.0「G_B の組み立てを関数の差し替えに（D3）」base=v243.11。エンジンの便（ブロック 2 の組み立て役だけ・G の文と組み立てた B の文は v243.11 と byte で同じ）。
+       v244.0 指示: Sonar 2026-12-08 08:46「残った三つを進めること」。計画 Ver.4 改訂 rev1 の D3。
+       変更: harness/spec/v244_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.11 と同じ。
+       CACHE_NAME: goita-v243.11 → goita-v244.0. -->
+  <!-- build: v243.11「成績の窓を 3 つのタブに（Stage 1）」base=v243.10。UI の便（エンジンは変えない）。
+       v243.11 指示: Sonar 2026-12-08「計画書 Ver.4 を精査し、要れば直して実装に移れ」。計画 Ver.4 改訂 rev1 の便4・対応表 rev0。
+       変更: harness/spec/v243_11_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.10 と同じ。
+       CACHE_NAME: goita-v243.10 → goita-v243.11. -->
   <!-- build: v243.10「設定の入口を『調整』の窓に 1 つに（C6 段 3）」base=v243.9。UI の便（エンジンは変えない）。
        v243.10 指示: Sonar 2026-12-06「C6 の段 2・段 3を進めて」。段 3 の幅は決めのカードの勧め「移す（計画どおり）」。
        変更: harness/spec/v243_10_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.9 と同じ。
@@ -692,6 +716,8 @@ button:focus:not(:focus-visible){outline:none}
 #chglog .cl-tag.fast{color:var(--aoi)}
 #chglog .cl-tag.read{color:var(--kin)}
 #chglog .cl-tag.ui{color:var(--aoi)}
+.dup-tbl{border-collapse:collapse;width:100%;font-size:.8rem;margin:6px 0}.dup-tbl th,.dup-tbl td{border-bottom:1px solid var(--line,#ccc);padding:4px 6px;text-align:center}
+.dup-form label{display:block;margin:6px 0}.dup-badge{font-size:.75rem;padding:1px 6px;border-radius:8px;border:1px solid currentColor}
 #chglog .cl-t{font-size:.78rem;color:var(--fg)}
 #chglog .cl-p{margin:0;padding-left:1.05em;font-size:.72rem;color:var(--gin);line-height:1.7}
 #chglog .cl-p li{margin:1px 0}
@@ -1300,6 +1326,32 @@ body:not(.nashi-left) #actionbar.ab-undo-solo .btn.undo-btn{order:-3}
 .grad-status{flex:none;color:var(--gin);text-align:right}
 .cgl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .cgl .cgr{font-size:.66rem;color:var(--gin);border:1px solid var(--hair2);border-radius:6px;padding:3px 7px}
+.ct-tabs{display:flex;gap:2px;border-bottom:1px solid var(--hair2);margin:8px 0 10px}
+.ct-tabs [role=tab]{flex:1;min-height:44px;padding:6px 4px;background:transparent;border:none;border-bottom:3px solid transparent;color:var(--gin);font:inherit;font-size:.8rem;cursor:pointer}
+.ct-tabs [role=tab][aria-selected=true]{color:var(--kinari);border-bottom-color:var(--kin);font-weight:700}
+.ct-tabs [role=tab]:focus-visible{outline:2px solid var(--kin);outline-offset:-2px}
+.ct-scope{display:flex;gap:6px;margin:0 0 8px}
+.ct-scope button{min-height:36px;padding:4px 12px;border-radius:16px;border:1px solid var(--hair2);background:transparent;color:var(--gin);font:inherit;font-size:.74rem}
+.ct-scope button[aria-pressed=true]{border-color:var(--kin);color:var(--kinari);background:rgba(194,163,93,.12)}
+.ct-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 10px}
+.ct-card{border:1px solid var(--hair2);border-radius:10px;padding:9px 10px}
+.ct-card .ct-l{font-size:.7rem;color:var(--gin)}
+.ct-card .ct-v{font-family:var(--serif);font-size:1.3rem;color:var(--kinari);margin:2px 0}
+.ct-card .ct-s{font-size:.64rem;color:var(--gin);line-height:1.45}
+.ct-card.ct-few .ct-v{color:var(--gin)}
+.ct-card .ct-go{margin-top:6px;min-height:40px;padding:6px 10px;font-size:.76rem}
+.ct-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:.76rem;color:var(--kinari)}
+.ct-top .ct-go{min-height:40px;padding:6px 10px;font-size:.76rem}
+.tbar.ct-ax{flex-wrap:wrap;gap:4px 8px}
+.tbar.ct-ax .tl{width:100%}
+.tbar.ct-ax .tn{flex:none}
+.tbar.ct-ax.ct-few .tn{color:var(--gin)}
+.ct-pair{margin:8px 0;padding:8px 10px;border:1px dashed var(--hair2);border-radius:8px;font-size:.72rem;color:var(--gin);line-height:1.5}
+.ct-pair b{color:var(--kinari)}
+.ct-rank{margin-top:10px}
+.ct-diag{margin-top:10px;font-size:.76rem}
+.ct-diag summary{padding:10px 0;cursor:pointer;color:var(--gin)}
+@media (forced-colors:active){.ct-tabs [role=tab][aria-selected=true]{border-bottom-color:Highlight}.ct-scope button[aria-pressed=true]{border-color:Highlight}}
 .badge{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:6px;
   border:1px solid var(--hair2);color:var(--gin)}
 .badge.b-ok{color:var(--aoi);border-color:var(--aoi)}
@@ -2450,7 +2502,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v243.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v243.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.4 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.4</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -9810,21 +9862,32 @@ if (typeof module !== "undefined" && module.exports) module.exports = G;
  *    検証 +3.1pt p=0.042 の構成の軽量版)
  * ================================================================ */
 const G_B = (function () {
-  // v220.39（P2・harness/lib/gbpack.py）: B の文は、ブロック 1 のエンジン A の文に下の差を当てて組み立てる（組み立てた文は v220.38 までの B と byte で同じ）。
-  // 差: [A の行の番号, 消す行（中身も照らす）, 入れる行, 入れるだけの項目は入れる場所の前後の行（v243.0・null は端）]。合わなければ止まる（黙って違う B を作らない）。
-  const D = [[0,["const G = (() => {"],["const G_B = (() => {"]],[608,[],["  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }"],["  }","  function attackChoice(st, seat, view, o) {"]],[634,["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],[741,[],["      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"],["      if (_forcePairLead) { const pp = cands.filter(k => (c[k] || 0) >= 2); if (pp.length) cands = pp; }","      if (cands.length >= 2) {"]],[773,[],["    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"],["    if (_forcePairLead) { const pp = cfb.filter(k => (c[k] || 0) >= 2); if (pp.length) { _excludedSingles = cfb.filter(k => (c[k] || 0) < 2); cfb = pp; } }","    // 【拡張】危険度モデル (麻雀ベタオリ): 敵が残2枚=受ければ受け→最終攻めで即上がりの致死文脈。"]]];
+  // v244.0（D3・harness/lib/gbpack.py）: B の文は、ブロック 1 のエンジン A の文に下の差を当てて組み立てる（組み立てた文は v243.11 までの B と byte で同じ）。
+  // 差: [関数の名前（null は A 全体）, 前の行の並び, 後の行の並び]。その関数の範囲で前の行の並びをちょうど 1 か所見つけて替える。行の番号は使わない
+  // （A の他の所で行が増えても減っても当たる）。関数が無い・2 つ在る・前の行が 0 か所か 2 か所以上なら止まる（黙って違う B を作らない）。
+  const D = [[null,["const G = (() => {"],["const G_B = (() => {"]],[null,["  }","  function attackChoice(st, seat, view, o) {"],["  }","  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }","  function attackChoice(st, seat, view, o) {"]],["attackChoice",["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],["attackChoice",["      if (_forcePairLead) { const pp = cands.filter(k => (c[k] || 0) >= 2); if (pp.length) cands = pp; }"],["      if (_forcePairLead) { const pp = cands.filter(k => (c[k] || 0) >= 2); if (pp.length) cands = pp; }","      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"]],["attackChoice",["    if (_forcePairLead) { const pp = cfb.filter(k => (c[k] || 0) >= 2); if (pp.length) { _excludedSingles = cfb.filter(k => (c[k] || 0) < 2); cfb = pp; } }"],["    if (_forcePairLead) { const pp = cfb.filter(k => (c[k] || 0) >= 2); if (pp.length) { _excludedSingles = cfb.filter(k => (c[k] || 0) < 2); cfb = pp; } }","    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"]]];
+  function scope(A, fn) {
+    if (fn === null) return [0, A.length];
+    let s = -1, ind = '';
+    for (let i = 0; i < A.length; i++) { const m = /^(\s*)function ([A-Za-z_$][\w$]*)\(/.exec(A[i]); if (m && m[2] === fn) { if (s >= 0) throw new Error('G_B: 関数 ' + fn + ' が 2 つ在る'); s = i; ind = m[1]; } }
+    if (s < 0) throw new Error('G_B: 関数 ' + fn + ' が無い');
+    for (let i = s + 1; i < A.length; i++) if (A[i] === ind + '}') return [s, i + 1];
+    throw new Error('G_B: 関数 ' + fn + ' の終わりが無い');
+  }
   function build(text) {
     const L = text.split('\n'), s = L.indexOf('const G = (() => {');
     let e = -1; for (let i = s + 1; s >= 0 && i < L.length; i++) if (L[i] === '})();') { e = i; break; }
     if (s < 0 || e < 0) throw new Error('G_B: エンジン A の文が見つからない');
-    const A = L.slice(s, e + 1), out = []; let p = 0;
-    for (const [at, del, ins, ctx] of D) {
-      while (p < at) out.push(A[p++]);
-      if (ctx && ((ctx[0] !== null && A[p - 1] !== ctx[0]) || (ctx[1] !== null && A[p] !== ctx[1]))) throw new Error('G_B: 差の入れる場所の前後が A と合わない（' + p + ' 行）');
-      for (const x of del) { if (A[p] !== x) throw new Error('G_B: 差が A と合わない（' + p + ' 行）'); p++; }
-      for (const y of ins) out.push(y);
+    const out = L.slice(s, e + 1);
+    for (const [fn, del, ins] of D) {
+      const [a, b] = scope(out, fn); let hit = -1;
+      for (let i = a; i + del.length <= b; i++) {
+        let k = 0; while (k < del.length && out[i + k] === del[k]) k++;
+        if (k === del.length) { if (hit >= 0) throw new Error('G_B: 差の前の行が 2 か所以上（' + (fn || 'A') + '）'); hit = i; }
+      }
+      if (hit < 0) throw new Error('G_B: 差の前の行が無い（' + (fn || 'A') + '）');
+      out.splice(hit, del.length, ...ins);
     }
-    while (p < A.length) out.push(A[p++]);
     return out.join('\n') + '\n';
   }
   const sc = Array.prototype.find.call(document.scripts, x => x.textContent.indexOf('\nconst G = (() => {\n') >= 0);
@@ -12649,7 +12712,7 @@ if (typeof document !== "undefined") (() => {
   }
   function saveCfgToStorage() {
     try { recCondCheck(); } catch (e) {}
-    DATA_STORAGE.setItem(CFG_STORAGE_KEY, JSON.stringify((_tutBackup && _tutBackup.cfg) ? _tutBackup.cfg : app.cfg)); 
+    DATA_STORAGE.setItem(CFG_STORAGE_KEY, JSON.stringify((_tutBackup && _tutBackup.cfg) ? _tutBackup.cfg : (app.dupCfg0 || app.cfg)));   /* v244.2 SP: セットの間は元の設定を書く */ 
   }
    
 
@@ -13142,9 +13205,10 @@ if (typeof document !== "undefined") (() => {
     return out;
   }
   function recMetaNow() {
-    const c = app.cfg, t = app.tiers || {};
+    const c = app.cfg, dc = dupOn() ? app.dupCtx : null;   /* v244.1 DP: 固定の卓の間はいつも固定の値（recCondCheck が途中で比べ直す） */
+    const t = dc ? {N: dc.seatTier, W: dc.seatTier, S: dc.seatTier, E: dc.seatTier} : (app.tiers || {});
     const hs = app._humanSeatBeforeReview !== undefined ? app._humanSeatBeforeReview : app.humanSeat;
-    return Object.freeze({v: 1, hs: hs || null, target: REC_TARGETS.has(c.target) ? c.target : null,
+    return Object.freeze({v: 1, hs: hs || null, target: dc ? dc.target : (REC_TARGETS.has(c.target) ? c.target : null),
       mode: app.daily ? "daily" : (hs ? "match" : "watch"),
       tiers: Object.freeze({N: t.N || null, W: t.W || null, S: t.S || null, E: t.E || null}),
       sc: Object.freeze({ah: !!c.assistHi, ad: !!c.advice, mg: !!c.missGuard, ct: !!(c.counts || c.countsHold), rq: !!c.riverseq,
@@ -13578,9 +13642,9 @@ if (typeof document !== "undefined") (() => {
   
   function aiGameNo() { return (app.rec && app.rec.practice && app.rec.gameNo) ? app.rec.gameNo : app.gameNo; }
   const tierOpts = seat => {
-    const t = app.tiers[seat];
-    const o = {mc: false, solver: app.cfg.solver, mcDets: 24, mcSeed: aiGameNo() + 1};
-    if (t === "strong" || t === "coop") { o.mc = app.cfg.mc; o.mcDets = 96; o.attackMC = true; o.matchEq = true; 
+    const t = dupTier(seat), dc = dupOn() ? app.dupCtx : null;   /* v244.1 DP: 固定の卓（今日の一局）の間は人の設定でなく dupCtx の強さ・MC・確定読み切り */
+    const o = {mc: false, solver: dc ? dc.solver : app.cfg.solver, mcDets: 24, mcSeed: aiGameNo() + 1};
+    if (t === "strong" || t === "coop") { o.mc = dc ? dc.mc : app.cfg.mc; o.mcDets = 96; o.attackMC = true; o.matchEq = true; 
         o.dd = true; o.ddLimit = 16; o.ddDets = 16; o.wSample = true; o.danger = true;
         
         
@@ -13655,8 +13719,1294 @@ if (typeof document !== "undefined") (() => {
     return {usable, decide, label, cancel, diag, snap: () => JSON.parse(JSON.stringify(Object.assign({broken, busy: !!job}, diag)))};
   })();
   app._gw = GW;
+  /* v244.1 DP・DW・DB: 非同期デュプリケートの基盤（設計書 Rev.4 第1部・A-1・A-2・第4部 便1）。
+     app.dupCtx（固定の卓）がある間は、人の設定（app.cfg・app.tiers）と学習値を使わず、4 席とも強いAI（G）・MC・確定読み切り・王の合図 ON・先取 150 で打つ。
+     app.cfg・app.tiers は書き換えない（保存の値も変わらない）。基準卓は DUPW（別の Worker）で 1 手ずつ進め、終わったら対AI基準差を出す。 */
+  function dupCtxNew(kind, extra) {
+    return Object.assign({kind, seatTier: "strong", mc: true, solver: true, ouSignal: true, target: 150, assisted: false, recs: [], refRecs: []}, extra || {});
+  }
+  function dupOn() {
+    const c = app.dupCtx; if (!c) return false;
+    if (c.kind === "daily" && !app.daily) { dupEnd(); return false; }
+    if (c.kind === "set" && !(app.dupSet && app.rec && app.rec.dupSet && app.rec.dupSet.sid === app.dupSet.sid)) { dupEnd(); return false; }   /* v244.2 SP: セットの局から外れた（入門・練習など）: 固定を残さない */   /* 今日の一局の印が別の道で消えた（練習・入門・研究など）: 固定を残さない */
+    return true;
+  }
+  function dupTier(seat) { return dupOn() ? app.dupCtx.seatTier : app.tiers[seat]; }
+  function dupTierShown(seat) { return (dupOn() || (app.dupLast && app.daily)) ? "strong" : app.tiers[seat]; }   /* 席の札の名前（局の終わりの帯の間も、打った強さを出す） */
+  function dupBegin(ctx) {
+    app.dupCtx = ctx; GOITA_ENGINE_REGISTRY.invokeAll("setOuSignal", !!ctx.ouSignal);
+    if (ctx.coachOff && !app.dupCfg0) {   /* v244.2 SP: コーチを「なし」に固定。app.cfg は写しに替え、保存（saveCfgToStorage）は元の値を書く */
+      app.dupCfg0 = app.cfg; app.cfg = Object.assign({}, app.cfg, {coach: "off"});
+      for (const f of COACH_FLAGS) app.cfg[f] = !!COACH_TIERS.off[f];
+      document.body.classList.toggle("readHint", false);
+    }
+  }
+  function dupEnd() {
+    if (!app.dupCtx) return;
+    app.dupCtx = null;
+    if (app.dupCfg0) { app.cfg = app.dupCfg0; app.dupCfg0 = null; document.body.classList.toggle("readHint", !!app.cfg.readHint); }   /* v244.2 SP: 人の設定に戻す */
+    GOITA_ENGINE_REGISTRY.invokeAll("setOuSignal", app.cfg.ouSignal);   /* 王の合図を人の設定に戻す（学習値は次の startGame で当て直す） */
+  }
+  function dupStop() { try { DUPW.cancel(); } catch { /* 続ける */ } dupEnd(); app.dupLast = null; app.dupSet = null; app._dupBandFn = null; }
+  /* 基準卓の打ち方: 強いAI の tierOpts と同じ鍵・種は 1 に決める（端末・回によらず同じ手） */
+  function dupRefOpts() {
+    return {mc: true, solver: true, mcDets: 96, mcSeed: 1, attackMC: true, matchEq: true, dd: true, ddLimit: 16, ddDets: 16, wSample: true, danger: true, atkBand: true};
+  }
+  function dupSNS(res) { return (!res || res.draw || !res.winner) ? 0 : (G.team(res.winner) === "NS" ? (res.pts || 0) : -(res.pts || 0)); }   /* NS から見た符号つきの点（流局 0） */
+  function dupMoveByte(mv) {   /* qrPack と同じ 1B（席 2bit・種類 2bit・駒 4bit・なしは 0b1111） */
+    const a = mv.action || {};
+    return ((QR_SEAT_ORDER.indexOf(mv.seat) & 3) << 6) | ((QR_TYPE_ORDER.indexOf(a.type) & 3) << 4) | (a.koma ? (QR_KIND_ORDER.indexOf(a.koma) & 15) : 15);
+  }
+  function dupMovesHash16(moves) {   /* 基準卓の手の列（1B の並び）の FNV-1a 32bit の下 16bit */
+    let h = 0x811c9dc5;
+    for (const mv of moves) { h ^= dupMoveByte(mv); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h & 0xffff;
+  }
+  const DUPW = (() => {
+    const hashN = (re, d) => { try { const m = re.exec(location.hash || ""); return m ? +m[1] : d; } catch { return d; } };
+    const TMAX = Math.max(1, hashN(/[#&]dupt=(\d{1,6})/, 20000));
+    const SHIM = "\n;(function () { var st = null, O = null; self.onmessage = function (e) { var m = e.data; if (!m || !m.id) return; try { if (m.t === \"init\") { G.setOuSignal(m.ou); G.setAtkCwFlat(1); G.setGoshiModel(1); st = G.newGameState(m.hands, m.parent); st.matchScores = {NS: 0, EW: 0}; st.matchTarget = m.target; O = m.opts; self.postMessage({id: m.id, ok: true}); return; } var t0 = Date.now(), seat = st.actor, a = G.policyAction(st, seat, O), ev = G.advance(st, a), over = st.phase === \"over\"; self.postMessage({id: m.id, ok: true, seat: seat, a: {type: a.type, koma: a.koma || null, rj: !!(a.intent && a.intent.rejectShi === true), src: a.src || null}, over: over, res: over ? ((ev && ev.gameOver) || null) : null, ms: Date.now() - t0}); } catch (err) { self.postMessage({id: m.id, ok: false, err: String((err && err.message) || err)}); } }; })();\n";
+    const diag = {spawn: 0, steps: 0, waitBusy: 0, timeout: 0, error: 0, done: 0, maxMs: 0, tmax: TMAX};
+    let url = null, w = null, job = null, seq = 0;
+    function kill() { if (job && job.timer) { clearTimeout(job.timer); job.timer = null; } if (job && job.pollT) { clearTimeout(job.pollT); job.pollT = null; } if (w) { try { w.terminate(); } catch { /* 続ける */ } } w = null; }
+    function spawn() {
+      if (typeof Worker !== "function") return false;
+      try {
+        if (!url) {
+          const s = Array.prototype.find.call(document.scripts, x => x.text.indexOf("const G = (() => {") >= 0 && x.text.indexOf("module.exports = G") >= 0);
+          if (!s) return false;
+          url = URL.createObjectURL(new Blob([s.text, SHIM], {type: "text/javascript"}));
+        }
+        w = new Worker(url); diag.spawn++;
+        w.onmessage = onMsg;
+        w.onerror = ev => { try { ev.preventDefault(); } catch { /* 続ける */ } diag.error++; const j = job; kill(); if (j) { j.status = "error"; tell(j); } };
+        return true;
+      } catch { w = null; return false; }
+    }
+    function tell(j) { if (j && j.onUpdate) { try { j.onUpdate(j); } catch { /* 続ける */ } } }
+    function send(j, msg) { j.wait = msg.id = ++seq; j.timer = setTimeout(() => onTimeout(j, msg.id), TMAX); w.postMessage(msg); }
+    function onTimeout(j, id) { if (job !== j || j.wait !== id) return; diag.timeout++; kill(); j.wait = 0; j.status = "stalled"; tell(j); }   /* 簡易な基準（MC なし）には替えない */
+    function pump() {
+      const j = job; if (!j || j.status !== "run" || j.wait || !w) return;
+      j.pollT = null;
+      let busy; try { busy = !!GW.snap().busy; } catch { busy = false; }
+      if (!busy && app.st && app.humanSeat && !app.stopped && !app.review && app.st.phase !== "over" && app.st.actor !== app.humanSeat) busy = true;   /* 人の卓の AI の番も送らない（人の番と局の後に進める） */
+      if (busy) { diag.waitBusy++; j.pollT = setTimeout(pump, 120); return; }   /* 人の卓の AI が考えている間は送らない */
+      send(j, {t: "step"});
+    }
+    function onMsg(e) {
+      const m = e.data, j = job; if (!m || !j || m.id !== j.wait) return;
+      clearTimeout(j.timer); j.timer = null; j.wait = 0;
+      if (!m.ok) { diag.error++; kill(); j.status = "error"; j.err = m.err || ""; tell(j); return; }
+      if (m.seat) {
+        diag.steps++; if (m.ms > diag.maxMs) diag.maxMs = m.ms;
+        j.moves.push({seat: m.seat, action: m.a.rj ? {type: m.a.type, koma: m.a.koma, intent: {rejectShi: true}} : {type: m.a.type, koma: m.a.koma}, src: m.a.src, human: false});
+        if (m.over) { diag.done++; kill(); j.res = m.res; j.status = "done"; tell(j); return; }
+        if (j.moves.length > 400) { kill(); j.status = "error"; j.err = "手が多すぎる"; tell(j); return; }
+        tell(j);
+      }
+      pump();
+    }
+    function start(spec, onUpdate) {   /* spec: {hands, parent, target, ou} */
+      cancel();
+      const j = {spec, onUpdate, moves: [], status: "run", wait: 0, timer: null, pollT: null, res: null, err: ""};
+      job = j;
+      if (!spawn()) { job = null; j.status = "unavailable"; tell(j); return j; }
+      send(j, {t: "init", hands: spec.hands, parent: spec.parent, target: spec.target, ou: spec.ou, opts: dupRefOpts()});
+      return j;
+    }
+    function retry(j) { return start(j.spec, j.onUpdate); }
+    function cancel() { if (!job) return; kill(); job.status = "cancel"; job = null; }
+    return {start, retry, cancel, diag, current: () => job, snap: () => JSON.parse(JSON.stringify(Object.assign({busy: !!(job && job.wait), status: job ? job.status : null}, diag)))};
+  })();
+  /* 局を配った時（finalize）: 同じ手駒・同じ親で基準卓を始める */
+  function dupOnDeal(rec) {
+    const c = app.dupCtx;
+    c.youRec = rec; c.ref = null;
+    const spec = {hands: {N: rec.initialHands.N.slice(), W: rec.initialHands.W.slice(), S: rec.initialHands.S.slice(), E: rec.initialHands.E.slice()}, parent: rec.parent, target: c.target, ou: !!c.ouSignal};
+    const holder = {kind: c.kind, rec, ref: null, sYou: null, hs: app.humanSeat || null, job: null, matchSeed: rec.matchSeed, dealSeq: rec.dealSeq};
+    c.cur = holder;
+    holder.job = DUPW.start(spec, j => dupRefUpdate(holder, j));
+  }
+  function dupRefUpdate(h, j) {
+    if (h.job !== j && j.status !== "unavailable") return;
+    if (j.status === "done" && !h.ref) {
+      const ref = {gameNo: 1, parent: h.rec.parent, initialHands: h.rec.initialHands, scoresBefore: {NS: 0, EW: 0}, moves: j.moves.slice(), target: 150,
+                   matchSeed: h.matchSeed, dealSeq: h.dealSeq, practice: true, dupRef: true,
+                   result: j.res ? {winner: j.res.winner || null, pts: j.res.pts || 0, dbl: !!j.res.dbl, draw: !!j.res.draw, koma: j.res.koma || null} : null};
+      h.ref = {rec: ref, sRef: dupSNS(j.res), hash16: dupMovesHash16(ref.moves)};
+      if (app.dupCtx && app.dupCtx.cur === h) app.dupCtx.refRecs[0] = ref;
+    }
+    dupBandRefresh();
+  }
+  /* 局の終わり: あなたの卓の点を覚え、固定の卓を消す（基準卓は続ける・帯は app.dupLast を見る） */
+  function dupOnGameOver(rec, res) {
+    const c = app.dupCtx, h = c && c.cur;
+    if (h && h.rec === rec) { h.sYou = dupSNS(res); c.recs[0] = rec; app.dupLast = h; }
+    dupEnd();
+  }
+  function dupBandText() {
+    const h = app.dupLast; if (!h) return "";
+    const j = h.job, sg = (h.hs && G.team(h.hs) === "EW") ? -1 : 1;   /* 人の組から見た点（NS の人はそのまま） */
+    const pm = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
+    if (h.ref) {
+      const d = (h.sYou - h.ref.sRef) * sg;
+      return "対AI基準差 " + pm(d) + "点（あなたの卓 " + pm(h.sYou * sg) + "・AI基準卓 " + pm(h.ref.sRef * sg) + "・基準の印 " + ("000" + h.ref.hash16.toString(16)).slice(-4) + "）";
+    }
+    if (!j || j.status === "unavailable") return "対AI基準差: この端末では AI基準卓を計算できません（Worker を使えない）";
+    if (j.status === "stalled") return "対AI基準差: AI基準卓の計算が時間内に終わりませんでした（簡易な基準には替えません）。「AI基準を計算し直す」で続けられます";
+    if (j.status === "error") return "対AI基準差: AI基準卓の計算に失敗しました。「AI基準を計算し直す」で続けられます";
+    return "対AI基準差: AI基準卓を計算中…（" + j.moves.length + "手）";
+  }
+  function dupBandHtml() { return app.dupLast ? '<span id="dup-band" class="dup-band" role="status">' + escapeHtml(dupBandText()) + "</span>" : ""; }
+  function dupBtnLabel() {
+    const h = app.dupLast, j = h && h.job;
+    if (h && h.ref) return "AI基準卓を振り返る";
+    if (j && (j.status === "stalled" || j.status === "error")) return "AI基準を計算し直す";
+    return "AI基準卓を振り返る";
+  }
+  function dupBandBtns() {
+    if (!app.dupLast) return [];
+    return [{get label() { return dupBtnLabel(); }, cls: "dup-ref-btn", fn: dupRefBtn}];
+  }
+  function dupRefBtn() {
+    const h = app.dupLast; if (!h) return;
+    if (h.ref) { openReviewOn(h.ref.rec); return; }
+    const j = h.job;
+    if (j && (j.status === "stalled" || j.status === "error")) { h.job = DUPW.retry(j); dupBandRefresh(); try { toast("AI基準卓を計算し直しています"); } catch { /* 続ける */ } return; }
+    try { toast(j && j.status === "unavailable" ? "この端末では AI基準卓を計算できません" : "AI基準卓を計算中です（" + (j ? j.moves.length : 0) + "手）"); } catch { /* 続ける */ }
+  }
+  function dupBandRefresh() {
+    const el = $("dup-band"); if (el) el.textContent = (app._dupBandFn || dupBandText)();
+    for (const b of document.querySelectorAll("#actionbar .dup-ref-btn")) b.textContent = dupBtnLabel();
+  }
+  app._dup = {DUPW, dupOn, dupCtxNew, dupBegin, dupEnd, dupStop, dupRefOpts, dupSNS, dupMoveByte, dupMovesHash16, dupBandText, dupBtnLabel, dupRefBtn,
+    tierOpts, engineFor, dailyPick, newMatch, saveCfgToStorage, T1AD, G_B: GOITA_ENGINE_REGISTRY.get("honest")};   /* 試験の口（煙が使う） */
+  /* v244.2 SC・SP・SR: 仲間内のセット対戦（設計書 Rev.4 第2部 A-1-2・A-2・A-3・第4部 便2）。符号はすべて Big-Endian。 */
+  const DUP_TARGETS = [150, 100, 300];
+  const DUP_STATE_KEY = "goita_dup_state_v1", DUP_HIST_KEY = "goita_dup_hist_v1", DUP_RANK_KEY = "goita_dup_rank_v1", DUP_NICK_KEY = "goita_dup_nick_v1";
+  const DUP_URL_QR_MAX = 600, DUP_URL_MAX = 2000;   /* 設計書 E-09: URL が 600 字を越えたら QR を作らず URL だけ */
+  function dupCrc16(bytes) {   /* CRC-16/CCITT-FALSE（多項式 0x1021・初期値 0xFFFF・反転なし・xorOut 0） */
+    let c = 0xFFFF;
+    for (const b of bytes) { c ^= (b & 0xff) << 8; for (let k = 0; k < 8; k++) c = (c & 0x8000) ? (((c << 1) ^ 0x1021) & 0xFFFF) : ((c << 1) & 0xFFFF); }
+    return c;
+  }
+  function dupUtf8(s) { return Array.from(new TextEncoder().encode(String(s || ""))); }
+  function dupUtf8Cut(s, max) { let out = ""; for (const ch of String(s || "")) { if (dupUtf8(out + ch).length > max) break; out += ch; } return out; }
+  function dupUtf8Dec(bytes) { return new TextDecoder("utf-8", {fatal: true}).decode(new Uint8Array(bytes)); }
+  function dupDealOf(seed, g) {   /* 局ごとの配り（全 4 席がし 4 枚以下になる最初の k・64 回全部外れたら null） */
+    for (let k = 0; k < 64; k++) {
+      const s0 = "goita-dup:" + seed + ":" + g + ":" + k;
+      let h = 0x811c9dc5;
+      for (let i = 0; i < s0.length; i++) { h ^= s0.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      const s = (h % 2147483647) || 1;
+      const hands = G.dealOnce(G.mulberry32(s));
+      if (G.SEATS.every(p => hands[p].filter(x => x === "し").length <= 4)) return {hands, s, k};
+    }
+    return null;
+  }
+  function dupParentOf(doc, g, s) { return doc.parentMode === 1 ? G.SEATS[(s >>> 3) % 4] : G.SEATS[g % 4]; }
+  /* #dup= : verFlags(1) seed(4) nGames(1) seatTier(1) setId(2) nameLen(1) name ref(3×n) */
+  function dupDocBytes(doc) {
+    const name = dupUtf8(doc.name || ""), hasRef = !!(doc.ref && doc.ref.length === doc.n);
+    if (name.length > 36) throw new Error("大会名が長すぎます");
+    const tc = DUP_TARGETS.indexOf(doc.target); if (tc < 0) throw new Error("先取点が不正です");
+    const b = [(1 << 4) | (doc.ou ? 8 : 0) | (hasRef ? 4 : 0) | tc, (doc.seed >>> 24) & 255, (doc.seed >>> 16) & 255, (doc.seed >>> 8) & 255, doc.seed & 255,
+               doc.n & 255, ((doc.parentMode & 3) << 6), 0, 0, name.length, ...name];
+    if (hasRef) for (const r of doc.ref) b.push((r.sRef + 100) & 255, (r.h16 >>> 8) & 255, r.h16 & 255);
+    const crc = dupCrc16(b.slice(0, 7).concat(b.slice(9)));
+    b[7] = (crc >>> 8) & 255; b[8] = crc & 255;
+    return b;
+  }
+  function dupDocEncode(doc) { return qrB64urlFromBytes(dupDocBytes(doc)); }
+  function dupDocDecode(str) {   /* 断る時は Error を投げる（E-10） */
+    let b; try { b = Array.from(qrBytesFromB64url(str)); } catch (e) { throw new Error("URL の文字が壊れています", {cause: e}); }
+    if (b.length < 10) throw new Error("短すぎます");
+    const v = b[0] >>> 4, ou = !!(b[0] & 8), hasRef = !!(b[0] & 4), tc = b[0] & 3;
+    if (v !== 1) throw new Error("知らない版です（" + v + "）");
+    if (tc === 3) throw new Error("先取点の符号が不正です");
+    const seed = ((b[1] << 24) | (b[2] << 16) | (b[3] << 8) | b[4]) >>> 0, n = b[5];
+    if (n < 1 || n > 16) throw new Error("局数が範囲外です（" + n + "）");
+    if ((b[6] & 15) !== 0) throw new Error("この強さの基準には対応していません");
+    if ((b[6] & 0x30) !== 0) throw new Error("予約の bit が 0 ではありません");
+    const parentMode = b[6] >>> 6; if (parentMode > 1) throw new Error("親の決め方が不正です");
+    const nameLen = b[9]; if (nameLen > 36) throw new Error("大会名が長すぎます");
+    if (b.length !== 10 + nameLen + (hasRef ? 3 * n : 0)) throw new Error("長さが合いません");
+    const crc = dupCrc16(b.slice(0, 7).concat(b.slice(9)));
+    const sid = (b[7] << 8) | b[8];
+    if (crc !== sid) throw new Error("照合の符号（setId）が合いません");
+    let name; try { name = dupUtf8Dec(b.slice(10, 10 + nameLen)); } catch (e) { throw new Error("大会名の文字が壊れています", {cause: e}); }
+    let ref = null;
+    if (hasRef) {
+      ref = [];
+      for (let g = 0; g < n; g++) { const o = 10 + nameLen + 3 * g, sv = b[o] - 100; if (sv < -100 || sv > 100) throw new Error("基準の点が範囲外です"); ref.push({sRef: sv, h16: (b[o + 1] << 8) | b[o + 2]}); }
+    }
+    const deals = [];
+    for (let g = 0; g < n; g++) { const d = dupDealOf(seed, g); if (!d) throw new Error("第" + (g + 1) + "局の配りを作れません"); deals.push(d); }   /* 受け取る側でも配りを作り直し、全席し 4 枚以下を確かめる */
+    return {v, ou, target: DUP_TARGETS[tc], seed, n, parentMode, sid, name, ref, deals, b64: str};
+  }
+  /* #dupr= : verFlags(1) setId(2) seed(4) nGames(1) results(2×n) nickLen(1) nick */
+  function dupInfoByte(res) {
+    if (!res || res.draw || !res.winner) return 0;
+    const ki = QR_KIND_ORDER.indexOf(res.koma);
+    return ((QR_SEAT_ORDER.indexOf(res.winner) & 3) << 6) | ((ki < 0 ? 0 : ki) << 2) | (res.dbl ? 2 : 0) | (G.team(res.winner) === "NS" ? 1 : 0);
+  }
+  function dupResEncode(o) {
+    const nick = dupUtf8(dupUtf8Cut(o.nick || "", 24));
+    const b = [(1 << 4) | (o.assisted ? 8 : 0) | Math.min(7, Math.max(0, o.replays | 0)), (o.sid >>> 8) & 255, o.sid & 255,
+               (o.seed >>> 24) & 255, (o.seed >>> 16) & 255, (o.seed >>> 8) & 255, o.seed & 255, o.n & 255];
+    for (let g = 0; g < o.n; g++) { const r = o.res[g]; if (!r) b.push(255, 0); else b.push((r.pts + 100) & 255, r.pts === 0 ? 0 : (r.info & 255)); }
+    b.push(nick.length, ...nick);
+    return qrB64urlFromBytes(b);
+  }
+  function dupResDecode(str) {
+    let b; try { b = Array.from(qrBytesFromB64url(str)); } catch (e) { throw new Error("URL の文字が壊れています", {cause: e}); }
+    if (b.length < 9) throw new Error("短すぎます");
+    if ((b[0] >>> 4) !== 1) throw new Error("知らない版です");
+    const assisted = !!(b[0] & 8), replays = b[0] & 7, sid = (b[1] << 8) | b[2], seed = ((b[3] << 24) | (b[4] << 16) | (b[5] << 8) | b[6]) >>> 0, n = b[7];
+    if (n < 1 || n > 16) throw new Error("局数が範囲外です");
+    const o = 8 + 2 * n; if (b.length < o + 1) throw new Error("長さが合いません");
+    const nl = b[o]; if (nl > 24 || b.length !== o + 1 + nl) throw new Error("長さが合いません");
+    const res = [];
+    for (let g = 0; g < n; g++) {
+      const p = b[8 + 2 * g], inf = b[9 + 2 * g];
+      if (p === 255) { if (inf !== 0) throw new Error("未了の局の印が不正です"); res.push(null); continue; }
+      if (p > 200) throw new Error("点が範囲外です");
+      const pts = p - 100;
+      if (pts === 0) { if (inf !== 0) throw new Error("流局の印が不正です"); res.push({pts, info: 0}); continue; }
+      const ws = QR_SEAT_ORDER[inf >>> 6], ns = !!(inf & 1);
+      if (((inf >>> 2) & 15) > 7 || (ns !== (pts > 0)) || (G.team(ws) === "NS") !== ns) throw new Error("上がりの印が点と合いません");
+      res.push({pts, info: inf});
+    }
+    let nick; try { nick = dupUtf8Dec(b.slice(o + 1)); } catch (e) { throw new Error("ニックネームの文字が壊れています", {cause: e}); }
+    return {assisted, replays, sid, seed, n, res, nick, b64: str};
+  }
+  function dupPubUrl(kind, b64) { return vidPubUrl(location.href.split("#")[0] + "#" + kind + "=" + b64); }
+  function dupLoad(key) { try { const r = DATA_STORAGE.getItem(key); return r ? JSON.parse(r) : null; } catch { return null; } }
+  function dupSave(key, v) { try { if (v == null) DATA_STORAGE.removeItem(key); else DATA_STORAGE.setItem(key, JSON.stringify(v)); } catch { /* 続ける */ } }
+  /* ---- 基準を計算する（配る人・この端末） ---- */
+  function dupRefAll(doc, onProg, onDone) {   /* 局を順に DUPW で。中止は返す関数で */
+    let g = 0, stop = false; const out = [];
+    const next = () => {
+      if (stop) return;
+      if (g >= doc.n) { onDone(out); return; }
+      const d = doc.deals[g], parent = dupParentOf(doc, g, d.s);
+      onProg(g, doc.n);
+      DUPW.start({hands: d.hands, parent, target: doc.target, ou: doc.ou}, j => {
+        if (stop) return;
+        if (j.status === "done") { out.push({sRef: dupSNS(j.res), h16: dupMovesHash16(j.moves), moves: j.moves.slice(), res: j.res}); g++; setTimeout(next, 0); }
+        else if (j.status !== "run") { stop = true; onDone(null, j.status); }
+      });
+    };
+    next();
+    return () => { stop = true; try { DUPW.cancel(); } catch { /* 続ける */ } };
+  }
+  function dupNewSeed() { const a = new Uint32Array(1); try { crypto.getRandomValues(a); } catch { a[0] = (Date.now() * 2654435761) >>> 0; } return a[0] || 1; }
+  /* ---- 共有の箱（URL が 600 字以下なら QR も・2,000 字を越えたら出さない） ---- */
+  function dupShareBox(host, url) {
+    host.textContent = "";
+    if (url.length > DUP_URL_MAX) { const p = document.createElement("p"); p.className = "note"; p.textContent = "長すぎて共有できません（" + url.length + "字）"; host.appendChild(p); return; }
+    if (url.length <= DUP_URL_QR_MAX) {
+      try {
+        const qr = qrcode(0, "M"); qr.addData(url); qr.make();
+        const n = qr.getModuleCount(), scale = 5, quiet = 4, size = (n + quiet * 2) * scale;
+        const cv = document.createElement("canvas"); cv.width = size; cv.height = size; cv.style.width = "100%"; cv.style.maxWidth = "260px"; cv.style.background = "#fff"; cv.style.borderRadius = "8px";
+        const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#000";
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        cv.setAttribute("aria-label", "共有の QR コード"); host.appendChild(cv);
+      } catch { /* 続ける */ }
+    } else { const p = document.createElement("p"); p.className = "note dup-urlonly"; p.textContent = "URL が長いので、URL だけで共有します（" + url.length + "字）"; host.appendChild(p); }
+    const p2 = document.createElement("p"); p2.className = "note"; p2.style.cssText = "font-size:.6rem;word-break:break-all;margin-top:6px"; p2.textContent = url; host.appendChild(p2);
+  }
+  function dupCopy(text, okMsg) { try { navigator.clipboard.writeText(text).then(() => toast(okMsg || "コピーしました"), () => toast("コピーできませんでした")); } catch { toast("コピーできませんでした"); } }
+  /* ---- メニュー（作る・続き・順位表） ---- */
+  function dupMenuModal() {
+    const st = dupLoad(DUP_STATE_KEY);
+    const mb = modal('<h2 class="serif">セット対戦（仲間内）</h2>' +
+      '<p class="note">同じ配りのセット（1・4・8 局）を仲間と別々に打ち、4 人とも強いAIの基準卓との差で比べます。得点・成績・学習には入りません。</p>' +
+      (st && st.v === 1 && st.next < st.n ? '<p><button class="btn primary" id="dm-resume"></button></p>' : '') +
+      '<div class="dup-form"><label>大会名（任意）<input id="dm-name" maxlength="36" style="width:100%"></label>' +
+      '<label>局数 <select id="dm-n"><option value="1">1 局</option><option value="4" selected>4 局</option><option value="8">8 局</option></select></label>' +
+      '<label>親 <select id="dm-pm"><option value="0">席順で回す</option><option value="1">配りで決める</option></select></label>' +
+      '<label>先取点 <select id="dm-tgt"><option value="150" selected>150</option><option value="100">100</option><option value="300">300</option></select></label></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn primary" id="dm-make">基準を計算して URL を作る</button><button class="btn" id="dm-cancel" hidden>中止</button></div>' +
+      '<p class="note" id="dm-prog" role="status"></p><div id="dm-out"></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="dm-play" hidden>このセットを打つ</button><button class="btn" id="dm-rank">順位表</button><button class="btn" id="dm-close">閉じる</button></div>');
+    const q = s => /** @type {any} */ (mb.querySelector(s));
+    if (q("#dm-resume")) { q("#dm-resume").textContent = "続きから（" + (st.name || "名前なし") + "・第" + (st.next + 1) + "局 / " + st.n + "局）"; q("#dm-resume").onclick = () => dupResume(); }
+    let stop = null, doc = null;
+    q("#dm-close").onclick = () => { if (stop) stop(); closeModal(); };
+    q("#dm-rank").onclick = () => { if (stop) stop(); dupRankModal(doc ? {sid: doc.sid, seed: doc.seed, n: doc.n, ref: doc.ref} : null); };
+    q("#dm-cancel").onclick = () => { if (stop) stop(); stop = null; q("#dm-prog").textContent = "中止しました"; q("#dm-cancel").hidden = true; q("#dm-make").disabled = false; };
+    q("#dm-make").onclick = () => {
+      const name = dupUtf8Cut(q("#dm-name").value.trim(), 36);
+      const base = {ou: true, target: +q("#dm-tgt").value, seed: dupNewSeed(), n: +q("#dm-n").value, parentMode: +q("#dm-pm").value, name};
+      const deals = []; for (let g = 0; g < base.n; g++) { const d = dupDealOf(base.seed, g); if (!d) { toast("配りを作れませんでした。もう一度押してください"); return; } deals.push(d); }
+      base.deals = deals;
+      q("#dm-make").disabled = true; q("#dm-cancel").hidden = false; q("#dm-out").textContent = ""; q("#dm-play").hidden = true;
+      stop = dupRefAll(base, (g, n) => { q("#dm-prog").textContent = "基準を計算中（" + (g + 1) + " / " + n + "）"; }, (out, why) => {
+        stop = null; q("#dm-cancel").hidden = true; q("#dm-make").disabled = false;
+        if (!out) { q("#dm-prog").textContent = why === "unavailable" ? "この端末では基準を計算できません" : "基準の計算が止まりました（" + (why || "") + "）。もう一度押してください"; return; }
+        base.ref = out.map(r => ({sRef: r.sRef, h16: r.h16}));
+        const b64 = dupDocEncode(base); doc = dupDocDecode(b64); doc.refMoves = out;
+        const url = dupPubUrl("dup", b64);
+        q("#dm-prog").textContent = "できました（" + base.n + "局・基準つき）。URL か QR を仲間に送ってください";
+        dupShareBox(q("#dm-out"), url);
+        const cb = document.createElement("button"); cb.className = "btn small"; cb.textContent = "URLをコピー"; cb.onclick = () => dupCopy(url, "URLをコピーしました"); q("#dm-out").appendChild(cb);
+        q("#dm-play").hidden = false; q("#dm-play").onclick = () => dupSetStart(doc, false);
+      });
+    };
+  }
+  function dupLoadShared(kind, b64, defer) {   /* 読めるかはすぐ確かめ（読めなければ false）、窓は defer の時は呼んだ側が窓を閉じた後に開く */
+    const later = f => { if (defer) setTimeout(f, 0); else f(); };
+    if (kind === "dupr") {
+      let r; try { r = dupResDecode(b64); } catch (e) { toast("結果の URL を読めませんでした（" + e.message + "）"); return false; }
+      const R = app._dupRank;
+      if (R && R.sid !== r.sid) { toast("別のセットの結果です（照合の符号が違います）"); return false; }
+      dupRankAdd(r.sid, r.seed, r.n, b64);
+      later(() => dupRankModal(R ? R.doc : {sid: r.sid, seed: r.seed, n: r.n, ref: null}));
+      return true;
+    }
+    let doc; try { doc = dupDocDecode(b64); } catch (e) { toast("セット対戦の URL を読めませんでした（" + e.message + "）"); return false; }
+    later(() => dupInviteModal(doc));
+    return true;
+  }
+  function dupInviteModal(doc) {
+    const st = dupLoad(DUP_STATE_KEY), cont = st && st.v === 1 && st.sid === doc.sid && st.seed === doc.seed && st.next < st.n;
+    const mb = modal('<h2 class="serif">セット対戦の招待</h2><p class="dup-name"></p>' +
+      '<p class="note">' + doc.n + '局・先取' + doc.target + '点・親は' + (doc.parentMode ? '配りで決める' : '席順で回す') + '・' + (doc.ref ? '基準は配った人の計算を使います' : '基準はこの端末で計算します') +
+      '。4 人とも強いAIの基準卓との差で比べます。得点・成績・学習には入りません。コーチは「なし」で打ちます（1 手戻しは使えますが、助言ありと記録します）。</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" id="di-play">打つ</button>' + (cont ? '<button class="btn" id="di-resume">続きから</button>' : '') + '<button class="btn" id="di-close">閉じる</button></div>');
+    mb.querySelector(".dup-name").textContent = doc.name ? "大会名: " + doc.name : "大会名: （なし）";
+    (/** @type {any} */ (mb.querySelector("#di-close"))).onclick = closeModal;
+    (/** @type {any} */ (mb.querySelector("#di-play"))).onclick = () => dupSetStart(doc, false);
+    if (cont) (/** @type {any} */ (mb.querySelector("#di-resume"))).onclick = () => dupResume();
+  }
+  /* ---- セットを打つ ---- */
+  function dupSetStart(doc, resume, st) {
+    closeModal();
+    dupStop();   /* 前のセット・今日の一局の固定を残さない（先取・王の合図がセットごとに違う） */
+    const hist = dupLoad(DUP_HIST_KEY) || {}, hk = doc.sid + ":" + doc.seed;
+    app.dupSet = {doc, sid: doc.sid, next: resume ? st.next : 0, res: resume ? st.res.slice() : [], assisted: resume ? !!st.assisted : false,
+                  replays: resume ? (st.replays | 0) : ((hist[hk] && hist[hk].done) | 0), recs: [], refs: [], nick: ""};
+    dupStateSave();
+    dupSetPlay(app.dupSet.next);
+  }
+  function dupResume() {
+    const st = dupLoad(DUP_STATE_KEY); if (!st || st.v !== 1) { toast("続きはありません"); return; }
+    let doc; try { doc = dupDocDecode(st.b64); } catch { toast("続きを読めませんでした"); dupSave(DUP_STATE_KEY, null); return; }
+    dupSetStart(doc, true, st);
+  }
+  function dupStateSave() {
+    const S = app.dupSet; if (!S) return;
+    dupSave(DUP_STATE_KEY, {v: 1, b64: S.doc.b64, sid: S.sid, seed: S.doc.seed, n: S.doc.n, name: S.doc.name, next: S.next, res: S.res, assisted: S.assisted, replays: S.replays});
+  }
+  function dupSetPlay(g) {
+    const S = app.dupSet; if (!S) return;
+    const doc = S.doc, d = doc.deals[g], parent = dupParentOf(doc, g, d.s);
+    try { GW.cancel(); } catch { /* 続ける */ }
+    cancelAppTimer(); closeModal(); closeReview(); tourStop(); hideCountOverlay();
+    settleDealing("keep");
+    app.daily = null; app.drill = null; app.preDrill = null; app.bannerBase = null; app.dupLast = null;
+    app.stopped = false; app.matchOver = false; app._fromSetup = false;
+    app._swap = null; app._humanSeatBeforeReview = undefined;   /* 設計書 A-2: 人は S 席（NS）・ほか 3 席は強いAI（席の入れ替えの途中でも外す） */
+    app.tiers = {N: "strong", W: "strong", S: "human", E: "strong"}; app.humanSeat = "S";
+    ensureGameScreen(); $("handarea").classList.add("show");
+    app.scores = {NS: 0, EW: 0}; renderScores();
+    app.gameNo = g; app.parent = parent;
+    app.st = G.newGameState({N: d.hands.N.slice(), W: d.hands.W.slice(), S: d.hands.S.slice(), E: d.hands.E.slice()}, parent);
+    app.st.matchScores = {NS: 0, EW: 0}; app.st.matchTarget = doc.target;
+    app.rec = {gameNo: g, parent, initialHands: {N: d.hands.N.slice(), W: d.hands.W.slice(), S: d.hands.S.slice(), E: d.hands.E.slice()},
+               scoresBefore: {NS: 0, EW: 0}, moves: [], target: doc.target, origin: "local", humanSeat: app.humanSeat, rid: recNewId(), practice: true, dupSet: {sid: S.sid, g}};
+    if (!dupOn()) dupBegin(dupCtxNew("set", {coachOff: true, ouSignal: !!doc.ou, target: doc.target}));
+    if (app.humanSeat) clearHumanLearningBoth(app.humanSeat);   /* 学習値を当てない（保存の値は消さない） */
+    app.lastWin = null; $("stamp").classList.remove("show"); $("wincut").classList.remove("show", "out");
+    app.bannerBase = "<b>セット対戦</b><span>" + escapeHtml(doc.name || "名前なし") + "・第" + (g + 1) + "局 / " + doc.n + "局</span><span class=\"dim\">得点・成績に影響しません</span>";
+    modeBanner(app.bannerBase);
+    log("―― セット対戦 第" + (g + 1) + "局（親: " + seatDisp(parent) + "・得点と成績には反映しません）――", true);
+    dupSetRef(g, d.hands, parent);
+    actionbar(""); undoReset(); undoPush(); renderAll(); step();
+  }
+  function dupSetRef(g, hands, parent) {   /* この端末でも基準卓を計算する（振り返り用・配った人の印と照らす） */
+    const S = app.dupSet, doc = S.doc, h = {g, job: null, ref: null, mism: false};
+    S.refs[g] = h;
+    if (doc.refMoves && doc.refMoves[g]) {   /* 配った人の端末: 計算済み */
+      const o = doc.refMoves[g]; h.ref = {rec: dupRefRec(hands, parent, o.moves, o.res, doc.target), sRef: o.sRef, hash16: o.h16}; return;
+    }
+    h.job = DUPW.start({hands, parent, target: doc.target, ou: doc.ou}, j => {
+      if (h.job !== j) return;
+      if (j.status === "done") {
+        h.ref = {rec: dupRefRec(hands, parent, j.moves, j.res, doc.target), sRef: dupSNS(j.res), hash16: dupMovesHash16(j.moves)};
+        if (doc.ref && doc.ref[g] && doc.ref[g].h16 !== h.ref.hash16) h.mism = true;
+      }
+      dupBandRefresh();
+    });
+  }
+  function dupRefRec(hands, parent, moves, res, target) {
+    return {gameNo: 1, parent, initialHands: hands, scoresBefore: {NS: 0, EW: 0}, moves: moves.slice(), target, practice: true, dupRef: true,
+            result: res ? {winner: res.winner || null, pts: res.pts || 0, dbl: !!res.dbl, draw: !!res.draw, koma: res.koma || null} : null};
+  }
+  function dupSetSRef(g) {   /* 公式の基準点: 配った人の基準があればそれ・無ければこの端末の計算（まだなら null） */
+    const S = app.dupSet, doc = S.doc;
+    if (doc.ref && doc.ref[g]) return doc.ref[g].sRef;
+    const h = S.refs[g]; return h && h.ref ? h.ref.sRef : null;
+  }
+  function dupSetOver(res) {
+    const S = app.dupSet, r = app.rec;
+    if (!S || !r || !r.dupSet || r.dupSet.sid !== S.sid) return false;
+    renderAll();
+    const g = r.dupSet.g;
+    log(res.draw ? "流局（セット対戦・無得点）" : seatDisp(res.winner) + " 上がり「" + res.koma + "」 " + res.pts + "点（セット対戦）", true);
+    if (res.draw) { $("stamp-pts").textContent = "0"; $("stamp-txt").textContent = "流局"; $("stamp").classList.add("show"); }
+    else { $("stamp").classList.remove("show"); showWinCut(res); winParticles(!!res.dbl || !!res.recvFinish || (res.pts || 0) >= 40); notoWinGlow(res); kirikoBurn(res); }
+    r.result = {winner: res.winner, pts: res.pts, dbl: !!res.dbl, draw: !!res.draw, koma: res.koma || null};
+    S.res[g] = {pts: dupSNS(res), info: dupInfoByte(res)};
+    if (r.undone) S.assisted = true;
+    S.recs[g] = r; app.lastRec = r;
+    if (app.dupCtx) { app.dupCtx.recs[g] = r; if (S.refs[g] && S.refs[g].ref) app.dupCtx.refRecs[g] = S.refs[g].ref.rec; }
+    S.next = g + 1;
+    const last = S.next >= S.doc.n;
+    if (last) {
+      const hist = dupLoad(DUP_HIST_KEY) || {}, hk = S.sid + ":" + S.doc.seed;
+      hist[hk] = {done: ((hist[hk] && hist[hk].done) | 0) + 1}; dupSave(DUP_HIST_KEY, hist);
+      dupSave(DUP_STATE_KEY, null);
+      S.finished = true;
+    } else dupStateSave();
+    app._dupBandFn = () => dupSetBandText(g);
+    const btns = [{label: "振り返り", fn: () => openReviewOn(r)}, {get label() { const h = S.refs[g]; return h && h.ref ? "AI基準卓を振り返る" : "AI基準を計算中"; }, cls: "dup-ref-btn", fn: () => dupSetRefBtn(g)},
+                  last ? {label: "結果を見る", primary: true, fn: () => dupResultModal()} : {label: "次の局へ", primary: true, fn: () => dupSetPlay(g + 1)},
+                  {label: "やめる", fn: stopToSetup}];
+    overBandKeep(r, '<span id="dup-band" class="dup-band" role="status">' + escapeHtml(dupSetBandText(g)) + "</span>", btns);
+    status("セット対戦 第" + (g + 1) + "局が終わりました");
+    return true;
+  }
+  function dupSetRefBtn(g) {
+    const S = app.dupSet; const h = S && S.refs[g];
+    if (h && h.ref) { openReviewOn(h.ref.rec); return; }
+    const j = h && h.job;
+    if (j && (j.status === "stalled" || j.status === "error")) { const d = S.doc.deals[g]; dupSetRef(g, d.hands, dupParentOf(S.doc, g, d.s)); toast("AI基準卓を計算し直しています"); return; }
+    toast(j && j.status === "unavailable" ? "この端末では AI基準卓を計算できません" : "AI基準卓を計算中です（" + (j ? j.moves.length : 0) + "手）");
+  }
+  function dupSetBandText(g) {
+    const S = app.dupSet; if (!S || !S.res[g]) return "";
+    const pm = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v), you = S.res[g].pts, ref = dupSetSRef(g), h = S.refs[g];
+    if (ref == null) {
+      const j = h && h.job;
+      if (j && j.status === "stalled") return "第" + (g + 1) + "局 あなたの卓 " + pm(you) + "・AI基準卓の計算が時間内に終わりませんでした（「AI基準を計算中」で計算し直します）";
+      return "第" + (g + 1) + "局 あなたの卓 " + pm(you) + "・AI基準卓を計算中…（" + (j ? j.moves.length : 0) + "手）";
+    }
+    return "第" + (g + 1) + "局 対AI基準差 " + pm(you - ref) + "点（あなたの卓 " + pm(you) + "・AI基準卓 " + pm(ref) + "・あなたの組 NS から見た点）" + (h && h.mism ? "・この端末の基準卓の印が配った人と違います（配った人の基準を使います）" : "");
+  }
+  /* ---- 結果 ---- */
+  function dupResultObj() {
+    const S = app.dupSet;
+    return {assisted: S.assisted, replays: S.replays, sid: S.sid, seed: S.doc.seed, n: S.doc.n, res: S.res, nick: S.nick};
+  }
+  function dupResultModal() {
+    const S = app.dupSet; if (!S) return;
+    try { S.nick = dupUtf8Cut(DATA_STORAGE.getItem(DUP_NICK_KEY) || "", 24); } catch { /* 続ける */ }
+    const pm = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
+    let rows = "", tot = 0, totOk = true;
+    for (let g = 0; g < S.doc.n; g++) {
+      const r = S.res[g], ref = dupSetSRef(g);
+      const d = (r && ref != null) ? r.pts - ref : null; if (d == null) totOk = false; else tot += d;
+      rows += "<tr><td>" + (g + 1) + "</td><td>" + (r ? pm(r.pts) : "未了") + "</td><td>" + (ref == null ? "計算中" : pm(ref)) + "</td><td>" + (d == null ? "―" : pm(d)) + "</td>" +
+              '<td><button class="btn small dup-rv-me" data-g="' + g + '"' + (S.recs[g] ? "" : " disabled") + '>自分卓</button> <button class="btn small dup-rv-ref" data-g="' + g + '">AI基準卓</button></td></tr>';   /* 設計書 A-5: 局ごとの振り返り */
+    }
+    const mb = modal('<h2 class="serif">セット対戦の結果</h2><p class="dup-name"></p>' +
+      '<table class="dup-tbl"><thead><tr><th>局</th><th>あなたの卓</th><th>AI基準卓</th><th>差</th><th>振り返る</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p><b>対AI基準差の合計 ' + (totOk ? pm(tot) : "（計算中の局あり）") + '点</b>' + '・<span class="dup-badge">' + (S.replays ? '再挑戦' + S.replays + '回' : '初回') + '</span>' + (S.assisted ? '・<span class="dup-badge">助言あり（1手戻し）</span>' : '') + '</p>' +
+      '<p class="note">点は NS（あなたの組）から見た点です。結果は端末の中だけで作るので、書き換えを防ぐ仕組みはありません（仲間内の目安です）。</p>' +
+      '<label>ニックネーム（24バイトまで）<input id="dr-nick" maxlength="24" style="width:100%"></label><div id="dr-out"></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" id="dr-copy">結果の URL をコピー</button><button class="btn small" id="dr-text">結果の文をコピー</button>' +
+      '<button class="btn small" id="dr-rank">順位表</button><button class="btn small" id="dr-again">このセットをもう一度</button><button class="btn" id="dr-close">閉じる</button></div>');
+    const q = s => /** @type {any} */ (mb.querySelector(s));
+    q(".dup-name").textContent = S.doc.name ? "大会名: " + S.doc.name : "大会名: （なし）";
+    q("#dr-nick").value = S.nick;
+    const url = () => dupPubUrl("dupr", dupResEncode(dupResultObj()));
+    const paint = () => dupShareBox(q("#dr-out"), url());
+    paint();
+    q("#dr-nick").oninput = () => { S.nick = dupUtf8Cut(q("#dr-nick").value, 24); try { DATA_STORAGE.setItem(DUP_NICK_KEY, S.nick); } catch { /* 続ける */ } paint(); };
+    q("#dr-copy").onclick = () => dupCopy(url(), "結果の URL をコピーしました");
+    q("#dr-text").onclick = () => dupCopy((S.doc.name ? S.doc.name + " " : "") + "セット対戦 " + S.doc.n + "局 対AI基準差 " + (totOk ? pm(tot) : "?") + "点" + (S.assisted ? "（助言あり）" : "") + "\n" + url(), "結果の文をコピーしました");
+    q("#dr-rank").onclick = () => { dupRankAdd(S.sid, S.doc.seed, S.doc.n, dupResEncode(dupResultObj()), true); dupRankModal({sid: S.sid, seed: S.doc.seed, n: S.doc.n, ref: S.doc.ref || dupLocalRefs()}); };
+    q("#dr-again").onclick = () => { const doc = S.doc; dupStop(); dupSetStart(doc, false); };
+    q("#dr-close").onclick = closeModal;
+    mb.querySelectorAll(".dup-rv-me").forEach((/** @type {any} */ b) => { b.onclick = () => { const r = S.recs[+b.dataset.g]; if (r) { closeModal(); openReviewOn(r); } }; });
+    mb.querySelectorAll(".dup-rv-ref").forEach((/** @type {any} */ b) => { b.onclick = () => { const h = S.refs[+b.dataset.g]; if (h && h.ref) closeModal(); dupSetRefBtn(+b.dataset.g); }; });
+  }
+  function dupLocalRefs() { const S = app.dupSet; if (!S) return null; const a = []; for (let g = 0; g < S.doc.n; g++) { const v = dupSetSRef(g); if (v == null) return null; a.push({sRef: v, h16: 0}); } return a; }
+  /* ---- 順位表 ---- */
+  function dupRankAdd(sid, seed, n, b64, mine) {
+    const all = dupLoad(DUP_RANK_KEY) || {}, k = sid + ":" + seed;
+    const L = Array.isArray(all[k]) ? all[k] : [];
+    let r; try { r = dupResDecode(b64); } catch { return false; }
+    if (r.sid !== sid || r.seed !== seed || r.n !== n) return false;
+    const key = mine ? "me" : (r.nick || "") + "|" + b64;
+    const i = L.findIndex(x => x.key === key || (mine && x.key === "me"));
+    if (i >= 0) L[i] = {key, b64}; else L.push({key, b64});
+    if (L.length > 40) L.splice(0, L.length - 40);
+    all[k] = L; dupSave(DUP_RANK_KEY, all);
+    return true;
+  }
+  function dupRankCalc(list, n, ref) {   /* list: [{nick, res, assisted, replays}] → 行（合計の差か点の合計の多い順・3 人以上で MP と平均との差） */
+    const P = list.length, rows = list.map(e => {
+      let sum = 0, unf = 0; for (let g = 0; g < n; g++) { const r = e.res[g]; if (!r) unf++; else sum += r.pts; }
+      let refSum = 0; if (ref) for (let g = 0; g < n; g++) refSum += ref[g].sRef;
+      return {e, sum, unf, diff: ref ? sum - refSum : null, mp: null, avgDiff: null};
+    });
+    if (P >= 3) {
+      for (const a of rows) {
+        let pts = 0;
+        for (let g = 0; g < n; g++) {
+          const va = a.e.res[g] ? a.e.res[g].pts : -Infinity;
+          for (const b of rows) { if (b === a) continue; const vb = b.e.res[g] ? b.e.res[g].pts : -Infinity; if (va > vb) pts += 2; else if (va === vb) pts += 1; }
+        }
+        a.mp = pts / (2 * (P - 1) * n) * 100;
+      }
+      const key = r => (r.diff != null ? r.diff : r.sum);
+      const avg = rows.reduce((s, r) => s + key(r), 0) / P;
+      for (const r of rows) r.avgDiff = key(r) - avg;
+    }
+    rows.sort((x, y) => (y.diff != null ? y.diff : y.sum) - (x.diff != null ? x.diff : x.sum));
+    let rank = 0, prev = null;
+    rows.forEach((r, i) => { const v = r.diff != null ? r.diff : r.sum; if (v !== prev) { rank = i + 1; prev = v; } r.rank = rank; });
+    return rows;
+  }
+  let _dupCamStream = null;
+  function dupCamStop() { if (_dupCamStream) { try { _dupCamStream.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } _dupCamStream = null; } }
+  function dupRankModal(doc) {
+    const S0 = app.dupSet;
+    if (!doc && S0) doc = {sid: S0.sid, seed: S0.doc.seed, n: S0.doc.n, ref: S0.doc.ref || dupLocalRefs()};
+    if (!doc) { const st = dupLoad(DUP_STATE_KEY); if (st && st.v === 1) doc = {sid: st.sid, seed: st.seed, n: st.n, ref: null}; }
+    app._dupRank = doc ? {sid: doc.sid, doc} : null;
+    const mb = modal('<h2 class="serif">セット対戦の順位表</h2>' +
+      '<p class="note">仲間の結果の URL（#dupr=）を 1 行に 1 つ貼り付けるか、カメラで続けて読みます。3 人以上で MP（0〜100%）と平均との差を出します。結果は各端末で作るので、書き換えを防ぐ仕組みはありません。</p>' +
+      '<textarea id="rk-paste" rows="3" style="width:100%;box-sizing:border-box;font-size:.7rem" aria-label="結果の URL"></textarea>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn small primary" id="rk-add">貼り付けた結果を足す</button><button class="btn small" id="rk-cam">カメラで続けて読む</button><button class="btn small" id="rk-clear">この表を空にする</button></div>' +
+      '<div id="rk-camwrap" style="display:none"><video id="rk-video" playsinline muted style="width:100%;border-radius:8px;background:#000;max-height:40vh"></video></div>' +
+      '<p class="note" id="rk-status" role="status"></p><div id="rk-table"></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" id="rk-copy">表の文をコピー</button><button class="btn" id="rk-close">閉じる</button></div>');
+    const q = s => /** @type {any} */ (mb.querySelector(s));
+    const addOne = (text) => {
+      const m = /[#&]dupr=([A-Za-z0-9_-]+)/.exec(text || ""); if (!m) return "skip";
+      let r; try { r = dupResDecode(m[1]); } catch { return "bad"; }
+      if (!app._dupRank) { app._dupRank = {sid: r.sid, doc: {sid: r.sid, seed: r.seed, n: r.n, ref: null}}; doc = app._dupRank.doc; }
+      if (r.sid !== app._dupRank.sid || r.seed !== doc.seed || r.n !== doc.n) return "other";
+      return dupRankAdd(r.sid, r.seed, r.n, m[1]) ? "ok" : "bad";
+    };
+    const paint = () => {
+      const host = q("#rk-table"); host.textContent = "";
+      if (!app._dupRank) { host.textContent = "まだ結果がありません"; return; }
+      const all = dupLoad(DUP_RANK_KEY) || {}, L = all[doc.sid + ":" + doc.seed] || [];
+      const list = []; for (const x of L) { try { const r = dupResDecode(x.b64); list.push({nick: r.nick || (x.key === "me" ? "あなた" : "（名前なし）"), res: r.res, assisted: r.assisted, replays: r.replays, me: x.key === "me"}); } catch { /* 続ける */ } }
+      const rows = dupRankCalc(list, doc.n, doc.ref);
+      const pm = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(Math.round(v * 10) / 10);
+      const tb = document.createElement("table"); tb.className = "dup-tbl";
+      const hd = document.createElement("tr"); for (const t of ["順位", "名前", doc.ref ? "対AI基準差" : "点の合計", ...(list.length >= 3 ? ["MP", "平均との差"] : []), "印"]) { const th = document.createElement("th"); th.textContent = t; hd.appendChild(th); }
+      tb.appendChild(hd);
+      for (const r of rows) {
+        const tr = document.createElement("tr"), cells = [r.rank + "位", r.e.nick + (r.e.me ? "（あなた）" : ""), pm(r.diff != null ? r.diff : r.sum),
+          ...(list.length >= 3 ? [(Math.round(r.mp * 10) / 10).toFixed(1) + "%", pm(r.avgDiff)] : []),
+          [r.e.replays ? "再挑戦" + r.e.replays + "回" : "初回", r.e.assisted ? "助言あり" : "", r.unf ? "未了" + r.unf + "局" : ""].filter(Boolean).join("・")];
+        for (const c of cells) { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); }
+        tb.appendChild(tr);
+      }
+      host.appendChild(tb);
+      q("#rk-status").textContent = list.length + "人" + (list.length < 3 ? "（MP は 3 人以上で出します）" : "");
+      app._dupRankRows = rows;
+    };
+    q("#rk-add").onclick = () => {
+      const lines = (q("#rk-paste").value || "").split(/\s+/).filter(Boolean); let ok = 0, other = 0, bad = 0;
+      for (const t of lines) { const r = addOne(t); if (r === "ok") ok++; else if (r === "other") other++; else if (r === "bad") bad++; }
+      q("#rk-paste").value = ""; paint();
+      toast("足した " + ok + "件" + (other ? "・別のセット " + other + "件は足していません" : "") + (bad ? "・読めない " + bad + "件" : ""));
+    };
+    q("#rk-clear").onclick = () => { if (!app._dupRank) return; const all = dupLoad(DUP_RANK_KEY) || {}; delete all[doc.sid + ":" + doc.seed]; dupSave(DUP_RANK_KEY, all); paint(); };
+    q("#rk-copy").onclick = () => { const rows = app._dupRankRows || []; dupCopy(rows.map(r => r.rank + "位 " + r.e.nick + " " + (r.diff != null ? r.diff : r.sum) + (r.mp != null ? " MP " + r.mp.toFixed(1) + "%" : "") + (r.e.assisted ? " 助言あり" : "")).join("\n"), "表の文をコピーしました"); };
+    q("#rk-close").onclick = () => { dupCamStop(); closeModal(); };
+    q("#rk-cam").onclick = async () => {   /* 読み取りの窓を開いたまま、何人分も続けて読む */
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("このブラウザはカメラ読み取りに対応していません"); return; }
+      if (_dupCamStream) { dupCamStop(); q("#rk-camwrap").style.display = "none"; q("#rk-cam").textContent = "カメラで続けて読む"; return; }
+      try { _dupCamStream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}); } catch { toast("カメラを起動できませんでした"); return; }
+      q("#rk-camwrap").style.display = ""; q("#rk-cam").textContent = "カメラを止める";
+      const video = q("#rk-video"); video.srcObject = _dupCamStream; try { await video.play(); } catch { /* 続ける */ }
+      const cv = document.createElement("canvas"), ctx = cv.getContext("2d", {willReadFrequently: true}); let lastTxt = "";
+      const tick = () => {
+        if (!_dupCamStream) return;
+        if (video.readyState === video.HAVE_ENOUGH_DATA) {
+          cv.width = video.videoWidth; cv.height = video.videoHeight; ctx.drawImage(video, 0, 0, cv.width, cv.height);
+          const im = ctx.getImageData(0, 0, cv.width, cv.height), r = jsQR(im.data, im.width, im.height, {inversionAttempts: "dontInvert"});
+          if (r && r.data && r.data !== lastTxt) { lastTxt = r.data; const k = addOne(r.data); paint(); q("#rk-status").textContent = (k === "ok" ? "読み取りました。" : k === "other" ? "別のセットの結果です。" : "読めない QR です。") + q("#rk-status").textContent; }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    _modalOnClose = dupCamStop;
+    paint();
+  }
+  Object.assign(app._dup, {dupCrc16, dupDealOf, dupParentOf, dupDocBytes, dupDocEncode, dupDocDecode, dupResEncode, dupResDecode, dupInfoByte, dupRankCalc, dupRankAdd,
+    dupMenuModal, dupInviteModal, dupSetStart, dupResume, dupSetPlay, dupResultModal, dupRankModal, dupLoadShared, dupResultObj, dupRefAll, ctRecs, kftCollect});
+  /* v244.3 VA・ST・SS: 共通バリデータ・仮説分岐（検討）・#study=（設計書 Rev.4 第3部 B-1・B-2・B-4・B-5・第4部 便3）。本譜の rec.moves は書き換えない。 */
+  const ST_MAX_NODES = 256, ST_MAX_DEPTH = 80, ST_CM_NODE = 140, ST_CM_TOTAL = 200, ST_MAX_BYTES = 4096, ST_URL_MAX = 2000;
+  let _stOrder32 = null;
+  function stOrder32() { if (!_stOrder32) { _stOrder32 = []; for (const k of QR_KIND_ORDER) for (let i = 0; i < G.KOMA_COUNT[k]; i++) _stOrder32.push(k); } return _stOrder32; }   /* 王王飛飛…し×10（QR_KIND_ORDER は後ろで決まるので使う時に作る） */
+  const stLen = s => Array.from(String(s || "")).length;
+  /* ---- VA: 共通バリデータ ---- */
+  function vaCnt(a, k) { let n = 0; for (const x of a || []) if (x === k) n++; return n; }
+  function vaRootFull(hands, goshi) {   /* 32 枚・席ごと 8 枚・駒種の数・五しの印。合わなければ文（理由）を返す */
+    for (const s of G.SEATS) {
+      const h = hands && hands[s];
+      if (!Array.isArray(h) || h.length !== 8) return seatDisp(s) + "の手駒が 8 枚ではありません";
+      if (h.some(k => !QR_KIND_ORDER.includes(k))) return seatDisp(s) + "の手駒に知らない駒があります";
+    }
+    for (const k of QR_KIND_ORDER) { let n = 0; for (const s of G.SEATS) n += vaCnt(hands[s], k); if (n !== G.KOMA_COUNT[k]) return "「" + k + "」が " + n + " 枚あります（" + G.KOMA_COUNT[k] + " 枚のはず）"; }
+    const shi = s => vaCnt(hands[s], "し");
+    if (G.SEATS.some(s => shi(s) >= 6)) return "しが 6 枚以上の席があります（配りの役で終わる局）";
+    if (G.SEATS.some(s => shi(s) === 5 && shi(G.partnerOf(s)) === 5)) return "同じ組の 2 人がしを 5 枚ずつ持っています（配りの役で終わる局）";
+    for (const s of goshi || []) if (!G.SEATS.includes(s) || shi(s) !== 5) return "五しの席の印がしの枚数と合いません";
+    return null;
+  }
+  function vaMove(st, mv) {   /* 1 手の合法（B-2 の 2）。合わなければ文を返す */
+    if (!mv || !mv.action) return "手がありません";
+    const a = mv.action, s = st.actor;
+    if (st.phase === "over") return "終局の後に手があります";
+    if (mv.seat !== s) return "手番が合いません（" + seatDisp(s) + "の番）";
+    const h = st.hands[s] || [];
+    if (st.phase === "bury") return (a.type === "bury" && h.includes(a.koma)) ? null : "伏せられない手です";
+    if (st.phase === "attack") return (a.type === "attack" && G.legalAttacks(h, st.history, s).includes(a.koma)) ? null : "攻められない手です";
+    if (st.phase === "respond") {
+      if (a.type === "pass") return a.koma ? "なしに駒があります" : null;
+      return (a.type === "receive" && G.legalReceives(h, st.pendingAttack).includes(a.koma)) ? null : "受けられない手です";
+    }
+    return "局面の段が分かりません";
+  }
+  function vaReplay(base, moves) {   /* 根から手を確かめながら進める → {st, err, at, ev} */
+    const H = base.initialHands, st = G.newGameState({N: H.N.slice(), W: H.W.slice(), S: H.S.slice(), E: H.E.slice()}, base.parent);
+    if (base.goshiHolders && base.goshiHolders.length) st.goshiHolders = base.goshiHolders.slice();
+    st.matchScores = {NS: base.scoresBefore.NS, EW: base.scoresBefore.EW}; st.matchTarget = base.target;
+    let ev = null;
+    for (let i = 0; i < moves.length; i++) { const e = vaMove(st, moves[i]); if (e) return {st, err: e, at: i, ev}; ev = G.advance(st, {type: moves[i].action.type, koma: moves[i].action.koma || null}); }
+    return {st, err: null, at: -1, ev};
+  }
+  /* ---- ST: 木（StudyDoc） ---- */
+  function stBaseOf(rec) {
+    return {initialHands: rec.initialHands, parent: rec.parent, scoresBefore: {NS: (rec.scoresBefore && rec.scoresBefore.NS) || 0, EW: (rec.scoresBefore && rec.scoresBefore.EW) || 0},
+            target: REC_TARGETS.has(rec.target) ? rec.target : app.cfg.target, goshiHolders: Array.isArray(rec.goshiHolders) ? rec.goshiHolders.filter(s => G.SEATS.includes(s)) : [],
+            matchSeed: rec.matchSeed, dealSeq: rec.dealSeq};
+  }
+  function stNew(rec) {   /* 本譜から木を作る（本譜は子の 0 番目） */
+    const base = stBaseOf(rec), e0 = vaRootFull(base.initialHands, base.goshiHolders);
+    if (e0) return {err: e0};
+    const n = Math.min(rec.moves.length, ST_MAX_DEPTH), r = vaReplay(base, rec.moves.slice(0, n));
+    if (r.err) return {err: "第" + (r.at + 1) + "手: " + r.err};
+    const doc = {rec, base, nodes: [{p: -1, mv: null, kids: [], cm: ""}], cur: 0, ev: {}, mainN: n, cut: rec.moves.length > n, view: app.humanSeat || "S", lineIds: [], lineRec: rec, aiBusy: false, aiStop: false};
+    let p = 0;
+    for (let i = 0; i < n; i++) { const id = doc.nodes.length; doc.nodes.push({p, mv: rec.moves[i], kids: [], cm: "", main: true}); doc.nodes[p].kids.push(id); p = id; }
+    doc.lineIds = stLine(doc, 0);
+    return {doc};
+  }
+  function stPath(doc, id) { const a = []; for (let x = id; x > 0; x = doc.nodes[x].p) a.push(x); return a.reverse(); }
+  function stLine(doc, id) { const a = stPath(doc, id); let x = id; while (doc.nodes[x].kids.length) { x = doc.nodes[x].kids[0]; a.push(x); } return a; }
+  function stMoves(doc, ids) { return ids.map(i => doc.nodes[i].mv); }
+  function stState(doc, id) { return vaReplay(doc.base, stMoves(doc, stPath(doc, id))).st; }
+  function stSame(a, b) { return a.seat === b.seat && a.action.type === b.action.type && (a.action.koma || null) === (b.action.koma || null); }
+  function stDfs(doc) { const out = []; const go = id => { out.push(id); for (const k of doc.nodes[id].kids) go(k); }; go(0); return out; }
+  function stLeaves(doc) { return stDfs(doc).filter(id => id > 0 && !doc.nodes[id].kids.length); }
+  function stLineRec(doc, ids) {   /* 見ている筋の rec（本譜そのものなら元の rec・仮説なら写し） */
+    if (ids.length === doc.mainN && ids.every(i => doc.nodes[i].main)) return doc.rec;
+    const moves = ids.map(i => Object.assign({}, doc.nodes[i].mv)), r = vaReplay(doc.base, moves), go = r.ev && r.ev.gameOver;
+    const R = doc.rec;
+    return {gameNo: R.gameNo || 1, matchNo: R.matchNo, parent: doc.base.parent, initialHands: doc.base.initialHands, scoresBefore: doc.base.scoresBefore, target: doc.base.target,
+            ...(doc.base.goshiHolders.length ? {goshiHolders: doc.base.goshiHolders.slice()} : {}), humanSeat: R.humanSeat, imported: R.imported, origin: R.origin, matchSeed: R.matchSeed, dealSeq: R.dealSeq,
+            moves, practice: true, studyLine: true, result: go ? {winner: go.winner || null, pts: go.pts || 0, dbl: !!go.dbl, draw: !!go.draw, koma: go.koma || null} : null};
+  }
+  function stAdd(pid, mv) {   /* 子を足す（同じ手の子があればそれ） → id か null */
+    const doc = app.study, P = doc.nodes[pid];
+    const hit = P.kids.find(k => stSame(doc.nodes[k].mv, mv)); if (hit != null) return hit;
+    if (doc.nodes.length >= ST_MAX_NODES) { toast("仮説は全部で " + (ST_MAX_NODES - 1) + " 手までです"); return null; }
+    if (stPath(doc, pid).length >= ST_MAX_DEPTH) { toast("1 本の筋は " + ST_MAX_DEPTH + " 手までです"); return null; }
+    const st = stState(doc, pid), e = vaMove(st, mv); if (e) { toast(e); return null; }
+    const id = doc.nodes.length; doc.nodes.push({p: pid, mv: {seat: mv.seat, action: {type: mv.action.type, koma: mv.action.koma || null}, hyp: true}, kids: [], cm: ""}); P.kids.push(id);
+    return id;
+  }
+  function stRenumber(doc, drop) {   /* drop の下を消し、DFS の順に番号を振り直す → 古い番号から新しい番号への表 */
+    const order = []; const go = id => { if (id === drop) return; order.push(id); for (const k of doc.nodes[id].kids) go(k); }; go(0);
+    const map = new Map(order.map((id, i) => [id, i]));
+    const nodes = order.map(id => { const n = doc.nodes[id]; return Object.assign({}, n, {p: n.p < 0 ? -1 : map.get(n.p), kids: n.kids.filter(k => map.has(k)).map(k => map.get(k))}); });
+    const ev = {}; for (const k of Object.keys(doc.ev)) { const [a, b] = k.split(":"); if (map.has(+a)) ev[map.get(+a) + ":" + b] = doc.ev[k]; }
+    doc.nodes = nodes; doc.ev = ev;
+    return map;
+  }
+  /* ---- ST: 画面 ---- */
+  function stPanel() {
+    let p = $("st-panel");
+    if (!p) { const row = $("rv-seek-row"); if (!row) return null; p = document.createElement("section"); p.id = "st-panel"; p.setAttribute("role", "region"); p.setAttribute("aria-label", "仮説を試す（検討）"); p.style.cssText = "margin:4px 0 8px;padding:6px 8px;border:1px solid var(--line,#999);border-radius:8px"; row.parentNode.insertBefore(p, row.nextSibling); }
+    return p;
+  }
+  function stBtn(host, label, fn, opt) { const b = document.createElement("button"); b.type = "button"; b.className = "btn small" + (opt && opt.cls ? " " + opt.cls : ""); b.textContent = label; if (opt && opt.pressed != null) b.setAttribute("aria-pressed", opt.pressed ? "true" : "false"); if (opt && opt.disabled) b.disabled = true; if (opt && opt.title) b.title = opt.title; b.addEventListener("click", fn); host.appendChild(b); return b; }
+  function stRow(host, cls) { const d = document.createElement("div"); d.className = "row " + (cls || ""); d.style.cssText = "gap:6px;flex-wrap:wrap;margin:4px 0"; host.appendChild(d); return d; }
+  function stCmTotal(doc) { return doc.nodes.reduce((a, n) => a + stLen(n.cm), 0); }
+  function stMoveLabel(mv) { const a = mv.action; return a.type === "pass" ? "なし" : (ACT_JA[a.type] || a.type) + " " + a.koma; }
+  function studyStart() {
+    const rec = app.reviewRec; if (!rec || !app.review) return;
+    const r = stNew(rec);
+    if (r.err) { toast("この棋譜では仮説を試せません（" + r.err + "）"); return; }
+    app.study = r.doc;
+    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "仮説を閉じる"; } }
+    studyRender();
+    if (r.doc.cut) toast("本譜は先頭の " + ST_MAX_DEPTH + " 手まで木にしました");
+  }
+  function studyEnd(silent) {
+    const doc = app.study; if (!doc) return;
+    try { if (doc.aiBusy) GW.cancel(); } catch { /* 続ける */ }
+    app.study = null;
+    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "仮説を試す"; } }
+    { const p = $("st-panel"); if (p) { p.textContent = ""; p.hidden = true; } }
+    if (silent || !app.review) return;
+    if (app.reviewRec === doc.lineRec && doc.lineRec !== doc.rec) {   /* 仮説の筋を見ていた: 本譜の分かれた所へ戻す */
+      let x = doc.cur; while (x > 0 && !doc.nodes[x].main) x = doc.nodes[x].p;
+      app.reviewRec = doc.rec; app.review.idx = Math.max(0, Math.min(doc.rec.moves.length - 1, stPath(doc, x).length - 1));
+      computeEquityCurve(doc.rec);
+    }
+    renderReviewList(); renderAll();
+  }
+  function stShow(id, depth) {   /* id の筋を見る（depth を渡せばその手の局面・無ければ id の局面） */
+    const doc = app.study; if (!doc || !app.review) return;
+    const ids = stLine(doc, id), rec = stLineRec(doc, ids);
+    doc.lineIds = ids; doc.lineRec = rec;
+    const d = depth != null ? depth : stPath(doc, id).length;
+    app.reviewRec = rec; app.review.idx = Math.max(0, Math.min(ids.length - 1, d - 1));
+    renderReviewList(); computeEquityCurve(rec); renderAll();
+  }
+  function studyRender() {
+    const doc = app.study, host = stPanel(); if (!doc || !host || !app.review) return;
+    host.hidden = false; host.textContent = "";
+    const ids = doc.lineIds, idx = app.review.idx, cur = ids.length ? (ids[Math.min(idx, ids.length - 1)] || 0) : 0; doc.cur = cur;
+    const st = stState(doc, cur);
+    const h = document.createElement("p"); h.className = "note"; h.style.margin = "0 0 4px";
+    h.textContent = "仮説を試す: 合法手の釦で分岐を作れます。本譜の棋譜は変わりません（" + (doc.nodes.length - 1) + " / " + (ST_MAX_NODES - 1) + " 手）";
+    host.appendChild(h);
+    /* 分岐の札 */
+    const chips = stRow(host, "st-chips"); let hn = 0;
+    const curLeaf = ids[ids.length - 1];
+    for (const lf of stLeaves(doc)) {
+      const line = stLine(doc, lf), main = line.every(i => doc.nodes[i].main);
+      const lab = main ? "本譜" : "仮説" + (++hn);
+      stBtn(chips, lab, () => stShow(lf, Math.min(stPath(doc, cur).length, line.length)), {pressed: lf === curLeaf, cls: "st-chip"});
+    }
+    /* この局面 */
+    const info = document.createElement("p"); info.className = "note st-info"; info.style.margin = "4px 0";
+    const ph = {bury: "伏せの番", attack: "攻めの番", respond: "受けかなしの番"};
+    info.textContent = st.phase === "over" ? "第" + stPath(doc, cur).length + "手の後: 終局" : "第" + stPath(doc, cur).length + "手の後: " + seatDisp(st.actor) + "の" + (ph[st.phase] || st.phase);
+    host.appendChild(info);
+    const mvRow = stRow(host, "st-moves");
+    if (st.phase !== "over") {
+      const s = st.actor, hand = st.hands[s] || [], opts = [];
+      const ord = ks => QR_KIND_ORDER.filter(k => ks.includes(k));
+      if (st.phase === "bury") for (const k of ord([...new Set(hand)])) opts.push({seat: s, action: {type: "bury", koma: k}});
+      else if (st.phase === "attack") for (const k of ord(G.legalAttacks(hand, st.history, s))) opts.push({seat: s, action: {type: "attack", koma: k}});
+      else if (st.phase === "respond") { for (const k of ord(G.legalReceives(hand, st.pendingAttack))) opts.push({seat: s, action: {type: "receive", koma: k}}); opts.push({seat: s, action: {type: "pass", koma: null}}); }
+      const kids = doc.nodes[cur].kids;
+      for (const mv of opts) {
+        const k = kids.find(x => stSame(doc.nodes[x].mv, mv)), main = k != null && doc.nodes[k].main;
+        stBtn(mvRow, stMoveLabel(mv) + (main ? "（本譜）" : k != null ? "（仮説あり）" : ""), () => { const id = stAdd(cur, mv); if (id != null) stShow(id); }, {cls: "st-mv", disabled: doc.aiBusy});
+      }
+    }
+    const aiRow = stRow(host, "st-ai");
+    if (doc.aiBusy) stBtn(aiRow, "AI を止める", () => { doc.aiStop = true; }, {cls: "st-stop"});
+    else {
+      stBtn(aiRow, "+1手AI", () => stAi(false), {disabled: st.phase === "over", cls: "st-ai1"});
+      stBtn(aiRow, "終局までAI", () => stAi(true), {disabled: st.phase === "over", cls: "st-aiall"});
+    }
+    if (cur > 0 && !doc.nodes[cur].main) stBtn(aiRow, "この手から先を消す", () => stDel(cur), {cls: "st-del", disabled: doc.aiBusy});
+    /* 評価 */
+    const evRow = stRow(host, "st-eval");
+    const tot = G.SEATS.reduce((a, s) => a + (st.hands[s] || []).length, 0), hn2 = st.phase === "over" ? 99 : (st.hands[st.actor] || []).length;
+    stBtn(evRow, "確定読み切り", () => stEval("solve"), {disabled: st.phase === "over" || st.phase === "bury" || hn2 > 6, title: "手駒 6 枚以下の攻め・受けの番で使えます", cls: "st-ev-solve"});
+    stBtn(evRow, "全公開パー", () => stEval("par"), {disabled: st.phase === "over" || tot > 20, title: "全員の手駒の合計が 20 枚以下で使えます", cls: "st-ev-par"});
+    stBtn(evRow, "受けの候補比較", () => stEval("cand"), {disabled: st.phase !== "respond", title: "受けの番で使えます", cls: "st-ev-cand"});
+    const out = document.createElement("div"); out.className = "note st-evout"; out.setAttribute("role", "status");
+    out.textContent = ["solve", "par", "cand"].map(k => doc.ev[cur + ":" + k]).filter(Boolean).join("\n"); out.style.whiteSpace = "pre-wrap";
+    host.appendChild(out);
+    /* コメント */
+    if (cur > 0) {
+      const lab = document.createElement("label"); lab.className = "note"; lab.style.display = "block"; lab.textContent = "この手のコメント（140 字まで・全体で 200 字まで）";
+      const ta = document.createElement("textarea"); ta.id = "st-cm"; ta.rows = 2; ta.style.cssText = "width:100%;box-sizing:border-box"; ta.value = doc.nodes[cur].cm;
+      const cnt = document.createElement("span"); cnt.className = "note st-cmcnt";
+      const paint = () => { cnt.textContent = "この手 " + stLen(doc.nodes[cur].cm) + " / " + ST_CM_NODE + " 字・全体 " + stCmTotal(doc) + " / " + ST_CM_TOTAL + " 字"; };
+      ta.addEventListener("input", () => {
+        let v = Array.from(ta.value).slice(0, ST_CM_NODE).join("");
+        const room = ST_CM_TOTAL - (stCmTotal(doc) - stLen(doc.nodes[cur].cm));
+        if (stLen(v) > room) { v = Array.from(v).slice(0, Math.max(0, room)).join(""); toast("コメントは全体で " + ST_CM_TOTAL + " 字までです"); }
+        if (v !== ta.value) ta.value = v;
+        doc.nodes[cur].cm = v; paint();
+      });
+      lab.appendChild(ta); host.appendChild(lab); host.appendChild(cnt); paint();
+    }
+    /* 共有 */
+    const shRow = stRow(host, "st-share");
+    stBtn(shRow, "スタディを共有", () => stShare(), {cls: "st-sharebtn"});
+    const box = document.createElement("div"); box.id = "st-out"; host.appendChild(box);
+  }
+  function stDel(id) {
+    const doc = app.study; if (!doc || id <= 0 || doc.nodes[id].main) return;
+    const p = doc.nodes[id].p;
+    const map = stRenumber(doc, id), np = map.get(p);
+    stShow(np);
+  }
+  function stAi(all) {
+    const doc = app.study; if (!doc || doc.aiBusy) return;
+    doc.aiStop = false;
+    const step = () => {
+      if (app.study !== doc) return;
+      const cur = doc.cur, st = stState(doc, cur);
+      if (st.phase === "over" || doc.aiStop) { doc.aiBusy = false; doc.aiStop = false; studyRender(); return; }
+      const seat = st.actor, opts = dupRefOpts();
+      doc.aiBusy = true; studyRender();
+      const done = a => {
+        if (app.study !== doc) return;
+        doc.aiBusy = false;
+        const id = a ? stAdd(cur, {seat, action: {type: a.type, koma: a.koma || null}}) : null;
+        if (id == null) { studyRender(); return; }
+        stShow(id);
+        if (all && !doc.aiStop) { doc.aiBusy = true; setTimeout(step, 0); } else { doc.aiStop = false; studyRender(); }
+      };
+      try { if (GW.usable(G, opts)) GW.decide(st, seat, opts, done, () => app.study === doc && !doc.aiStop && doc.cur === cur, () => { if (app.study === doc) { doc.aiBusy = false; doc.aiStop = false; studyRender(); } }); else setTimeout(() => done(G.policyAction(st, seat, opts)), 0); }
+      catch { doc.aiBusy = false; toast("AI の手を出せませんでした"); studyRender(); }
+    };
+    step();
+  }
+  function stEval(kind) {
+    const doc = app.study; if (!doc) return;
+    const cur = doc.cur, st = stState(doc, cur), seat = st.actor, key = cur + ":" + kind;
+    if (doc.ev[key]) { studyRender(); return; }
+    let t = "";
+    try {
+      if (kind === "solve") {
+        const r = G.freshSolverProbe(st, seat);
+        t = r && r.move ? "確定読み切り（" + seatDisp(seat) + "の見え方・見えない駒は最悪の置き方）: " + stMoveLabel({action: r.move}) + "で " + r.score + " 点の確実な上がり手順があります"
+                        : "確定読み切り: " + seatDisp(seat) + "から見て、確実に上がる手順はありません";
+      } else if (kind === "par") {
+        const r = G.ddParAnalyze(st);
+        t = !r.ok ? "全公開パー: 出せません（" + r.msg + "）" : "全公開パー（全員の手駒を見た事後の参考）: " + r.rows.map(x => (x.koma === null ? "なし" : x.koma) + (x.v >= 0 ? "+" : "") + x.v.toFixed(0)).join(" ／ ");
+      } else if (kind === "cand") {
+        const r = G.mcEvalReceive(st, seat, Object.assign({}, adviceOpts(), {mc: true, mcSeed: 1}));
+        t = !(r && r.ok && Array.isArray(r.means) && r.means.length) ? "受けの候補比較: 出せません" : "受けの候補比較（" + seatDisp(seat) + "の見え方・MC）: " + r.means.slice().sort((a, b) => b.m - a.m).slice(0, 3).map(x => (x.c === null ? "なし" : "受" + x.c) + " " + (x.m >= 0 ? "+" : "") + x.m.toFixed(1)).join(" ／ ");
+      }
+    } catch (e) { t = "評価できませんでした（" + (e && e.message || e) + "）"; }
+    doc.ev[key] = t; studyRender();
+  }
+  /* ---- SS: #study= の符号 ---- */
+  function stMoveByte(mv) {
+    const a = mv.action, s = QR_SEAT_ORDER.indexOf(mv.seat), t = QR_TYPE_ORDER.indexOf(a.type);
+    if (s < 0 || t < 0) throw new Error("手の符号を作れません");
+    const k = a.type === "pass" ? 0 : QR_KIND_ORDER.indexOf(a.koma); if (k < 0) throw new Error("手の符号を作れません");
+    return (s << 6) | (t << 4) | k;
+  }
+  function stMoveOf(b) {
+    const s = QR_SEAT_ORDER[(b >>> 6) & 3], t = QR_TYPE_ORDER[(b >>> 4) & 3], k = b & 15;
+    if (t === "pass") { if (k !== 0) throw new Error("なしの手の印が不正です"); return {seat: s, action: {type: "pass", koma: null}}; }
+    if (k > 7) throw new Error("駒の符号が不正です");
+    return {seat: s, action: {type: t, koma: QR_KIND_ORDER[k]}};
+  }
+  function stSeedOk(base) {   /* seed と配りの番から同じ手駒が作れるか（作れれば根は 6B） */
+    if (!Number.isSafeInteger(base.matchSeed) || base.matchSeed < 0 || base.matchSeed > 0xFFFFFFFF || !Number.isSafeInteger(base.dealSeq) || base.dealSeq < 1 || base.dealSeq > 0x10000) return false;
+    const rng = G.mulberry32(base.matchSeed); for (let i = 0; i < base.dealSeq - 1; i++) G.dealOnce(rng);
+    const h = G.dealOnce(rng), srt = a => a.slice().sort().join("");
+    return G.SEATS.every(s => srt(h[s]) === srt(base.initialHands[s]));
+  }
+  function stEncodeBytes(doc) {
+    const b = doc.base, order = stDfs(doc), idOf = new Map(order.map((id, i) => [id, i]));
+    if (order.length > ST_MAX_NODES) throw new Error("手が多すぎます");
+    const tc = DUP_TARGETS.indexOf(b.target); if (tc < 0) throw new Error("先取点を符号にできません");
+    const sn = b.scoresBefore.NS, se = b.scoresBefore.EW;
+    if ([sn, se].some(v => v < 0 || v > 310 || v % 10)) throw new Error("局の前の点を符号にできません");
+    const hasSeed = stSeedOk(b) ? 1 : 0, gm = G.SEATS.reduce((m, s, i) => m | (b.goshiHolders.includes(s) ? (8 >>> i) : 0), 0);
+    const sv = ((sn / 10) << 11) | ((se / 10) << 6);
+    const out = [(1 << 4) | (hasSeed << 2), (QR_SEAT_ORDER.indexOf(b.parent) << 6) | (Math.max(0, QR_SEAT_ORDER.indexOf(doc.view || "S")) << 4) | (tc << 2), gm << 4, (sv >>> 8) & 255, sv & 255];
+    if (hasSeed) { const sk = b.dealSeq - 1; out.push((b.matchSeed >>> 24) & 255, (b.matchSeed >>> 16) & 255, (b.matchSeed >>> 8) & 255, b.matchSeed & 255, (sk >>> 8) & 255, sk & 255); }
+    else {
+      const left = {}; for (const s of G.SEATS) { left[s] = {}; for (const k of b.initialHands[s]) left[s][k] = (left[s][k] || 0) + 1; }
+      const own = stOrder32().map(k => { const i = G.SEATS.findIndex(s => left[s][k] > 0); left[G.SEATS[i]][k]--; return i; });
+      for (let i = 0; i < 32; i += 4) out.push((own[i] << 6) | (own[i + 1] << 4) | (own[i + 2] << 2) | own[i + 3]);
+    }
+    out.push(idOf.get(doc.cur) || 0);
+    const emit = id => { for (const k of doc.nodes[id].kids) { out.push(stMoveByte(doc.nodes[k].mv)); emit(k); out.push(0xFF); } };
+    emit(0); out.push(0xFF);   /* 根で 0xFF＝木の終わり */
+    const cms = order.filter(id => doc.nodes[id].cm);
+    if (cms.length > 255) throw new Error("コメントが多すぎます");
+    out.push(cms.length);
+    for (const id of cms) { const u = dupUtf8(doc.nodes[id].cm); out.push(idOf.get(id), (u.length >>> 8) & 255, u.length & 255, ...u); }
+    if (out.length > ST_MAX_BYTES) throw new Error("スタディが大きすぎます");
+    return out;
+  }
+  function stEncode(doc) { return qrB64urlFromBytes(stEncodeBytes(doc)); }
+  function stDecode(str) {   /* 断る時は Error を投げる（E-06） */
+    if (str.length > ST_URL_MAX) throw new Error("URL が長すぎます");
+    let b; try { b = Array.from(qrBytesFromB64url(str)); } catch (e) { throw new Error("URL の文字が壊れています", {cause: e}); }
+    if (b.length > ST_MAX_BYTES) throw new Error("大きすぎます");
+    if (b.length < 5) throw new Error("短すぎます");
+    let p = 0; const rd = () => { if (p >= b.length) throw new Error("途中で切れています"); return b[p++]; };
+    const b0 = rd(), b1 = rd(), b2 = rd(), b3 = rd(), b4 = rd();
+    if ((b0 >>> 4) !== 1) throw new Error("知らない版です（" + (b0 >>> 4) + "）");
+    if (b0 & 8) return snDecodeRest(b, p, b0, b1, b2, b3, b4);   /* v244.4 SN: 途中局面（mode 1） */
+    if ((b0 & 1) || (b1 & 3) || (b2 & 15) || (b4 & 63)) throw new Error("予約の bit が 0 ではありません");
+    const hasSeed = !!(b0 & 4), parent = QR_SEAT_ORDER[b1 >>> 6], view = QR_SEAT_ORDER[(b1 >>> 4) & 3], tc = (b1 >>> 2) & 3;
+    if (tc === 3) throw new Error("先取点の符号が不正です");
+    const goshi = G.SEATS.filter((s, i) => b2 & (128 >>> i)), sv = (b3 << 8) | b4;
+    const base = {parent, target: DUP_TARGETS[tc], goshiHolders: goshi, scoresBefore: {NS: ((sv >>> 11) & 31) * 10, EW: ((sv >>> 6) & 31) * 10}};
+    if (hasSeed) {
+      const seed = ((rd() << 24) | (rd() << 16) | (rd() << 8) | rd()) >>> 0, sk = (rd() << 8) | rd();
+      const rng = G.mulberry32(seed); for (let i = 0; i < sk; i++) G.dealOnce(rng);
+      base.initialHands = G.dealOnce(rng); base.matchSeed = seed; base.dealSeq = sk + 1;
+    } else {
+      const hands = {N: [], W: [], S: [], E: []};
+      for (let i = 0; i < 8; i++) { const x = rd(); for (let j = 0; j < 4; j++) hands[G.SEATS[(x >>> (6 - 2 * j)) & 3]].push(stOrder32()[i * 4 + j]); }
+      base.initialHands = hands;
+    }
+    const e0 = vaRootFull(base.initialHands, base.goshiHolders); if (e0) throw new Error("根の局面: " + e0);
+    const curIdx = rd();
+    const nodes = [{p: -1, mv: null, kids: [], cm: ""}];
+    let cur = 0;
+    for (;;) {
+      const x = rd();
+      if (x === 0xFF) { if (cur === 0) break; cur = nodes[cur].p; continue; }
+      const mv = stMoveOf(x);
+      if (nodes.length >= ST_MAX_NODES) throw new Error("手が " + (ST_MAX_NODES - 1) + " を越えます");
+      const path = []; for (let y = cur; y > 0; y = nodes[y].p) path.unshift(nodes[y].mv);
+      if (path.length >= ST_MAX_DEPTH) throw new Error("筋が " + ST_MAX_DEPTH + " 手を越えます");
+      if (nodes[cur].kids.some(k => stSame(nodes[k].mv, mv))) throw new Error("同じ手の分岐が重なっています");
+      const r = vaReplay(base, path.concat([mv])); if (r.err) throw new Error("違法な手（" + r.err + "）");
+      const id = nodes.length; nodes.push({p: cur, mv, kids: [], cm: ""}); nodes[cur].kids.push(id); cur = id;
+    }
+    if (curIdx >= nodes.length) throw new Error("見ていた手の番号が不正です");
+    const M = rd(); let tot = 0; const seen = new Set();
+    for (let i = 0; i < M; i++) {
+      const ni = rd(), len = (rd() << 8) | rd();
+      if (ni === 0 || ni >= nodes.length || seen.has(ni)) throw new Error("コメントの番号が不正です");
+      if (p + len > b.length) throw new Error("途中で切れています");
+      let s; try { s = dupUtf8Dec(b.slice(p, p + len)); } catch (e) { throw new Error("コメントの文字が壊れています", {cause: e}); }
+      p += len; seen.add(ni);
+      if (!s || stLen(s) > ST_CM_NODE) throw new Error("コメントが長すぎます");
+      tot += stLen(s); if (tot > ST_CM_TOTAL) throw new Error("コメントの合計が長すぎます");
+      nodes[ni].cm = s;
+    }
+    if (p !== b.length) throw new Error("長さが合いません");
+    /* 本譜＝根から子の 0 番目をたどった筋 */
+    for (let x = 0; nodes[x].kids.length; ) { x = nodes[x].kids[0]; nodes[x].main = true; }   /* stDfs の番号と同じ順（DFS の先行順で作った） */
+    return {base, nodes, cur: curIdx, view};
+  }
+  function studyLoadShared(b64, defer) {
+    let d; try { d = stDecode(b64); } catch (e) { toast("スタディの URL を読めませんでした（" + e.message + "）"); return false; }
+    const main = []; for (let x = 0; d.nodes[x].kids.length; ) { x = d.nodes[x].kids[0]; main.push(d.nodes[x].mv); }
+    if (!main.length) { const go = () => edOpen(d.snap ? {snap: d.snap, base: d.base} : {full: d.base}); if (defer) setTimeout(go, 0); else go(); return true; }   /* v244.4 ED: 手の無いスタディ（自作の配り・途中局面）はエディタで開く（QR の窓から開く時は、その窓が閉じた後） */
+    const B = d.base;
+    const rec = {gameNo: 1, parent: B.parent, scoresBefore: B.scoresBefore, initialHands: B.initialHands, moves: main.map(m => ({seat: m.seat, action: {type: m.action.type, koma: m.action.koma}})), target: B.target,
+                 ...(B.goshiHolders.length ? {goshiHolders: B.goshiHolders.slice()} : {}), ...(B.matchSeed != null ? {matchSeed: B.matchSeed, dealSeq: B.dealSeq} : {}), imported: true, shared: true, studyShared: true};
+    enterReviewFromShare(rec, 0);
+    const doc = {rec, base: stBaseOf(rec), nodes: d.nodes, cur: d.cur, ev: {}, mainN: main.length, cut: false, view: d.view, lineIds: [], lineRec: rec, aiBusy: false, aiStop: false};
+    for (let x = 0, i = 0; doc.nodes[x].kids.length; i++) { x = doc.nodes[x].kids[0]; doc.nodes[x].mv = rec.moves[i]; }   /* 本譜の手は rec の手そのもの */
+    app.study = doc;
+    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "仮説を閉じる"; } }
+    stShow(doc.cur > 0 ? doc.cur : stLine(doc, 0)[0]);
+    return true;
+  }
+  function stShare() {
+    const doc = app.study, box = $("st-out"); if (!doc || !box) return;
+    let url; try { url = dupPubUrl("study", stEncode(doc)); } catch (e) { box.textContent = "共有できません（" + e.message + "）"; return; }
+    dupShareBox(box, url);
+    if (url.length <= ST_URL_MAX) { const cb = document.createElement("button"); cb.type = "button"; cb.className = "btn small"; cb.textContent = "URLをコピー"; cb.onclick = () => dupCopy(url, "スタディの URL をコピーしました"); box.appendChild(cb); }
+  }
+  { const rs = $("rv-share"); if (rs && rs.parentNode && !$("rv-study")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.id = "rv-study"; b.textContent = "仮説を試す"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => (app.study ? studyEnd() : studyStart())); rs.parentNode.insertBefore(b, rs); } }
+  app._study = {vaRootFull, vaMove, vaReplay, stNew, stLine, stPath, stDfs, stLeaves, stAdd, stShow, stDel, stAi, stEval, stMoveByte, stMoveOf, stSeedOk, stEncodeBytes, stEncode, stDecode, studyStart, studyEnd, studyLoadShared, stShare, stOrder32};   /* 試験の口 */
+  /* v244.4 ED・SN・EV: 局面エディタ（配牌・途中局面）・途中局面の符号と評価（設計書 Rev.4 第3部 B-2・B-3・B-5・第4部 便4）。エンジンは変えない。 */
+  const SN_BADGE = "手順なしの途中局面：過去のパスや合図は考慮せず、確定読み切りと全公開パーのみ分析します";
+  const SN_PHASES = ["bury", "attack", "respond"];
+  /* ---- SN: 途中局面のバリデータ ---- */
+  function snCheck(sn) {   /* 合わない理由を全部返す（[] なら通る） */
+    const E = [], K = QR_KIND_ORDER, KC = G.KOMA_COUNT;
+    for (const s of G.SEATS) {
+      const x = sn.seats[s];
+      if (!x || !Array.isArray(x.hand) || !Array.isArray(x.rows)) { E.push(seatDisp(s) + "の欄がありません"); continue; }
+      if (x.hand.some(k => !K.includes(k))) E.push(seatDisp(s) + "の手駒に知らない駒があります");
+      if (x.rows.some(r => (r.def !== null && !K.includes(r.def)) || (r.atk !== null && !K.includes(r.atk)))) E.push(seatDisp(s) + "の場の列に知らない駒があります");
+      const n = x.hand.length + x.rows.reduce((a, r) => a + 1 + (r.atk ? 1 : 0), 0);
+      if (n !== 8) E.push(seatDisp(s) + "の手駒と場の駒が " + n + " 枚です（8 枚のはず）");
+      if (x.hand.length > 8 || x.rows.length > 8) E.push(seatDisp(s) + "の枚数が多すぎます");
+    }
+    if (E.length) return E;
+    const known = {}; for (const k of K) known[k] = 0;
+    for (const s of G.SEATS) { const x = sn.seats[s]; for (const k of x.hand) known[k]++; for (const r of x.rows) { if (r.def !== null) known[r.def]++; if (r.atk) known[r.atk]++; } }
+    for (const k of K) if (known[k] > KC[k]) E.push("「" + k + "」が " + known[k] + " 枚見えています（全部で " + KC[k] + " 枚）");
+    const a = sn.actor, ph = sn.phase;
+    if (!G.SEATS.includes(a)) E.push("手番の席がありません");
+    if (!SN_PHASES.includes(ph)) E.push("段（伏せ・攻め・受け）がありません");
+    if (E.length) return E;
+    if (G.SEATS.some(s => !sn.seats[s].hand.length)) E.push("手駒が 0 枚の席があります（終わった局）");
+    for (const s of G.SEATS) {
+      const h = sn.seats[s].hand.length;
+      if (s !== a && h % 2) E.push(seatDisp(s) + "は手番でないので手駒は偶数のはずです（" + h + " 枚）");
+    }
+    const ah = sn.seats[a].hand.length;
+    if (ph === "bury" && (ah % 2 || ah < 2)) E.push("伏せの番の人の手駒は 2・4・6・8 枚のはずです（" + ah + " 枚）");
+    if (ph === "attack" && ah % 2 === 0) E.push("攻めの番の人の手駒は 1・3・5・7 枚のはずです（" + ah + " 枚）");
+    if (ph === "respond" && (ah % 2 || ah < 2)) E.push("受けの番の人の手駒は 2 枚以上の偶数のはずです（" + ah + " 枚）");
+    for (const s of G.SEATS) sn.seats[s].rows.forEach((r, i, rows) => {
+      const lastOfActor = s === a && i === rows.length - 1 && ph === "attack";
+      if (!r.atk && !lastOfActor) E.push(seatDisp(s) + "の " + (i + 1) + " 列目に攻めの駒がありません（攻めの無い列は攻めの番の人の最後の列だけ）");
+      if (r.atk && lastOfActor) E.push("攻めの番の人の最後の列には、まだ攻めの駒を置きません");
+    });
+    if (ph === "attack" && !sn.seats[a].rows.length) E.push("攻めの番の人に伏せか受けの列がありません");
+    if (ph === "respond") {
+      const t = sn.attacker;
+      if (!G.SEATS.includes(t) || t === a) E.push("受けの番には、手番の人と別の攻め手が要ります");
+      else { const rr = sn.seats[t].rows; if (!rr.length || !rr[rr.length - 1].atk) E.push("攻め手の最後の列に攻めの駒がありません"); }
+    } else if (sn.attacker) E.push("攻め手は受けの番の時だけ決めます");
+    /* 伏せに王の印: 伏せの中身は 32 枚の残り。残りの王は印のある席の伏せに入る */
+    const rk = KC["王"] - known["王"], fl = G.SEATS.filter(s => (sn.kingFlags || []).includes(s));
+    const buryOf = s => sn.seats[s].rows.filter(r => r.def === null).length;
+    for (const s of fl) if (!buryOf(s)) E.push(seatDisp(s) + "に伏せが無いのに「伏せに王」の印があります");
+    if (fl.length > rk) E.push("「伏せに王」の印が、伏せに残る王（" + rk + " 枚）より多いです");
+    if (rk > 0 && fl.reduce((x, s) => x + buryOf(s), 0) < rk) E.push("伏せに残る王（" + rk + " 枚）を入れる席がありません（「伏せに王」の印をつけてください）");
+    /* 五し */
+    const shiK = s => sn.seats[s].hand.filter(k => k === "し").length + sn.seats[s].rows.reduce((x, r) => x + (r.def === "し" ? 1 : 0) + (r.atk === "し" ? 1 : 0), 0);
+    for (const s of G.SEATS) if (shiK(s) >= 6) E.push(seatDisp(s) + "のしが 6 枚以上です（配りの役で終わる局）");
+    for (const s of sn.goshi || []) if (!(shiK(s) <= 5 && 5 <= shiK(s) + buryOf(s))) E.push(seatDisp(s) + "の五しの印がしの枚数と合いません");
+    if ((sn.goshi || []).some(s => (sn.goshi || []).includes(G.partnerOf(s)))) E.push("同じ組の 2 人に五しの印があります（配りの役で終わる局）");
+    return E;
+  }
+  function snBuryFill(sn) {   /* 伏せの中身（32 枚の残り）を席に入れる: 王の印の席に王を先に → 残り */
+    const K = QR_KIND_ORDER, rest = []; const known = {}; for (const k of K) known[k] = 0;
+    for (const s of G.SEATS) { const x = sn.seats[s]; for (const k of x.hand) known[k]++; for (const r of x.rows) { if (r.def) known[r.def]++; if (r.atk) known[r.atk]++; } }
+    for (const k of K) for (let i = known[k]; i < G.KOMA_COUNT[k]; i++) rest.push(k);
+    const fill = {}; for (const s of G.SEATS) fill[s] = [];
+    const slots = s => sn.seats[s].rows.filter(r => r.def === null).length;
+    const take = k => { const i = rest.indexOf(k); if (i < 0) return false; rest.splice(i, 1); return true; };
+    const fl = G.SEATS.filter(s => (sn.kingFlags || []).includes(s));
+    for (const s of fl) if (take("王")) fill[s].push("王");
+    for (const s of fl) while (rest.includes("王") && fill[s].length < slots(s)) { take("王"); fill[s].push("王"); }
+    const non = rest.filter(k => k !== "王"); const kings = rest.filter(k => k === "王");
+    for (const s of G.SEATS) while (fill[s].length < slots(s)) { const k = non.length ? non.shift() : kings.shift(); fill[s].push(k); }
+    return fill;
+  }
+  function snState(sn) {   /* 途中局面 → st（最小の履歴・席ごとに列を並べる・なし無し） */
+    const fill = snBuryFill(sn), dummy = {N: [], W: [], S: [], E: []};
+    const st = G.newGameState(dummy, sn.parent || sn.actor);
+    for (const s of G.SEATS) {
+      const x = sn.seats[s], f = fill[s].slice();
+      st.hands[s] = x.hand.slice();
+      st.board[s] = x.rows.map(r => {
+        const dk = r.def === null ? f.shift() : r.def;
+        st.history.push({seat: s, koma: dk, act: r.def === null ? "bury" : "receive"});
+        if (r.atk) st.history.push({seat: s, koma: r.atk, act: "attack"});
+        return {def: {koma: dk, type: r.def === null ? "bury" : "receive"}, atk: r.atk || null};
+      });
+    }
+    st.actor = sn.actor; st.phase = sn.phase; st.goshiHolders = (sn.goshi || []).slice();
+    st.matchScores = {NS: sn.scoresBefore.NS, EW: sn.scoresBefore.EW}; st.matchTarget = sn.target;
+    if (sn.phase === "respond") {
+      const rr = sn.seats[sn.attacker].rows;
+      st.attacker = sn.attacker; st.pendingAttack = rr[rr.length - 1].atk;
+      st.respQueue = [1, 2, 3].map(i => G.SEATS[(G.SEATS.indexOf(sn.attacker) + i) % 4]); st.respIdx = st.respQueue.indexOf(sn.actor);
+    }
+    return st;
+  }
+  /* ---- EV: 途中局面の評価（2 種だけ） ---- */
+  function snSolve(sn) {   /* 確定読み切り: 手番の人から見て、見えない駒（相手の手駒・伏せ）は最悪の置き方 */
+    const a = sn.actor, hand = sn.seats[a].hand.slice();
+    if (hand.length > 6) return {ok: false, msg: "手駒が 7 枚以上なので読み切りません（6 枚以下で使えます）"};
+    const unseen = Object.assign({}, G.KOMA_COUNT);
+    for (const k of hand) unseen[k]--;
+    for (const s of G.SEATS) for (const r of sn.seats[s].rows) { if (r.def) unseen[r.def]--; if (r.atk) unseen[r.atk]--; }
+    if ((sn.kingFlags || []).includes(a) && unseen["王"] > 0) unseen["王"]--;   /* 自分の伏せた王は自分には見えている */
+    const kOk = G.checkKingAtkOk(hand, unseen);
+    let sr, t;
+    if (sn.phase === "attack") { sr = G.solveAttackTurn(hand, unseen, kOk); t = "攻め"; }
+    else if (sn.phase === "bury") { sr = G.solveWin(hand, true, null, unseen, kOk); t = "伏せ"; }
+    else { const pa = snState(sn).pendingAttack, lr = G.legalReceives(hand, pa); sr = lr.length ? G.solveWin(hand, false, pa, unseen, kOk) : null; if (sr && !lr.includes(sr.first)) sr = null; t = "受け"; }
+    const first = sr ? sr.first : null;
+    return {ok: true, win: !!sr, first, score: sr ? sr.score : null, text: sr ? "確定読み切り（" + seatDisp(a) + "の見え方・見えない駒は最悪の置き方）: " + t + "「" + first + "」から " + sr.score + " 点の確実な上がり手順があります"
+                                                         : "確定読み切り: " + seatDisp(a) + "から見て、確実に上がる手順はありません"};
+  }
+  function snPar(sn) {
+    const tot = G.SEATS.reduce((x, s) => x + sn.seats[s].hand.length, 0);
+    if (tot > 20) return {ok: false, msg: "全員の手駒の合計が " + tot + " 枚です（20 枚以下で使えます）"};
+    const r = G.ddParAnalyze(snState(sn));
+    if (!r.ok) return {ok: false, msg: r.msg};
+    return {ok: true, rows: r.rows, text: "全公開パー（全員の手駒を見た事後の参考）: " + r.rows.map(x => (x.koma === null ? "なし" : x.koma) + (x.v >= 0 ? "+" : "") + x.v.toFixed(0)).join(" ／ ")};
+  }
+  /* ---- SN: #study= の根（snapshot） ---- */
+  function snEncodeBytes(sn) {
+    const K = QR_KIND_ORDER, tc = DUP_TARGETS.indexOf(sn.target); if (tc < 0) throw new Error("先取点を符号にできません");
+    const sb = sn.scoresBefore; if ([sb.NS, sb.EW].some(v => v < 0 || v > 310 || v % 10)) throw new Error("局の前の点を符号にできません");
+    const gm = G.SEATS.reduce((m, s, i) => m | ((sn.goshi || []).includes(s) ? (8 >>> i) : 0), 0), sv = ((sb.NS / 10) << 11) | ((sb.EW / 10) << 6);
+    const out = [(1 << 4) | 8, (QR_SEAT_ORDER.indexOf(sn.parent || sn.actor) << 6) | (Math.max(0, QR_SEAT_ORDER.indexOf(sn.view || "S")) << 4) | (tc << 2), gm << 4, (sv >>> 8) & 255, sv & 255];
+    for (const s of G.SEATS) {
+      const x = sn.seats[s]; out.push((x.hand.length << 4) | x.rows.length);
+      const nib = x.hand.map(k => K.indexOf(k)); if (nib.length % 2) nib.push(15);
+      for (let i = 0; i < nib.length; i += 2) out.push((nib[i] << 4) | nib[i + 1]);
+      for (const r of x.rows) out.push(((r.def === null ? 8 : K.indexOf(r.def)) << 4) | (r.atk ? K.indexOf(r.atk) : 15));
+    }
+    const kf = G.SEATS.reduce((m, s, i) => m | ((sn.kingFlags || []).includes(s) ? (8 >>> i) : 0), 0);
+    const pend = sn.phase === "respond" ? K.indexOf(snState(sn).pendingAttack) : 15;
+    out.push((QR_SEAT_ORDER.indexOf(sn.actor) << 6) | (SN_PHASES.indexOf(sn.phase) << 4) | ((sn.phase === "respond" ? QR_SEAT_ORDER.indexOf(sn.attacker) : 0) << 2), (pend << 4) | kf, 0);
+    out.push(0, 0xFF, 0);   /* 木: 見ていた手 0・根で終わり・コメント 0 */
+    return out;
+  }
+  function snEncode(sn) { return qrB64urlFromBytes(snEncodeBytes(sn)); }
+  function snDecodeRest(b, p, b0, b1, b2, b3, b4) {   /* stDecode の続き（頭 5B は読んだ後） */
+    if (b0 & 4) throw new Error("途中局面に seed はありません");
+    if ((b0 & 1) || (b1 & 3) || (b2 & 15) || (b4 & 63)) throw new Error("予約の bit が 0 ではありません");
+    const K = QR_KIND_ORDER;
+    let q = p; const rd = () => { if (q >= b.length) throw new Error("途中で切れています"); return b[q++]; };
+    const tc = (b1 >>> 2) & 3; if (tc === 3) throw new Error("先取点の符号が不正です");
+    const sv = (b3 << 8) | b4;
+    const sn = {parent: QR_SEAT_ORDER[b1 >>> 6], view: QR_SEAT_ORDER[(b1 >>> 4) & 3], target: DUP_TARGETS[tc], goshi: G.SEATS.filter((s, i) => b2 & (128 >>> i)),
+                scoresBefore: {NS: ((sv >>> 11) & 31) * 10, EW: ((sv >>> 6) & 31) * 10}, seats: {}, kingFlags: []};
+    for (const s of G.SEATS) {
+      const hdr = rd(), hc = hdr >>> 4, rc = hdr & 15;
+      if (hc > 8 || rc > 8) throw new Error("枚数の符号が不正です");
+      const hand = [];
+      for (let i = 0; i < Math.ceil(hc / 2); i++) { const x = rd(), a = x >>> 4, c = x & 15; if (a > 7) throw new Error("手駒の符号が不正です"); hand.push(K[a]); if (hand.length < hc) { if (c > 7) throw new Error("手駒の符号が不正です"); hand.push(K[c]); } else if (c !== 15) throw new Error("手駒の埋めが 15 ではありません"); }
+      const rows = [];
+      for (let i = 0; i < rc; i++) { const x = rd(), d = x >>> 4, t = x & 15; if (d > 8) throw new Error("列の受けの符号が不正です"); if (t > 7 && t !== 15) throw new Error("列の攻めの符号が不正です"); rows.push({def: d === 8 ? null : K[d], atk: t === 15 ? null : K[t]}); }
+      sn.seats[s] = {hand, rows};
+    }
+    const x1 = rd(), x2 = rd(), x3 = rd();
+    if ((x1 & 3) || x3) throw new Error("予約の bit が 0 ではありません");
+    sn.actor = QR_SEAT_ORDER[x1 >>> 6]; const ph = (x1 >>> 4) & 3; if (ph === 3) throw new Error("段の符号が不正です"); sn.phase = SN_PHASES[ph];
+    const at = (x1 >>> 2) & 3, pend = x2 >>> 4;
+    sn.attacker = sn.phase === "respond" ? QR_SEAT_ORDER[at] : null;
+    if (sn.phase !== "respond" && (at !== 0 || pend !== 15)) throw new Error("受けの番でないのに攻め手の符号があります");
+    sn.kingFlags = G.SEATS.filter((s, i) => x2 & (8 >>> i));
+    const E = snCheck(sn); if (E.length) throw new Error("途中局面: " + E[0]);
+    if (sn.phase === "respond" && K.indexOf(snState(sn).pendingAttack) !== pend) throw new Error("待っている攻めが攻め手の最後の攻めと合いません");
+    if (rd() !== 0 || rd() !== 0xFF) throw new Error("途中局面の木は手なしだけです");
+    if (rd() !== 0) throw new Error("途中局面にコメントはありません");
+    if (q !== b.length) throw new Error("長さが合いません");
+    return {base: {parent: sn.parent, target: sn.target, goshiHolders: sn.goshi, scoresBefore: sn.scoresBefore}, nodes: [{p: -1, mv: null, kids: [], cm: ""}], cur: 0, view: sn.view, snap: sn};
+  }
+  /* ---- ED: 配牌のランダム補充（決めた駒はそのまま・32 枚の残りを空きに） ---- */
+  function edRandomFill(hands) {   /* hands: 席ごとに 8 枠（"" は空き）→ 埋めた手駒（作れなければ null） */
+    const rest = []; const used = {}; for (const k of QR_KIND_ORDER) used[k] = 0;
+    for (const s of G.SEATS) for (const k of hands[s]) if (k) used[k]++;
+    for (const k of QR_KIND_ORDER) { if (used[k] > G.KOMA_COUNT[k]) return null; for (let i = used[k]; i < G.KOMA_COUNT[k]; i++) rest.push(k); }
+    const rnd = n => { const a = new Uint32Array(1); try { crypto.getRandomValues(a); } catch { a[0] = Math.floor(Math.random() * 4294967296); } return a[0] % n; };
+    for (let t = 0; t < 200; t++) {
+      const r = rest.slice(); for (let i = r.length - 1; i > 0; i--) { const j = rnd(i + 1); const x = r[i]; r[i] = r[j]; r[j] = x; }
+      const out = {}; for (const s of G.SEATS) out[s] = hands[s].map(k => k || r.pop());
+      if (!vaRootFull(out, [])) return out;
+    }
+    return null;
+  }
+  /* ---- ED: 画面 ---- */
+  function edOpen(init) {
+    const mb = modal('<h2 class="serif">局面エディタ</h2>' +
+      '<div class="row" role="radiogroup" aria-label="作る物" style="gap:8px;flex-wrap:wrap"><label><input type="radio" name="ed-mode" id="ed-mode-full" checked> 配牌から</label><label><input type="radio" name="ed-mode" id="ed-mode-snap"> 途中局面</label></div>' +
+      '<div id="ed-body"></div><div id="ed-err" class="note" role="alert" style="color:var(--shu,#c33);white-space:pre-wrap"></div><div id="ed-out" class="note" role="status" style="white-space:pre-wrap"></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn" id="ed-close">閉じる</button></div>');
+    const q = s => /** @type {any} */ (mb.querySelector(s));
+    const E = {mode: "full", full: null, snap: null};
+    const K = QR_KIND_ORDER;
+    const blankFull = () => ({hands: {N: Array(8).fill(""), W: Array(8).fill(""), S: Array(8).fill(""), E: Array(8).fill("")}, parent: "S", target: 150, scoresBefore: {NS: 0, EW: 0}});
+    const blankSnap = () => ({seats: {N: {hand: [], rows: []}, W: {hand: [], rows: []}, S: {hand: [], rows: []}, E: {hand: [], rows: []}}, actor: "S", phase: "bury", attacker: null, kingFlags: [], goshi: [], parent: "S", target: 150, scoresBefore: {NS: 0, EW: 0}});
+    E.full = blankFull(); E.snap = blankSnap();
+    if (init && init.full) { const B = init.full; for (const s of G.SEATS) E.full.hands[s] = B.initialHands[s].slice(); E.full.parent = B.parent; E.full.target = B.target; E.full.scoresBefore = Object.assign({}, B.scoresBefore); }
+    if (init && init.snap) { E.mode = "snap"; E.snap = JSON.parse(JSON.stringify(init.snap)); q("#ed-mode-snap").checked = true; }
+    const sel = (opts, val, lab, cls) => { const s = document.createElement("select"); if (cls) s.className = cls; s.setAttribute("aria-label", lab); for (const [v, t] of opts) { const o = document.createElement("option"); o.value = v; o.textContent = t; s.appendChild(o); } s.value = val == null ? "" : String(val); return s; };
+    const kindOpts = (blank) => [["", blank]].concat(K.map(k => [k, k]));
+    const btn = (host, t, fn, cls) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn small" + (cls ? " " + cls : ""); b.textContent = t; b.addEventListener("click", fn); host.appendChild(b); return b; };
+    const row = (host) => { const d = document.createElement("div"); d.className = "row"; d.style.cssText = "gap:4px;flex-wrap:wrap;align-items:center;margin:3px 0"; host.appendChild(d); return d; };
+    const lbl = (host, t) => { const s = document.createElement("span"); s.className = "note"; s.textContent = t; host.appendChild(s); return s; };
+    const scoreOpts = []; for (let v = 0; v <= 290; v += 10) scoreOpts.push([String(v), String(v)]);
+    const common = (host, o) => {
+      const r = row(host);
+      lbl(r, "親"); const ps = sel(G.SEATS.map(s => [s, seatDisp(s)]), o.parent, "親", "ed-parent"); ps.onchange = () => { o.parent = ps.value; paint(); }; r.appendChild(ps);
+      lbl(r, "先取"); const ts = sel(DUP_TARGETS.map(v => [String(v), String(v)]), o.target, "先取", "ed-target"); ts.onchange = () => { o.target = +ts.value; paint(); }; r.appendChild(ts);
+      lbl(r, "局の前の点 NS"); const sn = sel(scoreOpts, o.scoresBefore.NS, "局の前の点 NS", "ed-sbns"); sn.onchange = () => { o.scoresBefore.NS = +sn.value; paint(); }; r.appendChild(sn);
+      lbl(r, "EW"); const se = sel(scoreOpts, o.scoresBefore.EW, "局の前の点 EW", "ed-sbew"); se.onchange = () => { o.scoresBefore.EW = +se.value; paint(); }; r.appendChild(se);
+    };
+    const fullErr = () => { const H = E.full.hands; const empty = G.SEATS.reduce((x, s) => x + H[s].filter(k => !k).length, 0); if (empty) return ["空きの枠が " + empty + " あります（「ランダム補充」で埋められます）"]; const e = vaRootFull(H, G.SEATS.filter(s => H[s].filter(k => k === "し").length === 5)); return e ? [e] : []; };
+    const fullBase = () => { const H = E.full.hands; return {initialHands: {N: H.N.slice(), W: H.W.slice(), S: H.S.slice(), E: H.E.slice()}, parent: E.full.parent, target: E.full.target, scoresBefore: Object.assign({}, E.full.scoresBefore), goshiHolders: G.SEATS.filter(s => H[s].filter(k => k === "し").length === 5)}; };
+    function paintFull(host) {
+      const H = E.full.hands;
+      for (const s of G.SEATS) {
+        const r = row(host); lbl(r, seatDisp(s));
+        H[s].forEach((k, i) => { const x = sel(kindOpts("空き"), k, seatDisp(s) + "の " + (i + 1) + " 枚目", "ed-k"); x.dataset.seat = s; x.dataset.i = String(i); x.onchange = () => { H[s][i] = x.value; paint(); }; r.appendChild(x); });
+      }
+      common(host, E.full);
+      const r = row(host);
+      btn(r, "ランダム補充", () => { const f = edRandomFill(H); if (!f) { toast("この駒の組み合わせでは埋められません"); return; } for (const s of G.SEATS) H[s] = f[s]; paint(); }, "ed-fill");
+      btn(r, "全部消す", () => { E.full = blankFull(); paint(); }, "ed-clear");
+      const err = fullErr();
+      const r2 = row(host);
+      const play = btn(r2, "この配りで打つ（練習・成績に入りません）", () => edPlayFull(fullBase()), "primary ed-play"); play.disabled = err.length > 0;
+      const sh = btn(r2, "共有（#study=）", () => edShare(stEncode({base: Object.assign(fullBase(), {matchSeed: null, dealSeq: null}), nodes: [{p: -1, mv: null, kids: [], cm: ""}], cur: 0, view: "S"})), "ed-share"); sh.disabled = err.length > 0;
+      return err;
+    }
+    function paintSnap(host) {
+      const S = E.snap;
+      const badge = document.createElement("p"); badge.className = "note ed-badge"; badge.textContent = SN_BADGE; badge.style.cssText = "border:1px solid currentColor;border-radius:6px;padding:3px 6px"; host.appendChild(badge);
+      for (const s of G.SEATS) {
+        const x = S.seats[s], box = document.createElement("fieldset"); box.style.cssText = "margin:4px 0;padding:4px 6px"; const lg = document.createElement("legend"); lg.textContent = seatDisp(s); box.appendChild(lg); host.appendChild(box);
+        const r = row(box); lbl(r, "手駒");
+        for (let i = 0; i < 8; i++) { const v = x.hand[i] || ""; const k = sel(kindOpts("―"), v, seatDisp(s) + "の手駒 " + (i + 1), "ed-sh"); k.onchange = () => { const h = x.hand.slice(); while (h.length < 8) h.push(""); h[i] = k.value; x.hand = h.filter(Boolean); paint(); }; r.appendChild(k); }
+        x.rows.forEach((rw, i) => {
+          const rr = row(box); lbl(rr, (i + 1) + " 列");
+          const d = sel([["", "伏せ"]].concat(K.map(k => [k, "受け " + k])), rw.def, seatDisp(s) + "の " + (i + 1) + " 列の下", "ed-def"); d.onchange = () => { rw.def = d.value || null; paint(); }; rr.appendChild(d);
+          const a = sel([["", "攻めなし"]].concat(K.map(k => [k, "攻め " + k])), rw.atk, seatDisp(s) + "の " + (i + 1) + " 列の攻め", "ed-atk"); a.onchange = () => { rw.atk = a.value || null; paint(); }; rr.appendChild(a);
+          btn(rr, "列を消す", () => { x.rows.splice(i, 1); paint(); }, "ed-rowdel");
+        });
+        const r3 = row(box);
+        btn(r3, "列を足す", () => { if (x.rows.length < 8) x.rows.push({def: null, atk: null}); paint(); }, "ed-rowadd");
+        const kl = document.createElement("label"); kl.className = "note"; const kc = document.createElement("input"); kc.type = "checkbox"; kc.className = "ed-kf"; kc.checked = S.kingFlags.includes(s);
+        kc.onchange = () => { S.kingFlags = G.SEATS.filter(t => t === s ? kc.checked : S.kingFlags.includes(t)); paint(); }; kl.appendChild(kc); kl.appendChild(document.createTextNode(" 伏せに王がある")); r3.appendChild(kl);
+        const gl = document.createElement("label"); gl.className = "note"; const gc = document.createElement("input"); gc.type = "checkbox"; gc.className = "ed-goshi"; gc.checked = (S.goshi || []).includes(s);
+        gc.onchange = () => { S.goshi = G.SEATS.filter(t => t === s ? gc.checked : (S.goshi || []).includes(t)); paint(); }; gl.appendChild(gc); gl.appendChild(document.createTextNode(" 五し")); r3.appendChild(gl);
+      }
+      const r = row(host);
+      lbl(r, "手番"); const ac = sel(G.SEATS.map(s => [s, seatDisp(s)]), S.actor, "手番", "ed-actor"); ac.onchange = () => { S.actor = ac.value; paint(); }; r.appendChild(ac);
+      lbl(r, "段"); const ph = sel([["bury", "伏せ"], ["attack", "攻め"], ["respond", "受けかなし"]], S.phase, "段", "ed-phase"); ph.onchange = () => { S.phase = ph.value; if (S.phase !== "respond") S.attacker = null; paint(); }; r.appendChild(ph);
+      if (S.phase === "respond") { lbl(r, "攻め手"); const at = sel([["", "―"]].concat(G.SEATS.map(s => [s, seatDisp(s)])), S.attacker, "攻め手", "ed-attacker"); at.onchange = () => { S.attacker = at.value || null; paint(); }; r.appendChild(at); }
+      common(host, S);
+      const err = snCheck(S);
+      const r2 = row(host), ok = !err.length, hn = ok ? S.seats[S.actor].hand.length : 99, tot = G.SEATS.reduce((x, s) => x + S.seats[s].hand.length, 0);
+      const b1 = btn(r2, "確定読み切り", () => { const v = snSolve(S); q("#ed-out").textContent = v.ok ? v.text : "確定読み切り: " + v.msg; }, "ed-solve"); b1.disabled = !ok || hn > 6; b1.title = "手駒 6 枚以下で使えます";
+      const b2 = btn(r2, "全公開パー", () => { const v = snPar(S); q("#ed-out").textContent = v.ok ? v.text : "全公開パー: " + v.msg; }, "ed-par"); b2.disabled = !ok || tot > 20; b2.title = "全員の手駒の合計が 20 枚以下で使えます";
+      for (const t of ["MC の候補比較", "最強AI", "駒の行方（台帳）", "読みのメモ"]) { const g = btn(r2, t, () => {}, "ed-off"); g.disabled = true; g.title = "手順なしの途中局面では使いません（過去のパスや合図が無いので誤った評価になります）"; }
+      const sh = btn(r2, "共有（#study=）", () => edShare(snEncode(Object.assign({view: "S"}, S))), "ed-share"); sh.disabled = !ok;
+      return err;
+    }
+    function paint() {
+      const host = q("#ed-body"); host.textContent = "";
+      const err = E.mode === "full" ? paintFull(host) : paintSnap(host);
+      q("#ed-err").textContent = err.length ? "確定できません:\n・" + err.join("\n・") : "";
+    }
+    q("#ed-mode-full").onchange = () => { E.mode = "full"; q("#ed-out").textContent = ""; paint(); };
+    q("#ed-mode-snap").onchange = () => { E.mode = "snap"; q("#ed-out").textContent = ""; paint(); };
+    q("#ed-close").onclick = closeModal;
+    app._ed = E; app._edPaint = paint;
+    paint();
+  }
+  function edShare(b64) {
+    const out = $("ed-out"); if (!out) return;
+    const url = dupPubUrl("study", b64);
+    dupShareBox(out, url);
+    const cb = document.createElement("button"); cb.type = "button"; cb.className = "btn small"; cb.textContent = "URLをコピー"; cb.onclick = () => dupCopy(url, "URL をコピーしました"); out.appendChild(cb);
+  }
+  function edPlayFull(base) {
+    if (vaRootFull(base.initialHands, base.goshiHolders)) return;
+    closeModal();
+    const rec = {gameNo: 1, parent: base.parent, initialHands: base.initialHands, scoresBefore: base.scoresBefore, moves: [], target: base.target, ...(base.goshiHolders.length ? {goshiHolders: base.goshiHolders} : {}), practice: true, custom: true};
+    enterFromSetupScreen();
+    startPractice(rec, 0, {custom: true, judged: true}, "自作の配り");
+  }
+  { const ea = $("ent-adjust"); if (ea && ea.parentNode && !$("ent-editor")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "ent-editor"; b.textContent = "局面エディタ"; b.addEventListener("click", () => edOpen(null)); ea.parentNode.insertBefore(b, ea.nextSibling); } }
+  Object.assign(app._study, {snCheck, snBuryFill, snState, snSolve, snPar, snEncodeBytes, snEncode, snDecodeRest, edRandomFill, edOpen, edPlayFull, SN_BADGE});   /* 試験の口 */
   function aiDecide(actor, tok, cb) {   /* v239.1 GW: T1・強い以外・使えない時は今までどおり同じ糸で、すぐ cb を呼ぶ */
-    if (app.tiers[actor] === "t1") { cb(T1AD.policyAction(app.st, actor, engineFor(actor))); return; }
+    if (!dupOn() && app.tiers[actor] === "t1") { cb(T1AD.policyAction(app.st, actor, engineFor(actor))); return; }   /* v244.1 DP: 固定の卓では最強AI にしない */
     const eng = engineFor(actor), o = tierOpts(actor);
     if (!GW.usable(eng, o)) { cb(eng.policyAction(app.st, actor, o)); return; }
     GW.decide(app.st, actor, o, cb, () => isCurrentTurnToken(tok) && !app.stopped && !app.review, () => { const c = cardOf[actor]; if (c) c.classList.remove("pondering"); });
@@ -13679,7 +15029,7 @@ if (typeof document !== "undefined") (() => {
   function cardRenderSignature(s, st, reveal, ghostKoma) {
     const human = isHuman(s);
     const ally = app.humanSeat ? G.team(s) === G.team(app.humanSeat) : G.team(s) === "NS";
-    if (!st) return JSON.stringify(["empty", s, seatDisp(s), ally, human, app.tiers[s] || ""]);
+    if (!st) return JSON.stringify(["empty", s, seatDisp(s), ally, human, dupTierShown(s) || ""]);
     const hand = st.hands[s] || [];
     const showsCardHand = !human || !!app.review;
     
@@ -13705,7 +15055,7 @@ if (typeof document !== "undefined") (() => {
       return [def, atk, now, pend, seq].join(",");
     }).join(";");
     return JSON.stringify([
-      s, seatDisp(s), ally, human, app.tiers[s] || "", st.parent === s,
+      s, seatDisp(s), ally, human, dupTierShown(s) || "", st.parent === s,
       hand.length, handVisible, river,
       !app.review && st.actor === s && st.phase !== "over",
       !app.review && !!st.pendingAttack && st.attacker === s,
@@ -14455,7 +15805,7 @@ if (typeof document !== "undefined") (() => {
     head.className = "phead";
     head.innerHTML =
       `<span class="nm ${ally ? "ally" : ""}">${seatDisp(s)}</span>` +
-      (isHuman(s) ? "" : `<span class="ainame">${TIER_LABEL[app.tiers[s]]}</span>`) +
+      (isHuman(s) ? "" : `<span class="ainame">${TIER_LABEL[dupTierShown(s)]}</span>`) +
       (st && st.parent === s ? `<span class="oya">親</span>` : "") +
       `<span class="think" data-think></span>` +
       `<span class="cnt">${st ? "残" + st.hands[s].length : ""}</span>`;
@@ -14474,7 +15824,7 @@ if (typeof document !== "undefined") (() => {
     if (st) {
       const lbl = [seatDisp(s)];
       if (st.parent === s) lbl.push("親");
-      if (!isHuman(s)) lbl.push(TIER_LABEL[app.tiers[s]]);
+      if (!isHuman(s)) lbl.push(TIER_LABEL[dupTierShown(s)]);
       lbl.push("残" + st.hands[s].length + "枚");
       if (app.cfg.passHist) { const ph = passHistOf(st, s, 3); if (ph.length) lbl.push("なし: " + ph.map(p => p.koma + (p.byPartner ? "（相方）" : "（敵）")).join("・")); }
       el.setAttribute("role", "group");
@@ -17054,7 +18404,7 @@ if (typeof document !== "undefined") (() => {
     const R = app.research;
     if (R && R.active && seat === R.seatTested && R.condition === "B")
       return GOITA_ENGINE_REGISTRY.get("honest");
-    if (app.tiers[seat] === "coop") return GOITA_ENGINE_REGISTRY.get("honest");   
+    if (!dupOn() && app.tiers[seat] === "coop") return GOITA_ENGINE_REGISTRY.get("honest");   /* v244.1 DP: 固定の卓では協調（G_B）にしない */   
     return GOITA_ENGINE_REGISTRY.get("standard");
   }
   
@@ -17562,11 +18912,11 @@ if (typeof document !== "undefined") (() => {
     renderAll();
     if (app.st.phase === "over") return;
     const actor = app.st.actor;
-    if (!T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(); return; }   /* v220.55 T1R */
+    if (!dupOn() && !T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(); return; }   /* v244.1 DP: 固定の卓は最強AI を使わない */   /* v220.55 T1R */
     if (isHuman(actor)) { humanTurn(); return; }
     setMyTurn(false);
     renderHandTray(null);   
-    status(`${seatDisp(actor)}（${TIER_LABEL[app.tiers[actor]]}）が考えています…`);
+    status(`${seatDisp(actor)}（${TIER_LABEL[dupTierShown(actor)]}）が考えています…`);
     const _tmT0 = perfNow(); const tempo = aiTempo(app.st, actor); if (app.cfg.tempo) recordPerfSeg(actor, {src: "tempo"}, perfNow() - _tmT0);   /* v239.2 PT: 間の計算（画面の糸）を ⑥ に */                 
     const card = cardOf[actor], th = card.querySelector("[data-think]");
     if (th) th.textContent = "";   
@@ -17949,7 +19299,7 @@ if (typeof document !== "undefined") (() => {
   }
   function startGame() {
     hideCountOverlay();
-    if (!T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(() => startGame()); return; }   /* v220.58 T1G: 配りと 五し の判断の前に知らせる */
+    if (!dupOn() && !T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(() => startGame()); return; }   /* v244.1 DP */   /* v220.58 T1G: 配りと 五し の判断の前に知らせる */
     if (app.daily && app.daily.dealt) { try { toast("今日の一局は1局だけです"); } catch (e) {} stopToSetup(); return; }   
     if (app.tutorial && qsIsKey(app.tutorial.key)) return;   
     restoreSeatSwap();   
@@ -17973,6 +19323,7 @@ if (typeof document !== "undefined") (() => {
     try { maybeLandscapeHint(); } catch (e) {}
     if (app.humanSeat) setOuTrustBoth(app.humanSeat);
     applyOppProfile();
+    if (dupOn() && app.humanSeat) clearHumanLearningBoth(app.humanSeat);   /* v244.1 DP: 固定の卓では人の学習値を当てない（保存の値は消さない・次のふつうの局で当て直す） */
     app.drill = null;
     app.preDrill = null;
     app.bannerBase = null;
@@ -18019,12 +19370,13 @@ if (typeof document !== "undefined") (() => {
       app._dealing = null;   
       app.st = G.newGameState(hands, app.parent);
       app.st.matchScores = {NS: app.scores.NS, EW: app.scores.EW};
-      app.st.matchTarget = app.cfg.target; 
+      app.st.matchTarget = dupOn() ? app.dupCtx.target : app.cfg.target;   /* v244.1 DP */
       app.rec = {gameNo: app.gameNo, parent: app.parent,
                  initialHands: {N: hands.N.slice(), W: hands.W.slice(), S: hands.S.slice(), E: hands.E.slice()},
                  scoresBefore: {NS: app.scores.NS, EW: app.scores.EW}, moves: [],
-                 matchSeed: app.matchSeed, dealSeq: app.dealSeq, target: app.cfg.target, origin: "local", ...(app.humanSeat ? {humanSeat: app.humanSeat} : {}), rid: recNewId(), meta: recMetaNow(), condMixed: false}; recLiveRegister(app.rec);   
-      if (app.daily) { app.daily.dealt = true; app.rec.daily = app.daily.date; if (app.daily.replay) app.rec.dailyReplay = true; }   
+                 matchSeed: app.matchSeed, dealSeq: app.dealSeq, target: dupOn() ? app.dupCtx.target : app.cfg.target, origin: "local", ...(app.humanSeat ? {humanSeat: app.humanSeat} : {}), rid: recNewId(), meta: recMetaNow(), condMixed: false}; recLiveRegister(app.rec);   
+      if (app.daily) { app.daily.dealt = true; app.rec.daily = app.daily.date; if (app.daily.replay) app.rec.dailyReplay = true; }
+      if (dupOn()) dupOnDeal(app.rec);   /* v244.1 DW: 基準卓を同じ配り・同じ親で始める */   
       log(`―― 第${app.gameNo}局（親: ${seatDisp(app.parent)}）――`, true);
       kifu(`―― 第${app.gameNo}局 親:${seatDisp(app.parent)} ――`);   
       for (const s of G.SEATS) kifu(`配牌 ${seatDisp(s)}: ${hands[s].join("")}`);
@@ -19061,8 +20413,9 @@ if (typeof document !== "undefined") (() => {
     } else if (res.draw) {
       announce("引き分けです", true);
     }
-    if (app.rec && app.rec.practice) { onPracticeOver(res); return; }
+    if (app.rec && app.rec.practice) { if (app.rec.dupSet && dupSetOver(res)) return; onPracticeOver(res); return; }   /* v244.2 SP: セットの局は onPracticeOver の手前で受ける */
     const _dl = (app.rec && app.rec.daily && app.daily) ? app.daily : null;   
+    if (dupOn()) dupOnGameOver(app.rec, res);   /* v244.1 DP: あなたの卓の点を覚え、固定の卓を消す（基準卓の計算は続ける） */
     if (_dl) _dl.done = true;   
     app.rec.result = {winner: res.winner, pts: res.pts, dbl: !!res.dbl, draw: !!res.draw, koma: res.koma || null};   // v220.44 KFX: 棋譜の「上がり 〇〇「駒」」に駒を出す
     app.lastRec = app.rec;
@@ -19132,7 +20485,7 @@ if (typeof document !== "undefined") (() => {
         actionbar("（観戦中 — 自動で次の局へ）", [rb, {label: "ここで止める", fn: stopToSetup}]);
         scheduleAppTimer(() => { if (!app.stopped && !app.review) startGame(); }, 1800);
       } else {
-        overBandKeep(finishedRec, km ? km.html : "", [rb, {label: "この局を共有", fn: () => shareGame(app.lastRec)}, ...(km ? [km.btn] : []), ...(tourBtn ? [tourBtn] : []),
+        overBandKeep(finishedRec, (km ? km.html : "") + (_dl ? dupBandHtml() : ""), [rb, {label: "この局を共有", fn: () => shareGame(app.lastRec)}, ...(km ? [km.btn] : []), ...(tourBtn ? [tourBtn] : []), ...(_dl ? dupBandBtns() : []),
           _dl ? {label: "はじめの画面へ", primary: true, fn: stopToSetup} : {label: "次の局へ", primary: true, fn: startGame}]);   
         tourAutoMaybe(finishedRec);   
       }
@@ -19188,7 +20541,7 @@ if (typeof document !== "undefined") (() => {
     if (over) {
       overBandKeep(finishedRec, kmHtml, [reviewBtn, shareBtn, ...kmBtn, ...(tourBtn ? [tourBtn] : []), {label: "結果を見る", primary: true, fn: showMatchEnd}]);
     } else if (_dl) {   
-      overBandKeep(finishedRec, kmHtml, [reviewBtn, shareBtn, ...kmBtn, ...(tourBtn ? [tourBtn] : []), {label: "はじめの画面へ", primary: true, fn: stopToSetup}]);
+      overBandKeep(finishedRec, kmHtml + dupBandHtml(), [reviewBtn, shareBtn, ...kmBtn, ...(tourBtn ? [tourBtn] : []), ...dupBandBtns(), {label: "はじめの画面へ", primary: true, fn: stopToSetup}]);   /* v244.1 DB */
       if (!winSpecial) tourAutoMaybe(finishedRec);
     } else if (!app.humanSeat) {
       actionbar("（観戦中 — 自動で次の局へ）",
@@ -22032,6 +23385,8 @@ if (typeof document !== "undefined") (() => {
   function loadFromSharedText(text) {
     let hash = text;
     try { if (/^https?:\/\//i.test(text)) hash = (new URL(text)).hash || ""; } catch (e) {}
+    { const dh = /[#&](dupr?)=([A-Za-z0-9_-]+)/.exec(hash); if (dh) return dupLoadShared(dh[1], dh[2], true); }
+    { const sh = /[#&]study=([A-Za-z0-9_-]+)/.exec(hash); if (sh) return studyLoadShared(sh[1], true); }   /* v244.3 SS: #study=（QR・貼り付け） */   /* v244.2 SL: #dup=・#dupr=（QR・貼り付け。読み取りの窓が閉じた後に招待の窓を開く） */
     const qp = /[#&]qpos=([^&]+)/.exec(hash);
     const mp = /[#&]pos=([^&]+)/.exec(hash);
     if (qp) {
@@ -22156,7 +23511,7 @@ if (typeof document !== "undefined") (() => {
     q("#qs-open").onclick = () => {
       const t = (q("#qs-paste").value || "").trim();
       if (!t) { toast("コードまたはURLを貼り付けてください"); return; }
-      const m = /(#(?:qpos|pos)=[A-Za-z0-9_-]+)/.exec(t);
+      const m = /(#(?:qpos|pos|dupr|dup|study)=[A-Za-z0-9_-]+)/.exec(t);
       if (loadFromSharedText(m ? m[1] : t)) closeQrScan();
     };
     q("#qs-file").onchange = async (e) => {
@@ -22204,6 +23559,8 @@ if (typeof document !== "undefined") (() => {
 
   function loadSharedFromHash() {
     const hash = location.hash || "";
+    { const sh = /[#&]study=([A-Za-z0-9_-]+)/.exec(hash); if (sh) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch { /* 続ける */ } studyLoadShared(sh[1]); return; } }   /* v244.3 SS: 起動の hash */
+    { const dh = /[#&](dupr?)=([A-Za-z0-9_-]+)/.exec(hash); if (dh) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch { /* 続ける */ } dupLoadShared(dh[1], dh[2]); return; } }   /* v244.2 SL: 起動の hash */
     const qp = /[#&]qpos=([^&]+)/.exec(hash);   
     const mp = /[#&]pos=([^&]+)/.exec(hash);
     const mv = /[#&]view=([^&]+)/.exec(hash);
@@ -22286,6 +23643,7 @@ if (typeof document !== "undefined") (() => {
   }
   function openReviewOn(rec, idx) {
     if (!rec || !rec.moves.length) return;
+    if (app.study && rec !== app.study.lineRec) studyEnd(true);   /* v244.3 ST: ほかの棋譜を開いたら仮説を閉じる */
     { const rc = $("rv-close"); if (rc) rc.textContent = (app._fromSetup || dailyOverNow()) ? "はじめの画面へ" : "対局へ戻る"; }   
     const enteringReview = !app.review;
     if (enteringReview) app._reviewPrevFocus = document.activeElement || null;
@@ -22335,6 +23693,7 @@ if (typeof document !== "undefined") (() => {
   function openReview() { openReviewOn(app.lastRec); }
   function closeReview(restoreFocus) {
     try { kfeCancel(); } catch (e) {}
+    if (app.study) studyEnd(true);   /* v244.3 ST */
     const back = app._reviewPrevFocus;
     app._reviewPrevFocus = null;
     app._reviewLesson = null;
@@ -22409,6 +23768,7 @@ if (typeof document !== "undefined") (() => {
     });
   }
   function renderReviewList() {
+    if (app.study) { if (app.reviewRec !== app.study.lineRec) studyEnd(true); else studyRender(); }   /* v244.3 ST: 仮説の筋を見ている間は検討の欄も描き直す（ほかの棋譜に替わったら仮説を閉じる） */
     const list = $("rv-list");
     { const sk = $("rv-seek"); if (sk && app.reviewRec && app.review) {
         const N = app.reviewRec.moves.length, pos = app.review.idx;
@@ -22631,7 +23991,7 @@ if (typeof document !== "undefined") (() => {
     if (app.st && !app.matchOver && ((app.st.phase === "over" && overBandKept(true))
         || (app.rec && app.rec.practice && !app.preDrill && !app.tutorial && !app._fromSetup && !app.daily && overBandKept(false)))) return true;   /* 終えた練習の局面が画面に残っている時も、直前の局の帯へ戻す（練習の局面を対局として進めない） */
     if (app.daily && app.st && app.st.phase === "over") {   
-      actionbar("", [...(app.lastRec ? [{label: "振り返り", fn: openReview}] : []), {label: "はじめの画面へ", primary: true, fn: stopToSetup}]);
+      actionbar(dupBandHtml(), [...(app.lastRec ? [{label: "振り返り", fn: openReview}] : []), ...dupBandBtns(), {label: "はじめの画面へ", primary: true, fn: stopToSetup}]);   /* v244.1 DB */
       return true;
     }
     if (app.st && app.st.phase === "over" && !app.matchOver) {
@@ -23041,7 +24401,7 @@ if (typeof document !== "undefined") (() => {
     return top + 1;
   }
   function newMatch(opts) {
-    if (!T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(() => newMatch(opts)); return; }   /* v220.58 T1G: 保存の消し・今日の一局の印・配りの前に知らせる */
+    if (!(opts && opts.daily) && !T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(() => newMatch(opts)); return; }   /* v244.1 DP: 今日の一局は固定の卓（最強AI を使わない） */   /* v220.58 T1G: 保存の消し・今日の一局の印・配りの前に知らせる */
     const dp = (opts && opts.daily) ? dailyPick(today()) : null;   
     if (opts && opts.daily && !dp) { try { toast("今日の一局を用意できませんでした"); } catch (e) {} stopToSetup(); return; }
     cancelAppTimer();
@@ -23066,8 +24426,9 @@ if (typeof document !== "undefined") (() => {
     $("log").innerHTML = "";
     $("handarea").classList.toggle("show", !!app.humanSeat);
     app.daily = dp ? dailyBegin(dp) : null;   
+    dupStop(); if (dp) dupBegin(dupCtxNew("daily"));   /* v244.1 DP: 前の固定の卓・基準卓を消し、今日の一局なら作る */
     log(dp ? `今日の一局（${dailyDateJa(dp.date)}）— 最初の親: ${seatDisp(app.parent)}` : `新しい勝負（先取${app.cfg.target}点）— 最初の親: ${seatDisp(app.parent)}`, true);
-    kifu(`ごいた棋譜  ${dp ? "今日の一局 " + dp.date : "先取" + app.cfg.target + "点"}  席: ${G.SEATS.map(s => seatDisp(s) + "=" + (isHuman(s) ? "人間" : TIER_LABEL[app.tiers[s]])).join(" ")}`);   
+    kifu(`ごいた棋譜  ${dp ? "今日の一局 " + dp.date : "先取" + app.cfg.target + "点"}  席: ${G.SEATS.map(s => seatDisp(s) + "=" + (isHuman(s) ? "人間" : TIER_LABEL[dupTierShown(s)])).join(" ")}`);   
     renderScores();
     startGame();
   }
@@ -23078,6 +24439,7 @@ if (typeof document !== "undefined") (() => {
     settleDealing("keep");   
     app._fromSetup = false;   
     app.daily = null;   
+    dupStop();   /* v244.1 DP: 固定の卓・基準卓・振り返り用の基準の rec を消す */
     
     if ((_tutBackup && _tutBackup.kind === "qs") || (app.tutorial && qsIsKey(app.tutorial.key))) { exitQuickStart({silent: true}); updateTutorialPanel(); }
     else if (app.tutorial || _tutBackup) { exitTutorial(true); updateTutorialPanel(); }
@@ -23332,7 +24694,8 @@ if (typeof document !== "undefined") (() => {
       wr.addEventListener("click", () => guardNewMatch(vidWatchRec)); vidWatchRecNote();
       { const c = $("cfg-watchReveal"); if (c) c.addEventListener("change", vidWatchRecNote); } } }
   { const rb = $("btn-rec"); if (rb) { rb.addEventListener("click", () => { if (!vidLive.mr) vidLiveAsk(vidLiveStart); }); vidLivePlace(); window.addEventListener("resize", vidLivePlace); } }   /* v243.5 RB */   
-  { const _bd = $("btn-daily"); if (_bd) { _bd.addEventListener("click", () => enterGame(false, true)); _bd.disabled = false; } }   
+  { const _bd = $("btn-daily"); if (_bd) { _bd.addEventListener("click", () => enterGame(false, true)); _bd.disabled = false; } }
+  { const _dn = $("daily-note") || $("daily-row"); if (_dn && _dn.parentNode && !$("btn-dupset")) { const r = document.createElement("div"); r.className = "actions"; r.id = "dupset-row"; const b = document.createElement("button"); b.className = "btn"; b.id = "btn-dupset"; b.textContent = "セット対戦（仲間内）"; b.addEventListener("click", () => dupMenuModal()); r.appendChild(b); _dn.parentNode.insertBefore(r, _dn.nextSibling); } }   /* v244.2 SL: 今日の一局の説明の下に 1 行（今日の一局の行に並べると 390px で 2 行に折れる＝古い煙 v223.8 MB） */   
   { const hb = $("count-hold"); if (hb) {
       const isKey = ev => ev.key === " " || ev.key === "Enter" || ev.key === "Spacebar";
       let t0 = 0, wasPin = false;
@@ -25971,9 +27334,193 @@ if (typeof document !== "undefined") (() => {
       `<div class="ps-body">${radarSvg(ax)}<div class="ps-bars">${bars}` +
       `<p class="note">思考時間の中央値 ${think == null ? "—" : (think / 1000).toFixed(1) + " 秒"}。相方の攻めへの応答 — 受けを選べた${s.rcOpp}回｜通した${s.rcPass}回、受けた${s.rcRecv}回（通した割合 ${s.rcOpp ? Math.round(s.rcPass / s.rcOpp * 100) + "%" : "―"}）。受け不可は別に${s.rcNone}回。攻め・受け・上がりは「あなた÷ペア」、協調は敵の攻めに二人とも応答した回数のうち二人とも「なし」だった割合、王温存は王でしか切れない敵の攻めを通した割合。</p></div></div></div>`;
   }
+  /* v243.11 CT: 成績の窓を 3 つのタブに（Stage 1・計画書 Ver.4 改訂 rev1 §3・docs/PLAN_Stage1_成績の窓_対応表_rev0_Opus5.5.md）。
+     数は今ある記録だけから出す（新しく保存する物は無い）。元の 1 枚の窓へは localStorage の goita_career_legacy_v1 = "1" で戻せる。 */
+  const CT_RECENT = 20, CT_MIN = 10;
+  const CT_SOLV = new Set(["solver", "solverDom", "solverUnverified"]);
+  const CT_AXES = [
+    {k: "end", l: "① 終盤の読み切り・打点"}, {k: "key", l: "② 重要駒（王・香）"},
+    {k: "open", l: "③ 序盤の伏せ・初動"}, {k: "push", l: "④ 押し引き・受け"}];
+  const CT_AXIS_OF = {endgame: "end", ou_play: "key", kyo: "key", fuse: "open", shi_atk: "open", atk_sel: "open", uke: "push", read: "pair", sig_send: "pair"};
+  let _ctScope = "all";
+  const _ctLegal = new WeakMap();
+  function careerTabsOn() {
+    try { return DATA_STORAGE.getItem("goita_career_legacy_v1") !== "1"; } catch (e) { return true; }
+  }
+  function ctRecs(scope) {
+    const all = [...app.importedRecs, ...app.matchRecs].filter(r => r && Array.isArray(r.moves) && r.initialHands &&
+      !r.undone && !r.hinted && !r.practice && !r.dailyReplay);
+    return scope === "recent" ? all.slice(-CT_RECENT) : all;
+  }
+  function ctLegalCounts(rec) {
+    if (_ctLegal.has(rec)) return _ctLegal.get(rec);
+    const out = new Map();
+    try {
+      const sb = rec.scoresBefore || {NS: 0, EW: 0};
+      const st = G.newGameState(rec.initialHands, rec.parent);
+      if (Array.isArray(rec.goshiHolders) && rec.goshiHolders.length) st.goshiHolders = rec.goshiHolders.filter(s => G.SEATS.includes(s));
+      st.matchScores = {NS: sb.NS, EW: sb.EW};
+      st.matchTarget = REC_TARGETS.has(rec.target) ? rec.target : app.cfg.target;
+      for (let i = 0; i < rec.moves.length; i++) {
+        if (st.phase === "over") break;
+        const mv = rec.moves[i], act = mv && mv.action;
+        if (!act || (mv.seat && mv.seat !== st.actor)) break;
+        const h = st.hands[st.actor] || [];
+        if (act.koma && act.type !== "pass" && !h.includes(act.koma)) break;
+        if (mv.human) {
+          const n = st.phase === "bury" ? new Set(h).size
+            : st.phase === "attack" ? G.legalAttacks(h, st.history, st.actor).length
+            : st.phase === "respond" ? 1 + G.legalReceives(h, st.pendingAttack).length : 0;
+          out.set(i, n);
+        }
+        G.advance(st, act);
+      }
+    } catch (e) {}
+    _ctLegal.set(rec, out);
+    return out;
+  }
+  function ctWilson(k, n) {
+    if (!n) return null;
+    const z = 1.96, p = k / n, d = 1 + z * z / n;
+    const c = (p + z * z / (2 * n)) / d, w = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+    return [Math.max(0, c - w), Math.min(1, c + w)];
+  }
+  function ctKpi(scope) {
+    const recs = ctRecs(scope);
+    let nt = 0, ntAg = 0, opp = 0, conv = 0;
+    const ax = {};
+    for (const a of [...CT_AXES, {k: "pair"}]) ax[a.k] = {seen: 0, dev: 0, miss: 0};
+    for (const rec of recs) {
+      const L = ctLegalCounts(rec);
+      let had = false, missed = false;
+      rec.moves.forEach((mv, i) => {
+        if (!mv || !mv.human || mv.forced) return;
+        const cf = mv.cf;
+        let k = "open";
+        if (cf && CT_SOLV.has(cf.src)) k = "end";
+        else { try { k = CT_AXIS_OF[conceptOf(mv)] || "open"; } catch (e) {} }
+        const s = ax[k]; s.seen++;
+        if (!cf) return;
+        if (!cf.agree) { s.dev++; if (cf.src === "solver") s.miss++; }
+        if (CT_SOLV.has(cf.src)) { had = true; if (cf.src === "solver" && !cf.agree) missed = true; }
+        if ((L.get(i) || 0) >= 2) { nt++; if (cf.agree) ntAg++; }
+      });
+      if (had) { opp++; if (!missed) conv++; }
+    }
+    return {games: recs.length, nt, ntAg, opp, conv, ax};
+  }
+  function ctMastery() {
+    const ms = allMisses();
+    let open = 0, tried = 0, ok = 0;
+    for (const e of ms) {
+      const r = e.rec.moves[e.i].drillResult;
+      if (!r || r === "未克服") open++;
+      if (r === "克服" || r === "別解上がり" || r === "未克服") { tried++; if (r === "克服") ok++; }
+    }
+    let due = 0; try { due = srsDue().length; } catch (e) {}
+    return {all: ms.length, open, tried, ok, due};
+  }
+  function ctPct(k, n) { return n ? Math.round(k / n * 100) + "%" : "—"; }
+  function ctCard(label, value, sub, few, extra) {
+    return `<div class="ct-card${few ? " ct-few" : ""}"><div class="ct-l">${label}</div><div class="ct-v">${value}</div>` +
+      (sub ? `<div class="ct-s">${sub}</div>` : "") + (extra || "") + `</div>`;
+  }
+  function ctKpiHtml(scope) {
+    const K = ctKpi(scope), M = ctMastery();
+    const scopeTxt = scope === "recent" ? `直近 ${K.games} 局` : `全期間 ${K.games} 局`;
+    const ci = ctWilson(K.conv, K.opp);
+    const cards =
+      ctCard("判断の一致（暫定）", ctPct(K.ntAg, K.nt), `選択肢が 2 つ以上の手 ${K.nt} 手（${scopeTxt}）。AI の推奨と同じ手の割合で、微差と大悪手を区別しない暫定の数`, K.nt < CT_MIN) +
+      ctCard("確定読み切り", K.opp >= CT_MIN ? ctPct(K.conv, K.opp) : "—",
+        K.opp >= CT_MIN ? `${K.conv}/${K.opp} 局を読み切った（${scopeTxt}）。95%の目安 ${Math.round(ci[0] * 100)}〜${Math.round(ci[1] * 100)}%`
+          : `データ収集中（確定の局面が来た局 ${K.opp}/${CT_MIN}・${scopeTxt}）${K.opp ? `。今は ${K.conv}/${K.opp}` : ""}`, K.opp < CT_MIN) +
+      ctCard("未克服の逃し", `${M.open} 件`, M.all ? `逃し庫 ${M.all} 件のうち、まだ克服していない物` : "読み切りを逃した局面はまだありません", false,
+        M.open ? `<button type="button" class="btn ct-go" id="ct-miss">解き直す</button>` : "") +
+      ctCard("今日の復習", `${M.due} 問`, M.due ? "間隔をあけて解き直す札（1・3・7・17・40 日）" : "今日の札はありません", false,
+        M.due ? `<button type="button" class="btn ct-go" id="ct-srs">復習する</button>` : "") +
+      ctCard("解き直しの克服率", M.tried >= CT_MIN ? ctPct(M.ok, M.tried) : "—",
+        M.tried >= CT_MIN ? (() => { const w = ctWilson(M.ok, M.tried); return `${M.ok}/${M.tried} 件。95%の目安 ${Math.round(w[0] * 100)}〜${Math.round(w[1] * 100)}%`; })()
+          : `データ収集中（解き直した ${M.tried}/${CT_MIN} 件）`, M.tried < CT_MIN);
+    const top = CT_AXES.map(a => ({a, s: K.ax[a.k]})).filter(x => x.s.seen >= CT_MIN).sort((x, y) => y.s.dev / y.s.seen - x.s.dev / x.s.seen)[0];
+    const topHtml = top
+      ? `<div class="ct-top"><span>いちばん AI と合わない所: <b>${top.a.l}</b>（${top.s.dev}/${top.s.seen} 手）</span>` +
+        `<button type="button" class="btn ct-go" id="ct-to-weak">弱点分析を見る</button></div>` : "";
+    return `<div class="ct-cards">${cards}</div>${topHtml}`;
+  }
+  function ctAxesHtml(scope) {
+    const K = ctKpi(scope);
+    const row = (a, s) => {
+      const few = s.seen < CT_MIN, p = s.seen ? s.dev / s.seen * 100 : 0;
+      return `<div class="tbar ct-ax${few ? " ct-few" : ""}" data-ct-axis="${a.k}"><span class="tl">${a.l}</span>` +
+        `<span class="tt"><span class="tf" style="width:${few ? 0 : p.toFixed(0)}%"></span></span>` +
+        `<span class="tn">${few ? `データ収集中（${s.seen} 手）` : `合わない ${s.dev}/${s.seen} 手`}${s.miss ? `・逃し ${s.miss}` : ""}</span></div>`;
+    };
+    const rows = CT_AXES.map(a => ({a, s: K.ax[a.k]}))
+      .sort((x, y) => (x.s.seen < CT_MIN) - (y.s.seen < CT_MIN) || (y.s.seen ? y.s.dev / y.s.seen : 0) - (x.s.seen ? x.s.dev / x.s.seen : 0))
+      .map(x => row(x.a, x.s)).join("");
+    const pr = K.ax.pair;
+    return `<div class="note">4 つの軸 — AI の推奨と合わなかった手の割合（多い順・${scope === "recent" ? "直近" : "全期間"} ${K.games} 局）</div>${rows}` +
+      `<div class="ct-pair" data-ct-axis="pair"><b>相方連携（別枠）</b>　相方・相手の読みと符丁の発信: ` +
+      (pr.seen < CT_MIN ? `データ収集中（${pr.seen} 手）` : `合わない ${pr.dev}/${pr.seen} 手`) +
+      `。AI の癖への一致を測る面があるので、4 つの軸と順位を付けません。</div>` +
+      `<p class="note">軸は「概念別プロフィール」の 9 つの概念をまとめた物です。確定の局面の手は、概念にかかわらず ① に数えます。</p>`;
+  }
+  function careerTabsHtml(P, diag) {
+    const tabs = [["sum", "サマリー"], ["weak", "弱点分析"], ["hist", "対局履歴・傾向"]];
+    const tl = `<div class="ct-tabs" role="tablist" aria-label="成績の見方">` + tabs.map(([k, l], i) =>
+      `<button type="button" role="tab" id="ct-tab-${k}" aria-controls="ct-p-${k}" aria-selected="${i ? "false" : "true"}" tabindex="${i ? -1 : 0}">${l}</button>`).join("") + `</div>`;
+    const sc = `<div class="ct-scope" role="group" aria-label="集計の範囲">` +
+      [["all", "全期間"], ["recent", `直近${CT_RECENT}局`]].map(([k, l]) =>
+        `<button type="button" data-ct-scope="${k}" aria-pressed="${_ctScope === k}">${l}</button>`).join("") + `</div>`;
+    const pstyle = (P.pstyle || "").replace(/<svg class="radar"[\s\S]*?<\/svg>/, "");
+    const sum = P.empty != null
+      ? P.empty + (P.past || "")
+      : `${sc}<div id="ct-kpi">${ctKpiHtml(_ctScope)}</div><div class="note">これまでの集計（全期間）</div>${P.grid || ""}${P.past || ""}`;
+    const weak = P.empty != null ? `<p class="note">記録がたまると、ここに軸ごとの弱点が出ます。</p>${P.tempo || ""}`
+      : `<div id="ct-axes">${ctAxesHtml(_ctScope)}</div>${P.bars || ""}${P.tempo || ""}`;
+    const hist = (P.trend || "") + (P.hist || "") + pstyle + (P.kft || "") + (P.grad || "") +
+      (P.rankHtml ? `<div class="ct-rank">${P.rankHtml}</div>` : "") +
+      (diag ? `<details class="ct-diag"><summary>詳しい診断（相手モデル）</summary>${diag}</details>` : "");
+    const panel = (k, html, i) => `<div role="tabpanel" id="ct-p-${k}" aria-labelledby="ct-tab-${k}" tabindex="0"${i ? " hidden" : ""}>${html}</div>`;
+    return tl + panel("sum", sum, 0) + panel("weak", weak, 1) + panel("hist", hist, 2);
+  }
+  function careerTabsBind(m) {
+    const tabs = [...m.querySelectorAll('.ct-tabs [role="tab"]')];
+    const show = (t, focus) => {
+      for (const x of tabs) {
+        const on = x === t;
+        x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
+        const p = m.querySelector("#" + x.getAttribute("aria-controls")); if (p) p.hidden = !on;
+      }
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.onclick = () => show(t, false);
+      t.onkeydown = e => {
+        const j = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i + tabs.length - 1) % tabs.length
+          : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+        if (j < 0) return;
+        e.preventDefault(); e.stopPropagation(); show(tabs[j], true);
+      };
+    });
+    const bindGo = () => {
+      const cm = m.querySelector("#ct-miss"); if (cm) cm.onclick = () => { closeModal(); openMissDrill(); };
+      const cs = m.querySelector("#ct-srs"); if (cs) cs.onclick = () => srsReviewStart();
+      const tw = m.querySelector("#ct-to-weak"); if (tw) tw.onclick = () => { const t = m.querySelector("#ct-tab-weak"); if (t) show(t, true); };
+    };
+    bindGo();
+    m.querySelectorAll("[data-ct-scope]").forEach(b => b.onclick = () => {
+      _ctScope = b.dataset.ctScope;
+      m.querySelectorAll("[data-ct-scope]").forEach(x => x.setAttribute("aria-pressed", x.dataset.ctScope === _ctScope ? "true" : "false"));
+      const k = m.querySelector("#ct-kpi"); if (k) k.innerHTML = ctKpiHtml(_ctScope);
+      const a = m.querySelector("#ct-axes"); if (a) a.innerHTML = ctAxesHtml(_ctScope);
+      bindGo();
+    });
+  }
   function openCareer() {
     const cs = app.career;
     let body = "";
+    const P = {};   /* v243.11 CT: タブに配る部品 */
     if (!cs.length) {
       body = `<p class="note">まだ記録がありません。人間が打った局が終わると自動で集計されます。</p>` +
         (app.puzzleStats.tried ? `<p>詰めごいた ${app.puzzleStats.solved}/${app.puzzleStats.tried}</p>` : "");
@@ -26034,18 +27581,20 @@ if (typeof document !== "undefined") (() => {
           `<span class="cgr">${c.imported ? "読" : ""}${c.hinted ? (c.undone ? "戻" : "推") : ""}第${c.matchNo}-${c.g}局 ${c.agree}/${c.h}・逃し${c.miss}</span>`).join("") +
         (cs.length > SHOW ? `<span class="cgr">…ほか${cs.length - SHOW}局</span>` : "") + `</div>`;
       body = rankHtml + grid + bars + trend + hist;
+      Object.assign(P, {rankHtml, grid, bars, trend, hist});   /* v243.11 CT */
     }
-    body += playStyleHtml();
-    body += kftHtml();   /* v223.11 KFT */
-    body += gradLedgerHtml();   
-    body += tempoHtml();        
-    body += pastEntryHtml();    
+    if (!cs.length) P.empty = body;   /* v243.11 CT: 部品を P にも取っておく（元の 1 枚の窓は body のまま） */
+    P.pstyle = playStyleHtml(); body += P.pstyle;
+    P.kft = kftHtml(); body += P.kft;   /* v223.11 KFT */
+    P.grad = gradLedgerHtml(); body += P.grad;   
+    P.tempo = tempoHtml(); body += P.tempo;        
+    P.past = pastEntryHtml(); body += P.past;    
     const tot3 = (app.oppCounts.pe.n + app.oppCounts.pp.n + app.oppCounts.bl.n);
     const diag = tot3
       ? `<div class="note" style="white-space:pre-line;border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><b>プレイング診断（相手モデル）</b>\n${buildPlayDiag()}</div>`
       : "";
     const m = modal(`
-      <h2 class="serif">成績</h2>${careerSaveNoteHtml()}${body}${diag}
+      <h2 class="serif">成績</h2>${careerSaveNoteHtml()}${careerTabsOn() ? careerTabsHtml(P, diag) : body + diag}
       <div class="row">
         ${allMisses().length ? `<button class="btn" id="c-miss">逃し復習 (${allMisses().length})</button>` : ""}
         <button class="btn" id="c-puzzle">詰めごいた</button>
@@ -26059,6 +27608,7 @@ if (typeof document !== "undefined") (() => {
       <p class="note">「保存」で集計と逃し局面（配牌・全手・注釈）をファイルに出力し、後日「読み込み」で続きから解き直せます。</p>`);
     m.querySelector("#c-close").onclick = closeModal;
     m.querySelector("#c-save").onclick = saveCareer;
+    if (careerTabsOn()) careerTabsBind(m);   /* v243.11 CT */
     kftBind(m);   /* v223.11 KFT */
     m.querySelector("#c-load").onclick = () => $("file-career").click();
     const cm = m.querySelector("#c-miss");
@@ -26317,6 +27867,31 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.4", d: "2026-12-08", tag: "ui", tagJa: "局面エディタ", t: "配りや途中の局面を自分で作れる「局面エディタ」を足しました", p: [
+      "はじめの画面の「局面エディタ」で、4人の手駒を決めて（足りない分はランダム補充）、その配りで練習の対局を打てます。成績には入りません。",
+      "途中局面モードでは、手駒・場の列・手番・段を入れると、確定読み切り（手駒6枚以下）と全公開パー（全員の手駒が20枚以下）で確かめられます。過去のパスや合図が無いので、ほかの分析は使いません。",
+      "作った配りや局面はURL（短ければQR）で仲間に渡せます。32枚の数や手番の枚数が合わない時は、理由を全部出して止めます。"]},
+    {v: "v244.3", d: "2026-12-08", tag: "ui", tagJa: "仮説を試す", t: "振り返りで、本譜と違う手を打って分岐を試せる「仮説を試す」を足しました", p: [
+      "振り返りの頭の「仮説を試す」を押すと、今の局面から合法手の釦で別の手を打てます。分岐はいくつでも作れて（全部で255手まで）、札で切り替えます。本譜の棋譜は変わりません。",
+      "AIに1手だけ、または終局まで打たせることができます。終局の手前では、確定読み切り・全公開パー・受けの候補比較で、その局面を確かめられます。",
+      "手ごとにコメントを書け（1手140字・全体200字まで）、スタディを共有でURL（短ければQR）にして仲間に渡せます。受け取った人は同じ分岐とコメントを見られます。"]},
+    {v: "v244.2", d: "2026-12-08", tag: "ui", tagJa: "セット対戦を追加", t: "同じ配りのセットを仲間と別々に打って比べる「セット対戦」を足しました", p: [
+      "はじめの画面の「セット対戦（仲間内）」で、1局・4局・8局のセットを作り、URLかQRで仲間に送れます。作る時に、4人とも強いAIで打った基準卓をこの端末で計算してURLに入れます。",
+      "受け取った人は同じ配り・同じ条件（相手と相方は強いAI・コーチなし）で打ち、局ごとに基準卓との差（対AI基準差）を見ます。途中でやめても続きから打てます。",
+      "打ち終わったら結果のURLを送り合い、順位表に貼り付けるかカメラで続けて読むと、3人以上で順位点（MP）と平均との差も出ます。",
+      "セット対戦の局は、成績・学習・卒業帳には入りません。結果は各端末で作るので、書き換えを防ぐ仕組みはありません（仲間内の目安です）。"]},
+    {v: "v244.1", d: "2026-12-08", tag: "ui", tagJa: "使いやすくなった", t: "今日の一局を、同じ配りを4人とも強いAIで打った基準卓と比べられるようにしました", p: [
+      "今日の一局は、ふだんの設定や学習にかかわらず、相手と相方を強いAI・先取150点の決まった条件で打ちます。誰が打っても同じ条件です。",
+      "局の終わりに、同じ配りを4人とも強いAIで打った基準卓の点と比べた差（対AI基準差）を出します。基準卓は対局の裏で別の糸で計算します。",
+      "「AI基準卓を振り返る」で、基準卓の手順を振り返りの画面で見られます。",
+      "ふつうの勝負の設定・成績の数え方・保存の形は変わりません。"]},
+    {v: "v244.0", d: "2026-12-08", tag: "", tagJa: "内部のみ", t: "協調AIのエンジンの作り方を、エンジンの行がずれても壊れにくい形に替えました", p: [
+      "協調AIのエンジンは、標準のエンジンとの違いだけを持って組み立てています。その違いを行の番号でなく関数の名前と中身で当てる形にしました。",
+      "AIの打ち方と、保存の形は変わりません。"]},
+    {v: "v243.11", d: "2026-12-08", tag: "ui", tagJa: "使いやすくなった", t: "成績の窓を「サマリー・弱点分析・対局履歴・傾向」の 3 つのタブに分けました", p: [
+      "サマリーの札で、AI の推奨との一致（暫定）・確定の局面での読み切り・まだ克服していない逃し・今日の復習・解き直しの克服率がひと目で分かります。全期間と直近20局を切り替えられます。",
+      "弱点分析では、9 つの概念を 4 つの軸（終盤の読み切り・重要駒・序盤の伏せと初動・押し引きと受け）にまとめ、AI と合わない手の多い順に並べます。相方との連携は別枠です。数が少ない間は「データ収集中」と出します。",
+      "これまでの番付・局の一覧・選択の傾向・卒業の帳などは「対局履歴・傾向」のタブにそのまま在ります。記録の保存の形と AI の打ち方は変わりません。"]},
     {v: "v243.10", d: "2026-12-07", tag: "ui", tagJa: "使いやすくなった", t: "AI・助言・盤面の表示の設定を「調整」の窓にまとめました", p: [
       "これまで、はじめの画面の「詳しい設定」と「調整」の窓の両方に同じ設定（AIの間合い・コーチ濃度・助言・形勢バーなど 24 項目）が並んでいました。置き場を「調整」の窓 1 つにまとめ、はじめの画面には「調整を開く」の釦を置きました。対局中も同じ窓で変えられます。",
       "席の構成・先取点・対局プリセットは、今までどおりはじめの画面で選べます。プリセットを選ぶと、「調整」の窓の中身もそれに替わります。",

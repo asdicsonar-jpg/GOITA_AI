@@ -1,5 +1,5 @@
 // ごいた — Service Worker
-// 対象: index.html (build v243.10, SHA-256 d5294e062bcdf8bee3c67f12fecd205defeab1df03f00f4bd6794ba8e7a73451)
+// 対象: index.html (build v244.4, SHA-256 17390d3f6a602c18ffe396eb68975cee0ccfb22ac178143a81df174568a3fbcf)
 //
 // v205: A-1「ddSolve の Packed 化(PACKED_SOLVE、既定0=legacy)」。出荷既定では1行も
 // 実行されない基盤整備であり、着手列SHA-256 は v204 と完全一致することを機械確認済み。
@@ -157,6 +157,12 @@
 // v243.8: スマホの横向きで「縦にしてください」の帯（v243_8_apply.py）。保存の形は v243.7 と同じ。
 // v243.9: 設定の読み書きを 1 つの表から（v243_9_apply.py）。保存の形は v243.8 と同じ。
 // v243.10: 設定の入口を「調整」の窓に 1 つに（v243_10_apply.py）。保存の形は v243.9 と同じ。
+// v243.11: 成績の窓を 3 つのタブに（v243_11_apply.py）。保存の形は v243.10 と同じ。
+// v244.0: G_B の組み立てを関数の差し替えに（v244_0_apply.py・D3）。エンジンの便（組み立てた B は v243.11 と同じ）。保存の形は v243.11 と同じ。
+// v244.1: 今日の一局の対AI基準差（v244_1_apply.py）。保存の形は v244.0 と同じ。
+// v244.2: 仲間内のセット対戦（v244_2_apply.py）。新しい保存 goita_dup_*_v1。ほかの保存の形は v244.1 と同じ。
+// v244.3: 振り返りで仮説を試す・#study=（v244_3_apply.py）。保存の形は v244.2 と同じ。
+// v244.4: 局面エディタ・途中局面の #study=（v244_4_apply.py）。保存の形は v244.3 と同じ。
 //
 // このファイルは index.html と同じディレクトリに配置すること。index.html 側は
 // すでに以下の登録コードを持っている(http(s)配信時のみ有効。file://や未配置時は
@@ -169,7 +175,7 @@
 // アプリを開いたことがある端末には古いキャッシュが残り続け、新しい index.html が
 // 配信されない(PWAの典型的な事故)。
 
-// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 4c7fb493576fecd73e48b07b642c426aede07464b27a98935c498e4090ad5fd0、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
+// Web 公開版（mkweb.py）: 上の注釈の sha は単一 HTML 版の物。この SW が配る Web 版の index.html は sha256 2970ce783bccc9254f6e050c126fe98318b0e60d88fcd29489400fabc08c54be、重みは t1w.84589aaf8f4a.js（sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae）。
 
 // ===== Web 公開版（harness/kit/mkweb.py が作る・軽量化 W1b）=====
 // W1 との違い（Web 版の直しの提案 2026-11-07 の P1〜P3・7.1〜7.3）:
@@ -181,10 +187,10 @@
 //   - キャッシュへの書き込みは event.waitUntil で待つ。
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v243.10+4c7fb493576f";
+const BUILD = "v244.4+2970ce783bcc";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "4c7fb493576fecd73e48b07b642c426aede07464b27a98935c498e4090ad5fd0";
+const INDEX_SHA = "2970ce783bccc9254f6e050c126fe98318b0e60d88fcd29489400fabc08c54be";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
 const PRECACHE_OPTIONAL = [
