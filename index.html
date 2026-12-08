@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Qo1nxzQrrnr3QL8Rvz1oBOhGwmxXpEOO2aZqw2yGIWU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-GG6lVlJwhbI9AjeUGbErBXRaK/eXCi1Uk6JyfzGBlfc=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2112,7 +2112,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.8 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.8</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.9 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.9</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -14611,7 +14611,10 @@ if (typeof document !== "undefined") (() => {
     if (init && init.full) { const B = init.full; for (const s of G.SEATS) E.full.hands[s] = B.initialHands[s].slice(); E.full.parent = B.parent; E.full.target = B.target; E.full.scoresBefore = Object.assign({}, B.scoresBefore); }
     if (init && init.snap) { E.mode = "snap"; E.snap = JSON.parse(JSON.stringify(init.snap)); q("#ed-mode-snap").checked = true; }
     const sel = (opts, val, lab, cls) => { const s = document.createElement("select"); if (cls) s.className = cls; s.setAttribute("aria-label", lab); for (const [v, t] of opts) { const o = document.createElement("option"); o.value = v; o.textContent = t; s.appendChild(o); } s.value = val == null ? "" : String(val); return s; };
-    const kindOpts = (blank) => [["", blank]].concat(K.map(k => [k, k]));
+    /* v244.9 EK: 置けない駒はプルダウンに出さない（今の値は残す）。ok(k) が真の駒だけ（前の kindOpts の代わり） */
+    const kindOptsLim = (blank, cur, ok, fmt) => [["", blank]].concat(K.filter(k => k === cur || ok(k)).map(k => [k, fmt ? fmt(k) : k]));
+    const tally = ks => { const c = {}; for (const k of K) c[k] = 0; for (const k of ks) if (k in c) c[k]++; return c; };
+    const limNote = (host, t) => { const p = document.createElement("p"); p.className = "note ed-limnote"; p.style.margin = "2px 0"; p.textContent = t; host.appendChild(p); };
     const btn = (host, t, fn, cls) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn small" + (cls ? " " + cls : ""); b.textContent = t; b.addEventListener("click", fn); host.appendChild(b); return b; };
     const row = (host) => { const d = document.createElement("div"); d.className = "row"; d.style.cssText = "gap:4px;flex-wrap:wrap;align-items:center;margin:3px 0"; host.appendChild(d); return d; };
     const lbl = (host, t) => { const s = document.createElement("span"); s.className = "note"; s.textContent = t; host.appendChild(s); return s; };
@@ -14626,11 +14629,19 @@ if (typeof document !== "undefined") (() => {
     const fullErr = () => { const H = E.full.hands; const empty = G.SEATS.reduce((x, s) => x + H[s].filter(k => !k).length, 0); if (empty) return ["空きの枠が " + empty + " あります（駒を選ぶか、「ランダム補充」で残りを埋めてください）"]; const e = vaRootFull(H, G.SEATS.filter(s => H[s].filter(k => k === "し").length === 5)); return e ? [e] : []; };
     const fullBase = () => { const H = E.full.hands; return {initialHands: {N: H.N.slice(), W: H.W.slice(), S: H.S.slice(), E: H.E.slice()}, parent: E.full.parent, target: E.full.target, scoresBefore: Object.assign({}, E.full.scoresBefore), goshiHolders: G.SEATS.filter(s => H[s].filter(k => k === "し").length === 5)}; };
     function paintFull(host) {
-      const H = E.full.hands;
+      const H = E.full.hands, cnt = tally(G.SEATS.flatMap(s => H[s])), shiN = s => H[s].filter(k => k === "し").length;
+      /* v244.9 EK: 32 枚を使い切った駒・1 人 6 枚目のし・同じ組で 2 人目の五しになるしは選べない */
+      const okFull = (s, cur) => k => {
+        if (cnt[k] - (cur === k ? 1 : 0) >= G.KOMA_COUNT[k]) return false;
+        if (k !== "し") return true;
+        const own = shiN(s) - (cur === "し" ? 1 : 0) + 1;
+        return own <= 5 && !(own === 5 && shiN(G.partnerOf(s)) === 5);
+      };
       for (const s of G.SEATS) {
         const r = row(host); lbl(r, seatDisp(s));
-        H[s].forEach((k, i) => { const x = sel(kindOpts("空き"), k, seatDisp(s) + "の " + (i + 1) + " 枚目", "ed-k"); x.dataset.seat = s; x.dataset.i = String(i); x.onchange = () => { H[s][i] = x.value; paint(); }; r.appendChild(x); });
+        H[s].forEach((k, i) => { const x = sel(kindOptsLim("空き", k, okFull(s, k)), k, seatDisp(s) + "の " + (i + 1) + " 枚目", "ed-k"); x.dataset.seat = s; x.dataset.i = String(i); x.onchange = () => { H[s][i] = x.value; paint(); }; r.appendChild(x); });
       }
+      limNote(host, "選べるのは、まだ置ける駒だけです（使い切った駒と、1 人で 6 枚目になるし・同じ組の 2 人目の五しになるしは出ません）");   /* v244.9 EK */
       common(host, E.full);
       edLeftLine(host, G.SEATS.flatMap(s => H[s].filter(Boolean)), "まだ置いていない駒");   /* v244.8 ED */
       const r = row(host);
@@ -14644,15 +14655,16 @@ if (typeof document !== "undefined") (() => {
     }
     function paintSnap(host) {
       const S = E.snap;
+      const seen = tally(G.SEATS.flatMap(s => S.seats[s].hand.concat(...S.seats[s].rows.map(r => [r.def, r.atk].filter(Boolean))))), okSn = cur => k => seen[k] - (cur === k ? 1 : 0) < G.KOMA_COUNT[k];   /* v244.9 EK: 見えている駒で使い切った駒は選べない */
       const badge = document.createElement("p"); badge.className = "note ed-badge"; badge.textContent = SN_BADGE; badge.style.cssText = "border:1px solid currentColor;border-radius:6px;padding:3px 6px"; host.appendChild(badge);
       for (const s of G.SEATS) {
         const x = S.seats[s], box = document.createElement("fieldset"); box.style.cssText = "margin:4px 0;padding:4px 6px"; const lg = document.createElement("legend"); lg.textContent = seatDisp(s); box.appendChild(lg); host.appendChild(box);
         const r = row(box); lbl(r, "手駒");
-        for (let i = 0; i < 8; i++) { const v = x.hand[i] || ""; const k = sel(kindOpts("―"), v, seatDisp(s) + "の手駒 " + (i + 1), "ed-sh"); k.onchange = () => { const h = x.hand.slice(); while (h.length < 8) h.push(""); h[i] = k.value; x.hand = h.filter(Boolean); paint(); }; r.appendChild(k); }
+        for (let i = 0; i < 8; i++) { const v = x.hand[i] || ""; const k = sel(kindOptsLim("―", v, okSn(v)), v, seatDisp(s) + "の手駒 " + (i + 1), "ed-sh"); k.onchange = () => { const h = x.hand.slice(); while (h.length < 8) h.push(""); h[i] = k.value; x.hand = h.filter(Boolean); paint(); }; r.appendChild(k); }
         x.rows.forEach((rw, i) => {
           const rr = row(box); lbl(rr, (i + 1) + " 列");
-          const d = sel([["", "伏せ"]].concat(K.map(k => [k, "受け " + k])), rw.def, seatDisp(s) + "の " + (i + 1) + " 列の下", "ed-def"); d.onchange = () => { rw.def = d.value || null; paint(); }; rr.appendChild(d);
-          const a = sel([["", "攻めなし"]].concat(K.map(k => [k, "攻め " + k])), rw.atk, seatDisp(s) + "の " + (i + 1) + " 列の攻め", "ed-atk"); a.onchange = () => { rw.atk = a.value || null; paint(); }; rr.appendChild(a);
+          const d = sel(kindOptsLim("伏せ", rw.def, okSn(rw.def), k => "受け " + k), rw.def, seatDisp(s) + "の " + (i + 1) + " 列の下", "ed-def"); d.onchange = () => { rw.def = d.value || null; paint(); }; rr.appendChild(d);
+          const a = sel(kindOptsLim("攻めなし", rw.atk, okSn(rw.atk), k => "攻め " + k), rw.atk, seatDisp(s) + "の " + (i + 1) + " 列の攻め", "ed-atk"); a.onchange = () => { rw.atk = a.value || null; paint(); }; rr.appendChild(a);
           btn(rr, "列を消す", () => { x.rows.splice(i, 1); paint(); }, "ed-rowdel");
         });
         const r3 = row(box);
@@ -14668,6 +14680,7 @@ if (typeof document !== "undefined") (() => {
       if (S.phase === "respond") { lbl(r, "攻め手"); const at = sel([["", "―"]].concat(G.SEATS.map(s => [s, seatDisp(s)])), S.attacker, "攻め手", "ed-attacker"); at.onchange = () => { S.attacker = at.value || null; paint(); }; r.appendChild(at); }
       common(host, S);
       edLeftLine(host, G.SEATS.flatMap(s => S.seats[s].hand.concat(...S.seats[s].rows.map(r => [r.def, r.atk].filter(Boolean)))), "見えていない駒（伏せの中身になる駒）");   /* v244.8 ED */
+      limNote(host, "選べるのは、まだ見えていない駒だけです（32 枚のうち使い切った駒は出ません）");   /* v244.9 EK */
       const err = snCheck(S);
       const r2 = row(host); r2.classList.add("ed-act"); const ok = !err.length, hn = ok ? S.seats[S.actor].hand.length : 99, tot = G.SEATS.reduce((x, s) => x + S.seats[s].hand.length, 0);
       const b1 = btn(r2, "確定読み切り", () => { const v = snSolve(S); q("#ed-out").textContent = v.ok ? v.text : "確定読み切り: " + v.msg; }, "ed-solve"); b1.disabled = !ok || hn > 6; b1.title = "手駒 6 枚以下で使えます";
@@ -27578,6 +27591,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.9", d: "2026-12-09", tag: "ui", tagJa: "使いやすくなった", t: "局面エディタで、置けない駒は選べないようにしました", p: [
+      "駒のプルダウンには、まだ置ける駒だけが出ます。32 枚を使い切った駒（3 枚目の王など）は出ません。",
+      "配牌からでは、1 人で 6 枚目になるしと、同じ組の 2 人目の五しになるしも出ません。"]},
     {v: "v244.8", d: "2026-12-08", tag: "ui", tagJa: "使いやすくなった", t: "今日の一局・セット対戦・仮説を試す・局面エディタを、分かりやすく使いやすくしました", p: [
       "AI基準卓との差を「同じ配りを AI 4 人で打った卓より n点 良い」のように言葉でも出します。",
       "セット対戦: 作り方の手順を出し、打ち終えたら自分の結果を順位表に入れます。メニューの「順位表」から前のセットの表を開けます。計算が止まった時の釦の名前を直しました。",
