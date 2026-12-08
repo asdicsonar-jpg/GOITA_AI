@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-63X1To43Nh5k3orIlpjorxIwlXx6PfD/kF61XjYWc5s=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-YcbOWGsuo1W26Q8dkZ9Dvb/z40YvouHEHCOVhjSvnsY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2112,7 +2112,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.6 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.6</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.7 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.7</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -11711,6 +11711,34 @@ try { if (typeof T1W === 'undefined') throw new Error('T1W が読めない'); if
 
  
 
+
+/* v244.7 FG・LG: 枠の中で開かれた時と、B の部品が読めない時の守り（セキュリティ便 S3）。どちらも知らせを出してから UI を止める。 */
+(function goitaStartGuard() {
+  function cover(id, lines, link) {
+    var box = document.createElement("div");
+    box.id = id; box.setAttribute("role", "alert");
+    box.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#fffaf0;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;font-size:16px;line-height:1.6;text-align:center";
+    for (var i = 0; i < lines.length; i++) { var p = document.createElement("p"); p.textContent = lines[i]; box.appendChild(p); }
+    if (link) { var a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "このページを直接開く"; box.appendChild(a); }
+    var kids = document.body ? Array.prototype.slice.call(document.body.children) : [];
+    for (var k = 0; k < kids.length; k++) { kids[k].inert = true; kids[k].setAttribute("aria-hidden", "true"); }
+    if (document.body) document.body.appendChild(box);
+    var bs = document.getElementById("btn-start"); if (bs) { bs.setAttribute("disabled", ""); bs.textContent = "開けません"; }
+    var st = document.getElementById("status-text"); if (st) st.textContent = lines[0];
+  }
+  var framed;
+  try { framed = window.top !== window.self; } catch { framed = true; }   /* 見られない＝別のオリジンの枠 */
+  if (framed) {
+    cover("frame-guard", ["ごいたは、ほかのページの中（枠の中）では動かしません。", "下のリンクから直接開いてください。"], location.href.split("#")[0]);
+    throw new Error("goita: framed");
+  }
+  if (typeof G_B === "undefined") {
+    cover("load-guard", ["読み込めませんでした（エンジンの部品のファイル gb.….js が見つかりません）。",
+      "zip の中から直接開いた時は、zip を全部展開するか、配信物の index.html（1 つのファイルの版）を開いてください。",
+      "公開のサイトで出た時は、開き直してください。"], null);
+    throw new Error("goita: G_B missing");
+  }
+})();
 
 const GOITA_ENGINE_REGISTRY = (() => {
   const ids = Object.freeze(["standard", "honest"]);
@@ -27459,6 +27487,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.7", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "ほかのページの中で開かれた時の守りと、読み込めない時の知らせを足しました", p: [
+      "ほかのサイトのページの中（枠の中）で開かれた時は、動かさずに「直接開く」のリンクを出します。知らないうちに操作させられるのを防ぎます。",
+      "Web版で部品のファイルが見つからない時は、「準備中…」のまま止まらず、訳と直し方を出します。",
+      "共有と取り込みのデータに、画面の部品になる文字を入れても、文字のまま出る事を確かめる試験を足しました。ふだんの使い方は変わりません。"]},
     {v: "v244.6", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "共有のURL・QR・取り込むファイルの確かめを強くしました", p: [
       "長すぎる共有のURLや貼り付けた文字（6万5千字を越える物）は、読まずに知らせて止めます。",
       "成績の取り込みは、16MBを越えるファイルを読まずに断ります。",
