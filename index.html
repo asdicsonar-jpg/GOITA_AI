@@ -2,401 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-63X1To43Nh5k3orIlpjorxIwlXx6PfD/kF61XjYWc5s=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
-  <!-- build: v220.6 に短い入門コース（3 場面・5 着手）と助言つきの 1 局練習を当てた（配信候補 v220.7 の元）。計画: docs/PLAN_短い入門コース_rev4_Opus5.5.md（§14 の裁定）・docs/PLAN_v220.7_入門コース配信_rev2_Opus5.5.md。適用: harness/apply_quickstart_v2.py。エンジン区画（G・G_B・T1）は不変。 -->
-  <!-- build: v244.4「局面エディタ（デュプリケート便4）」base=v244.3。UI の便（エンジン G・G_B・T1 は変えない）。
-       v244.4 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便4。
-       変更: harness/spec/v244_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v244.3 と同じ（局面は保存しない・URL の #study= で渡す）。
-       CACHE_NAME: goita-v244.3 → goita-v244.4. -->
-  <!-- build: v244.3「振り返りで仮説を試す（デュプリケート便3）」base=v244.2。UI の便（エンジン G・G_B・T1 は変えない）。
-       v244.3 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便3。
-       変更: harness/spec/v244_3_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v244.2 と同じ（仮説は保存しない・URL の #study= で渡す）。
-       CACHE_NAME: goita-v244.2 → goita-v244.3. -->
-  <!-- build: v244.2「仲間内のセット対戦（デュプリケート便2）」base=v244.1。UI の便（エンジン G・G_B・T1 は変えない）。
-       v244.2 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便2。
-       変更: harness/spec/v244_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。新しい保存: goita_dup_state_v1・goita_dup_hist_v1・goita_dup_rank_v1・goita_dup_nick_v1（ほかの保存の形は v244.1 と同じ）。
-       CACHE_NAME: goita-v244.1 → goita-v244.2. -->
-  <!-- build: v244.1「今日の一局を AI の基準卓と比べる（デュプリケート便1）」base=v244.0。UI の便（エンジン G・G_B・T1 は変えない）。
-       v244.1 指示: Sonar 2026-12-08「この設計書に従い実装に進め」。設計書 Rev.4（非同期デュプリケート＆局面エディタ・仮説分岐）の便1。
-       変更: harness/spec/v244_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v244.0 と同じ。
-       CACHE_NAME: goita-v244.0 → goita-v244.1. -->
-  <!-- build: v244.0「G_B の組み立てを関数の差し替えに（D3）」base=v243.11。エンジンの便（ブロック 2 の組み立て役だけ・G の文と組み立てた B の文は v243.11 と byte で同じ）。
-       v244.0 指示: Sonar 2026-12-08 08:46「残った三つを進めること」。計画 Ver.4 改訂 rev1 の D3。
-       変更: harness/spec/v244_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.11 と同じ。
-       CACHE_NAME: goita-v243.11 → goita-v244.0. -->
-  <!-- build: v243.11「成績の窓を 3 つのタブに（Stage 1）」base=v243.10。UI の便（エンジンは変えない）。
-       v243.11 指示: Sonar 2026-12-08「計画書 Ver.4 を精査し、要れば直して実装に移れ」。計画 Ver.4 改訂 rev1 の便4・対応表 rev0。
-       変更: harness/spec/v243_11_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.10 と同じ。
-       CACHE_NAME: goita-v243.10 → goita-v243.11. -->
-  <!-- build: v243.10「設定の入口を『調整』の窓に 1 つに（C6 段 3）」base=v243.9。UI の便（エンジンは変えない）。
-       v243.10 指示: Sonar 2026-12-06「C6 の段 2・段 3を進めて」。段 3 の幅は決めのカードの勧め「移す（計画どおり）」。
-       変更: harness/spec/v243_10_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.9 と同じ。
-       CACHE_NAME: goita-v243.9 → goita-v243.10. -->
-  <!-- build: v243.9「設定の読み書きを 1 つの表から（C6 段 2）」base=v243.8。UI の便（エンジンは変えない・画面の見た目も変えない）。
-       v243.9 指示: Sonar 2026-12-06「C6 の段 2・段 3を進めて」。棚卸し: C6 段 1（設定の棚卸し v243.6 基準）。
-       変更: harness/spec/v243_9_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.8 と同じ。
-       CACHE_NAME: goita-v243.8 → goita-v243.9. -->
-  <!-- build: v243.8「スマホの横向きで『縦にしてください』の帯」base=v243.7。UI の便（エンジンは変えない・JS も変えない）。
-       v243.8 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便3（C3・決め D-C3 は (b)）。
-       変更: harness/spec/v243_8_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.7 と同じ。
-       CACHE_NAME: goita-v243.7 → goita-v243.8. -->
-  <!-- build: v243.7「PC の AI分析を右の列に・PC のキーで打つ」base=v243.6。UI の便（エンジンは変えない）。
-       v243.7 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便2（C2・C4）。
-       変更: harness/spec/v243_7_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.6 と同じ（設定の鍵を 2 つ足すだけ）。
-       CACHE_NAME: goita-v243.6 → goita-v243.7. -->
-  <!-- build: v243.6「勝負の終わりの局ごとの点・テーマ『端末に合わせる』」base=v243.5。UI の便（エンジンは変えない）。
-       v243.6 指示: Sonar 2026-12-06 16:56（勧めどおり実装まで）。計画: UI/UX の次の改善 rev1 の便1（C1・C5・T0）。
-       変更: harness/spec/v243_6_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.5 と同じ。
-       CACHE_NAME: goita-v243.5 → goita-v243.6. -->
-  <!-- build: v243.5「録画から保存・共有までの流れ・観戦を始める前からの録画」base=v243.4。UI の便（エンジンは変えない）。
-       v243.5 指示: Sonar 2026-12-05 21:55・22:00（勧めどおり 1 便で全部）。案: 録画から共有までの流れの改善案（v243.4 基準）の B1・A1〜A7。
-       変更: harness/spec/v243_5_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・成績・保存の形は v243.4 と同じ。
-       CACHE_NAME: goita-v243.4 → goita-v243.5. -->
-  <!-- build: v243.4「UI の便 2（U1 推奨は自分で開くまで出さない・U2 定石だけなら…の対比）」base=v243.3。UI の便（エンジンは変えない）。
-       v243.4 指示: Sonar 2026-12-03 18:27・2026-12-04 10:56。指示書: TASK_UIの改善_U1-U5_rev0.md（2 便の便 2）。仕様: REPORT_U1-U5_UIの試作と確かめ_v241.0_Fable5.2.md。
-       変更: harness/spec/v243_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.3 と同じ（設定に adviceAsk・adviceContrast を足す）。
-       CACHE_NAME: goita-v243.3 → goita-v243.4. -->
-  <!-- build: v243.3「UI の便 1（U3 候補手バッジの互角の線・U5 押してからの応答の記録・U4 文字を大きく）」base=v243.2。UI の便（エンジンは変えない）。
-       v243.3 指示: Sonar 2026-12-03 18:27・2026-12-04 10:41。指示書: TASK_UIの改善_U1-U5_rev0.md（2 便の便 1）。仕様: REPORT_U1-U5_UIの試作と確かめ_v241.0_Fable5.2.md。
-       変更: harness/spec/v243_3_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.2 と同じ（設定に bigText を足す）。
-       CACHE_NAME: goita-v243.2 → goita-v243.3. -->
-  <!-- build: v243.2「MP4（動画を X に上げられる MP4（H.264・AAC）にする）」base=v243.1。UI の便（エンジンは変えない）。
-       v243.2 指示: Sonar 2026-12-04「H.264 / AAC動画にしないとXにあっぷできないので動画出力形式を変更して」。
-       変更: harness/spec/v243_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.1 と同じ。
-       CACHE_NAME: goita-v243.1 → goita-v243.2. -->
-  <!-- build: v243.1「VID（対局を動画や GIF にして渡す・PC は打っている画面の録画）」base=v243.0。UI の便（エンジンは変えない）。
-       v243.1 指示: Sonar 2026-12-03 20:15・21:16・22:35・23:21、2026-12-04 05:55。計画: docs/exp_VID/PLAN_対局の動画と共有_VID_v243.0基準_Fable5.2.md。
-       変更: harness/spec/v243_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v243.0 と同じ。
-       CACHE_NAME: goita-v243.0 → goita-v243.1. -->
-  <!-- build: v243.0「規範 C-08 の守り・G_B の組み立ての照らし」base=v242.0。エンジンの便（G の行の数が 1 行増える）。
-       v243.0 指示: Sonar 2026-12-02 15:06「改善案に従って実施せよ」。計画と事前登録: docs/exp_C08/PLAN_PREREG_C08とG_B照らし_v243.0.md。
-       変更: harness/spec/v243_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。敵が確実に し で受けて上がる局面だけ AI の攻めが変わる。保存の形は v242.0 と同じ。
-       CACHE_NAME: goita-v242.0 → goita-v243.0. -->
-  <!-- build: v242.0「エンジンの死んだコードの整理 3 回目（挙動は変えない）」base=v241.1。エンジンの便（G の行の数が 64 行減る）。
-       v242.0 指示: Sonar 2026-12-02 08:49。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理3_v242.0.md。
-       変更: harness/spec/v242_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v241.1 と同じ。
-       CACHE_NAME: goita-v241.1 → goita-v242.0. -->
-  <!-- build: v241.1「遊び方と定石の文から受け上がりを外す」base=v241.0。UI の便（エンジンは変えない）。
-       v241.1 指示: Sonar 2026-12-02 08:49。今のルール（v220.45 から）では手駒1枚では受けられず、上がりは最後の攻めだけ。
-       変更: harness/spec/v241_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v241.0 と同じ。
-       CACHE_NAME: goita-v241.0 → goita-v241.1. -->
-  <!-- build: v241.0「エンジンの死んだコードの整理 2 回目（挙動は変えない）」base=v240.0。エンジンの便（G の行の数が 123 行減る）。
-       v241.0 指示: Sonar 2026-12-01 22:15（外部の整理計画書）。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理2_v241.0.md。
-       変更: harness/spec/v241_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v240.0 と同じ。
-       CACHE_NAME: goita-v240.0 → goita-v241.0. -->
-  <!-- build: v240.0「エンジンの死んだコードの整理（挙動は変えない）」base=v239.2。エンジンの便（G の行の数が 155 行減る）。
-       v240.0 指示: Sonar 2026-12-01 15:24（改訂計画 Ver.4.1 の伺い 13）。計画と事前登録: docs/exp_DC/PLAN_PREREG_死んだコードの整理_v240.0.md。
-       変更: harness/spec/v240_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の手・保存の形は v239.2 と同じ。
-       CACHE_NAME: goita-v239.2 → goita-v240.0. -->
-  <!-- build: v239.2「PT・GC（処理時間の記録を足す・考え中の Worker を止める）」base=v239.1。UI の便。
-       v239.2 指示: Sonar 2026-12-01 09:37（改善プラン docs/exp_JK/obl/PLAN_改善_外部レビューの取り入れ_rev0.md の v239.2）。
-       変更: harness/spec/v239_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v239.1 と同じ。
-       CACHE_NAME: goita-v239.1 → goita-v239.2. -->
-  <!-- build: v239.1「GW（強い AI を Web Worker で考えさせ、1 手の時間に上限）」base=v239.0。UI の便（OBL の Phase 1b）。
-       指示: Sonar 2026-11-30 21:58（Worker と時間の上限を先に作る）。計画: docs/exp_JK/obl/PLAN_Phase1b_Worker_時間の上限_rev0.md。
-       変更: harness/spec/v239_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v239.0 と同じ。
-       CACHE_NAME: goita-v239.0 → goita-v239.1. -->
-  <!-- build: v239.0「5しの相方とのし攻め（最初の攻め）と理由の文の直し」base=v238.0。エンジンの便。
-       指示: Sonar 2026-11-30（Fable の残りを進める・C-01 に例外）。事前登録: docs/exp_JK/pa/PREREG_PA_5しの相方の最初の攻め_v238.0.md（規範はし攻めプロトコル 1.10 版）。
-       変更: harness/spec/v239_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v238.0 と同じ。
-       CACHE_NAME: goita-v238.0 → goita-v239.0. -->
-  <!-- build: v238.0「SKeq（し＝残りの攻めの時のしの伏せ）」base=v237.0。エンジンの便。
-       指示: Sonar 2026-11-29（SKeq を進める）。事前登録: docs/exp_JK/skq/PREREG_SKQ_し＝残り攻めのしの伏せ_確かめ直し_v237.0.md（規範はし攻めプロトコル 1.8 版）。
-       変更: harness/spec/v238_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v237.0 と同じ。
-       CACHE_NAME: goita-v237.0 → goita-v238.0. -->
-  <!-- build: v237.0「GE・GC′（5し続行の局の伏せ）」base=v235.1。エンジンの便。
-       指示: Sonar 2026-11-29（Fable 5.2 の検証の勧めどおり・し攻めの規範 C-11・C-13 を書き換えてよい）。事前登録: docs/exp_JK/gx2/PREREG_GX2_5しの局の伏せ_確かめ直し_v235.1.md（規範はし攻めプロトコル 1.7 版）。
-       変更: harness/spec/v237_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v235.1 と同じ。
-       CACHE_NAME: goita-v235.1 → goita-v237.0. -->
-  <!-- build: v235.1「PM（処理時間の記録）」base=v235.0。UI の便。
-       指示: Sonar 2026-11-27（推奨があれば実施・改訂計画 Ver.4.1 §5 伺い 5 の勧め）。手順書: docs/exp_P1/PROCEDURE_実機の計測_v235.1.md。
-       変更: harness/spec/v235_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v235.0 と同じ。
-       CACHE_NAME: goita-v235.0 → goita-v235.1. -->
-  <!-- build: v235.0「PC（意図的パスの後の読みを直す）」base=v234.0。エンジンの便。
-       指示: Sonar 2026-11-27（方式 C などの意図的パスの後の読みを直す）。事前登録: docs/exp_P2/PREREG_PC_意図的パスの読み_v234.0.md。
-       変更: harness/spec/v235_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v234.0 と同じ。
-       CACHE_NAME: goita-v234.0 → goita-v235.0. -->
-  <!-- build: v234.0「GS（5 し の宣言を推定の硬い条件にする）」base=v233.0。エンジンの便。
-       指示: Sonar 2026-11-26（改訂計画 Ver.4.1 の Phase 0・作る）。事前登録: docs/exp_P4/PREREG_P0_5し_はしごと非劣性_v233.0.md。
-       変更: harness/spec/v234_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v233.0 と同じ。
-       CACHE_NAME: goita-v233.0 → goita-v234.0. -->
-  <!-- build: v233.0「B4U（伏せ 4 枚の馬の処分で、し 1 枚なら し を伏せて馬を残す）」base=v232.0。エンジンの便。
-       指示: Sonar 2026-11-26（Fable の候補表の残りを進める）。事前登録: docs/exp_JK/PREREG_B4U_伏せ4枚の馬の処分_はしご_v232.0.md。
-       変更: harness/spec/v233_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v232.0 と同じ。
-       CACHE_NAME: goita-v232.0 → goita-v233.0. -->
-  <!-- build: v232.0「B8KP（伏せ 8 枚で、3 枚以上ある駒も残して 2 枚の駒を伏せる）」base=v231.0。エンジンの便。
-       指示: Sonar 2026-11-25（T1 に寄せる・v232.0 を作る）。事前登録: docs/exp_JK/PREREG_B8KP_代わりの駒をT1に寄せる_はしご_v231.0.md。
-       変更: harness/spec/v232_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v231.0 と同じ。
-       CACHE_NAME: goita-v231.0 → goita-v232.0. -->
-  <!-- build: v231.0「B8K（伏せ 8 枚でペアが 2 組以上ならしの処分をしない）・使えない王の矯正の理由の文」base=v230.0。エンジンの便。
-       指示: Sonar 2026-11-24（候補 4・前の引き継ぎの残り）。事前登録: docs/exp_JK/PREREG_B8K_伏せ8枚のしの処分_はしご_v230.0.md。
-       変更: harness/spec/v231_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v230.0 と同じ。
-       CACHE_NAME: goita-v230.0 → goita-v231.0. -->
-  <!-- build: v230.0「B6（伏せ 6 枚で し を残す時はしの処分をしない）」base=v229.0。エンジンの便。
-       指示: Sonar 2026-11-23（案 C 段 1・推奨の案で）。計画: docs/PLAN_v230.0_B6_rev0_Opus5.5.md。打ち比べ: docs/exp_JK/。
-       変更: harness/spec/v230_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v229.0 と同じ。
-       CACHE_NAME: goita-v229.0 → goita-v230.0. -->
-  <!-- build: v229.0「Solver の予約を、書いた時の手に結び付ける（R3）」base=v228.0。エンジンの便。
-       指示: Sonar 2026-11-22（３を進めて・v229.0 を作る）。計画: docs/PLAN_v229.0_予約の結び付け_rev0_Opus5.5.md。
-       変更: harness/spec/v229_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v228.0 と同じ。
-       CACHE_NAME: goita-v228.0 → goita-v229.0. -->
-  <!-- build: v228.0「し攻め中の『敵の受け確率0%』の言い方を直す（手は変えない）」base=v227.0。エンジンの便（エンジンの文だけ）。
-       指示: Sonar 2026-11-22（進めてよい）。計画: docs/PLAN_v228.0_受け確率の言い方_rev0_Opus5.5.md。
-       変更: harness/spec/v228_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v227.0 と同じ。
-       CACHE_NAME: goita-v227.0 → goita-v228.0. -->
-  <!-- build: v227.0「P1-a′（攻めの候補を合法な攻めに・王で攻められない時は し 1 枚を外さない）」base=v226.0。エンジンの便。
-       指示: Sonar 2026-11-21（P1-a′ で v227.0 を作る）。計画: docs/PLAN_v227.0_P1a2_rev0_Opus5.5.md。打ち比べ: docs/exp_JK/。
-       変更: harness/spec/v227_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v226.0 と同じ。
-       CACHE_NAME: goita-v226.0 → goita-v227.0. -->
-  <!-- build: v226.0「P4-b 方式 C（親の最初の金銀馬への第 1 応答をパスと同駒受けの MC で比べる）」base=v225.0。エンジンの便。
-       指示: Sonar 2026-11-20（P4-b 方式 C を入れる便にする）。計画: docs/PLAN_v226.0_P4b方式C_rev0_Opus5.5.md。打ち比べ: docs/exp_JK/。
-       変更: harness/spec/v226_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v225.0 と同じ。
-       CACHE_NAME: goita-v225.0 → goita-v226.0. -->
-  <!-- build: v225.0「受攻の整合の直し（P0 確定勝ちの保護・推奨の予約）」base=v224.0。エンジンの便。
-       指示: Sonar 2026-11-19（受攻アルゴリズム改善計画・乙）・2026-11-20（推奨の予約は案 E・P1-a は分解で負と分かり外す）。計画: docs/PLAN_v225.0_P0_P1a_推奨の予約_rev0_Opus5.5.md。打ち比べ: docs/exp_JK/。
-       変更: harness/spec/v225_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。保存の形は v224.0 と同じ。
-       CACHE_NAME: goita-v224.0 → goita-v225.0. -->
-  <!-- build: v224.0「相方の合図の文をし攻めに（SKW）」base=v223.21。エンジンの便（文だけ）。
-       指示: Sonar 2026-11-16（し攻めの語の訂正・エンジンの中の 1 か所は次のエンジンの便で）・2026-11-18（先に進める）。計画: docs/PLAN_v224.0_し攻めの言い方_rev1_Opus5.5.md。報告: docs/IMPLEMENTATION_REPORT_v224.0_rev1_Opus5.5.md。
-       変更: harness/spec/v224_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。指し手・出る条件・保存の形は v223.21 と同じ。
-       CACHE_NAME: goita-v223.21 → goita-v224.0. -->
-  <!-- build: v223.21「振り返りで、選んだ 1 手をほかの候補と推定で比べる（KF-04・KFE）」base=v223.20。UI の便。
-       指示: Sonar 2026-11-18（工程 7 を進めて・KF-04 の検証仕様を承認）。仕様: docs/SPEC_KF-04_検証仕様_rev2_承認済み_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v223.21_rev1_Fable5.2.md。
-       変更: harness/spec/v223_21_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v223.20 と同じ（エンジンの公開の関数を呼ぶだけ）。
-       CACHE_NAME: goita-v223.20 → goita-v223.21. -->
-  <!-- build: v223.20「選択の傾向の一覧から、その手を 1 問で開く（KQL）」base=v223.19。UI の便。
-       指示: Sonar 2026-11-18（工程 7 を進めて）。棋譜分析の実装指示書 第6版 3 節（件数から対象の棋譜と手番号を開き、一手クイズへ進める）。報告: docs/IMPLEMENTATION_REPORT_v223.20_rev1_Fable5.2.md。
-       変更: harness/spec/v223_20_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v223.19 と同じ。
-       CACHE_NAME: goita-v223.19 → goita-v223.20. -->
-  <!-- build: v223.19「はじめの画面へ戻るボタンの名前を揃える・小さい駒数の表は数字だけ・札が開いていても 1 回のタップで駒が出る（NAM・CP2・KT2）」base=v223.18。UI の便。
-       指示: Sonar 2026-11-18（1・2 ともに直す。6-C に進め）・2026-11-16 の決め（下の帯と窓は はじめの画面へ・上の帯は はじめへ）。報告: docs/IMPLEMENTATION_REPORT_v223.19_rev1_Fable5.2.md。
-       変更: harness/spec/v223_19_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v223.18 と同じ。
-       CACHE_NAME: goita-v223.18 → goita-v223.19. -->
-  <!-- build: v223.18「出したままの駒数の表を盤のすぐ下へ・出せない駒はタップで駒札（CPS・KTP）」base=v223.17。UI の便。
-       指示: Sonar 2026-11-17（案Ａで進めて）・2026-11-18 の決め（表の置き場は盤のすぐ下・駒札は出せない駒のタップで開く）。報告: docs/IMPLEMENTATION_REPORT_v223.18_rev1_Fable5.2.md。
-       変更: harness/spec/v223_18_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v223.17 と同じ。
-       CACHE_NAME: goita-v223.17 → goita-v223.18. -->
-  <!-- build: v223.17「駒数ボタンを押して出したままに・動きを減らす 設定（CPN・RMO）」base=v223.16。UI の便。
-       指示: Sonar 2026-11-17（次に進んで・6-F の決め: 駒数ボタンを押して出したままに・動きを減らす設定を作る）。報告: docs/IMPLEMENTATION_REPORT_v223.17_rev1_Fable5.2.md。
-       変更: harness/spec/v223_17_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジンは v223.16 と同じ。設定に reduceMotion が 1 つ増える。
-       CACHE_NAME: goita-v223.16 → goita-v223.17. -->
-  <!-- build: v223.16「状況表示を高さの足りる広い画面でも出す・出せる駒の下に線（TFW・LGM）」base=v223.15。UI の便。
-       指示: Sonar 2026-11-17（v223.16を作れ・状況表示は高さが足りる時だけ・出せる駒は下に短い線）。報告: docs/IMPLEMENTATION_REPORT_v223.16_rev1_Fable5.2.md。
-       変更: harness/spec/v223_16_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。CSS だけ。エンジン・保存の形は v223.15 と同じ。
-       CACHE_NAME: goita-v223.15 → goita-v223.16. -->
-  <!-- build: v223.15「はじめの画面の 学ぶ・記録 に 調整 と 過去の局（ADJ・PGL）」base=v223.14。UI の便。
-       指示: Sonar 2026-11-16（工程 6 の残りを進めて）・2026-11-17（進めて）。報告: docs/IMPLEMENTATION_REPORT_v223.15_rev1_Fable5.2.md。
-       変更: harness/spec/v223_15_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・調整の窓の中身・振り返りは v223.14 と同じ。
-       CACHE_NAME: goita-v223.14 → goita-v223.15. -->
-  <!-- build: v223.14「対局中の 成績の対象外 の札・振り返りと観戦の 全公開 の札（XTG・OTG）」base=v223.13。UI の便。
-       指示: Sonar 2026-11-17（対象外の札は理由も書く・全公開の札は振り返りと観戦の両方）。報告: docs/IMPLEMENTATION_REPORT_v223.14_rev1_Fable5.2.md。
-       変更: harness/spec/v223_14_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・成績の集計は v223.13 と同じ。
-       CACHE_NAME: goita-v223.13 → goita-v223.14. -->
-  <!-- build: v223.13「選択の傾向（件数）: 助言を出した局を別にする・条件の内訳を添える（HNT）」base=v223.12。UI の便。
-       指示: Sonar 2026-11-16（助言の局だけ別の行）。報告: docs/IMPLEMENTATION_REPORT_v223.13_rev1_Fable5.2.md。
-       変更: harness/spec/v223_13_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・成績の集計は v223.12 と同じ。
-       CACHE_NAME: goita-v223.12 → goita-v223.13. -->
-  <!-- build: v223.12「はじめの画面に 学ぶ・記録 の入口（ENT）」base=v223.11。UI の便。
-       指示: Sonar 2026-11-16（工程 6 に進んで・置き場は完全ガイドの下・復習は期日の札が在る時だけ）。報告: docs/IMPLEMENTATION_REPORT_v223.12_rev1_Fable5.2.md。
-       変更: harness/spec/v223_12_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・それぞれの窓の中身は v223.11 と同じ。
-       CACHE_NAME: goita-v223.11 → goita-v223.12. -->
-  <!-- build: v223.11「成績の窓に 選択の傾向（件数）（KF-03・案 A）（KFT）」base=v223.10。UI の便。
-       指示: Sonar 2026-11-16（検証仕様 案 A の承認）。報告: docs/IMPLEMENTATION_REPORT_v223.11_rev1_Fable5.2.md。
-       変更: harness/spec/v223_11_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・今の成績と解析は v223.10 と同じ。
-       CACHE_NAME: goita-v223.10 → goita-v223.11. -->
-  <!-- build: v223.10「合図・受けの助言・悪手ツアーの文の言い直し（SGT・MGT・TET）」base=v223.9。UI の便（文だけ）。
-       指示: Sonar 2026-11-16（文案どおり・し攻めの語の訂正）。報告: docs/IMPLEMENTATION_REPORT_v223.10_rev1_Fable5.2.md。
-       変更: harness/spec/v223_10_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。出る条件・働き・エンジン・保存の形は v223.9 と同じ。
-       CACHE_NAME: goita-v223.9 → goita-v223.10. -->
-  <!-- build: v223.9「局の終わりの帯を、振り返り・練習から戻った後も同じ並びに／流局の局も共有できる（OBK・SHO）」base=v223.8。UI の便。
-       指示: Sonar 2026-11-15（統合見直し案の工程 6 の残り・小さい便を順に）。報告: docs/IMPLEMENTATION_REPORT_v223.9_rev1_Fable5.2.md。
-       変更: harness/spec/v223_9_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・解析は v223.8 と同じ。
-       CACHE_NAME: goita-v223.8 → goita-v223.9. -->
-  <!-- build: v223.8「保存が無い時は稽古札をカードの下へ・主操作のボタンの字を 16px に（KPL・MBF）」base=v223.7。UI の便。
-       指示: Sonar 2026-11-15（案 A・主操作のボタンの字は 16px）。報告: docs/IMPLEMENTATION_REPORT_v223.8_rev1_Fable5.2.md。
-       変更: harness/spec/v223_8_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。稽古札の中身と出る条件・エンジン・保存の形は v223.7 と同じ。
-       CACHE_NAME: goita-v223.7 → goita-v223.8. -->
-  <!-- build: v223.7「はじめの画面の小さい字と、文字を大きくした時の題字（SFT・RFL）」base=v223.6。UI の便（CSS だけ）。
-       指示: 初期画面の改善提案 改訂第5版 4・5（Sonar 2026-11-15: 進める）。報告: docs/IMPLEMENTATION_REPORT_v223.7_rev1_Fable5.2.md。
-       変更: harness/spec/v223_7_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。HTML・JS・エンジン・保存の形は v223.6 と同じ。
-       CACHE_NAME: goita-v223.6 → goita-v223.7. -->
-  <!-- build: v223.6「はじめの画面の配置と字の色（LAY・CTR）」base=v223.5。UI の便（CSS と HTML）。
-       指示: 初期画面の改善提案 改訂第5版 1・4（Sonar 2026-11-15 の決め）。報告: docs/IMPLEMENTATION_REPORT_v223.6_rev1_Fable5.2.md。
-       変更: harness/spec/v223_6_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。JS・エンジン・保存の形は v223.5 と同じ。
-       CACHE_NAME: goita-v223.5 → goita-v223.6. -->
-  <!-- build: v223.5「相手・相方の AI の段を保存する（STS）」base=v223.4。UI の便。
-       指示: Sonar 2026-11-15（段を保存する）。報告: docs/IMPLEMENTATION_REPORT_v223.5_rev1_Fable5.2.md。
-       変更: harness/spec/v223_5_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。設定の保存に鍵 2 つ（tierN・tierEW）が増える。エンジン・対局と記録の保存の形は v223.4 と同じ。
-       CACHE_NAME: goita-v223.4 → goita-v223.5. -->
-  <!-- build: v223.4「プリセットの選択の印を、今の設定と合っている時だけ付ける（一致判定: LMJ）」base=v223.3。UI の便。
-       指示: 初期画面の改善提案 改訂第5版 2-1（Sonar 2026-11-14: 明示する全項目・語は出さない・今の設定から付け直す）。報告: docs/IMPLEMENTATION_REPORT_v223.4_rev1_Fable5.2.md。
-       変更: harness/spec/v223_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・画面の並びは v223.3 と同じ。
-       CACHE_NAME: goita-v223.3 → goita-v223.4. -->
-  <!-- build: v223.3「保存した対局の破棄の確認の窓と、プリセットの選択の読み上げ（RDC・LAP）」base=v223.2。UI の便。
-       指示: 初期画面の改善提案 改訂第5版 2-3・3-2（Sonar 2026-11-14 進める・やめるを先で強調）。検証: docs/REVIEW_初期画面改善提案_改訂第5版_妥当性の検証_2026-11-14.md。報告: docs/IMPLEMENTATION_REPORT_v223.3_rev1_Fable5.2.md。
-       変更: harness/spec/v223_3_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形・画面の並びは v223.2 と同じ。
-       CACHE_NAME: goita-v223.2 → goita-v223.3. -->
-  <!-- build: v223.2「教材の設定に戻るの後始末と、振り返りを閉じた後の対局の続き（TXS）」base=v223.1。UI の便。
-       指示: 統合見直し案 第2版 6.1・工程 5-3（Sonar 2026-11-14 根ごと直す）。調べ: docs/REPORT_工程5-3_状態の混ざり_2026-11-14.md。報告: docs/IMPLEMENTATION_REPORT_v223.2_rev1_Fable5.2.md。
-       変更: harness/spec/v223_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存の形は v223.1 と同じ。
-       CACHE_NAME: goita-v223.1 → goita-v223.2. -->
-  <!-- build: v223.1「勝ちの演出の間に次の局へ進んだ時、終わった局の自動の振り返りを開かない（WCG）」base=v223.0。UI の便。
-       指示: 統合見直し案 第2版 6.2・工程 5-2（Sonar 2026-11-14 穴 1 だけ直す）。調べ: docs/REPORT_工程5-0_5-1_台帳と混線の試験_2026-11-14.md。報告: docs/IMPLEMENTATION_REPORT_v223.1_rev1_Fable5.2.md。
-       変更: harness/spec/v223_1_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。エンジン・保存は v223.0 と同じ。
-       CACHE_NAME: goita-v223.0 → goita-v223.1. -->
-  <!-- build: v223.0「5 し の相談の票に先取点を渡す（GST）」base=v222.0。エンジンの便。
-       指示: 統合見直し案 第2版 5.3（A03・Sonar 2026-11-14 両方直す）。調べ: docs/REPORT_A03_A02_調べ_2026-11-13.md。計画: docs/PLAN_v223.0_5しの票の先取点_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v223.0_rev1_Fable5.2.md。
-       変更: harness/spec/v223_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。先取点 150 の票は v222.0 と同じ。先取点 100・300 の 5 し の相談の票が変わる。指し手は変わらない。
-       CACHE_NAME: goita-v222.0 → goita-v223.0. -->
-  <!-- build: v222.0「強い AI の勝負の評価に先取点を渡す（MEQ）」base=v221.7。エンジンの便。
-       指示: 統合見直し案 第2版 5.1（A01・Sonar 2026-11-13 直す）。計画: docs/PLAN_v222.0_勝負の評価の先取点_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v222.0_rev1_Fable5.2.md。
-       変更: harness/spec/v222_0_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。先取点 150 の手は v221.7 と同じ。先取点 100・300 の「強い」「協力」の手と助言が変わる。
-       CACHE_NAME: goita-v221.7 → goita-v222.0. -->
-  <!-- build: v221.7「今回の 1 問（元の対局に触れない一手クイズ: KFQ）」base=v221.6。
-       指示: 棋譜分析の実装指示書 第6版の 2・2.1・1.5（Sonar 2026-11-13 次の工程に進め・範囲を広げて作る）。計画: docs/PLAN_v221.7_今回の1問_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v221.7_rev1_Fable5.2.md。
-       変更: harness/spec/v221_7_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。元の対局・保存・局の終わりの今の解析はそのまま。AI の判断は v221.6 と同じ。
-       CACHE_NAME: goita-v221.6 → goita-v221.7. -->
-  <!-- build: v221.6「途中の手の上がり筋の確認（初手を固定した単独で確実な手順・検証器・分割実行: KFC）」base=v221.5。
-       指示: 棋譜分析の実装指示書 第6版の 1.2・1.3・1.3.1・6.1（Sonar 2026-11-13 次の工程に進め・結果を画面に出す・結果は保存しない）。計画: docs/PLAN_v221.6_確認手順_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v221.6_rev1_Fable5.2.md。
-       変更: harness/spec/v221_6_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。局の終わりの今の解析・番付・卒業の試しはそのまま。AI の判断は v221.5 と同じ。
-       CACHE_NAME: goita-v221.5 → goita-v221.6. -->
-  <!-- build: v221.5「足す物を先に: 最後の 2 枚の伏せの確かめ・応答の数え直し・点の文の言い直し（PFA・LSD・RSP・CRA・DLR）」base=v221.4。
-       指示: 棋譜分析の実装指示書 第6版の 1.1・1.2・1.2.1・1.3・1.4・1.6（Sonar 2026-11-13 足す物を先に）。計画: docs/PLAN_v221.5_足す物を先に_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v221.5_rev1_Fable5.2.md。
-       変更: harness/spec/v221_5_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。局の終わりの今の解析・番付・卒業の試しはそのまま。AI の判断は v221.4 と同じ。
-       CACHE_NAME: goita-v221.4 → goita-v221.5. -->
-  <!-- build: v221.4「棋譜の番号と始まりの条件を記録し、巻き戻せるのを今の勝負の棋譜だけにする（RID・RWL）」base=v221.3。
-       指示: 棋譜分析の実装指示書 第6版の 4.1・4.2・4.4（Sonar 2026-11-12 4 便の 1 便目）。計画: docs/PLAN_v221.4_記録の土台_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v221.4_rev1_Fable5.2.md。
-       変更: harness/spec/v221_4_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v221.3 と同じ。
-       CACHE_NAME: goita-v221.3 → goita-v221.4. -->
-  <!-- build: v221.3「詰めごいたの窓の文を、元の局に戻れる動きに合わせる（PZT）」base=v221.2。
-       指示: Sonar 2026-11-12 21:49 Ａ案を採用（v221.2 の報告の 3）。報告: docs/IMPLEMENTATION_REPORT_v221.3_rev1_Fable5.2.md。
-       変更: harness/spec/v221_3_apply.py（窓の注意書きの 1 文）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v221.2 と同じ。
-       CACHE_NAME: goita-v221.2 → goita-v221.3. -->
-  <!-- build: v221.2「練習から今の対局へ戻る・局面の作り直しの検査・巻き戻しの権限（PSR・RBS・RWP）」base=v221.1。
-       指示: Sonar 2026-11-12 統合見直し案 第2版の工程 2（R01・S01・現対局の権限）。計画: docs/PLAN_v221.2_練習と今の対局の切り離し_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v221.2_rev1_Fable5.2.md。
-       変更: harness/spec/v221_2_apply.py → lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v221.1 と同じ。
-       CACHE_NAME: goita-v221.1 → goita-v221.2. -->
-  <!-- build: v221.1「記録の守り（保存・再読み込み・書き出しと読み込みで棋譜と成績を失わない: DPS・DPQ・DPI）」base=v221.0。
-       指示: Sonar 2026-11-12 統合見直し案 第2版の工程 1（D01〜D05）。計画: docs/PLAN_v221.1_記録の守り_rev1_Fable5.2.md。報告: docs/IMPLEMENTATION_REPORT_v221.1_rev1_Fable5.2.md。
-       変更: harness/spec/v221_1_apply.py（保存の形・容量不足・取り込み）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v221.0 と同じ。
-       CACHE_NAME: goita-v221.0 → goita-v221.1. -->
-  <!-- build: v221.0「強いAIの攻めの読みと5しの相談を良くし、棋譜分析のための出し口を足す（TCW・TGM・KFX）」base=v220.59。
-       計画: docs/PLAN_v221.0_強いAIの攻めと5しとKFの出し口_rev1_Opus5.5.md。実験: docs/exp_TA/REPORT_final.md（組み合わせ 9,000 ペア +0.84 pt）。
-       変更: harness/spec/v221_0_apply.py（エンジンの便・G の行の数は同じ）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。
-       CACHE_NAME: goita-v220.59 → goita-v221.0. -->
-  <!-- build: v220.59「最強AIが読めないときの窓を Esc・外のクリックで閉じない（T1L）」base=v220.58。
-       指示: Sonar 2026-11-09 v220.58 レビュー対応の作業指示 §3。報告: docs/IMPLEMENTATION_REPORT_v220.59_rev1_Opus5.5.md。
-       変更: harness/spec/v220_59_apply.py（t1Unavailable の窓に _modalLocked）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v220.58 と同じ。
-       CACHE_NAME: goita-v220.58 → goita-v220.59. -->
-  <!-- build: v220.58「最強AIが読めないときは配る前に知らせる（T1G）」base=v220.57。
-       指示: Sonar 2026-11-08 仕様書 REM-04 →「REM-04 だけ作る」。照らし合わせ: docs/REVIEW_残存改善の仕様書_REM-01〜07_2026-11-08.md。報告: docs/IMPLEMENTATION_REPORT_v220.58_rev1_Opus5.5.md。
-       変更: harness/spec/v220_58_apply.py（newMatch・startGame の頭で最強AIが読めるかを見る・窓から続きをやり直す）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v220.57 と同じ。
-       CACHE_NAME: goita-v220.57 → goita-v220.58. -->
-  <!-- build: v220.57「AIの中の説明書きを直しました（OTC）」base=v220.56。
-       指示: Sonar 2026-11-08「残っている課題を解決せよ」。食い違いの直し docs/MEMO_食い違いの検証と直し_2026-11-07.md の 18。報告: docs/IMPLEMENTATION_REPORT_v220.57_rev1_Opus5.5.md。
-       変更: harness/spec/v220_57_apply.py（受けの MC の門の上の注釈 1 行・行の数は同じ）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。AI の判断は v220.56 と同じ。
-       CACHE_NAME: goita-v220.56 → goita-v220.57. -->
-  <!-- build: v220.56「最強AIの重みを丸めて、アプリのファイルを小さくしました（Q）」base=v220.55。
-       測り: docs/MEMO_T1の重みの量子化_2026-11-08.md・docs/T1Q/PREREG_T1Q_bf16_r2.md。報告: docs/IMPLEMENTATION_REPORT_v220.56_rev1_Opus5.5.md。
-       変更: harness/lib/t1quant.py（ブロック 3 の P の行と注釈の 1 行目だけ・丸め方は表 harness/spec/v220_56_apply.py の MODE）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B と T1 のエンジン（ブロック 4・5）は v220.55 と byte 一致。
-       CACHE_NAME: goita-v220.55 → goita-v220.56. -->
-  <!-- build: v220.55「最強AIのデータが読めないときに知らせる（T1R）・v220.53 の更新内容の文（C18T）」base=v220.54。
-       計画: docs/PLAN_Web版の直し_W1b_とv220.55_rev1_Opus5.5.md（Web 版の直しの提案 P4・7.4）。報告: docs/IMPLEMENTATION_REPORT_v220.55_rev1_Opus5.5.md。
-       変更: harness/spec/v220_55_apply.py（lib/apply_core.py・T1 の繋ぎのブロック 5 と UI のブロック 6・エンジンは変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。
-       CACHE_NAME: goita-v220.54 → goita-v220.55. -->
-  <!-- build: v220.54「最後の香・最後のし・相方の攻めの受け方を直す（KYO・SGL・PRB）」base=v220.53。
-       試作: docs/v220_54/。報告: docs/IMPLEMENTATION_REPORT_v220.54_rev1_Opus5.5.md。
-       変更: harness/spec/v220_54_apply.py（lib/apply_core.py・エンジン A の 6 行。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.53 → goita-v220.54. -->
-  <!-- build: v220.53「相方リーチのしは、敵が受ける見込みが低いときだけ通す（C-18 v1.5・K-26）」base=v220.52。
-       規範: docs/PROTOCOL_し攻め_v1.5.md。材料: docs/MSR_v220.53_規範に触れる4件_2026-11-06.md。報告: docs/IMPLEMENTATION_REPORT_v220.53_rev1_Opus5.5.md。
-       変更: harness/spec/v220_53_apply.py（lib/apply_core.py・エンジン A の 3 行。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.52 → goita-v220.53. -->
-  <!-- build: v220.52「強いAIの悪手を減らす 第2便（MC5: 手駒5枚の攻めも全読みのMC）」base=v220.51。
-       計画: docs/PLAN_v220.51-53_強いAIの悪手を減らす_rev1_Opus5.5.md §4-2。報告: docs/IMPLEMENTATION_REPORT_v220.52_試作_rev1_Opus5.5.md。
-       変更: harness/spec/v220_52_apply.py（lib/apply_core.py・エンジン A の 2 行。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.51 → goita-v220.52. -->
-  <!-- build: v220.51「強いAIの悪手を減らす 第1便（REJ・OSA・ODF・BRY2・SAT）」base=v220.50。
-       計画: docs/PLAN_v220.51-53_強いAIの悪手を減らす_rev1_Opus5.5.md §4-1。報告: docs/IMPLEMENTATION_REPORT_v220.51_試作_rev1_Opus5.5.md。
-       変更: harness/spec/v220_51_apply.py（lib/apply_core.py・エンジン A の 8 行。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.50 → goita-v220.51. -->
-  <!-- build: v220.50「中級バラバラの合図の1歩目と4歩目の文を短くし、吹き出しに収めました（TFT）」base=v220.49。
-       計画: docs/PLAN_v220.50_1と4歩目を短く_rev1_Opus5.5.md。
-       変更: harness/spec/v220_50_apply.py（lib/apply_core.py・教材の文 2 本）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.49 と byte 一致。
-       CACHE_NAME: goita-v220.49 → goita-v220.50. -->
-  <!-- build: v220.49「中級バラバラの合図の最後の歩の文を短くし、吹き出しに収めました（T13）」base=v220.48。
-       計画: docs/PLAN_v220.49_最後の歩を短く_rev1_Opus5.5.md。
-       変更: harness/spec/v220_49_apply.py（lib/apply_core.py・教材の文 1 本）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.48 と byte 一致。
-       CACHE_NAME: goita-v220.48 → goita-v220.49. -->
-  <!-- build: v220.48「バラバラの手と逆し攻めの文を、し攻めの決まり v1.4 に合わせました（BRT・JSK・ENT）」base=v220.47。
-       計画: docs/PLAN_v220.48_食い違いを直す_rev1_Opus5.5.md。
-       変更: harness/spec/v220_48_apply.py（lib/apply_core.py・教材と定石の文、エンジン A の理由の文と注釈。打ち方は変えない。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。
-       CACHE_NAME: goita-v220.47 → goita-v220.48. -->
-  <!-- build: v220.47「攻め安全牌しか残らない時は、敵に受けられうる香を伏せる（BRY）・共有リンクの棋譜の上がりの駒（KFS）」base=v220.46。
-       計画: docs/PLAN_v220.47_安全牌を残す伏せ_rev1_Opus5.5.md。
-       変更: harness/spec/v220_47_apply.py（lib/apply_core.py・エンジン A の 2 か所と UI の 1 か所。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.46 → goita-v220.47. -->
-  <!-- build: v220.46「逆し攻めを正しい形に（敵のし攻めはしで受けずにパス・RVS）・バラバラの手は大駒1枚までで、その大駒で合図（BRB）・バラバラの巻の配り（TUT）」base=v220.45。
-       計画: docs/PLAN_v220.46_逆し攻めとバラバラ_rev1_Opus5.5.md。条文: docs/PROTOCOL_し攻め_v1.4.md（§1・C-01・C-13）。
-       変更: harness/spec/v220_46_apply.py（lib/apply_core.py・エンジン A の 5 か所と教材の 2 か所。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.45 → goita-v220.46. -->
-  <!-- build: v220.45「最後の1枚で受けて上がる（受け上がり）を外し、手駒1枚では受けられないようにしました（UAG）」base=v220.44。
-       計画: docs/PLAN_v220.45_受け上がりを外す_rev1_Opus5.5.md。
-       変更: harness/spec/v220_45_apply.py（lib/apply_core.py・エンジン A の 7 か所。行の数は変えない）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G_B は G から組み立てる。
-       CACHE_NAME: goita-v220.44 → goita-v220.45. -->
-  <!-- build: v220.44「AIの王持ちの合図のしを、敵が残り2枚以下でしを受けて上がれる時は打たないようにし、棋譜に上がりの駒を出しました（OSR・KFX）」base=v220.43。
-       計画: docs/PLAN_v220.44_王持ち合図のリーチ守り_rev1_Opus5.5.md。
-       変更: harness/spec/v220_44_apply.py（lib/apply_core.py・エンジン A の 1 行と UI の 1 行）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G は v220.43 から OSR-1 の 1 行だけ違う（G_B は G から組み立てる）。
-       CACHE_NAME: goita-v220.43 → goita-v220.44. -->
-  <!-- build: v220.43「教材の文に、答えを見る前の問いと、失敗例との違いを足しました（TXQ）」base=v220.42。
-       計画: docs/PLAN_v220.43_教材の問いと違い_rev1_Opus5.5.md。
-       変更: harness/spec/v220_43_apply.py（lib/apply_core.py）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.42 と byte 一致。
-       CACHE_NAME: goita-v220.42 → goita-v220.43. -->
-  <!-- build: v220.42「狭い画面で、自分の手駒が下の操作の帯に隠れないように盤を縮めました（HFT）」base=v220.41。
-       計画: docs/PLAN_v220.42_手駒を帯の上に_rev1_Opus5.5.md。
-       変更: harness/spec/v220_42_apply.py（lib/apply_core.py）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.41 と byte 一致。
-       CACHE_NAME: goita-v220.41 → goita-v220.42. -->
-  <!-- build: v220.41「巻を選ぶ画面に巻ごとのおおよその時間を出し、教材で光らせた所に名前の札を付けました（TMN・SPN）」base=v220.40。
-       計画: docs/PLAN_v220.41_巻の時間と光の名前_rev1_Opus5.5.md。
-       変更: harness/spec/v220_41_apply.py（lib/apply_core.py）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.40 と byte 一致。
-       CACHE_NAME: goita-v220.40 → goita-v220.41. -->
-  <!-- build: v220.40「狭い画面で、上家と下家の札の 2 行目の分だけ盤が伸びていたのを戻しました（AIN2）」base=v220.39。
-       計画: docs/PLAN_v220.40_席の札の高さ_rev1_Opus5.5.md。
-       変更: harness/spec/v220_40_apply.py（lib/apply_core.py）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.39 と byte 一致。
-       CACHE_NAME: goita-v220.39 → goita-v220.40. -->
-  <!-- build: v220.39「研究用の第2エンジンを第1エンジンとの差でしまい、アプリのファイルをさらに約0.5MB小さくしました（P2）」base=v220.38。
-       計画: docs/PLAN_v220.39_エンジンBを差で持つ_rev1_Opus5.5.md。
-       変更: harness/lib/gbpack.py（ブロック 2 の G_B を組み立て役に・組み立てた文は v220.38 の G_B と byte 一致）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・T1 の区画は v220.38 と byte 一致。
-       CACHE_NAME: goita-v220.38 → goita-v220.39. -->
-  <!-- build: v220.38「最強AIの重みの詰め方を変えて、アプリのファイルを約1MB小さくしました（P1）」base=v220.37。
-       計画: docs/PLAN_v220.38_重みの詰め方_rev1_Opus5.5.md。
-       変更: harness/lib/t1pack.py（ブロック 3 の T1W だけ・中身は v220.37 と同じ）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 のエンジンの区画は v220.37 と byte 一致。
-       CACHE_NAME: goita-v220.37 → goita-v220.38. -->
-  <!-- build: v220.37「狭い画面で、上家と下家の強さの札を名前の下の行に出すようにしました（AIN）」base=v220.36。
-       計画: docs/PLAN_v220.37_席の札_rev1_Opus5.5.md。
-       変更: harness/spec/v220_37_apply.py（lib/apply_core.py）→ lib/release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.36 と byte 一致。
-       CACHE_NAME: goita-v220.36 → goita-v220.37. -->
-  <!-- build: v220.36「小さい字を少し大きくし、同じ駒が2枚並ぶ所で押した駒が選ばれるようにしました（FS・PAIR）」base=v220.35。
-       計画: docs/PLAN_v220.36_MSR-AB_rev1_Opus5.5.md。
-       変更: harness/apply_v220_36.py → apply_ui_release_r2.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.35 と byte 一致。
-       CACHE_NAME: goita-v220.35 → goita-v220.36. -->
-  <!-- build: v220.35「中くらいの画面でも、上の段が1行に収まるようにしました」base=v220.34。
-       計画: docs/PLAN_v220.35_MSR-C_rev2_Opus5.5.md。
-       変更: harness/apply_v220_35.py → apply_ui_release.py（版数・CHANGELOG・バッジ・sw.js・配信物の注釈落とし）。G・G_B・T1 の区画は v220.34 と byte 一致。
-       CACHE_NAME: goita-v220.34 → goita-v220.35. -->
-  <!-- build: v220.34「容量を空けました（見た目と動きは変わりません）」base=v220.33。
-       計画: docs/PLAN_v220.34_容量確保_rev3_Opus5.5.md。
-       変更: harness/apply_v220_34.py → apply_ui_release.py（版数・CHANGELOG・バッジ・sw.js・配信物の注釈落とし）。G・G_B・T1 の区画は v220.33 と byte 一致。
-       CACHE_NAME: goita-v220.33 → goita-v220.34. -->
-  <!-- build: v220.33「ガイドの各巻に、学ぶこと・覚えることの1行と、確認の1問を付けました（GUIDE・QUIZ・PAR）」base=v220.32。
-       計画: docs/PLAN_v220.33_学ぶこと覚えること確認_rev1_Opus5.5.md。
-       変更: harness/apply_v220_33.py → apply_ui_release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.32 と byte 一致。
-       CACHE_NAME: goita-v220.32 → goita-v220.33. -->
-  <!-- build: v220.32「ガイドの巻を並べ替え、受けないの巻を3つに分け、序の巻を短くしました（ORD・JO・UKS）」base=v220.31。
-       計画: docs/PLAN_v220.32_巻の並べ替え_rev1_Opus5.5.md。
-       変更: harness/apply_v220_32.py → apply_ui_release.py（版数・CHANGELOG・バッジ・sw.js）。G・G_B・T1 の区画は v220.31 と byte 一致。
-       CACHE_NAME: goita-v220.31 → goita-v220.32. -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ごいた">
@@ -419,7 +27,9 @@
     });
   }
 </script>
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Yuji+Boku&family=Yuji+Mai&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
  
@@ -2502,7 +2112,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.4 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.4</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.6 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.6</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -9846,55 +9456,7 @@ const G = (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = G;
 
 </script>
-<script>
-/* ===== 研究モード 第2エンジン B (app_honest / 符丁honesty強制版) — Aと99.6%同一・honestSignalFilterのみ差 ===== */
-/* ================================================================
- * ごいた v952 移植 — 純粋ロジック層 (DOM非依存 / Node.jsでテスト可能)
- *
- * 移植元: goita_v952_fairinfo.py
- *  - エンジン: 公式ルール完全実装 (王単独攻め禁止 / 王は香・しを切れない /
- *    王攻めは王でのみ受け / 最後の駒は攻めで上がり / 同駒上がり2倍 /
- *    勝者が次局の親 / 150点先取)
- *  - 5し相談: v951準拠 (単独5し=相方が自分の手のみで判断、検証済み3分岐表。
- *    敵同士2人5し=両相方の合意で配り直し、親子別閾値)
- *  - 合法情報レジーム: AIは他者の伏せ駒種を参照しない (閲覧者ビュー方式)
- *  - AI: ルール中核 + 終盤Solver(8枚, 完全移植) + 受けMC(伏せ事前分布つき,
- *    検証 +3.1pt p=0.042 の構成の軽量版)
- * ================================================================ */
-const G_B = (function () {
-  // v244.0（D3・harness/lib/gbpack.py）: B の文は、ブロック 1 のエンジン A の文に下の差を当てて組み立てる（組み立てた文は v243.11 までの B と byte で同じ）。
-  // 差: [関数の名前（null は A 全体）, 前の行の並び, 後の行の並び]。その関数の範囲で前の行の並びをちょうど 1 か所見つけて替える。行の番号は使わない
-  // （A の他の所で行が増えても減っても当たる）。関数が無い・2 つ在る・前の行が 0 か所か 2 か所以上なら止まる（黙って違う B を作らない）。
-  const D = [[null,["const G = (() => {"],["const G_B = (() => {"]],[null,["  }","  function attackChoice(st, seat, view, o) {"],["  }","  // [協力/可読性] 符丁honesty強制: ペアを持たないのに早い単独 金/銀/馬/香 を攻めると、人間相方が定石","  // (早い単独金銀馬=ペア / 序盤香=香2)で誤読する。ペア未保有の早期signal駒を候補から除く(代替がある時のみ)。","  function honestSignalFilter(cands, c, hist) {","    if (!cands || cands.length <= 1) return cands;","    const myAc = totalAttackCount(hist) + 1;","    const bad = k => (((k === \"金\" || k === \"銀\" || k === \"馬\") && myAc <= 4) || (k === \"香\" && myAc <= 8)) && (c[k] || 0) < 2;","    const keep = cands.filter(k => !bad(k));","    return keep.length >= 2 ? keep : cands; // 正直フィルタは選好であって単独指定はしない(2026-07-03): 1択に潰れる場合はMC比較へ委ねる","  }","  function attackChoice(st, seat, view, o) {"]],["attackChoice",["    if (rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"],["    // M-13(Planner裁定): engine B(coop/honest)の設計上のアイデンティティは「常に正直」。","    // honestSignalFilterはCOOP_SIGNAL非依存で無条件適用されるため、この分岐もCOOPゲートではなく","    // 恒偽ガードで無条件に無効化する(COOP_SIGNAL依存にすると研究モードB=honestの汚染が直らない)。","    if (false && rl >= 2 && isFirstAttackForMe(hist, seat) && damashiKyouAttackPhase(view) &&"]],["attackChoice",["      if (_forcePairLead) { const pp = cands.filter(k => (c[k] || 0) >= 2); if (pp.length) cands = pp; }"],["      if (_forcePairLead) { const pp = cands.filter(k => (c[k] || 0) >= 2); if (pp.length) cands = pp; }","      if (!_enemyReach) cands = honestSignalFilter(cands, c, hist);"]],["attackChoice",["    if (_forcePairLead) { const pp = cfb.filter(k => (c[k] || 0) >= 2); if (pp.length) { _excludedSingles = cfb.filter(k => (c[k] || 0) < 2); cfb = pp; } }"],["    if (_forcePairLead) { const pp = cfb.filter(k => (c[k] || 0) >= 2); if (pp.length) { _excludedSingles = cfb.filter(k => (c[k] || 0) < 2); cfb = pp; } }","    if (!_enemyReach) cfb = honestSignalFilter(cfb, c, hist);"]]];
-  function scope(A, fn) {
-    if (fn === null) return [0, A.length];
-    let s = -1, ind = '';
-    for (let i = 0; i < A.length; i++) { const m = /^(\s*)function ([A-Za-z_$][\w$]*)\(/.exec(A[i]); if (m && m[2] === fn) { if (s >= 0) throw new Error('G_B: 関数 ' + fn + ' が 2 つ在る'); s = i; ind = m[1]; } }
-    if (s < 0) throw new Error('G_B: 関数 ' + fn + ' が無い');
-    for (let i = s + 1; i < A.length; i++) if (A[i] === ind + '}') return [s, i + 1];
-    throw new Error('G_B: 関数 ' + fn + ' の終わりが無い');
-  }
-  function build(text) {
-    const L = text.split('\n'), s = L.indexOf('const G = (() => {');
-    let e = -1; for (let i = s + 1; s >= 0 && i < L.length; i++) if (L[i] === '})();') { e = i; break; }
-    if (s < 0 || e < 0) throw new Error('G_B: エンジン A の文が見つからない');
-    const out = L.slice(s, e + 1);
-    for (const [fn, del, ins] of D) {
-      const [a, b] = scope(out, fn); let hit = -1;
-      for (let i = a; i + del.length <= b; i++) {
-        let k = 0; while (k < del.length && out[i + k] === del[k]) k++;
-        if (k === del.length) { if (hit >= 0) throw new Error('G_B: 差の前の行が 2 か所以上（' + (fn || 'A') + '）'); hit = i; }
-      }
-      if (hit < 0) throw new Error('G_B: 差の前の行が無い（' + (fn || 'A') + '）');
-      out.splice(hit, del.length, ...ins);
-    }
-    return out.join('\n') + '\n';
-  }
-  const sc = Array.prototype.find.call(document.scripts, x => x.textContent.indexOf('\nconst G = (() => {\n') >= 0);
-  if (!sc) throw new Error('G_B: エンジン A のブロックが無い');
-  return new Function(build(sc.textContent) + 'return G_B;')();
-})();
-</script>
+<script src="gb.6b9fc528f8de.js"></script>
 
 <!-- ===== GOITA-T1 (transformer) NN engine: 別枠対戦相手ティア t1 — 自己完結3ブロック(重み/エンジン/アダプタ)。既存エンジン・コーチングには非干渉 ===== -->
 <script src="t1w.84589aaf8f4a.js"></script>
@@ -12512,6 +12074,33 @@ if (typeof document !== "undefined") (() => {
     bumpStorageMetric("failures");
     storageTelemetry.lastErrorName = err && err.name ? String(err.name) : "Error";
   }
+  /* v244.6 SC: 入口の守りの共通の部品（セキュリティ便 S2・設計書 v5 B-2-1・B-2-2 を、この木の形に合わせた物）。外から来た文字と端末の保存の JSON はここを通す。 */
+  const GoitaSec = (() => {
+    const FORBIDDEN = new Set(["__proto__", "constructor", "prototype"]);
+    const RISKY = /"(?:__proto__|constructor|prototype)"\s*:/;
+    const LIMITS = Object.freeze({shared: 65536, fileBytes: 16 * 1024 * 1024, depthShared: 16, depthOwn: 64});
+    function depthOk(root, max) {   /* 入れ子の深さ（再帰しない） */
+      const st = [[root, 0]];
+      while (st.length) {
+        const [v, d] = st.pop();
+        if (v === null || typeof v !== "object") continue;
+        if (d >= max) return false;
+        if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) st.push([v[i], d + 1]); }
+        else for (const k of Object.keys(v)) st.push([v[k], d + 1]);
+      }
+      return true;
+    }
+    function safeJsonParse(raw, o) {
+      const maxChars = o && o.maxChars != null ? o.maxChars : null, maxDepth = o && o.maxDepth != null ? o.maxDepth : LIMITS.depthOwn;
+      if (typeof raw !== "string") throw new TypeError("JSON の元が文字でない");
+      if (maxChars !== null && raw.length > maxChars) throw new RangeError("JSON が長すぎる（" + raw.length + " 字）");
+      const v = RISKY.test(raw) ? JSON.parse(raw, (k, x) => (FORBIDDEN.has(k) ? undefined : x)) : JSON.parse(raw);
+      if (!depthOk(v, maxDepth)) throw new RangeError("JSON の入れ子が深すぎる");
+      return v;
+    }
+    function sharedTextOk(t) { return typeof t === "string" && t.length > 0 && t.length <= LIMITS.shared; }
+    return Object.freeze({LIMITS, safeJsonParse, sharedTextOk, depthOk});
+  })();
   const DATA_STORAGE = Object.freeze({
     getItem(key) {
       bumpStorageMetric("reads");
@@ -12701,7 +12290,7 @@ if (typeof document !== "undefined") (() => {
     try {
       const raw = DATA_STORAGE.getItem(CFG_STORAGE_KEY);
       if (!raw) return;
-      const saved = JSON.parse(raw);
+      const saved = GoitaSec.safeJsonParse(raw);   /* v244.6 SJ */
       if (!saved || typeof saved !== "object") return;
       for (const k in app.cfg) {
         if (!(k in saved)) continue;
@@ -12787,7 +12376,7 @@ if (typeof document !== "undefined") (() => {
   function gradLoad() {
     try {
       const raw = DATA_STORAGE.getItem(GRAD_STORAGE_KEY);
-      const d = raw ? JSON.parse(raw) : null;
+      const d = raw ? GoitaSec.safeJsonParse(raw) : null;
       if (!d || typeof d !== "object") return {v: 1, trial: null, cooldown: {}, graduated: {}};
       return {v: 1, trial: d.trial || null, cooldown: (d.cooldown && typeof d.cooldown === "object") ? d.cooldown : {},
               graduated: (d.graduated && typeof d.graduated === "object") ? d.graduated : {}};
@@ -12967,7 +12556,7 @@ if (typeof document !== "undefined") (() => {
     try {
       const raw = DATA_STORAGE.getItem(MATCH_STORAGE_KEY);
       if (!raw) return null;
-      const d = JSON.parse(raw);
+      const d = GoitaSec.safeJsonParse(raw);
       if (!d || typeof d !== "object" || d.v !== 1 || !d.humanSeat || !d.tiers || !d.scores) { deleteMatchProgress(); return null; }
       if (!d.savedAt || Date.now() - d.savedAt > MATCH_SAVE_MAX_AGE_MS) { deleteMatchProgress(); return null; }
       if (d.phase === "live" && (!d.rec || !d.rec.initialHands || !Array.isArray(d.rec.moves))) { deleteMatchProgress(); return null; }
@@ -13318,7 +12907,7 @@ if (typeof document !== "undefined") (() => {
     try {
       const raw = DATA_STORAGE.getItem(CAREER_STORAGE_KEY);
       if (!raw) return;
-      const d = JSON.parse(raw);
+      const d = GoitaSec.safeJsonParse(raw);
       if (!d || typeof d !== "object" || d.version !== 1) return;
       if (Array.isArray(d.career)) app.career = d.career.map(c => sanitizeCareerEntry(c, c && c.imported === true)).filter(Boolean).slice(-CAREER_MAX_GAMES);
       if (d.puzzleStats && typeof d.puzzleStats === "object") {
@@ -13397,7 +12986,7 @@ if (typeof document !== "undefined") (() => {
     try {
       const raw = DATA_STORAGE.getItem(SRS_STORAGE_KEY);
       if (!raw) return {v: 1, cards: []};
-      const d = JSON.parse(raw);
+      const d = GoitaSec.safeJsonParse(raw);
       if (!d || typeof d !== "object" || d.v !== 1 || !Array.isArray(d.cards)) return {v: 1, cards: []};
       return d;
     } catch (e) { return {v: 1, cards: []}; }   
@@ -13545,7 +13134,7 @@ if (typeof document !== "undefined") (() => {
     try {
       const raw = DATA_STORAGE.getItem(PAST_STORAGE_KEY);
       if (!raw) return {v: 1, pins: []};
-      const d = JSON.parse(raw);
+      const d = GoitaSec.safeJsonParse(raw);
       if (!d || typeof d !== "object" || d.v !== 1 || !Array.isArray(d.pins)) return {v: 1, pins: []};
       return d;
     } catch (e) { return {v: 1, pins: []}; }
@@ -13982,7 +13571,7 @@ if (typeof document !== "undefined") (() => {
     return {assisted, replays, sid, seed, n, res, nick, b64: str};
   }
   function dupPubUrl(kind, b64) { return vidPubUrl(location.href.split("#")[0] + "#" + kind + "=" + b64); }
-  function dupLoad(key) { try { const r = DATA_STORAGE.getItem(key); return r ? JSON.parse(r) : null; } catch { return null; } }
+  function dupLoad(key) { try { const r = DATA_STORAGE.getItem(key); return r ? GoitaSec.safeJsonParse(r) : null; } catch { return null; } }
   function dupSave(key, v) { try { if (v == null) DATA_STORAGE.removeItem(key); else DATA_STORAGE.setItem(key, JSON.stringify(v)); } catch { /* 続ける */ } }
   /* ---- 基準を計算する（配る人・この端末） ---- */
   function dupRefAll(doc, onProg, onDone) {   /* 局を順に DUPW で。中止は返す関数で */
@@ -15004,7 +14593,7 @@ if (typeof document !== "undefined") (() => {
     startPractice(rec, 0, {custom: true, judged: true}, "自作の配り");
   }
   { const ea = $("ent-adjust"); if (ea && ea.parentNode && !$("ent-editor")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "ent-editor"; b.textContent = "局面エディタ"; b.addEventListener("click", () => edOpen(null)); ea.parentNode.insertBefore(b, ea.nextSibling); } }
-  Object.assign(app._study, {snCheck, snBuryFill, snState, snSolve, snPar, snEncodeBytes, snEncode, snDecodeRest, edRandomFill, edOpen, edPlayFull, SN_BADGE});   /* 試験の口 */
+  app._sec = GoitaSec; Object.assign(app._study, {snCheck, snBuryFill, snState, snSolve, snPar, snEncodeBytes, snEncode, snDecodeRest, edRandomFill, edOpen, edPlayFull, SN_BADGE});   /* 試験の口 */
   function aiDecide(actor, tok, cb) {   /* v239.1 GW: T1・強い以外・使えない時は今までどおり同じ糸で、すぐ cb を呼ぶ */
     if (!dupOn() && app.tiers[actor] === "t1") { cb(T1AD.policyAction(app.st, actor, engineFor(actor))); return; }   /* v244.1 DP: 固定の卓では最強AI にしない */
     const eng = engineFor(actor), o = tierOpts(actor);
@@ -23383,6 +22972,7 @@ if (typeof document !== "undefined") (() => {
    
 
   function loadFromSharedText(text) {
+    if (!GoitaSec.sharedTextOk(text)) { toast("共有データが長すぎるか空です（" + GoitaSec.LIMITS.shared + " 字まで）"); return false; }   /* v244.6 SH */
     let hash = text;
     try { if (/^https?:\/\//i.test(text)) hash = (new URL(text)).hash || ""; } catch (e) {}
     { const dh = /[#&](dupr?)=([A-Za-z0-9_-]+)/.exec(hash); if (dh) return dupLoadShared(dh[1], dh[2], true); }
@@ -23398,7 +22988,7 @@ if (typeof document !== "undefined") (() => {
       } catch (e) { toast("QRの読み取りに失敗しました(" + (e && e.message || e) + ")"); return false; }
     }
     if (mp) {
-      let pl = null; try { pl = JSON.parse(b64urlDec(mp[1])); } catch (e) {}
+      let pl = null; try { pl = GoitaSec.safeJsonParse(b64urlDec(mp[1]), {maxDepth: GoitaSec.LIMITS.depthShared}); } catch (e) {}
       if (!pl) { toast("共有データを読み込めませんでした"); return false; }
       const rec = recFromPayload(pl);
       if (!rec || !rec.moves || !rec.moves.length) { toast("共有データを読み込めませんでした"); return false; }
@@ -23559,6 +23149,7 @@ if (typeof document !== "undefined") (() => {
 
   function loadSharedFromHash() {
     const hash = location.hash || "";
+    if (hash.length > GoitaSec.LIMITS.shared) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch { /* replaceState が無い端末では hash を残す */ } toast("URL の共有データが長すぎます（" + GoitaSec.LIMITS.shared + " 字まで）"); return; }   /* v244.6 SH */
     { const sh = /[#&]study=([A-Za-z0-9_-]+)/.exec(hash); if (sh) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch { /* 続ける */ } studyLoadShared(sh[1]); return; } }   /* v244.3 SS: 起動の hash */
     { const dh = /[#&](dupr?)=([A-Za-z0-9_-]+)/.exec(hash); if (dh) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch { /* 続ける */ } dupLoadShared(dh[1], dh[2]); return; } }   /* v244.2 SL: 起動の hash */
     const qp = /[#&]qpos=([^&]+)/.exec(hash);   
@@ -23569,14 +23160,14 @@ if (typeof document !== "undefined") (() => {
     if (qp) {
       loadFromSharedText(hash);
     } else if (mp) {
-      let pl = null; try { pl = JSON.parse(b64urlDec(mp[1])); } catch (e) {}
+      let pl = null; try { pl = GoitaSec.safeJsonParse(b64urlDec(mp[1]), {maxDepth: GoitaSec.LIMITS.depthShared}); } catch (e) {}
       if (!pl) { toast("共有データを読み込めませんでした"); return; }
       const rec = recFromPayload(pl);
       if (!rec || !rec.moves || !rec.moves.length) { toast("共有データを読み込めませんでした"); return; }
       const idx = (typeof pl.i === "number") ? Math.max(0, Math.min(rec.moves.length - 1, pl.i)) : rec.moves.length - 1;
       enterReviewFromShare(rec, idx);
     } else if (mv) {
-      let snap = null; try { snap = JSON.parse(b64urlDec(mv[1])); } catch (e) {}
+      let snap = null; try { snap = GoitaSec.safeJsonParse(b64urlDec(mv[1]), {maxDepth: GoitaSec.LIMITS.depthShared}); } catch (e) {}
       if (!snap || snap.v !== 2) { toast("共有データを読み込めませんでした"); return; }
       showSharedView(snap);
     }
@@ -24364,7 +23955,7 @@ if (typeof document !== "undefined") (() => {
   }
   function dailyRead() {
     let s = null;
-    try { const raw = DATA_STORAGE.getItem(DAILY_STORAGE_KEY); s = raw ? dailyValid(JSON.parse(raw)) : null; } catch (e) { s = null; }
+    try { const raw = DATA_STORAGE.getItem(DAILY_STORAGE_KEY); s = raw ? dailyValid(GoitaSec.safeJsonParse(raw)) : null; } catch (e) { s = null; }
     const m = dailyValid(app._dailyMem);
     if (!s) return m;
     if (!m) return s;
@@ -24397,7 +23988,7 @@ if (typeof document !== "undefined") (() => {
     let top = _matchNoTop;
     for (const c of app.career || []) if (c && !c.imported && Number.isSafeInteger(c.matchNo) && c.matchNo > top) top = c.matchNo;   
     for (const r of app.matchRecs || []) if (r && Number.isSafeInteger(r.matchNo) && r.matchNo > top) top = r.matchNo;
-    try { const raw = DATA_STORAGE.getItem(MATCH_STORAGE_KEY); const d = raw ? JSON.parse(raw) : null; if (d && Number.isSafeInteger(d.matchNo) && d.matchNo > top) top = d.matchNo; } catch (e) {}   
+    try { const raw = DATA_STORAGE.getItem(MATCH_STORAGE_KEY); const d = raw ? GoitaSec.safeJsonParse(raw) : null; if (d && Number.isSafeInteger(d.matchNo) && d.matchNo > top) top = d.matchNo; } catch (e) {}   
     return top + 1;
   }
   function newMatch(opts) {
@@ -25100,7 +24691,7 @@ if (typeof document !== "undefined") (() => {
   const TUT_GUIDE = {"jo": {"learn": "盤の見方と、「攻め・受け・なし」の基本の流れ。", "keep": "同じ駒を持っていれば受け、無ければ「なし」。受けた人が次に攻める。手駒8枚を先に打ち切ると上がり。", "quiz": {"q": "攻められたとき、同じ駒を持っていなかったら、どうなりますか。", "c": ["「なし」になる", "手駒をもう1枚出して攻め返す", "相手の駒を1枚もらう"], "a": 0, "why": "同じ駒を持っていれば「受け」、無ければ「なし」です。"}}, "uke": {"learn": "攻めてきた駒を、同じ駒で受けること。", "keep": "受けは、攻めと同じ駒で。受けた人が次の手番になる。", "quiz": {"q": "一の巻で学んだ、受けの基本はどれですか。", "c": ["攻めより点の低い駒で受ける", "攻めと同じ駒で受ける", "攻めより強い駒で受ける"], "a": 1, "why": "攻めと同じ駒で受けるのが基本です。受けた人が次の手番になります。"}}, "fuse": {"learn": "親が、駒を1枚伏せてから攻める流れ。", "keep": "伏せは、要らない駒を1枚、裏向きに出すこと。中身は相手に見えない。", "quiz": {"q": "親が最初の手番で、まずすることはどれですか。", "c": ["「なし」と言う", "駒を2枚続けて攻める", "駒を1枚伏せる"], "a": 2, "why": "親はまず駒を1枚伏せてから攻めます。"}}, "ou": {"learn": "王で受けるとき・王で攻めるときの決まり。", "keep": "王は香・し以外なら受けられる。王で攻められるのは、王を2枚持つときか、場に王が出ているときだけ。最後の1枚で上がるときは別。", "quiz": {"q": "王でも受けられない駒はどれですか。", "c": ["香と、し", "金と銀", "飛と角"], "a": 0, "why": "香と、しは同じ駒でしか受けられない“切れない駒”です。"}}, "ten": {"learn": "駒の点数と、上がったときに入る点。", "keep": "王50・飛角40・金銀30・馬香20・し10。最後に攻めた駒の点が入る。同じ駒2枚で上がると2倍。", "quiz": {"q": "残りが「金」と「馬」の2枚で、あなたの番です。点を高くして上がるには。", "c": ["どちらでも同じ点", "馬を伏せて、金で上がる", "金を伏せて、馬で上がる"], "a": 1, "why": "最後に攻めた駒の点が入ります。金は30点、馬は20点です。"}}, "goshi": {"learn": "配牌で「し」が5枚来たとき、続行か配り直しかの決め方。"}, "yaku": {"learn": "配牌で「し」が6枚以上あるときの点、手役。", "keep": "し6枚は残り2枚の点。違う駒なら高い方、同じ駒なら2倍。し7枚は残り1枚の2倍。", "quiz": {"q": "配牌が、し6枚と「金」「馬」。手役の点はいくつですか。", "c": ["30点", "20点", "50点"], "a": 0, "why": "違う駒なら高い方の点です。金は30点です。"}}, "kakari": {"learn": "相方の1巡目の攻めに、同じ駒で応える定石。", "keep": "4枚ある駒、金・銀・馬・香で相方が攻めたら、自分も同じ駒で攻め返す。", "quiz": {"q": "かかり応えが成り立つ駒はどれですか。", "c": ["王・し", "金・銀・馬・香", "角・飛"], "a": 1, "why": "4枚ある駒、金・銀・馬・香だけです。"}}, "barabara": {"learn": "ペアの無い手であることを、相方に伝える打ち方。", "keep": "ペアが無い手は、1巡目に大駒（角か飛）か、しを打つ。1枚しかない金銀馬香は打たない。", "quiz": {"q": "金・銀・馬・香が1枚ずつの手です。1巡目に攻めるとよい駒はどれですか。", "c": ["金", "香", "角"], "a": 2, "why": "大駒（角か飛）か、しを打つのがペア無しの合図です。1枚しかない金銀馬香を打つと、相方がかかり応えと読み違えます。"}}, "ukenai": {"learn": "相方の攻めを受けない理由。", "keep": "相方の攻めは原則受けない。受けると手番と駒を失い、温存した敵を助ける。", "quiz": {"q": "相方が銀で攻めました。あなたも銀を持っています。原則はどうしますか。", "c": ["受けずに「なし」", "銀で受ける", "王で受ける"], "a": 0, "why": "相方の攻めは原則受けません。受けると手番と駒を失い、敵を助けます。"}}, "ukenai2": {"learn": "受けてよい例外の1つ目、受けて確実に上がれるとき。", "keep": "受けて自分が確実に上がり切れるなら、相方の攻めを受けて手番を取ってよい。", "quiz": {"q": "相方の攻めを受けてよいのは、どんなときですか。", "c": ["自分の手が弱いとき", "受けて自分が確実に上がれるとき", "受けられる駒を持っているときは、いつでも"], "a": 1, "why": "例外の1つ目は、受けて自分が確実に上がり切れるときです。"}}, "ukenai3": {"learn": "受けてよい例外の2つ目、敵の上がりを止めるとき。", "keep": "駒を数えて敵の上がりが読めたら、相方の攻めを受けて止め、敵の持たない駒で攻め返す。", "quiz": {"q": "例外の2つ目で、相方の攻めを受けた後に攻める駒はどれですか。", "c": ["一番点の低い駒", "相方が攻めたのと同じ駒", "敵が持っていない駒"], "a": 2, "why": "敵が受けられない駒で攻め返して、主導権を取り戻します。"}}, "kyo": {"learn": "香を温存する理由と、香の合図。", "keep": "香が1枚なら、むやみに出さず持っておく。2枚以上あれば序盤に香で攻めて相方に伝える。", "quiz": {"q": "香を1枚だけ持っているときは、どうしますか。", "c": ["むやみに出さず持っておく", "最初の攻めに使う", "すぐに伏せる"], "a": 0, "why": "香は4枚しかなく、王でも受けられない駒です。1枚なら温存が基本です。"}}};
   function tutLoad() {
     let p = null;
-    try { p = JSON.parse(DATA_STORAGE.getItem("goita_tutorial_progress")); } catch (e) { p = null; }
+    try { p = GoitaSec.safeJsonParse(DATA_STORAGE.getItem("goita_tutorial_progress")); } catch (e) { p = null; }
     if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
     if (!Array.isArray(p.cleared)) p.cleared = [];
     if (!p.ukSplit && p.cleared.includes("ukenai")) {   
@@ -26373,10 +25964,11 @@ if (typeof document !== "undefined") (() => {
     if (app.puzzleStats.seen.length > 50) app.puzzleStats.seen = app.puzzleStats.seen.slice(-50);
   }
   function loadCareer(file) {
+    if (!file || typeof file.size !== "number" || file.size > GoitaSec.LIMITS.fileBytes) { toast("読み込めませんでした：ファイルが大きすぎます（" + Math.round(GoitaSec.LIMITS.fileBytes / 1048576) + " MB まで）"); return; }   /* v244.6 SF: 読む前に大きさを見る */
     const fr = new FileReader();
     fr.onload = () => {
       try {
-        const d = JSON.parse(fr.result);
+        const d = GoitaSec.safeJsonParse(fr.result);   /* v244.6 SF */
         if (!d || typeof d !== "object" || d.version !== 1) throw new Error("形式が違います");
         if (d.career !== undefined && !Array.isArray(d.career)) throw new Error("成績の行の形式が不正です");
         let rawGames = [];
@@ -26682,7 +26274,7 @@ if (typeof document !== "undefined") (() => {
   function keikoLoad() {
     try {
       const raw = DATA_STORAGE.getItem(KEIKO_STORAGE_KEY);
-      const d = raw ? JSON.parse(raw) : null;
+      const d = raw ? GoitaSec.safeJsonParse(raw) : null;
       return (d && typeof d === "object") ? d : {};
     } catch (e) { return {}; }
   }
@@ -27158,7 +26750,7 @@ if (typeof document !== "undefined") (() => {
     try {
       const raw = DATA_STORAGE.getItem(TOURWIN_STORAGE_KEY);
       if (!raw) return {v: 1, wins: 0, losses: 0};
-      const d = JSON.parse(raw);
+      const d = GoitaSec.safeJsonParse(raw);
       if (!d || typeof d !== "object" || d.v !== 1) return {v: 1, wins: 0, losses: 0};
       return {v: 1, wins: d.wins || 0, losses: d.losses || 0};
     } catch (e) { return {v: 1, wins: 0, losses: 0}; }
@@ -27867,6 +27459,14 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.6", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "共有のURL・QR・取り込むファイルの確かめを強くしました", p: [
+      "長すぎる共有のURLや貼り付けた文字（6万5千字を越える物）は、読まずに知らせて止めます。",
+      "成績の取り込みは、16MBを越えるファイルを読まずに断ります。",
+      "共有や保存のデータに紛れ込んだ、アプリの動きを書き換えようとする項目は読み飛ばします。ふだんの使い方は変わりません。"]},
+    {v: "v244.5", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "公開版の守りを強くしました（見た目と遊び方は変わりません）", p: [
+      "Web で開く公開版に、読み込んでよいスクリプトや置き場を絞る設定（CSP）を入れました。アプリの外から差し込まれたスクリプトは動きません。",
+      "外のサイト（フォントなど）へ、このアプリのURLや共有の中身を送らないようにしました。",
+      "オフライン用の保存には、アプリが決めたファイルだけを入れるようにしました。"]},
     {v: "v244.4", d: "2026-12-08", tag: "ui", tagJa: "局面エディタ", t: "配りや途中の局面を自分で作れる「局面エディタ」を足しました", p: [
       "はじめの画面の「局面エディタ」で、4人の手駒を決めて（足りない分はランダム補充）、その配りで練習の対局を打てます。成績には入りません。",
       "途中局面モードでは、手駒・場の列・手番・段を入れると、確定読み切り（手駒6枚以下）と全公開パー（全員の手駒が20枚以下）で確かめられます。過去のパスや合図が無いので、ほかの分析は使いません。",
