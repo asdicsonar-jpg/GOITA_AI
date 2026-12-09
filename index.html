@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-YZgPr0BU55tVfgs0Ehl9/LvZxVGTJyaHrm/5uACKQz8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Y5L3TTN7Fn1tzlmyp4I0vqhWL6/cPPsKywd2wHquAg8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2166,6 +2166,97 @@ body.bigtext #declbox .decl-foot,body.bigtext #declbox .decl-rel,body.bigtext #r
 body.bigtext #readingbox .rd-head{font-size:13px}
 body.bigtext #stage .idle .passed{font-size:1em}
 @media (max-width:340px){body.bigtext :where(#main-screen) .btn.small:not(:where(#review *)),body.bigtext :where(#main-screen) .tf-value:not(:where(#review *)){font-size:12px}}
+/* v244.15 HM: はじめの画面を「対局ロビー」の形に（DOM の並びと id は変えない・幅 1024px 以上は 2 列）。色は今のテーマの変数（color-mix は使わない＝iOS 16.1 以前でも同じ見た目） */
+#setup-screen .setup-card{border-radius:14px}
+#setup-screen>#ladder-panel,#setup-screen>#ladder-panel+#setup-go{border-color:rgba(194,163,93,.55);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#setup-screen>#ladder-panel+#setup-go{border-top-left-radius:0;border-top-right-radius:0}
+body.theme-kinari #setup-screen>#ladder-panel,body.theme-kinari #setup-screen>#ladder-panel+#setup-go{border-color:rgba(116,93,32,.55);box-shadow:0 8px 24px rgba(60,48,24,.12)}
+body.theme-hc #setup-screen>#ladder-panel,body.theme-hc #setup-screen>#ladder-panel+#setup-go{border-color:var(--kin)}
+#setup-screen .ladder-btns{background:var(--ink2);border:1px solid var(--hair2);border-radius:14px;padding:3px;gap:3px}
+#setup-screen .ladder-btn{background:transparent;border-color:transparent;min-height:44px;border-radius:11px!important}
+#setup-screen .ladder-btn.on,#setup-screen .ladder-btn[aria-pressed=true]{background:var(--kin);border-color:var(--kin);color:#0d131d}
+#setup-screen .ladder-btn.on .btn-sub-txt,#setup-screen .ladder-btn[aria-pressed=true] .btn-sub-txt{color:#0d131d;opacity:1}
+body.theme-kinari #setup-screen .ladder-btn.on,body.theme-kinari #setup-screen .ladder-btn[aria-pressed=true],
+body.theme-kinari #setup-screen .ladder-btn.on .btn-sub-txt,body.theme-kinari #setup-screen .ladder-btn[aria-pressed=true] .btn-sub-txt{color:#fff8ec}
+#setup-screen .ladder-btns{grid-template-columns:1fr}
+#setup-screen .ladder-btn{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px!important;text-align:left}
+#setup-screen .ladder-btn .btn-sub-txt{text-align:right}
+#setup-screen #btn-start{min-height:48px}
+#setup-go>#daily-row{position:relative}
+@media (min-width:620px){
+  #setup-go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;row-gap:10px;align-items:start;grid-auto-flow:row dense}
+  #setup-go>*{grid-column:1 / -1;margin-top:0!important;margin-bottom:0!important}
+  #setup-go>#daily-row{grid-column:1}#setup-go>#dupset-row{grid-column:2}
+  #setup-go>#daily-row .btn,#setup-go>#dupset-row .btn{min-height:48px}
+}
+#daily-row[data-st]::after{position:absolute;top:-8px;right:6px;padding:1px 8px;border-radius:999px;font-size:.6875rem;font-weight:700;line-height:1.5;pointer-events:none;
+  background:var(--ink1);border:1px solid currentColor}
+#daily-row[data-st=new]::after{content:"未挑戦";color:var(--aoi)}
+#daily-row[data-st=done]::after{content:"✓ 挑戦済";color:var(--gin)}
+#daily-row[data-st=quit]::after{content:"途中";color:var(--gin)}
+#setup-screen .ent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#setup-screen .ent-grid .btn{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px}
+#setup-screen .ent-grid .btn::before{content:"";width:20px;height:20px;flex:none;background:currentColor;opacity:.85;
+  -webkit-mask:var(--ent-i) center/contain no-repeat;mask:var(--ent-i) center/contain no-repeat}
+#ent-career{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M10 2.5A7.5 7.5 0 0 1 17.5 10H10z' fill='%23000'/%3E%3C/svg%3E")}
+#ent-puzzle{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2.5' y='2.5' width='15' height='15' rx='2'/%3E%3Cpath d='M10 2.5v15M2.5 10h15'/%3E%3C/svg%3E")}
+#ent-joseki{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M10 5C8 3.5 5 3 2.5 3.5v12c2.5-.5 5.5 0 7.5 1.5 2-1.5 5-2 7.5-1.5v-12C15 3 12 3.5 10 5zM10 5v12'/%3E%3C/svg%3E")}
+#ent-drill{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='3'/%3E%3Ccircle cx='14' cy='8' r='2.5'/%3E%3Cpath d='M1.5 17c.5-3.5 2.5-5 5.5-5s5 1.5 5.5 5M12.5 12.5c2.5-.5 5 .5 5.5 4.5'/%3E%3C/svg%3E")}
+#ent-adjust{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M3 5h14M3 10h14M3 15h14'/%3E%3Ccircle cx='7' cy='5' r='1.8' fill='%23000'/%3E%3Ccircle cx='13' cy='10' r='1.8' fill='%23000'/%3E%3Ccircle cx='9' cy='15' r='1.8' fill='%23000'/%3E%3C/svg%3E")}
+#ent-editor{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M7 3.5h6l1.5 2.5v10.5h-9V6z'/%3E%3Cpath d='M8 10h4'/%3E%3C/svg%3E")}
+#ent-games{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M10 5.5V10l3 2'/%3E%3C/svg%3E")}
+#ent-miss{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M10 2.5l8 14H2z'/%3E%3Cpath d='M10 8v4M10 14v.5'/%3E%3C/svg%3E")}
+#ent-srs{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M16.5 10a6.5 6.5 0 1 1-2-4.7M16.5 2.5v4h-4'/%3E%3C/svg%3E")}
+@media (min-width:1024px){
+  #setup-screen{max-width:1060px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:20px;row-gap:0;align-items:start;grid-template-rows:repeat(24,auto) 1fr}
+  #setup-screen>*{grid-column:1 / -1;margin-bottom:14px}
+  #setup-screen>#ladder-panel{grid-column:1;grid-row:20;align-self:stretch;margin-bottom:0}
+  #setup-screen>#ladder-panel+#setup-go{grid-column:1;grid-row:21 / span 5;align-self:stretch;margin-top:0}
+  #setup-screen>#ent-panel{grid-column:2;grid-row:20;align-self:stretch}
+  #setup-screen>#keiko-panel{grid-column:2;grid-row:21}
+  #setup-screen>#tutorial-panel{grid-column:2;grid-row:22}
+  #setup-screen>#btn-qr-scan{grid-column:2;grid-row:23}
+  #setup-screen>#setup-adv{grid-column:2;grid-row:24}
+  #setup-screen>#btn-a11y-audit-setup{grid-row:30}#setup-screen>#setup-note{grid-row:31}#setup-screen>.footer-links{grid-row:32}
+  #setup-screen .ent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #setup-screen .ent-grid .btn{min-height:76px}
+}
+@media (forced-colors:active){
+  #setup-screen .ladder-btn[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
+  #setup-screen .ent-grid .btn::before{background:ButtonText}
+  #daily-row[data-st]::after{border-color:CanvasText}
+}
+/* v244.15 RV: 振り返りを「棋譜解析スタジオ」の形に（id・押し方・数の定義は変えない・PC（幅 1024px 以上・マウス）は盤を左に止め、右に振り返り） */
+#review{border-radius:14px}
+#review .rv-head .ttl.serif{font-size:1.05rem}
+#review .rv-head label.touch-choice,#review .rv-head>label:not([id]){padding:3px 10px 3px 7px;border:1px solid var(--hair2);border-radius:999px;background:var(--ink2);min-height:32px;cursor:pointer}
+#review .rv-head label:has(input:checked){border-color:var(--kin)}
+#review .rv-head #rv-stats:empty{display:none}
+#review .rv-head #rv-stats{padding:2px 10px;border:1px solid rgba(194,163,93,.55);border-radius:999px;line-height:1.6}
+body.theme-kinari #review .rv-head #rv-stats{border-color:rgba(116,93,32,.55)}
+body.theme-hc #review .rv-head #rv-stats{border-color:var(--kin)}
+#review>#rv-graph{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;margin-bottom:0}
+#review>#rv-graph+#rv-seek-row{margin:-8px 0 2px;padding:6px 8px;border:1px solid var(--line);border-top:1px dashed var(--hair);border-radius:0 0 12px 12px;background:rgba(20,28,30,.5)}
+body.theme-kinari #review>#rv-graph+#rv-seek-row{background:rgba(60,48,24,.05)}
+#rv-seek-row .btn.small{min-width:36px;min-height:32px}
+#rv-lesson{border-radius:12px}
+body:not(.theme-hc) #rv-lesson:has(#rv-lesson-actions:not([hidden])){border-color:var(--shu);background:rgba(120,40,28,.22)}
+body.theme-kinari #rv-lesson:has(#rv-lesson-actions:not([hidden])){background:rgba(170,56,36,.07)}
+#rv-lesson .rv-lesson-head{justify-content:space-between}
+#rv-lesson .rv-lesson-head .rv-lesson-lens{order:2}
+#rv-lesson-actions .btn{min-height:44px}
+.rv-item{border-radius:10px}
+.rv-item.cur{border-color:var(--kin)}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  body.reviewing #main-screen.show{grid-template-columns:minmax(0,1.15fr) minmax(400px,1fr);column-gap:20px}
+  body.reviewing #main-screen.show>#board{position:sticky;top:12px}
+  body.reviewing #main-screen.show>#review.show{grid-column:2;grid-row:2 / span 8;position:sticky;top:12px;max-height:calc(100dvh - 56px)}
+  .rv-item,#rv-worst .rw-item{min-height:44px}
+}
+@media (forced-colors:active){
+  #rv-lesson:has(#rv-lesson-actions:not([hidden])){border:2px solid CanvasText}
+  #review .rv-head label:has(input:checked),.rv-item.cur{border-color:Highlight}
+}
 </style>
 </head>
 <body>
@@ -2180,7 +2271,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.14 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.14</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.15 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.15</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2494,9 +2585,11 @@ body.bigtext #stage .idle .passed{font-size:1em}
     <div id="rv-tour" role="region" aria-label="悪手ツアー"></div>
     <div id="rv-graph" role="region" aria-label="形勢（あなた組の勝率）推移グラフ。学習ピンはタップまたはEnterキーで解き直し"></div>
     <div id="rv-seek-row">
+      <button class="btn small" type="button" id="rv-first" aria-label="最初の手へ">⏮</button>
       <button class="btn small" type="button" id="rv-back" aria-label="前の手へ">◀</button>
       <input type="range" id="rv-seek" min="0" max="0" value="0" step="1" aria-label="手数シークバー（ドラッグで局面を再現）">
       <button class="btn small" type="button" id="rv-fwd" aria-label="次の手へ">▶</button>
+      <button class="btn small" type="button" id="rv-last" aria-label="最後の手へ">⏭</button>
       <span id="rv-seek-lbl" aria-hidden="true"></span>
     </div>
     <div id="rv-legend"><strong>実戦情報レンズ（主評価）</strong>: その時点で知り得た情報だけで評価。✓ AIと一致　⚠ 読み切りの逃し　☆ 学習対象　⚡ 早打ち<br><strong>全公開レンズ（事後参考）</strong>: 実際の全手駒で答え合わせ。悪手判定や成績には使いません。</div>
@@ -19021,6 +19114,7 @@ if (typeof document !== "undefined") (() => {
     if (k === "?") { e.preventDefault(); kbdHelp(); return; }
     if (app.review) {
       if (k === "ArrowLeft" || k === "ArrowRight") { const b = $(k === "ArrowLeft" ? "rv-back" : "rv-fwd"); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+      else if (k === "Home" || k === "End") { const b = $(k === "Home" ? "rv-first" : "rv-last"); if (b) { e.preventDefault(); b.click(); } }   /* v244.15 RV */
       return;
     }
     if (/^[1-8]$/.test(k)) {
@@ -23948,6 +24042,8 @@ if (typeof document !== "undefined") (() => {
   { const sk = $("rv-seek"); if (sk) sk.addEventListener("input", function () { reviewSeekTo(+sk.value); }); }
   { const b = $("rv-back"); if (b) b.addEventListener("click", function () { reviewSeekTo((app.review ? app.review.idx : 0) - 1); }); }
   { const f = $("rv-fwd"); if (f) f.addEventListener("click", function () { reviewSeekTo((app.review ? app.review.idx : 0) + 1); }); }
+  { const b = $("rv-first"); if (b) b.addEventListener("click", function () { reviewSeekTo(0); }); }   /* v244.15 RV: 最初の手へ・最後の手へ */
+  { const b = $("rv-last"); if (b) b.addEventListener("click", function () { reviewSeekTo(app.reviewRec ? app.reviewRec.moves.length - 1 : 0); }); }
   { const rs = $("rv-share"); if (rs) rs.addEventListener("click", sharePosition); }
   
   { const gh = $("rv-graph"); if (gh) gh.addEventListener("click", ev => {
@@ -24388,6 +24484,7 @@ if (typeof document !== "undefined") (() => {
   function renderDailyNote() {   
     const el = $("daily-note"); if (!el) return;
     const cur = dailyRead(), t = today();
+    { const dr = $("daily-row"); if (dr) dr.dataset.st = (!cur || cur.d !== t) ? "new" : (cur.r ? "done" : "quit"); }   /* v244.15 HM: 今日の一局の札（未挑戦・挑戦済・途中）。文は下の daily-note のまま */
     if (!cur || cur.d !== t) { el.textContent = "日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。"; return; }
     if (!cur.r) { el.textContent = "今日の一局は途中でやめました。もう一度打てますが、成績には入りません。"; return; }
     const rs = cur.r.draw ? "流局" : (cur.r.w ? "勝ち" : "負け") + "・" + cur.r.pts + "点";
@@ -27915,6 +28012,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.15", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "はじめの画面と振り返りの見た目を、成績の画面とそろえて作り直しました", p: [
+      "はじめの画面: 対局プリセットと対局をはじめる所を 1 枚の主役の枠にまとめ、今日の一局とセット対戦を横に並べました。今日の一局には未挑戦・挑戦済の札が出ます。学ぶ・記録の釦には絵を付けました。",
+      "振り返り: 形勢の図と手数の帯を 1 つの枠にし、最初の手へ・最後の手へ（⏮ ⏭・キーの Home と End）を足しました。逃しがある時の今回の課題は朱の枠で目立たせます。",
+      "PC の広い画面では、はじめの画面を 2 列に、振り返りは盤を左に止めて右の列で手を追えるようにしました。数の数え方は変えていません。"]},
     {v: "v244.14", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "成績の画面を計器盤の形に作り直しました", p: [
       "判断の一致と確定読み切りを 2 つのリングで大きく出し、確定読み切りは 95% の目安を外の薄い弧で示します。",
       "未克服の逃しと今日の復習は押しやすいタイルに、4 つの軸は 10 目盛りに、プレイスタイルは 5 つの小さなリングに、対局の一覧は 1 局 1 行にしました。",
