@@ -1,14 +1,14 @@
-// ごいた — Service Worker（Web 公開版 v244.9）
-// index.html sha256 426991baf50b31d8920f4a008e955b77db18da68ceb75359746c426c7360bd25
+// ごいた — Service Worker（Web 公開版 v244.11）
+// index.html sha256 71426843314d1f000eec8b55e4a7705a3d4cb7e5ae545377f83873fd12883af4
 // t1w.84589aaf8f4a.js sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae
 // gb.6b9fc528f8de.js sha256 6b9fc528f8de827a84faa242c168045a8cf9b379c37b2ce241d542165c2b0717
 
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v244.9+426991baf50b";
+const BUILD = "v244.11+71426843314d";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "426991baf50b31d8920f4a008e955b77db18da68ceb75359746c426c7360bd25";
+const INDEX_SHA = "71426843314d1f000eec8b55e4a7705a3d4cb7e5ae545377f83873fd12883af4";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}, {"u": "gb.6b9fc528f8de.js", "sha256": "6b9fc528f8de827a84faa242c168045a8cf9b379c37b2ce241d542165c2b0717", "bytes": 502271}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
 const PRECACHE_OPTIONAL = [
@@ -76,7 +76,7 @@ self.addEventListener("activate", (event) => {
       if (k.startsWith("goita|")) continue;
       if (k.startsWith("goita-")) {
         const rs = await (await caches.open(k)).keys();
-        if (rs.every((r) => r.url.startsWith(SCOPE.href))) await caches.delete(k);
+        if (rs.length > 0 && rs.every((r) => r.url.startsWith(SCOPE.href))) await caches.delete(k);
       }
     }
     const ac = await caches.open(ASSET_CACHE);
@@ -105,6 +105,7 @@ self.addEventListener("fetch", (event) => {
   }
   if (req.mode === "navigate" || req.destination === "document") {
     const isShell = url.pathname === SCOPE.pathname || url.pathname === SCOPE.pathname + "index.html";
+    if (!isShell) return;
     const p = fetch(req).then((res) => ({res, copy: (isShell && res && res.ok) ? res.clone() : null}));
     event.waitUntil(p.then(async (x) => {
       if (!x.copy) return;

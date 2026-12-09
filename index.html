@@ -2,7 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-GG6lVlJwhbI9AjeUGbErBXRaK/eXCi1Uk6JyfzGBlfc=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-m+J/a4C+4XkV2Cl7h8YnlFlJRYN9vWUGd+STvZgJaJ8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,7 +28,6 @@
     });
   }
 </script>
-<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Yuji+Boku&family=Yuji+Mai&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2112,7 +2112,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.9 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.9</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -12105,7 +12105,7 @@ if (typeof document !== "undefined") (() => {
   /* v244.6 SC: 入口の守りの共通の部品（セキュリティ便 S2・設計書 v5 B-2-1・B-2-2 を、この木の形に合わせた物）。外から来た文字と端末の保存の JSON はここを通す。 */
   const GoitaSec = (() => {
     const FORBIDDEN = new Set(["__proto__", "constructor", "prototype"]);
-    const RISKY = /"(?:__proto__|constructor|prototype)"\s*:/;
+    const RISKY = /"(?:__proto__|constructor|prototype)"\s*:|\\u/;   /* v244.11 SJ: "__proto__" のように \u で書いた鍵も reviver を通す（JSON.stringify は普通の文字に \u を使わない） */
     const LIMITS = Object.freeze({shared: 65536, fileBytes: 16 * 1024 * 1024, depthShared: 16, depthOwn: 64});
     function depthOk(root, max) {   /* 入れ子の深さ（再帰しない） */
       const st = [[root, 0]];
@@ -13533,9 +13533,66 @@ if (typeof document !== "undefined") (() => {
     }
     return null;
   }
-  function dupParentOf(doc, g, s) { return doc.parentMode === 1 ? G.SEATS[(s >>> 3) % 4] : G.SEATS[g % 4]; }
+  function dupParentOf(doc, g, s) { const d = doc.deals && doc.deals[g]; if (d && d.parent) return d.parent; return doc.parentMode === 1 ? G.SEATS[(s >>> 3) % 4] : G.SEATS[g % 4]; }   /* v244.10 SC: 自作の局面は局面の親 */
   /* #dup= : verFlags(1) seed(4) nGames(1) seatTier(1) setId(2) nameLen(1) name ref(3×n) */
+  /* v244.10 SC: #dup= の版 2（自作の局面）: verFlags(1) seed(4)＝配りのバイトの FNV-1a 32bit nGames(1) 予約 0(1) setId(2) nameLen(1) name 配り(13×n: 親 2bit＋予約 6bit・N W S E の 8 枚ずつ×3bit) ref(3×n) */
+  function dupFnv32(bytes) { let h = 0x811c9dc5; for (const x of bytes) { h ^= x & 255; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function dupDealBytes2(deals) {
+    const D = [];
+    for (const d of deals) {
+      const pi = QR_SEAT_ORDER.indexOf(d.parent); if (pi < 0) throw new Error("親の席が不正です");
+      D.push(pi << 6);
+      let acc = 0, nb = 0;
+      for (const s of QR_SEAT_ORDER) {
+        const h = d.hands[s]; if (!Array.isArray(h) || h.length !== 8) throw new Error("手駒が 8 枚ではありません");
+        for (const k of h) { const i = QR_KIND_ORDER.indexOf(k); if (i < 0) throw new Error("知らない駒があります"); acc = (acc << 3) | i; nb += 3; if (nb >= 8) { nb -= 8; D.push((acc >>> nb) & 255); acc &= (1 << nb) - 1; } }
+      }
+    }
+    return D;
+  }
+  function dupDocBytes2(doc) {
+    const name = dupUtf8(doc.name || ""), hasRef = !!(doc.ref && doc.ref.length === doc.n);
+    if (name.length > 36) throw new Error("大会名が長すぎます");
+    const tc = DUP_TARGETS.indexOf(doc.target); if (tc < 0) throw new Error("先取点が不正です");
+    if (!(doc.n >= 1 && doc.n <= 16) || !Array.isArray(doc.deals) || doc.deals.length !== doc.n) throw new Error("局数が範囲外です");
+    const D = dupDealBytes2(doc.deals), seed = dupFnv32(D) || 1;
+    const b = [(2 << 4) | (doc.ou ? 8 : 0) | (hasRef ? 4 : 0) | tc, (seed >>> 24) & 255, (seed >>> 16) & 255, (seed >>> 8) & 255, seed & 255, doc.n & 255, 0, 0, 0, name.length, ...name, ...D];
+    if (hasRef) for (const r of doc.ref) b.push((r.sRef + 100) & 255, (r.h16 >>> 8) & 255, r.h16 & 255);
+    const crc = dupCrc16(b.slice(0, 7).concat(b.slice(9)));
+    b[7] = (crc >>> 8) & 255; b[8] = crc & 255;
+    return b;
+  }
+  function dupDocDecode2(b, str) {   /* 版 2 を読む（断る時は Error を投げる） */
+    const ou = !!(b[0] & 8), hasRef = !!(b[0] & 4), tc = b[0] & 3;
+    if (tc === 3) throw new Error("先取点の符号が不正です");
+    const seed = ((b[1] << 24) | (b[2] << 16) | (b[3] << 8) | b[4]) >>> 0, n = b[5];
+    if (n < 1 || n > 16) throw new Error("局数が範囲外です（" + n + "）");
+    if (b[6] !== 0) throw new Error("予約の bit が 0 ではありません");
+    const nameLen = b[9]; if (nameLen > 36) throw new Error("大会名が長すぎます");
+    if (b.length !== 10 + nameLen + 13 * n + (hasRef ? 3 * n : 0)) throw new Error("長さが合いません");
+    const sid = (b[7] << 8) | b[8];
+    if (dupCrc16(b.slice(0, 7).concat(b.slice(9))) !== sid) throw new Error("照合の符号（setId）が合いません");
+    let name; try { name = dupUtf8Dec(b.slice(10, 10 + nameLen)); } catch (e) { throw new Error("大会名の文字が壊れています", {cause: e}); }
+    const o0 = 10 + nameLen, D = b.slice(o0, o0 + 13 * n);
+    if ((dupFnv32(D) || 1) !== seed) throw new Error("配りの符号が合いません");
+    const deals = [];
+    for (let g = 0; g < n; g++) {
+      const p = D[13 * g]; if (p & 63) throw new Error("第" + (g + 1) + "局の親の符号が不正です");
+      const hands = {}; let acc = 0, nb = 0, j = 13 * g + 1;
+      for (const s of QR_SEAT_ORDER) { hands[s] = []; for (let i = 0; i < 8; i++) { if (nb < 3) { acc = (acc << 8) | D[j++]; nb += 8; } nb -= 3; hands[s].push(QR_KIND_ORDER[(acc >>> nb) & 7]); acc &= (1 << nb) - 1; } }
+      const e = vaRootFull(hands, []); if (e) throw new Error("第" + (g + 1) + "局の局面が不正です（" + e + "）");
+      if (G.SEATS.some(s => vaCnt(hands[s], "し") > 4)) throw new Error("第" + (g + 1) + "局にしが 5 枚の席があります（セットでは使えません）");
+      deals.push({hands, s: 0, k: 0, parent: QR_SEAT_ORDER[p >>> 6]});
+    }
+    let ref = null;
+    if (hasRef) { ref = []; for (let g = 0; g < n; g++) { const o = o0 + 13 * n + 3 * g, sv = b[o] - 100; if (sv < -100 || sv > 100) throw new Error("基準の点が範囲外です"); ref.push({sRef: sv, h16: (b[o + 1] << 8) | b[o + 2]}); } }
+    return {v: 2, ou, target: DUP_TARGETS[tc], seed, n, parentMode: 2, sid, name, ref, deals, b64: str};
+  }
+  function dupCustomDoc(list, target, name) {   /* 保存した局面（配牌から・し 4 枚以下）からセットを組む（版 2） */
+    return {v: 2, ou: true, target, n: list.length, parentMode: 2, name, deals: list.map(p => ({hands: {N: p.full.hands.N.slice(), W: p.full.hands.W.slice(), S: p.full.hands.S.slice(), E: p.full.hands.E.slice()}, s: 0, k: 0, parent: p.full.parent}))};
+  }
   function dupDocBytes(doc) {
+    if (doc.v === 2) return dupDocBytes2(doc);   /* v244.10 SC */
     const name = dupUtf8(doc.name || ""), hasRef = !!(doc.ref && doc.ref.length === doc.n);
     if (name.length > 36) throw new Error("大会名が長すぎます");
     const tc = DUP_TARGETS.indexOf(doc.target); if (tc < 0) throw new Error("先取点が不正です");
@@ -13550,6 +13607,7 @@ if (typeof document !== "undefined") (() => {
   function dupDocDecode(str) {   /* 断る時は Error を投げる（E-10） */
     let b; try { b = Array.from(qrBytesFromB64url(str)); } catch (e) { throw new Error("URL の文字が壊れています", {cause: e}); }
     if (b.length < 10) throw new Error("短すぎます");
+    if ((b[0] >>> 4) === 2) return dupDocDecode2(b, str);   /* v244.10 SC: 自作の局面の版 */
     const v = b[0] >>> 4, ou = !!(b[0] & 8), hasRef = !!(b[0] & 4), tc = b[0] & 3;
     if (v !== 1) throw new Error("知らない版です（" + v + "）");
     if (tc === 3) throw new Error("先取点の符号が不正です");
@@ -13611,6 +13669,25 @@ if (typeof document !== "undefined") (() => {
   }
   function dupPubUrl(kind, b64) { return vidPubUrl(location.href.split("#")[0] + "#" + kind + "=" + b64); }
   function dupLoad(key) { try { const r = DATA_STORAGE.getItem(key); return r ? GoitaSec.safeJsonParse(r) : null; } catch { return null; } }
+  /* ---- v244.10 PR: 局面エディタの保存（プリセット）。この端末の中だけ ---- */
+  const ED_PRESET_KEY = "goita_ed_presets_v1", ED_PRESET_MAX = 30, ED_PRESET_NAME_MAX = 24;
+  function edPresetOk(p) {
+    if (!p || typeof p !== "object" || typeof p.id !== "string" || typeof p.name !== "string" || typeof p.t !== "number") return false;
+    const seatsOk = o => !!o && typeof o === "object" && G.SEATS.every(s => o[s] != null);
+    if (p.kind === "full") return !!p.full && seatsOk(p.full.hands) && G.SEATS.every(s => Array.isArray(p.full.hands[s]) && p.full.hands[s].length === 8 && p.full.hands[s].every(k => k === "" || QR_KIND_ORDER.includes(k))) && G.SEATS.includes(p.full.parent);
+    if (p.kind === "snap") return !!p.snap && seatsOk(p.snap.seats) && G.SEATS.every(s => Array.isArray(p.snap.seats[s].hand) && Array.isArray(p.snap.seats[s].rows)) && G.SEATS.includes(p.snap.actor);
+    return false;
+  }
+  function edPresetsLoad() { const a = dupLoad(ED_PRESET_KEY); return Array.isArray(a) ? a.filter(edPresetOk).slice(0, ED_PRESET_MAX) : []; }
+  function edPresetsSave(a) { dupSave(ED_PRESET_KEY, a); }
+  function edPresetId() { const a = new Uint32Array(1); try { crypto.getRandomValues(a); } catch { a[0] = Math.floor(Math.random() * 4294967296); } return "p" + Date.now().toString(36) + a[0].toString(36); }
+  function edPresetLabel(p) { const d = new Date(p.t); return p.name + "（" + (p.kind === "full" ? "配牌" : "途中局面") + "・" + (d.getMonth() + 1) + "/" + d.getDate() + "）"; }
+  function edPresetSetReason(p) {   /* セット対戦に使えない訳（使えれば null） */
+    if (!p || p.kind !== "full") return "途中局面はセットに使えません";
+    const e = vaRootFull(p.full.hands, []); if (e) return e;
+    if (G.SEATS.some(s => vaCnt(p.full.hands[s], "し") > 4)) return "しが 5 枚の席がある配りはセットに使えません";
+    return null;
+  }
   function dupSave(key, v) { try { if (v == null) DATA_STORAGE.removeItem(key); else DATA_STORAGE.setItem(key, JSON.stringify(v)); } catch { /* 続ける */ } }
   /* ---- 基準を計算する（配る人・この端末） ---- */
   function dupRefAll(doc, onProg, onDone) {   /* 局を順に DUPW で。中止は返す関数で */
@@ -13648,12 +13725,13 @@ if (typeof document !== "undefined") (() => {
   }
   function dupCopy(text, okMsg) { try { navigator.clipboard.writeText(text).then(() => toast(okMsg || "コピーしました"), () => toast("コピーできませんでした")); } catch { toast("コピーできませんでした"); } }
   /* ---- メニュー（作る・続き・順位表） ---- */
-  function dupMenuModal() {
+  function dupMenuModal(opts) {   /* v244.10 SC: opts.pick＝「保存した局面から」で選んでおく局面の id */
     const st = dupLoad(DUP_STATE_KEY);
     const mb = modal('<h2 class="serif">セット対戦（仲間内）</h2>' +
-      '<p class="note">同じ配りのセット（1・4・8 局）を仲間と別々に打ち、同じ配りを AI 4 人で打った卓（AI基準卓）との点の差で比べます。得点・成績・学習には入りません。</p>' +
+      '<p class="note">同じ配りのセット（ランダムなら 1・4・8 局、保存した局面なら 1〜16 局）を仲間と別々に打ち、同じ配りを AI 4 人で打った卓（AI基準卓）との点の差で比べます。得点・成績・学習には入りません。</p>' +
       '<ol class="note dup-steps" style="margin:4px 0 8px;padding-left:1.4em"><li>「基準を計算して URL を作る」でセットを作る（数十秒〜数分）</li><li>できた URL か QR を仲間に送り、自分も「このセットを打つ」で打つ</li><li>打ち終えたら結果の URL を集め、「順位表」に貼って比べる</li></ol>' +
       (st && st.v === 1 && st.next < st.n ? '<p><button class="btn primary" id="dm-resume"></button></p>' : '') +
+      '<div class="row dup-src" role="radiogroup" aria-label="配り" style="gap:10px;flex-wrap:wrap;margin:4px 0"><label><input type="radio" name="dm-src" id="dm-src-rnd" checked> ランダムに配る</label><label><input type="radio" name="dm-src" id="dm-src-pre"> 保存した局面から</label></div><div id="dm-pick" class="dup-pick" hidden></div>' +
       '<div class="dup-form"><label>大会名（任意）<input id="dm-name" maxlength="36" style="width:100%"></label>' +
       '<label>局数 <select id="dm-n"><option value="1">1 局</option><option value="4" selected>4 局</option><option value="8">8 局</option></select></label>' +
       '<label>親 <select id="dm-pm"><option value="0">席順で回す</option><option value="1">配りで決める</option></select></label>' +
@@ -13664,14 +13742,51 @@ if (typeof document !== "undefined") (() => {
     const q = s => /** @type {any} */ (mb.querySelector(s));
     if (q("#dm-resume")) { q("#dm-resume").textContent = "続きから（" + (st.name || "名前なし") + "・第" + (st.next + 1) + "局 / " + st.n + "局）"; q("#dm-resume").onclick = () => dupResume(); }
     let stop = null, doc = null;
+    /* v244.10 SC: 「保存した局面から」: 使える局面に印を付け、上からの順に第 1 局から（局数・親の欄は隠す） */
+    const pick = new Set((opts && opts.pick) || []);
+    const preMode = () => q("#dm-src-pre").checked;
+    const picked = () => edPresetsLoad().filter(p => pick.has(p.id) && !edPresetSetReason(p));
+    const paintPick = () => {
+      const on = preMode(), box = q("#dm-pick");
+      box.hidden = !on; for (const id of ["#dm-n", "#dm-pm"]) { const lb = q(id).closest("label"); lb.hidden = on; lb.style.display = on ? "none" : ""; }   /* .dup-form label の display:block が hidden に勝つので display も */
+      box.textContent = "";
+      if (!on) { q("#dm-make").disabled = !!stop; return; }
+      const L = edPresetsLoad();
+      const note = (t, cls) => { const p = document.createElement("p"); p.className = "note " + cls; p.style.margin = "2px 0"; p.textContent = t; box.appendChild(p); return p; };
+      if (!L.length) {
+        note("保存した局面がありません。局面エディタで配牌を作り、「この局面を保存」で保存してください。", "dup-pick-none");
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn small dup-pick-ed"; b.textContent = "局面エディタを開く"; b.onclick = () => { if (stop) stop(); closeModal(); edOpen(null); }; box.appendChild(b);
+      }
+      for (const p of L) {
+        const why = edPresetSetReason(p), lb = document.createElement("label"); lb.className = "dup-pk-row"; lb.style.cssText = "display:block;margin:2px 0";
+        const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "dup-pk"; cb.dataset.id = p.id; cb.checked = pick.has(p.id) && !why; cb.disabled = !!why;
+        cb.onchange = () => { if (cb.checked) pick.add(p.id); else pick.delete(p.id); paintPick(); };
+        lb.appendChild(cb); lb.appendChild(document.createTextNode(" " + edPresetLabel(p)));
+        if (why) { const w = document.createElement("span"); w.className = "note dup-pk-why"; w.textContent = "（" + why + "）"; lb.appendChild(w); }
+        box.appendChild(lb);
+      }
+      const n = picked().length;
+      if (L.length) note("選んだ局面: " + n + "（" + n + " 局のセット・上からの順に第 1 局から）" + (n > 16 ? "。16 局までです" : ""), "dup-pick-sum");
+      note("親は局面で決めた親、局の前の点は 0 から、先取点は下の設定で打ちます。", "dup-pick-rule");
+      q("#dm-make").disabled = !!stop || n < 1 || n > 16;
+    };
+    q("#dm-src-rnd").onchange = paintPick; q("#dm-src-pre").onchange = paintPick;
+    if (opts && opts.pick) q("#dm-src-pre").checked = true;
+    paintPick();
     q("#dm-close").onclick = () => { if (stop) stop(); closeModal(); };
     q("#dm-rank").onclick = () => { if (stop) stop(); dupRankModal(doc ? {sid: doc.sid, seed: doc.seed, n: doc.n, ref: doc.ref} : null); };
     q("#dm-cancel").onclick = () => { if (stop) stop(); stop = null; q("#dm-prog").textContent = "中止しました"; q("#dm-cancel").hidden = true; q("#dm-make").disabled = false; };
     q("#dm-make").onclick = () => {
       const name = dupUtf8Cut(q("#dm-name").value.trim(), 36);
-      const base = {ou: true, target: +q("#dm-tgt").value, seed: dupNewSeed(), n: +q("#dm-n").value, parentMode: +q("#dm-pm").value, name};
-      const deals = []; for (let g = 0; g < base.n; g++) { const d = dupDealOf(base.seed, g); if (!d) { toast("配りを作れませんでした。もう一度押してください"); return; } deals.push(d); }
-      base.deals = deals;
+      let base;
+      if (preMode()) {   /* v244.10 SC: 保存した局面から（版 2） */
+        const L = picked(); if (L.length < 1 || L.length > 16) { toast("局面を 1〜16 個選んでください"); return; }
+        base = dupCustomDoc(L, +q("#dm-tgt").value, name);
+      } else {
+        base = {ou: true, target: +q("#dm-tgt").value, seed: dupNewSeed(), n: +q("#dm-n").value, parentMode: +q("#dm-pm").value, name};
+        const deals = []; for (let g = 0; g < base.n; g++) { const d = dupDealOf(base.seed, g); if (!d) { toast("配りを作れませんでした。もう一度押してください"); return; } deals.push(d); }
+        base.deals = deals;
+      }
       q("#dm-make").disabled = true; q("#dm-cancel").hidden = false; q("#dm-out").textContent = ""; q("#dm-play").hidden = true;
       stop = dupRefAll(base, (g, n) => { q("#dm-prog").textContent = "基準を計算中（" + (g + 1) + " / " + n + "）"; }, (out, why) => {
         stop = null; q("#dm-cancel").hidden = true; q("#dm-make").disabled = false;
@@ -13704,7 +13819,7 @@ if (typeof document !== "undefined") (() => {
   function dupInviteModal(doc) {
     const st = dupLoad(DUP_STATE_KEY), cont = st && st.v === 1 && st.sid === doc.sid && st.seed === doc.seed && st.next < st.n;
     const mb = modal('<h2 class="serif">セット対戦の招待</h2><p class="dup-name"></p>' +
-      '<p class="note">' + doc.n + '局・先取' + doc.target + '点・親は' + (doc.parentMode ? '配りで決める' : '席順で回す') + '・' + (doc.ref ? '基準は配った人の計算を使います' : '基準はこの端末で計算します') +
+      '<p class="note">' + (doc.v === 2 ? '自作の局面・' : '') + doc.n + '局・先取' + doc.target + '点・親は' + (doc.parentMode === 2 ? '局面ごとに決めた席' : doc.parentMode ? '配りで決める' : '席順で回す') + '・' + (doc.ref ? '基準は配った人の計算を使います' : '基準はこの端末で計算します') +
       '。4 人とも強いAIの基準卓との差で比べます。得点・成績・学習には入りません。コーチは「なし」で打ちます（1 手戻しは使えますが、助言ありと記録します）。あなたは「自分」の席で、ほかの 3 席は強いAIです。</p>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" id="di-play">打つ</button>' + (cont ? '<button class="btn" id="di-resume">続きから</button>' : '') + '<button class="btn" id="di-close">閉じる</button></div>');
     mb.querySelector(".dup-name").textContent = doc.name ? "大会名: " + doc.name : "大会名: （なし）";
@@ -14601,6 +14716,7 @@ if (typeof document !== "undefined") (() => {
     const mb = modal('<h2 class="serif">局面エディタ</h2>' +
       '<div class="row" role="radiogroup" aria-label="作る物" style="gap:8px;flex-wrap:wrap"><label><input type="radio" name="ed-mode" id="ed-mode-full" checked> 配牌から</label><label><input type="radio" name="ed-mode" id="ed-mode-snap"> 途中局面</label></div>' +
       '<div id="ed-body"></div><div id="ed-err" class="note" role="alert" style="color:var(--shu,#c33);white-space:pre-wrap"></div><div id="ed-out" class="note" role="status" style="white-space:pre-wrap"></div>' +
+      '<div id="ed-pre" class="ed-pre"></div>' +
       '<div class="row" style="margin-top:8px"><button class="btn" id="ed-close">閉じる</button></div>');
     const q = s => /** @type {any} */ (mb.querySelector(s));
     const E = {mode: "full", full: null, snap: null};
@@ -14693,6 +14809,7 @@ if (typeof document !== "undefined") (() => {
       const host = q("#ed-body"), eb = q("#ed-err"); host.parentNode.insertBefore(eb, host.nextSibling); host.textContent = "";
       const err = E.mode === "full" ? paintFull(host) : paintSnap(host);
       const act = host.querySelector(".ed-act"); if (act) host.insertBefore(eb, act);   /* v244.8 ED: 理由は押せない釦のすぐ上に（前は窓の一番下で見えなかった） */
+      edPrePaint(err);   /* v244.10 PR */
       const onlyEmpty = E.mode === "full" && err.length === 1 && /^空きの枠/.test(err[0]);
       eb.textContent = err.length ? (onlyEmpty ? "まだそろっていません:\n・" : "確定できません:\n・") + err.join("\n・") : "";
     }
@@ -14707,6 +14824,54 @@ if (typeof document !== "undefined") (() => {
     q("#ed-mode-full").onchange = () => { E.mode = "full"; q("#ed-out").textContent = ""; paint(); };
     q("#ed-mode-snap").onchange = () => { E.mode = "snap"; q("#ed-out").textContent = ""; paint(); };
     q("#ed-close").onclick = closeModal;
+    /* v244.10 PR: 保存した局面（プリセット）。名前の欄・選んだ物・消す確かめは描き直しでも残す */
+    function edPrePaint(err) {
+      const pre = q("#ed-pre"); if (!pre) return; pre.textContent = "";
+      const L = edPresetsLoad();
+      if (E.preSel && !L.some(p => p.id === E.preSel)) E.preSel = "";
+      if (!E.preSel && L.length) E.preSel = L[0].id;
+      const box = document.createElement("fieldset"); box.className = "ed-pre-box"; box.style.cssText = "margin:8px 0 0;padding:4px 6px";
+      const lg = document.createElement("legend"); lg.textContent = "保存した局面（プリセット）"; box.appendChild(lg); pre.appendChild(box);
+      const r1 = row(box);
+      const nm = document.createElement("input"); nm.className = "ed-pre-name"; nm.maxLength = ED_PRESET_NAME_MAX; nm.placeholder = "名前（なくてもよい）"; nm.setAttribute("aria-label", "保存する局面の名前");
+      nm.style.cssText = "flex:1 1 9em;min-width:0"; nm.value = E.preName || ""; nm.oninput = () => { E.preName = nm.value; }; r1.appendChild(nm);
+      const sv = btn(r1, "この局面を保存", () => edPreSave(), "ed-pre-save"); sv.disabled = err.length > 0; if (sv.disabled) sv.title = "そろった局面だけ保存できます";
+      lbl(r1, "保存 " + L.length + " / " + ED_PRESET_MAX).classList.add("ed-pre-count");
+      if (L.length) {
+        const r2 = row(box), cur = L.find(p => p.id === E.preSel);
+        const ps = sel(L.map(p => [p.id, edPresetLabel(p)]), E.preSel, "保存した局面", "ed-pre-sel"); ps.style.maxWidth = "100%"; ps.onchange = () => { E.preSel = ps.value; E.preDel = ""; edPrePaint(err); }; r2.appendChild(ps);
+        btn(r2, "読み込む", () => edPreLoad(cur), "ed-pre-load");
+        btn(r2, E.preDel === cur.id ? "もう一度押すと消えます" : "消す", () => {
+          if (E.preDel !== cur.id) { E.preDel = cur.id; edPrePaint(err); return; }
+          edPresetsSave(edPresetsLoad().filter(p => p.id !== cur.id)); E.preDel = ""; E.preSel = ""; toast("「" + cur.name + "」を消しました"); edPrePaint(err);
+        }, "ed-pre-del");
+        const why = edPresetSetReason(cur);
+        const ds = btn(r2, "セット対戦で使う", () => { closeModal(); dupMenuModal({pick: [cur.id]}); }, "ed-pre-dup"); ds.disabled = !!why;
+        if (why) { ds.title = why; const w = document.createElement("p"); w.className = "note ed-pre-why"; w.style.margin = "2px 0"; w.textContent = "この局面はセット対戦に使えません（" + why + "）"; box.appendChild(w); }
+      }
+      const g = document.createElement("p"); g.className = "note ed-pre-note"; g.style.margin = "2px 0";
+      g.textContent = "保存はこの端末の中だけです（" + ED_PRESET_MAX + " 件まで）。セット対戦に使えるのは、配牌からの局面で、どの席もしが 4 枚以下の物です（途中局面・しが 5 枚の席がある配りは使えません）。";
+      box.appendChild(g);
+    }
+    function edPreSave() {
+      const L = edPresetsLoad();
+      if (L.length >= ED_PRESET_MAX) { toast("保存は " + ED_PRESET_MAX + " 件までです。いらない局面を消してください"); return; }
+      const kind = E.mode === "full" ? "full" : "snap";
+      const name = (E.preName || "").trim().slice(0, ED_PRESET_NAME_MAX) || ((kind === "full" ? "配牌 " : "途中局面 ") + (L.length + 1));
+      const p = {v: 1, id: edPresetId(), name, kind, t: Date.now()};
+      if (kind === "full") { const B = fullBase(); p.full = {hands: B.initialHands, parent: B.parent, target: B.target, scoresBefore: B.scoresBefore}; } else p.snap = JSON.parse(JSON.stringify(E.snap));
+      L.push(p); edPresetsSave(L);
+      if (!edPresetsLoad().some(x => x.id === p.id)) { toast("保存できませんでした"); return; }
+      E.preName = ""; E.preSel = p.id; E.preDel = ""; toast("「" + name + "」を保存しました"); paint();
+    }
+    function edPreLoad(p) {
+      if (!p) return; E.preDel = "";
+      if (p.kind === "full") {
+        E.mode = "full"; E.full = blankFull(); for (const s of G.SEATS) E.full.hands[s] = p.full.hands[s].slice();
+        E.full.parent = p.full.parent; E.full.target = DUP_TARGETS.includes(p.full.target) ? p.full.target : 150; E.full.scoresBefore = Object.assign({NS: 0, EW: 0}, p.full.scoresBefore); q("#ed-mode-full").checked = true;
+      } else { E.mode = "snap"; E.snap = JSON.parse(JSON.stringify(p.snap)); q("#ed-mode-snap").checked = true; }
+      q("#ed-out").textContent = ""; toast("「" + p.name + "」を読み込みました"); paint();
+    }
     app._ed = E; app._edPaint = paint;
     paint();
   }
@@ -14724,6 +14889,7 @@ if (typeof document !== "undefined") (() => {
     startPractice(rec, 0, {custom: true, judged: true}, "自作の配り");
   }
   { const ea = $("ent-adjust"); if (ea && ea.parentNode && !$("ent-editor")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "ent-editor"; b.textContent = "局面エディタ"; b.addEventListener("click", () => edOpen(null)); ea.parentNode.insertBefore(b, ea.nextSibling); } }
+  Object.assign(app._dup, {dupFnv32, dupCustomDoc, dupMenuModal, edPresetsLoad, edPresetSetReason});   /* v244.10 試験の口 */
   Object.assign(app._dup, {dupDiffWord, dupBandTitle, dupSetBtnLabel, dupSetBandText, dupRankMine, dupRankLatest, dupRkName});   /* v244.8 試験の口 */
   app._sec = GoitaSec; Object.assign(app._study, {stResultText, stParText, stSnapOf, stToEditor, snCheck, snBuryFill, snState, snSolve, snPar, snEncodeBytes, snEncode, snDecodeRest, edRandomFill, edOpen, edPlayFull, SN_BADGE});   /* 試験の口 */
   function aiDecide(actor, tok, cb) {   /* v239.1 GW: T1・強い以外・使えない時は今までどおり同じ糸で、すぐ cb を呼ぶ */
@@ -23206,8 +23372,9 @@ if (typeof document !== "undefined") (() => {
   }
 
   let _qrScanStream = null;
+  function qrScanStop() { if (_qrScanStream) { try { _qrScanStream.getTracks().forEach((t) => t.stop()); } catch { /* 続ける */ } _qrScanStream = null; } }   /* v244.11 CQ: 閉じ方によらずカメラを止める */
   function closeQrScan() {
-    if (_qrScanStream) { try { _qrScanStream.getTracks().forEach((t) => t.stop()); } catch (e) {} _qrScanStream = null; }
+    qrScanStop();
     closeModal();
   }
   function openQrScanModal() {
@@ -23229,6 +23396,8 @@ if (typeof document !== "undefined") (() => {
       '<div class="row" style="margin-top:10px"><button class="btn" id="qs-close">閉じる</button></div>'
     );
     const q = (sel) => mb.querySelector(sel);
+    let qsShut = false, qsBusy = false;   /* v244.11 CQ: Esc・窓の外の押しで閉じた時もカメラと読み取りの輪を止める（前は「閉じる」の釦の時だけ止まった） */
+    _modalOnClose = () => { qsShut = true; qrScanStop(); };
     q("#qs-close").onclick = closeQrScan;
     q("#qs-open").onclick = () => {
       const t = (q("#qs-paste").value || "").trim();
@@ -23256,16 +23425,21 @@ if (typeof document !== "undefined") (() => {
         toast("このブラウザはカメラ読み取りに対応していません(画像から読み込みをご利用ください)");
         return;
       }
+      if (qsBusy || _qrScanStream) return;   /* v244.11 CQ: 2 回押しで 2 本目のカメラを開かない */
       q("#qs-camwrap").style.display = "";
       const video = q("#qs-video");
-      try { _qrScanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); }
-      catch (err) { toast("カメラを起動できませんでした(権限をご確認ください)"); return; }
+      let cam; qsBusy = true;
+      try { cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); }
+      catch (err) { qsBusy = false; if (!qsShut) toast("カメラを起動できませんでした(権限をご確認ください)"); return; }
+      qsBusy = false;
+      if (qsShut) { try { cam.getTracks().forEach((t) => t.stop()); } catch { /* 続ける */ } return; }   /* 許可を待つ間に窓が閉じた */
+      _qrScanStream = cam;
       video.srcObject = _qrScanStream;
       try { await video.play(); } catch (e) {}
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       const tick = () => {
-        if (!_qrScanStream) return;
+        if (!_qrScanStream || qsShut) return;
         if (video.readyState === video.HAVE_ENOUGH_DATA) {
           canvas.width = video.videoWidth; canvas.height = video.videoHeight;
           ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -27591,6 +27765,14 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.11", d: "2026-12-09", tag: "fix", tagJa: "セキュリティ", t: "QR 読み取りのカメラの止め忘れなど、セキュリティの細かい所を直しました", p: [
+      "QR コードの読み取りで、Esc キーや窓の外を押して閉じた時もカメラが止まるようにしました（前は「閉じる」ボタンの時だけ止まっていました）。",
+      "Web 版で、オフラインの時にアプリ以外の道を開いてもアプリの画面を出さないようにし、同じサイトのほかの場所の空のキャッシュを消さないようにしました。",
+      "共有データの読み込みとページの頭の設定のセキュリティを少し強めました（見た目と使い方は変わりません）。"]},
+    {v: "v244.10", d: "2026-12-09", tag: "ui", tagJa: "自作の局面でセット", t: "自分で作った局面を保存して、セット対戦に使えるようにしました", p: [
+      "局面エディタの下の「保存した局面」で、作った局面に名前を付けて保存・読み込み・削除ができます（この端末の中だけ・30 件まで）。",
+      "セット対戦のメニューで「保存した局面から」を選ぶと、保存した配牌を選んでセットにできます。できた URL や QR で仲間も同じ局面を打てます（前の版のアプリでは開けません）。",
+      "セットに使えるのは配牌からの局面で、どの席もしが 4 枚以下の物です。"]},
     {v: "v244.9", d: "2026-12-09", tag: "ui", tagJa: "使いやすくなった", t: "局面エディタで、置けない駒は選べないようにしました", p: [
       "駒のプルダウンには、まだ置ける駒だけが出ます。32 枚を使い切った駒（3 枚目の王など）は出ません。",
       "配牌からでは、1 人で 6 枚目になるしと、同じ組の 2 人目の五しになるしも出ません。"]},
@@ -27599,15 +27781,15 @@ if (typeof document !== "undefined") (() => {
       "セット対戦: 作り方の手順を出し、打ち終えたら自分の結果を順位表に入れます。メニューの「順位表」から前のセットの表を開けます。計算が止まった時の釦の名前を直しました。",
       "仮説を試す: 終局でこの筋の結果を本譜と比べて出し、今の局面を局面エディタで開けるようにしました。",
       "局面エディタ: まだ置いていない駒の数を出し、打てない理由を釦のすぐ上に出します。"]},
-    {v: "v244.7", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "ほかのページの中で開かれた時の守りと、読み込めない時の知らせを足しました", p: [
+    {v: "v244.7", d: "2026-12-08", tag: "ui", tagJa: "セキュリティ", t: "ほかのページの中で開かれた時のセキュリティ対策と、読み込めない時の知らせを足しました", p: [
       "ほかのサイトのページの中（枠の中）で開かれた時は、動かさずに「直接開く」のリンクを出します。知らないうちに操作させられるのを防ぎます。",
       "Web版で部品のファイルが見つからない時は、「準備中…」のまま止まらず、訳と直し方を出します。",
       "共有と取り込みのデータに、画面の部品になる文字を入れても、文字のまま出る事を確かめる試験を足しました。ふだんの使い方は変わりません。"]},
-    {v: "v244.6", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "共有のURL・QR・取り込むファイルの確かめを強くしました", p: [
+    {v: "v244.6", d: "2026-12-08", tag: "ui", tagJa: "セキュリティ", t: "共有のURL・QR・取り込むファイルの確かめを強くしました", p: [
       "長すぎる共有のURLや貼り付けた文字（6万5千字を越える物）は、読まずに知らせて止めます。",
       "成績の取り込みは、16MBを越えるファイルを読まずに断ります。",
       "共有や保存のデータに紛れ込んだ、アプリの動きを書き換えようとする項目は読み飛ばします。ふだんの使い方は変わりません。"]},
-    {v: "v244.5", d: "2026-12-08", tag: "ui", tagJa: "守り", t: "公開版の守りを強くしました（見た目と遊び方は変わりません）", p: [
+    {v: "v244.5", d: "2026-12-08", tag: "ui", tagJa: "セキュリティ", t: "公開版のセキュリティを強くしました（見た目と遊び方は変わりません）", p: [
       "Web で開く公開版に、読み込んでよいスクリプトや置き場を絞る設定（CSP）を入れました。アプリの外から差し込まれたスクリプトは動きません。",
       "外のサイト（フォントなど）へ、このアプリのURLや共有の中身を送らないようにしました。",
       "オフライン用の保存には、アプリが決めたファイルだけを入れるようにしました。"]},
