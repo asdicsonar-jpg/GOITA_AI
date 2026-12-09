@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uGiKUmdV2rHaQLIHX5gkBFBGasYXircsK+hwoNMteOk=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-hXbzT7gwW5b0LhKjIsbXwpmcBTDTCgxJ6mjmCqoGsy0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-rvqhAcRR/QjEo8p8Ia5aP7Lk02SVNd1XnyGqi96vIN8=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-rKLQyW5dLQ9+KO4aP9ZTZ5qKEW/TiIoZvkgD9k+aQVc=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2271,7 +2271,7 @@ body.theme-kinari #rv-lesson:has(#rv-lesson-actions:not([hidden])){background:rg
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v245.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v245.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v246.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v246.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -4343,7 +4343,7 @@ const G = (() => {
     return 1 - t * (1 - f);
   };
   // ===== 定石強度レベル: 2=全定石(現行) / 1=連携符丁のみ / 0=完全計算 (最上位判断のみ適用) =====
-  let RULE_LEVEL = 2;
+  let RULE_LEVEL = 2;   let MC_GATE_EARLY_REACH = 1; function setMcGateEarlyReach(n) { MC_GATE_EARLY_REACH = n ? 1 : 0; }   /* v246.0 MG: 手駒 8 枚でも後ろの敵リーチなら相方の攻めへの受けを MC で比べる（0 で v245.0 と同じ） */
   function setRuleLevel(v) { RULE_LEVEL = (v == null) ? 2 : Math.max(0, Math.min(2, v)); }
   let DIAG = null;
   function setDiag(d) { DIAG = d; }
@@ -8142,7 +8142,7 @@ const G = (() => {
       // ここで先にMCを走らせて生pickをそのまま採用すると二重評価かつmargin基準を迂回してしまう。
       // 味方の非し攻めは、1巡目でなく後ろの敵が残り2枚以下(手駒6枚以下)のときこのゲートで受けMCに掛け(v220.54 PRB)、ほかは素通りしreceiveChoice内のouTakeTurnPickが処理する。
       const mcGateOn = !o.noMC && (o.mc || RULE_LEVEL === 0) &&
-          (RULE_LEVEL === 0 || ((!isPartnerAtk || attack === "し" || (!isFirstRound(view.hist) && view.sizes[nextSeat(seat)] <= 2)) && view.hand.length <= 6));   /* v220.54 PRB: 相方の攻めでも、後ろの敵がリーチなら受けの MC で比べる */
+          (RULE_LEVEL === 0 || ((!isPartnerAtk || attack === "し" || (!isFirstRound(view.hist) && view.sizes[nextSeat(seat)] <= 2)) && (view.hand.length <= 6 || (MC_GATE_EARLY_REACH === 1 && isPartnerAtk && attack !== "し" && !isFirstRound(view.hist) && view.sizes[nextSeat(seat)] <= 2))));   /* v220.54 PRB: 相方の攻めでも、後ろの敵がリーチなら受けの MC で比べる */
       // 【相方上がり通し・上位化】(build v188) REVIEW_REPORT_相方上がり通し_し受け誤り_
       // build_v187_Opus5.md §4-2。「相方(攻め手)が残2枚なら、この攻めが流れた時点で
       // advance()がphase="bury"へ遷移し伏せ1+攻め1=確定上がり」はエンジン実装から演繹
@@ -9586,7 +9586,7 @@ const G = (() => {
     }
     return decided ? nsWins / decided : null;
   }
-  return {setMatchWinGuard, matchWinDiag, setDeterminizationV2, worldV2Metadata, diagnosticCloneStateForRollout: cloneStateForRollout, setTblTrust, tblFactorAt, setOuSignal, setAtkCwFlat, atkCwDiag, setGoshiModel, goshiModelDiag, isUnblockable, solveAttackTurn, setOuTrust, detectOuSignals, partnerSignaledOu, partnerSignaledShi, kakariGotae, shiStarted, canShiAttackC, setOppProfile, oppRatesFromCounts, setEvLambdaGate, inferPartnerHoldings, setKyouMix, setShiKyoFix, setShiCommit, setShiCommitReal, setKakariEv, kakariEvidence, setPassMirror, setShiPairEv, shiPairEvidence, setKPairEv, pairAttackEvidence, setKyoNeg, setKyoNegScope, setKyoNegClosed, kyoNegAttackEvidence, _kyClsProbe, setLedgerCal, calP, setKamizaWait, kakuSigEvidence, setKyoCode, kyoCodeEvidence, setKyoRetention, kyoBiasOf, setBeliefSharpen, setFaTemper, setBuryPairShi, setKeepShiEshi, setBuryCover, buryCoverPick, setCoopSignal, setConvTrust, convTrustOf, moveHint, coopContext, setShiRejectStrong, setShiRideKeep, setFlowbackYield, setFlowbackTh, setFlowbackPreMc, flowbackYieldPass, setShiAtkAvoid, setShiAtkAvoidMin, setUncutAtkAvoid, setOuSigShiGuard, strongNonShi, setKyoR1Wait, setKyoCertainRecv, setRuleLevel, setDiag, setRolloutOpp, modelRespAction, setLeafDd, setLeafDdLimit, setLeafDdCap, matchEquity, ddSolve, ddSolveNaive, ddRootValues, ddParAnalyze, sampleWorldW, makePassEvCache, readingNotes, komaLedger, setCountRead, setCountGate, setCountPlanConf, setCountPlanRisk, planRisk, unseenMinusPartnerLedger, sampleWorldC, setCountSample, setCountRecvp, setCountBelief, setCountBeliefMaxHand, setCountBeliefMinHist, setCountBeliefMinEss, minEssDiag, setBeliefEst, beliefEstDiag, ledgerRefine, komaLedgerMaybeRefine, setSoloSig, setOuTakeTurn, setOuTtMaxHand, setOuTtMinChain, setOuTtMargin, setOuTtDets, ouTakeTurnPick, ouChainThroughP, mcDecideReceive, pCanReceive, setRecv8OuVeto, recv8OuVetoDiag, setOukH8, oukH8Diag, setOukH2, oukH2Diag, setOukH6, oukH6Diag, setAtkConsW, setAtkConsTrust, atkConsDiag, setShiProto, shiProtoDiag, shiCommitLive, shiCommitReleased, shiProtoDeviation, shiSelfCommitted, recvWidthNonShi, partnerFinishPtsEst, enemyShiRemaining, partnerFinishPLess, shiProtoC18OkNC, shiImmune, enemyShiExhausted, pEnemyReceives, isFirstRound, SEATS, KOMA_COUNT, POINTS, UNCUTTABLE, team, nextSeat, partnerOf, mcEvalReceive, gameEquityMC, countsFor, freshSolverProbe, puzzleTruthProbe, beliefExact, beliefMC,
+  return {setMcGateEarlyReach, setMatchWinGuard, matchWinDiag, setDeterminizationV2, worldV2Metadata, diagnosticCloneStateForRollout: cloneStateForRollout, setTblTrust, tblFactorAt, setOuSignal, setAtkCwFlat, atkCwDiag, setGoshiModel, goshiModelDiag, isUnblockable, solveAttackTurn, setOuTrust, detectOuSignals, partnerSignaledOu, partnerSignaledShi, kakariGotae, shiStarted, canShiAttackC, setOppProfile, oppRatesFromCounts, setEvLambdaGate, inferPartnerHoldings, setKyouMix, setShiKyoFix, setShiCommit, setShiCommitReal, setKakariEv, kakariEvidence, setPassMirror, setShiPairEv, shiPairEvidence, setKPairEv, pairAttackEvidence, setKyoNeg, setKyoNegScope, setKyoNegClosed, kyoNegAttackEvidence, _kyClsProbe, setLedgerCal, calP, setKamizaWait, kakuSigEvidence, setKyoCode, kyoCodeEvidence, setKyoRetention, kyoBiasOf, setBeliefSharpen, setFaTemper, setBuryPairShi, setKeepShiEshi, setBuryCover, buryCoverPick, setCoopSignal, setConvTrust, convTrustOf, moveHint, coopContext, setShiRejectStrong, setShiRideKeep, setFlowbackYield, setFlowbackTh, setFlowbackPreMc, flowbackYieldPass, setShiAtkAvoid, setShiAtkAvoidMin, setUncutAtkAvoid, setOuSigShiGuard, strongNonShi, setKyoR1Wait, setKyoCertainRecv, setRuleLevel, setDiag, setRolloutOpp, modelRespAction, setLeafDd, setLeafDdLimit, setLeafDdCap, matchEquity, ddSolve, ddSolveNaive, ddRootValues, ddParAnalyze, sampleWorldW, makePassEvCache, readingNotes, komaLedger, setCountRead, setCountGate, setCountPlanConf, setCountPlanRisk, planRisk, unseenMinusPartnerLedger, sampleWorldC, setCountSample, setCountRecvp, setCountBelief, setCountBeliefMaxHand, setCountBeliefMinHist, setCountBeliefMinEss, minEssDiag, setBeliefEst, beliefEstDiag, ledgerRefine, komaLedgerMaybeRefine, setSoloSig, setOuTakeTurn, setOuTtMaxHand, setOuTtMinChain, setOuTtMargin, setOuTtDets, ouTakeTurnPick, ouChainThroughP, mcDecideReceive, pCanReceive, setRecv8OuVeto, recv8OuVetoDiag, setOukH8, oukH8Diag, setOukH2, oukH2Diag, setOukH6, oukH6Diag, setAtkConsW, setAtkConsTrust, atkConsDiag, setShiProto, shiProtoDiag, shiCommitLive, shiCommitReleased, shiProtoDeviation, shiSelfCommitted, recvWidthNonShi, partnerFinishPtsEst, enemyShiRemaining, partnerFinishPLess, shiProtoC18OkNC, shiImmune, enemyShiExhausted, pEnemyReceives, isFirstRound, SEATS, KOMA_COUNT, POINTS, UNCUTTABLE, team, nextSeat, partnerOf, mcEvalReceive, gameEquityMC, countsFor, freshSolverProbe, puzzleTruthProbe, beliefExact, beliefMC,
           mulberry32, shuffle, fullDeck, counter,
           newGameState, advance, canAttackKing, validReceive, legalReceives, legalAttacks,
           maskHistoryFor, makeView, unseenCounts, solveWin, checkKingAtkOk,
@@ -9617,7 +9617,7 @@ const G = (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = G;
 
 </script>
-<script src="gb.7e9ba5828f13.js"></script>
+<script src="gb.88512f76af3e.js"></script>
 
 <!-- ===== GOITA-T1 (transformer) NN engine: 別枠対戦相手ティア t1 — 自己完結3ブロック(重み/エンジン/アダプタ)。既存エンジン・コーチングには非干渉 ===== -->
 <script src="t1w.84589aaf8f4a.js"></script>
@@ -28012,6 +28012,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v246.0", d: "2026-12-10", tag: "", tagJa: "AI", t: "AIが、まだ1枚も出していない時でも、敵のリーチを見て相方の攻めを受けるか考えるようになりました", p: [
+      "相方の攻めに答える時、自分の次の敵がリーチ（残り2枚）なら、AIは受けるか通すかを読みで比べます。これまでは手駒が8枚の時だけ、読まずに通していました。その時も読むようにしました。",
+      "ほかの局面のAIの打ち方と、保存の形は変わりません。"]},
     {v: "v245.0", d: "2026-12-09", tag: "", tagJa: "AI", t: "AIが、確実に上がって勝負を決められる場面で、しの攻めにこだわらなくなりました", p: [
       "しで攻め続けている途中や、リーチの相方のしの攻めに答える時、AIは確実に上がれる手があっても、しの攻めの約束を優先して見送ることがありました。その上がりで先取点に届いて勝負が決まる時は、確実に上がるようにしました。",
       "ほかの局面のAIの打ち方と、保存の形は変わりません。"]},
