@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-8eWkiXZmfidCB3d2nw3DUdqovecz8SBZ2vleGwTTSaM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-oi9diCK800E6zZaN9beAopE0DmQmNr2yVTVAy6VWDZA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2112,7 +2112,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.12 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.12</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.13 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.13</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -18623,6 +18623,45 @@ if (typeof document !== "undefined") (() => {
     if (undoEnabledHere()) return [{label: "1手戻す", cls: "undo-btn ghost undo-ph", ph: true, fn: () => {}}];
     return [];
   }
+  /* v244.13 UB: 攻めの前なら、自分が伏せた駒を手に戻して選び直せる。伏せと攻めの間に他の席は動かないので、戻しても誰にも何も伝わらない。
+     伏せる直前の写しに替え、棋譜（rec.moves・kifuLines）・続きの保存・ログの行からその伏せを除く。補助の印（hinted・undone）は付けない。 */
+  function unburyCtxOk() {
+    return !!(app.rec && app.humanSeat) && !app.tutorial && !app.drill && !(app.research && app.research.active) && !app.review && !app.stopped && !app.matchOver;
+  }
+  function unburyAllowed() {
+    const u = app._unbury, st = app.st, me = app.humanSeat;
+    if (!u || !u.st || !st || !unburyCtxOk() || u.rec !== app.rec) return false;
+    if (st.phase !== "attack" || st.actor !== me || st.history.length !== u.n + 1) return false;
+    const l = st.history[st.history.length - 1];
+    if (!l || l.seat !== me || l.act !== "bury" || app.rec.moves.length !== u.movesLen + 1) return false;
+    try { return JSON.stringify(st.history) === u.hist; } catch { return false; }
+  }
+  function unburyBtnList() {
+    return unburyAllowed() ? [{label: "伏せを戻す", cls: "unbury-btn ghost", gap: true, fn: unburyNow}] : [];
+  }
+  function unburyNow() {
+    if (!unburyAllowed()) { try { toast("いまは伏せを戻せません"); } catch { /* 続ける */ } return; }
+    const u = app._unbury, st2 = undoClone(u.st); if (!st2) return;
+    app._unbury = null;
+    cancelAppTimer();
+    closeModal();
+    clearPendingSelection();
+    const r = app.rec;
+    if (Array.isArray(app._undoStack)) app._undoStack = app._undoStack.filter(x => x.rec === r && x.n <= u.n);
+    app.st = st2;
+    if (r.moves.length > u.movesLen) r.moves.length = u.movesLen;
+    if (app.kifuLines.length > u.kifuLen) { app.kifuLines.length = u.kifuLen; syncKifuBtn(); }
+    app._sigEchoPending = u.sigEcho ? undoClone(u.sigEcho) : null;
+    { const lg = $("log"); if (lg && u.logAdd > 0 && lg.childElementCount === u.logN + u.logAdd) for (let i = 0; i < u.logAdd && lg.firstElementChild; i++) lg.firstElementChild.remove(); }
+    app._recKey = null; app._rec = null; app._crKey = null; app._cr = null;
+    app.adviceKey = null; app.readKey = null; app.beliefKey = null; app._lbKey = null;
+    app._slideFrom = null; app._slideSeat = null; app._flashKey = null; app._turnTokenNoAnim = true;
+    saveMatchProgress("live");
+    announce("伏せを戻しました。伏せる駒を選び直してください");
+    renderHandTray(null);
+    step();
+    app.turnT0 = u.t0;   /* 考えた時間は伏せの番の初めから数えたまま */
+  }
   function undoOneMove() {
     if (!undoAllowed()) {   
       const b = document.querySelector("#actionbar .undo-btn:not(.undo-ph)");   
@@ -18967,7 +19006,7 @@ if (typeof document !== "undefined") (() => {
       const legal = G.legalAttacks(st.hands[me], st.history, me);
       status("あなたの番 — 攻める駒を選んでください");
       const _ouStuck = app.cfg.hints && st.hands[me].includes("王") && !legal.includes("王");
-      actionbar(app.cfg.hints ? (`攻める駒を${opTap()}` + (_ouStuck ? "　※王はまだ使えません（王2枚か、場か自分の伏せに王が必要）" : "")) : "", undoBtnList());   
+      actionbar(app.cfg.hints ? (`攻める駒を${opTap()}` + (_ouStuck ? "　※王はまだ使えません（王2枚か、場か自分の伏せに王が必要）" : "")) : "", [...undoBtnList(), ...unburyBtnList()]);   /* v244.13 UB: 攻めの前なら伏せを戻せる */
       $("hand-hint").textContent = "② 攻め";
       const _twa = app.tutorial && app.tutorial.awaiting;
       renderHandTray("pick", (_twa && _twa.type === "attack" && _twa.koma) ? (k => k === _twa.koma && legal.includes(k)) : (k => legal.includes(k)));
@@ -19035,7 +19074,10 @@ if (typeof document !== "undefined") (() => {
     haptic(st.phase === "bury" ? "bury" : st.phase === "attack" ? "attack" : "receive");
     const ms = Math.round(performance.now() - app.turnT0);
     if (st.phase === "bury") {
+      const _ub = unburyCtxOk() ? {rec: app.rec, n: st.history.length, st: undoClone(st), movesLen: app.rec.moves.length, kifuLen: app.kifuLines.length,
+                                   sigEcho: app._sigEchoPending ? undoClone(app._sigEchoPending) : null, t0: app.turnT0, logN: $("log") ? $("log").childElementCount : 0} : null;   /* v244.13 UB: 伏せる直前の局面 */
       applyAndLog({type: "bury", koma: k}, ms);
+      if (_ub && _ub.st) { _ub.logAdd = ($("log") ? $("log").childElementCount : 0) - _ub.logN; try { _ub.hist = JSON.stringify(app.st.history); } catch { _ub.hist = null; } app._unbury = _ub; } else app._unbury = null;   /* v244.13 UB */
       renderAll();
       
       
@@ -27767,6 +27809,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.13", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "伏せた後、攻める前なら伏せ駒を戻せるようにしました", p: [
+      "自分の番に駒を伏せた後、攻める駒を打つ前なら、下の帯の「伏せを戻す」で伏せた駒を手に戻し、伏せる駒を選び直せます。",
+      "伏せと攻めの間に他の人は打たないので、戻しても相手や AI に伝わる事はありません。補助ありの印も付きません。戻す前の伏せは棋譜にも残りません。",
+      "教材・短い入門・練習の判定の中では使えません。"]},
     {v: "v244.12", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "セット対戦のランダムの配りから、勝ちが見えている手を除きました", p: [
       "セット対戦でランダムに配る時、香 4 枚や、王と玉に飛 2 枚・角 2 枚・同じ駒 4 枚のどれかを持つ席がある配りは出ないようにしました（手役が出ないのは前と同じです）。",
       "新しく作るセットの URL だけが変わります。前に作ったセットの URL は、前と同じ配りで打てます。",
