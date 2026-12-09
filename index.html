@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-m+J/a4C+4XkV2Cl7h8YnlFlJRYN9vWUGd+STvZgJaJ8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-8eWkiXZmfidCB3d2nw3DUdqovecz8SBZ2vleGwTTSaM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2112,7 +2112,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.12 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.12</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -13522,14 +13522,14 @@ if (typeof document !== "undefined") (() => {
   function dupUtf8(s) { return Array.from(new TextEncoder().encode(String(s || ""))); }
   function dupUtf8Cut(s, max) { let out = ""; for (const ch of String(s || "")) { if (dupUtf8(out + ch).length > max) break; out += ch; } return out; }
   function dupUtf8Dec(bytes) { return new TextDecoder("utf-8", {fatal: true}).decode(new Uint8Array(bytes)); }
-  function dupDealOf(seed, g) {   /* 局ごとの配り（全 4 席がし 4 枚以下になる最初の k・64 回全部外れたら null） */
+  function dupDealOf(seed, g, v) {   /* 局ごとの配り（全 4 席がし 4 枚以下になる最初の k・64 回全部外れたら null） */
     for (let k = 0; k < 64; k++) {
       const s0 = "goita-dup:" + seed + ":" + g + ":" + k;
       let h = 0x811c9dc5;
       for (let i = 0; i < s0.length; i++) { h ^= s0.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
       const s = (h % 2147483647) || 1;
       const hands = G.dealOnce(G.mulberry32(s));
-      if (G.SEATS.every(p => hands[p].filter(x => x === "し").length <= 4)) return {hands, s, k};
+      if (G.SEATS.every(p => hands[p].filter(x => x === "し").length <= 4) && !(v === 3 && G.SEATS.some(p => G.certainCore(hands[p].reduce((c, x) => { c[x] = (c[x] || 0) + 1; return c; }, {}))))) return {hands, s, k};   /* v244.12 DV: 版 3（v === 3）はどの席も確定核（G.certainCore）でない事も求める */
     }
     return null;
   }
@@ -13596,7 +13596,7 @@ if (typeof document !== "undefined") (() => {
     const name = dupUtf8(doc.name || ""), hasRef = !!(doc.ref && doc.ref.length === doc.n);
     if (name.length > 36) throw new Error("大会名が長すぎます");
     const tc = DUP_TARGETS.indexOf(doc.target); if (tc < 0) throw new Error("先取点が不正です");
-    const b = [(1 << 4) | (doc.ou ? 8 : 0) | (hasRef ? 4 : 0) | tc, (doc.seed >>> 24) & 255, (doc.seed >>> 16) & 255, (doc.seed >>> 8) & 255, doc.seed & 255,
+    const b = [((doc.v === 3 ? 3 : 1) << 4) | (doc.ou ? 8 : 0) | (hasRef ? 4 : 0) | tc, (doc.seed >>> 24) & 255, (doc.seed >>> 16) & 255, (doc.seed >>> 8) & 255, doc.seed & 255,
                doc.n & 255, ((doc.parentMode & 3) << 6), 0, 0, name.length, ...name];
     if (hasRef) for (const r of doc.ref) b.push((r.sRef + 100) & 255, (r.h16 >>> 8) & 255, r.h16 & 255);
     const crc = dupCrc16(b.slice(0, 7).concat(b.slice(9)));
@@ -13609,7 +13609,7 @@ if (typeof document !== "undefined") (() => {
     if (b.length < 10) throw new Error("短すぎます");
     if ((b[0] >>> 4) === 2) return dupDocDecode2(b, str);   /* v244.10 SC: 自作の局面の版 */
     const v = b[0] >>> 4, ou = !!(b[0] & 8), hasRef = !!(b[0] & 4), tc = b[0] & 3;
-    if (v !== 1) throw new Error("知らない版です（" + v + "）");
+    if (v !== 1 && v !== 3) throw new Error("知らない版です（" + v + "）");   /* v244.12 DV: 版 3＝勝ちが見えている配りを除いた配り */
     if (tc === 3) throw new Error("先取点の符号が不正です");
     const seed = ((b[1] << 24) | (b[2] << 16) | (b[3] << 8) | b[4]) >>> 0, n = b[5];
     if (n < 1 || n > 16) throw new Error("局数が範囲外です（" + n + "）");
@@ -13628,7 +13628,7 @@ if (typeof document !== "undefined") (() => {
       for (let g = 0; g < n; g++) { const o = 10 + nameLen + 3 * g, sv = b[o] - 100; if (sv < -100 || sv > 100) throw new Error("基準の点が範囲外です"); ref.push({sRef: sv, h16: (b[o + 1] << 8) | b[o + 2]}); }
     }
     const deals = [];
-    for (let g = 0; g < n; g++) { const d = dupDealOf(seed, g); if (!d) throw new Error("第" + (g + 1) + "局の配りを作れません"); deals.push(d); }   /* 受け取る側でも配りを作り直し、全席し 4 枚以下を確かめる */
+    for (let g = 0; g < n; g++) { const d = dupDealOf(seed, g, v); if (!d) throw new Error("第" + (g + 1) + "局の配りを作れません"); deals.push(d); }   /* 受け取る側でも配りを作り直し、全席し 4 枚以下を確かめる */
     return {v, ou, target: DUP_TARGETS[tc], seed, n, parentMode, sid, name, ref, deals, b64: str};
   }
   /* #dupr= : verFlags(1) setId(2) seed(4) nGames(1) results(2×n) nickLen(1) nick */
@@ -13732,6 +13732,7 @@ if (typeof document !== "undefined") (() => {
       '<ol class="note dup-steps" style="margin:4px 0 8px;padding-left:1.4em"><li>「基準を計算して URL を作る」でセットを作る（数十秒〜数分）</li><li>できた URL か QR を仲間に送り、自分も「このセットを打つ」で打つ</li><li>打ち終えたら結果の URL を集め、「順位表」に貼って比べる</li></ol>' +
       (st && st.v === 1 && st.next < st.n ? '<p><button class="btn primary" id="dm-resume"></button></p>' : '') +
       '<div class="row dup-src" role="radiogroup" aria-label="配り" style="gap:10px;flex-wrap:wrap;margin:4px 0"><label><input type="radio" name="dm-src" id="dm-src-rnd" checked> ランダムに配る</label><label><input type="radio" name="dm-src" id="dm-src-pre"> 保存した局面から</label></div><div id="dm-pick" class="dup-pick" hidden></div>' +
+      '<p class="note dup-rnd-note" style="margin:2px 0 6px">ランダムの配りでは、手役（しが 5 枚以上）と、勝ちが見えている手（香 4 枚、または王と玉に飛 2 枚・角 2 枚・同じ駒 4 枚のどれか）の席がある配りを除きます。</p>' +
       '<div class="dup-form"><label>大会名（任意）<input id="dm-name" maxlength="36" style="width:100%"></label>' +
       '<label>局数 <select id="dm-n"><option value="1">1 局</option><option value="4" selected>4 局</option><option value="8">8 局</option></select></label>' +
       '<label>親 <select id="dm-pm"><option value="0">席順で回す</option><option value="1">配りで決める</option></select></label>' +
@@ -13748,6 +13749,7 @@ if (typeof document !== "undefined") (() => {
     const picked = () => edPresetsLoad().filter(p => pick.has(p.id) && !edPresetSetReason(p));
     const paintPick = () => {
       const on = preMode(), box = q("#dm-pick");
+      const rn = q(".dup-rnd-note"); if (rn) { rn.hidden = on; rn.style.display = on ? "none" : ""; }   /* v244.12 DV: 除く物の注はランダムの時だけ */
       box.hidden = !on; for (const id of ["#dm-n", "#dm-pm"]) { const lb = q(id).closest("label"); lb.hidden = on; lb.style.display = on ? "none" : ""; }   /* .dup-form label の display:block が hidden に勝つので display も */
       box.textContent = "";
       if (!on) { q("#dm-make").disabled = !!stop; return; }
@@ -13783,8 +13785,8 @@ if (typeof document !== "undefined") (() => {
         const L = picked(); if (L.length < 1 || L.length > 16) { toast("局面を 1〜16 個選んでください"); return; }
         base = dupCustomDoc(L, +q("#dm-tgt").value, name);
       } else {
-        base = {ou: true, target: +q("#dm-tgt").value, seed: dupNewSeed(), n: +q("#dm-n").value, parentMode: +q("#dm-pm").value, name};
-        const deals = []; for (let g = 0; g < base.n; g++) { const d = dupDealOf(base.seed, g); if (!d) { toast("配りを作れませんでした。もう一度押してください"); return; } deals.push(d); }
+        base = {v: 3, ou: true, target: +q("#dm-tgt").value, seed: dupNewSeed(), n: +q("#dm-n").value, parentMode: +q("#dm-pm").value, name};   /* v244.12 DV: 新しいランダムのセットは版 3 */
+        const deals = []; for (let g = 0; g < base.n; g++) { const d = dupDealOf(base.seed, g, 3); if (!d) { toast("配りを作れませんでした。もう一度押してください"); return; } deals.push(d); }
         base.deals = deals;
       }
       q("#dm-make").disabled = true; q("#dm-cancel").hidden = false; q("#dm-out").textContent = ""; q("#dm-play").hidden = true;
@@ -13819,7 +13821,7 @@ if (typeof document !== "undefined") (() => {
   function dupInviteModal(doc) {
     const st = dupLoad(DUP_STATE_KEY), cont = st && st.v === 1 && st.sid === doc.sid && st.seed === doc.seed && st.next < st.n;
     const mb = modal('<h2 class="serif">セット対戦の招待</h2><p class="dup-name"></p>' +
-      '<p class="note">' + (doc.v === 2 ? '自作の局面・' : '') + doc.n + '局・先取' + doc.target + '点・親は' + (doc.parentMode === 2 ? '局面ごとに決めた席' : doc.parentMode ? '配りで決める' : '席順で回す') + '・' + (doc.ref ? '基準は配った人の計算を使います' : '基準はこの端末で計算します') +
+      '<p class="note">' + (doc.v === 2 ? '自作の局面・' : doc.v === 3 ? '勝ちが見えている配りを除いた配り・' : '') + doc.n + '局・先取' + doc.target + '点・親は' + (doc.parentMode === 2 ? '局面ごとに決めた席' : doc.parentMode ? '配りで決める' : '席順で回す') + '・' + (doc.ref ? '基準は配った人の計算を使います' : '基準はこの端末で計算します') +
       '。4 人とも強いAIの基準卓との差で比べます。得点・成績・学習には入りません。コーチは「なし」で打ちます（1 手戻しは使えますが、助言ありと記録します）。あなたは「自分」の席で、ほかの 3 席は強いAIです。</p>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" id="di-play">打つ</button>' + (cont ? '<button class="btn" id="di-resume">続きから</button>' : '') + '<button class="btn" id="di-close">閉じる</button></div>');
     mb.querySelector(".dup-name").textContent = doc.name ? "大会名: " + doc.name : "大会名: （なし）";
@@ -27765,6 +27767,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.12", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "セット対戦のランダムの配りから、勝ちが見えている手を除きました", p: [
+      "セット対戦でランダムに配る時、香 4 枚や、王と玉に飛 2 枚・角 2 枚・同じ駒 4 枚のどれかを持つ席がある配りは出ないようにしました（手役が出ないのは前と同じです）。",
+      "新しく作るセットの URL だけが変わります。前に作ったセットの URL は、前と同じ配りで打てます。",
+      "新しいセットの URL は、この版より前のアプリでは開けません（「知らない版です」と出ます）。仲間にもアプリを新しくしてもらってください。"]},
     {v: "v244.11", d: "2026-12-09", tag: "fix", tagJa: "セキュリティ", t: "QR 読み取りのカメラの止め忘れなど、セキュリティの細かい所を直しました", p: [
       "QR コードの読み取りで、Esc キーや窓の外を押して閉じた時もカメラが止まるようにしました（前は「閉じる」ボタンの時だけ止まっていました）。",
       "Web 版で、オフラインの時にアプリ以外の道を開いてもアプリの画面を出さないようにし、同じサイトのほかの場所の空のキャッシュを消さないようにしました。",
