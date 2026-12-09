@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-oi9diCK800E6zZaN9beAopE0DmQmNr2yVTVAy6VWDZA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-uvoK6jWkxrImcBIRgUDGssMpjNJE5F+FF2IWEPjUFDs=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-YZgPr0BU55tVfgs0Ehl9/LvZxVGTJyaHrm/5uACKQz8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -962,6 +962,74 @@ body:not(.nashi-left) #actionbar.ab-undo-solo .btn.undo-btn{order:-3}
 .ct-diag{margin-top:10px;font-size:.76rem}
 .ct-diag summary{padding:10px 0;cursor:pointer;color:var(--gin)}
 @media (forced-colors:active){.ct-tabs [role=tab][aria-selected=true]{border-bottom-color:Highlight}.ct-scope button[aria-pressed=true]{border-color:Highlight}}
+.ct-tabs{gap:4px;padding:4px;border:none;border-radius:14px;background:var(--ink1);margin:6px 0 12px}
+.ct-tabs [role=tab]{min-height:44px;border:none;border-radius:10px}
+.ct-tabs [role=tab][aria-selected=true]{background:var(--ink3);border-bottom-color:transparent}
+.ct-ph{display:none}
+.ct-h{font-size:.78rem;color:var(--kinari);margin:14px 0 8px;letter-spacing:.04em}
+.ct-h span{display:block;font-size:.64rem;color:var(--gin);letter-spacing:0;margin-top:2px}
+.ct-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ct-card{background:var(--ink1);border-color:var(--hair);border-radius:16px;padding:12px}
+.ct-card .ct-v small{font-size:.55em;margin-left:1px}
+.ct-card .ct-d{font-size:.6rem;color:var(--gin);line-height:1.5;margin-top:4px}
+.ct-ring{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 12px}
+.ct-gauge{position:relative;width:110px;height:110px;margin-bottom:6px}
+.ct-rg{width:110px;height:110px;display:block}
+.ct-rg circle{fill:none}
+.ct-rg .ct-rb{stroke:var(--ink3);stroke-width:8}
+.ct-rg .ct-rf{stroke-width:8;stroke-linecap:round}
+.ct-r-ag .ct-rf{stroke:var(--kin)}
+.ct-r-cv .ct-rf{stroke:var(--aoi)}
+.ct-rg .ct-ci{stroke:var(--aoi);stroke-width:3;stroke-opacity:.45}
+.ct-few .ct-rg .ct-rf{stroke:var(--gin-d)}
+.ct-ring .ct-v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:1.75rem;font-weight:700}
+.ct-ring .ct-l{font-size:.78rem;color:var(--kinari)}
+.ct-ring .ct-s{margin-top:2px}
+.ct-tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;background:var(--ink2)}
+.ct-tile .ct-v{font-size:1.8rem;color:var(--kin);line-height:1}
+.ct-tile.ct-zero .ct-v{color:var(--gin)}
+.ct-tile .ct-l{color:var(--kinari);font-size:.76rem}
+.ct-tile .ct-go{grid-column:1/-1;margin-top:4px;min-height:44px;width:100%}
+.ct-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ct-wide .ct-v{grid-column:2;grid-row:1/span 3;font-size:1.6rem}
+.ct-wide .ct-l{color:var(--kinari);font-size:.76rem}
+.ct-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border:1px solid rgba(224,85,58,.45);border-radius:16px;background:var(--ink1)}
+.ct-top .ct-tk{font-size:.64rem;color:var(--gin);letter-spacing:.1em}
+.ct-top b{font-family:var(--serif);font-size:1.02rem;font-weight:700}
+.ct-top .ct-ts{font-size:.66rem;color:var(--gin)}
+.ct-top .ct-go{grid-column:2;grid-row:1/span 3;min-height:44px}
+.tbar.ct-ax{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;margin:0;padding:10px 0;border-bottom:1px solid var(--hair)}
+.tbar.ct-ax .tl{width:auto;color:var(--kinari)}
+.tbar.ct-ax .ct-ap{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--kinari);text-align:right}
+.tbar.ct-ax .tn{grid-column:1/-1;min-width:0;text-align:left;font-size:.66rem;color:var(--gin)}
+.ct-seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.ct-seg i{height:8px;border-radius:2px;background:var(--ink3)}
+.ct-seg i.on{background:var(--shu)}
+.ct-few .ct-seg i{background:transparent;border:1px dashed var(--hair2)}
+.ct-wrap .tbar .tt{height:8px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+.ct-trend{background:var(--ink1);border-radius:16px;padding:2px 14px 6px}
+.ct-tr{display:grid;grid-template-columns:5em auto auto 1fr;gap:10px;align-items:baseline;font-size:.8rem;color:var(--gin);font-variant-numeric:tabular-nums}
+.ct-tr b{font-family:var(--serif);font-size:1.25rem;color:var(--aoi)}
+.ct-tr .ct-tl{font-size:.7rem}
+.ct-games{display:block;list-style:none;margin:0;padding:0}
+.ct-games .cgr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;min-height:40px;border:none;border-bottom:1px solid var(--hair);border-radius:0;padding:0 2px;font-size:.74rem;color:var(--kinari)}
+.ct-games .ct-gn{color:var(--gin)}
+.ct-games .ct-mk{font-size:.62rem;color:var(--kin);border:1px solid var(--kin);border-radius:4px;padding:0 4px}
+.ct-games .ct-gm{font-size:.66rem;border-radius:8px;padding:2px 8px;background:rgba(116,176,161,.16);color:var(--aoi)}
+.ct-games .ct-gm.bad{background:transparent;border:1px solid var(--shu);color:var(--kinari)}
+.ct-wrap .sgrid .scell{background:var(--ink1);border-color:var(--hair)}
+.ct-wrap .sgrid .s{color:var(--gin)}
+.ct-games .ct-ex{opacity:.7}
+.ct-wrap .pstyle .ps-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 4px;min-width:0}
+.ct-wrap .pstyle .ps-bars>p{grid-column:1/-1;margin-top:6px}
+.tbar.ct-mini{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;text-align:center}
+.tbar.ct-mini .tl{order:2;width:auto;font-size:.68rem;color:var(--kinari)}
+.tbar.ct-mini .tn{order:3;min-width:0;text-align:center;font-size:.64rem}
+.ct-wrap .tbar.ct-mini .tt{order:1;flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--aoi) calc(var(--v) * 1%),var(--ink3) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px))}
+.ct-wrap .tbar.ct-mini .tt.na{background:repeating-conic-gradient(var(--gin-d) 0 4%,transparent 4% 8%)}
+.tbar.ct-mini .tf{display:none}
+@media (min-width:1000px){.modal:has(.ct-wrap){max-width:1180px}.ct-wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}.ct-wrap .ct-tabs{display:none}.ct-wrap>[role=tabpanel],.ct-wrap>[role=tabpanel][hidden]{display:block;min-width:0}.ct-ph{display:block;font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--kinari);letter-spacing:.12em;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--hair2)}}
+@media (forced-colors:active){.ct-rg .ct-rf{stroke:Highlight}.ct-rg .ct-rb{stroke:GrayText}.ct-rg .ct-ci{stroke:CanvasText}.ct-seg i{forced-color-adjust:none;background:Canvas;border:1px solid CanvasText}.ct-seg i.on{background:Highlight}.ct-wrap .tbar .tt{-webkit-mask:none;mask:none}.ct-tabs [role=tab][aria-selected=true]{outline:2px solid Highlight}}
 .badge{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:6px;
   border:1px solid var(--hair2);color:var(--gin)}
 .badge.b-ok{color:var(--aoi);border-color:var(--aoi)}
@@ -2112,7 +2180,7 @@ body.bigtext #stage .idle .passed{font-size:1em}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v244.13 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.13</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v244.14 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v244.14</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -27264,16 +27332,16 @@ if (typeof document !== "undefined") (() => {
     ax.forEach((a, i) => { const [x, y] = pt(i, R + 18); s += `<text class="rl" x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="middle">${a.k}</text>`; });
     return s + "</svg>";
   }
-  function playStyleHtml() {
+  function playStyleHtml(mini) {   /* v244.14 SC: mini＝タブの窓の小さなリング（元の 1 枚の窓は今のまま） */
     const s = playStyleStats();
     const ex = s.broken ? "・記録不整合 " + s.broken + " 局は除外" : "";
     if (s.games < 5) return `<div class="pstyle"><div class="note">プレイスタイル — 人間が打った局（読み込んだ記録を含む）が5局たまると表示します（現在 ${s.games} 局${ex}）</div></div>`;
     const ax = playStyleAxes(s);
     const med = arr => { if (!arr.length) return null; const a = arr.slice().sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
     const think = med(s.think), ride = s.rideOpp ? Math.round(s.ridePass / s.rideOpp * 100) : null;
-    const bars = ax.map(a => `<div class="tbar"><span class="tl">${a.k}</span><span class="tt"><span class="tf" style="width:${a.v == null ? 0 : a.v}%"></span></span><span class="tn">${a.v == null ? "—" : a.v + "%"} <span class="dim">(${a.n})</span></span></div>`).join("");
+    const bars = ax.map(a => mini ? `<div class="tbar ct-mini"><span class="tl">${a.k}</span><span class="tt${a.v == null ? " na" : ""}" style="--v:${a.v == null ? 0 : a.v}"><span class="tf" style="width:${a.v == null ? 0 : a.v}%"></span></span><span class="tn">${a.v == null ? "—" : a.v + "%"} <span class="dim">(${a.n})</span></span></div>` : `<div class="tbar"><span class="tl">${a.k}</span><span class="tt"><span class="tf" style="width:${a.v == null ? 0 : a.v}%"></span></span><span class="tn">${a.v == null ? "—" : a.v + "%"} <span class="dim">(${a.n})</span></span></div>`).join("");
     return `<div class="pstyle"><div class="note">プレイスタイル — 相方との分担と傾向（人間が打った ${s.games} 局${ex}）</div>` +
-      `<div class="ps-body">${radarSvg(ax)}<div class="ps-bars">${bars}` +
+      `<div class="ps-body">${mini ? "" : radarSvg(ax)}<div class="ps-bars">${bars}` +
       `<p class="note">思考時間の中央値 ${think == null ? "—" : (think / 1000).toFixed(1) + " 秒"}。相方の攻めへの応答 — 受けを選べた${s.rcOpp}回｜通した${s.rcPass}回、受けた${s.rcRecv}回（通した割合 ${s.rcOpp ? Math.round(s.rcPass / s.rcOpp * 100) + "%" : "―"}）。受け不可は別に${s.rcNone}回。攻め・受け・上がりは「あなた÷ペア」、協調は敵の攻めに二人とも応答した回数のうち二人とも「なし」だった割合、王温存は王でしか切れない敵の攻めを通した割合。</p></div></div></div>`;
   }
   /* v243.11 CT: 成績の窓を 3 つのタブに（Stage 1・計画書 Ver.4 改訂 rev1 §3・docs/PLAN_Stage1_成績の窓_対応表_rev0_Opus5.5.md）。
@@ -27363,50 +27431,88 @@ if (typeof document !== "undefined") (() => {
     return {all: ms.length, open, tried, ok, due};
   }
   function ctPct(k, n) { return n ? Math.round(k / n * 100) + "%" : "—"; }
-  function ctCard(label, value, sub, few, extra) {
-    return `<div class="ct-card${few ? " ct-few" : ""}"><div class="ct-l">${label}</div><div class="ct-v">${value}</div>` +
-      (sub ? `<div class="ct-s">${sub}</div>` : "") + (extra || "") + `</div>`;
+  /* v244.14 SC: 成績の窓を計器盤の形に（リング 2 つ・押せるタイル・10 目盛りの軸・推移・1 局 1 行の一覧・小さなリング）。数の定義は v243.11 CT のまま。 */
+  function ctBig(v) { return String(v).replace(/^(\d+)(%)$/, "$1<small>$2</small>"); }
+  function ctRing(p, ci) {
+    const a = p == null ? 0 : Math.max(0, Math.min(100, p));
+    const band = ci ? `<circle class="ct-ci" cx="60" cy="60" r="55" pathLength="100" stroke-dasharray="${((ci[1] - ci[0]) * 100).toFixed(1)} 100" stroke-dashoffset="${(-ci[0] * 100).toFixed(1)}" transform="rotate(-90 60 60)"/>` : "";
+    return `<svg class="ct-rg" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="ct-rb" cx="60" cy="60" r="46"/>${band}` +
+      (a > 0 ? `<circle class="ct-rf" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="${a.toFixed(1)} 100" transform="rotate(-90 60 60)"/>` : "") + `</svg>`;
+  }
+  function ctRingCard(label, value, p, sub, few, cls, ci, def) {
+    return `<div class="ct-card ct-ring ${cls}${few ? " ct-few" : ""}"><div class="ct-gauge">${ctRing(p, ci)}<div class="ct-v">${ctBig(value)}</div></div>` +
+      `<div class="ct-l">${label}</div><div class="ct-s">${sub}</div>${def ? `<div class="ct-d">${def}</div>` : ""}</div>`;
+  }
+  function ctTile(label, n, unit, sub, btn) {
+    return `<div class="ct-card ct-tile${n ? "" : " ct-zero"}"><div class="ct-v">${n}<small> ${unit}</small></div><div class="ct-tx"><div class="ct-l">${label}</div><div class="ct-s">${sub}</div></div>${btn || ""}</div>`;
   }
   function ctKpiHtml(scope) {
     const K = ctKpi(scope), M = ctMastery();
     const scopeTxt = scope === "recent" ? `直近 ${K.games} 局` : `全期間 ${K.games} 局`;
     const ci = ctWilson(K.conv, K.opp);
+    const agP = K.nt ? K.ntAg / K.nt * 100 : null, cvOk = K.opp >= CT_MIN;
     const cards =
-      ctCard("判断の一致（暫定）", ctPct(K.ntAg, K.nt), `選択肢が 2 つ以上の手 ${K.nt} 手（${scopeTxt}）。AI の推奨と同じ手の割合で、微差と大悪手を区別しない暫定の数`, K.nt < CT_MIN) +
-      ctCard("確定読み切り", K.opp >= CT_MIN ? ctPct(K.conv, K.opp) : "—",
-        K.opp >= CT_MIN ? `${K.conv}/${K.opp} 局を読み切った（${scopeTxt}）。95%の目安 ${Math.round(ci[0] * 100)}〜${Math.round(ci[1] * 100)}%`
-          : `データ収集中（確定の局面が来た局 ${K.opp}/${CT_MIN}・${scopeTxt}）${K.opp ? `。今は ${K.conv}/${K.opp}` : ""}`, K.opp < CT_MIN) +
-      ctCard("未克服の逃し", `${M.open} 件`, M.all ? `逃し庫 ${M.all} 件のうち、まだ克服していない物` : "読み切りを逃した局面はまだありません", false,
+      ctRingCard("判断の一致（暫定）", ctPct(K.ntAg, K.nt), agP, `AI と同じ ${K.ntAg}/${K.nt} 手（${scopeTxt}）`, K.nt < CT_MIN, "ct-r-ag", null,
+        "選択肢が 2 つ以上の手で、AI の推奨と同じ手の割合。微差と大悪手を区別しない暫定の数" + (K.nt < CT_MIN ? `。あと ${CT_MIN - K.nt} 手でたしかな数に` : "")) +
+      ctRingCard("確定読み切り", cvOk ? ctPct(K.conv, K.opp) : "—", cvOk ? K.conv / K.opp * 100 : null,
+        cvOk ? `${K.conv}/${K.opp} 局・95%の目安 ${Math.round(ci[0] * 100)}〜${Math.round(ci[1] * 100)}%（${scopeTxt}）`
+          : `データ収集中（確定の局面が来た局 ${K.opp}/${CT_MIN}・${scopeTxt}）${K.opp ? `。今は ${K.conv}/${K.opp}` : ""}`, !cvOk, "ct-r-cv", cvOk ? ci : null,
+        cvOk ? "勝ちが確定した局面が来た局のうち、読み切って逃さなかった局の割合。外の薄い弧が 95% の目安" : `あと ${CT_MIN - K.opp} 局で割合が出ます`) +
+      ctTile("未克服の逃し", M.open, "件", M.all ? `逃し庫 ${M.all} 件のうち、まだ克服していない物` : "読み切りを逃した局面はまだありません",
         M.open ? `<button type="button" class="btn ct-go" id="ct-miss">解き直す</button>` : "") +
-      ctCard("今日の復習", `${M.due} 問`, M.due ? "間隔をあけて解き直す札（1・3・7・17・40 日）" : "今日の札はありません", false,
+      ctTile("今日の復習", M.due, "問", M.due ? "間隔をあけて解き直す札（1・3・7・17・40 日）" : "今日の札はありません",
         M.due ? `<button type="button" class="btn ct-go" id="ct-srs">復習する</button>` : "") +
-      ctCard("解き直しの克服率", M.tried >= CT_MIN ? ctPct(M.ok, M.tried) : "—",
-        M.tried >= CT_MIN ? (() => { const w = ctWilson(M.ok, M.tried); return `${M.ok}/${M.tried} 件。95%の目安 ${Math.round(w[0] * 100)}〜${Math.round(w[1] * 100)}%`; })()
-          : `データ収集中（解き直した ${M.tried}/${CT_MIN} 件）`, M.tried < CT_MIN);
+      (M.tried >= CT_MIN
+        ? (() => { const w = ctWilson(M.ok, M.tried); return `<div class="ct-card ct-wide"><div class="ct-l">解き直しの克服率</div><div class="ct-v">${ctBig(ctPct(M.ok, M.tried))}</div><div class="ct-s">${M.ok}/${M.tried} 件。95%の目安 ${Math.round(w[0] * 100)}〜${Math.round(w[1] * 100)}%</div></div>`; })()
+        : `<div class="ct-card ct-wide ct-few"><div class="ct-l">解き直しの克服率</div><div class="ct-v">—</div><div class="ct-s">データ収集中（解き直した ${M.tried}/${CT_MIN} 件）</div><div class="ct-d">あと ${CT_MIN - M.tried} 件解き直すと割合が出ます</div></div>`);
     const top = CT_AXES.map(a => ({a, s: K.ax[a.k]})).filter(x => x.s.seen >= CT_MIN).sort((x, y) => y.s.dev / y.s.seen - x.s.dev / x.s.seen)[0];
     const topHtml = top
-      ? `<div class="ct-top"><span>いちばん AI と合わない所: <b>${top.a.l}</b>（${top.s.dev}/${top.s.seen} 手）</span>` +
+      ? `<div class="ct-top"><span class="ct-tk">いちばん AI と合わない所</span><b>${top.a.l}</b><span class="ct-ts">合わない ${top.s.dev}/${top.s.seen} 手（${Math.round(top.s.dev / top.s.seen * 100)}%）</span>` +
         `<button type="button" class="btn ct-go" id="ct-to-weak">弱点分析を見る</button></div>` : "";
     return `<div class="ct-cards">${cards}</div>${topHtml}`;
   }
   function ctAxesHtml(scope) {
     const K = ctKpi(scope);
     const row = (a, s) => {
-      const few = s.seen < CT_MIN, p = s.seen ? s.dev / s.seen * 100 : 0;
-      return `<div class="tbar ct-ax${few ? " ct-few" : ""}" data-ct-axis="${a.k}"><span class="tl">${a.l}</span>` +
-        `<span class="tt"><span class="tf" style="width:${few ? 0 : p.toFixed(0)}%"></span></span>` +
-        `<span class="tn">${few ? `データ収集中（${s.seen} 手）` : `合わない ${s.dev}/${s.seen} 手`}${s.miss ? `・逃し ${s.miss}` : ""}</span></div>`;
+      const few = s.seen < CT_MIN, p = s.seen ? s.dev / s.seen * 100 : 0, on = few ? 0 : Math.round(p / 10);
+      const seg = `<span class="ct-seg" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i${i < on ? ' class="on"' : ""}></i>`).join("")}</span>`;
+      return `<div class="tbar ct-ax${few ? " ct-few" : ""}" data-ct-axis="${a.k}"><span class="tl">${a.l}</span><span class="ct-ap">${few ? "" : Math.round(p) + "%"}</span>${seg}` +
+        `<span class="tn">${few ? `データ収集中（${s.seen} 手）・あと ${CT_MIN - s.seen} 手で割合が出ます` : `合わない ${s.dev}/${s.seen} 手`}${s.miss ? `・逃し ${s.miss}` : ""}</span></div>`;
     };
     const rows = CT_AXES.map(a => ({a, s: K.ax[a.k]}))
       .sort((x, y) => (x.s.seen < CT_MIN) - (y.s.seen < CT_MIN) || (y.s.seen ? y.s.dev / y.s.seen : 0) - (x.s.seen ? x.s.dev / x.s.seen : 0))
       .map(x => row(x.a, x.s)).join("");
     const pr = K.ax.pair;
-    return `<div class="note">4 つの軸 — AI の推奨と合わなかった手の割合（多い順・${scope === "recent" ? "直近" : "全期間"} ${K.games} 局）</div>${rows}` +
+    return `<div class="ct-h">4 つの軸 <span>AI の推奨と合わなかった手の割合（高いほど弱い・多い順・${scope === "recent" ? "直近" : "全期間"} ${K.games} 局）</span></div>${rows}` +
       `<div class="ct-pair" data-ct-axis="pair"><b>相方連携（別枠）</b>　相方・相手の読みと符丁の発信: ` +
       (pr.seen < CT_MIN ? `データ収集中（${pr.seen} 手）` : `合わない ${pr.dev}/${pr.seen} 手`) +
       `。AI の癖への一致を測る面があるので、4 つの軸と順位を付けません。</div>` +
-      `<p class="note">軸は「概念別プロフィール」の 9 つの概念をまとめた物です。確定の局面の手は、概念にかかわらず ① に数えます。</p>`;
+      `<p class="note">軸は「概念別プロフィール」の 9 つの概念をまとめた物です。確定の局面の手は、概念にかかわらず ① に数えます。10 手に満たない軸は割合を出しません。</p>`;
   }
+  function ctTrendHtml() {
+    const eff = app.career.filter(c => !c.hinted);
+    if (eff.length < 4) return "";
+    const half = Math.floor(eff.length / 2);
+    const r = arr => { const t = arr.reduce((a, c) => ({h: a.h + c.h, ag: a.ag + c.agree, ms: a.ms + c.miss}), {h: 0, ag: 0, ms: 0});
+      return t.h ? {ag: (t.ag / t.h * 100).toFixed(0) + "%", ms: (t.ms / arr.length).toFixed(2)} : {ag: "—", ms: "—"}; };
+    const a = r(eff.slice(0, half)), b = r(eff.slice(half));
+    return `<div class="ct-trend"><div class="ct-h">上達の目安 <span>AI一致（全部の手）と 1 局の逃し・前半 ${half} 局 → 後半 ${eff.length - half} 局</span></div>` +
+      `<div class="ct-tr"><span class="ct-tl">AI一致</span><span>${a.ag}</span><span class="ct-ar">→</span><b>${b.ag}</b></div>` +
+      `<div class="ct-tr"><span class="ct-tl">逃し/局</span><span>${a.ms}</span><span class="ct-ar">→</span><b>${b.ms}</b></div>` +
+      `<p class="note">逃しの減少が本質的な上達指標です。</p></div>`;
+  }
+  function ctGamesHtml() {
+    const cs = app.career, SHOW = 14;
+    if (!cs.length) return "";
+    const rows = cs.slice(-SHOW).reverse().map(c => {
+      const mk = (c.imported ? "読" : "") + (c.hinted ? (c.undone ? "戻" : "推") : "");
+      return `<li class="cgr${c.hinted ? " ct-ex" : ""}"><span class="ct-gn">第${c.matchNo}-${c.g}局</span>${mk ? `<span class="ct-mk">${mk}</span>` : ""}` +
+        `<span class="ct-ga">一致 ${c.agree}/${c.h}</span><span class="ct-gm${c.miss ? " bad" : ""}">逃し ${c.miss}</span></li>`;
+    }).join("");
+    return `<div class="ct-h">対局の一覧 <span>新しい順・最近 ${Math.min(SHOW, cs.length)} 局</span></div><ol class="cgl ct-games">${rows}</ol>` +
+      (cs.length > SHOW ? `<p class="note">…ほか ${cs.length - SHOW} 局</p>` : "");
+  }
+  function ctWide() { try { return matchMedia("(min-width:1000px)").matches; } catch (e) { return false; } }
   function careerTabsHtml(P, diag) {
     const tabs = [["sum", "サマリー"], ["weak", "弱点分析"], ["hist", "対局履歴・傾向"]];
     const tl = `<div class="ct-tabs" role="tablist" aria-label="成績の見方">` + tabs.map(([k, l], i) =>
@@ -27417,14 +27523,14 @@ if (typeof document !== "undefined") (() => {
     const pstyle = (P.pstyle || "").replace(/<svg class="radar"[\s\S]*?<\/svg>/, "");
     const sum = P.empty != null
       ? P.empty + (P.past || "")
-      : `${sc}<div id="ct-kpi">${ctKpiHtml(_ctScope)}</div><div class="note">これまでの集計（全期間）</div>${P.grid || ""}${P.past || ""}`;
+      : `${sc}<div id="ct-kpi">${ctKpiHtml(_ctScope)}</div><div class="ct-h">これまでの集計 <span>全期間・ここの AI一致は全部の手で数える</span></div>${P.grid || ""}${P.past || ""}`;
     const weak = P.empty != null ? `<p class="note">記録がたまると、ここに軸ごとの弱点が出ます。</p>${P.tempo || ""}`
       : `<div id="ct-axes">${ctAxesHtml(_ctScope)}</div>${P.bars || ""}${P.tempo || ""}`;
-    const hist = (P.trend || "") + (P.hist || "") + pstyle + (P.kft || "") + (P.grad || "") +
+    const hist = (P.empty != null ? "" : ctTrendHtml() + ctGamesHtml()) + pstyle + (P.kft || "") + (P.grad || "") +
       (P.rankHtml ? `<div class="ct-rank">${P.rankHtml}</div>` : "") +
       (diag ? `<details class="ct-diag"><summary>詳しい診断（相手モデル）</summary>${diag}</details>` : "");
-    const panel = (k, html, i) => `<div role="tabpanel" id="ct-p-${k}" aria-labelledby="ct-tab-${k}" tabindex="0"${i ? " hidden" : ""}>${html}</div>`;
-    return tl + panel("sum", sum, 0) + panel("weak", weak, 1) + panel("hist", hist, 2);
+    const panel = (k, html, i) => `<div role="tabpanel" id="ct-p-${k}" aria-labelledby="ct-tab-${k}" tabindex="0"${i ? " hidden" : ""}><h3 class="ct-ph">${tabs[i][1]}</h3>${html}</div>`;
+    return `<div class="ct-wrap">` + tl + panel("sum", sum, 0) + panel("weak", weak, 1) + panel("hist", hist, 2) + `</div>`;
   }
   function careerTabsBind(m) {
     const tabs = [...m.querySelectorAll('.ct-tabs [role="tab"]')];
@@ -27448,7 +27554,7 @@ if (typeof document !== "undefined") (() => {
     const bindGo = () => {
       const cm = m.querySelector("#ct-miss"); if (cm) cm.onclick = () => { closeModal(); openMissDrill(); };
       const cs = m.querySelector("#ct-srs"); if (cs) cs.onclick = () => srsReviewStart();
-      const tw = m.querySelector("#ct-to-weak"); if (tw) tw.onclick = () => { const t = m.querySelector("#ct-tab-weak"); if (t) show(t, true); };
+      const tw = m.querySelector("#ct-to-weak"); if (tw) tw.onclick = () => { const t = m.querySelector("#ct-tab-weak"); if (!t) return; if (ctWide()) { show(t, false); const p = m.querySelector("#ct-p-weak"); if (p) { p.scrollIntoView({block: "nearest"}); p.focus({preventScroll: true}); } } else show(t, true); };   /* v244.14 SC: PC の 3 列では弱点の列へ */
     };
     bindGo();
     m.querySelectorAll("[data-ct-scope]").forEach(b => b.onclick = () => {
@@ -27526,7 +27632,7 @@ if (typeof document !== "undefined") (() => {
       Object.assign(P, {rankHtml, grid, bars, trend, hist});   /* v243.11 CT */
     }
     if (!cs.length) P.empty = body;   /* v243.11 CT: 部品を P にも取っておく（元の 1 枚の窓は body のまま） */
-    P.pstyle = playStyleHtml(); body += P.pstyle;
+    P.pstyle = playStyleHtml(); body += P.pstyle; if (careerTabsOn()) P.pstyle = playStyleHtml(true);   /* v244.14 SC: タブの窓では小さなリング */
     P.kft = kftHtml(); body += P.kft;   /* v223.11 KFT */
     P.grad = gradLedgerHtml(); body += P.grad;   
     P.tempo = tempoHtml(); body += P.tempo;        
@@ -27809,6 +27915,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v244.14", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "成績の画面を計器盤の形に作り直しました", p: [
+      "判断の一致と確定読み切りを 2 つのリングで大きく出し、確定読み切りは 95% の目安を外の薄い弧で示します。",
+      "未克服の逃しと今日の復習は押しやすいタイルに、4 つの軸は 10 目盛りに、プレイスタイルは 5 つの小さなリングに、対局の一覧は 1 局 1 行にしました。",
+      "PC の広い画面では、サマリー・弱点分析・対局履歴と傾向の 3 列を 1 画面に並べます。数の数え方は変えていません。"]},
     {v: "v244.13", d: "2026-12-09", tag: "ui", tagJa: "改善", t: "伏せた後、攻める前なら伏せ駒を戻せるようにしました", p: [
       "自分の番に駒を伏せた後、攻める駒を打つ前なら、下の帯の「伏せを戻す」で伏せた駒を手に戻し、伏せる駒を選び直せます。",
       "伏せと攻めの間に他の人は打たないので、戻しても相手や AI に伝わる事はありません。補助ありの印も付きません。戻す前の伏せは棋譜にも残りません。",
