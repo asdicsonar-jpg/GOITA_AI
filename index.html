@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-rvqhAcRR/QjEo8p8Ia5aP7Lk02SVNd1XnyGqi96vIN8=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-KCJBxMJFvuoNsMW7KHHQ6FfAYV7N0OsrtnQ0tbnUGqo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-rvqhAcRR/QjEo8p8Ia5aP7Lk02SVNd1XnyGqi96vIN8=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-VqRV9rXpDNwSWI0pi6/CIj5l5gEpcZTPJyxmbWD9pXs=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2301,6 +2301,87 @@ body.theme-hc #modal-body .me-score .me-t.me-w{border-color:var(--kin);border-wi
 @media (min-width:360px) and (max-width:419px){#topbar.has-rec .ttl{display:none}}
 body:not(.theme-kinari):not(.theme-hc) #rv-graph,body:not(.theme-kinari):not(.theme-hc) #review>#rv-graph+#rv-seek-row{background:rgba(28,40,57,.5)}
 body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
+/* v246.2 HL: 遊び方の窓（段のピル・札 5 枚・駒の絵・押す所は触る端末で 44px 以上・PC は窓を広げて札を 2〜3 列）・はじめの画面の「遊び方」のタイル */
+#ent-help{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M7.6 7.8a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6'/%3E%3Ccircle cx='10' cy='14.6' r='.4' fill='%23000'/%3E%3C/svg%3E")}
+#modal-body:has(.hl-tabs){max-width:880px}
+#modal-body .hl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+#modal-body .hl-tab{flex:0 0 auto;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--ink2);border:1px solid var(--hair2);color:var(--kinari);font-size:.85rem;white-space:nowrap}
+#modal-body .hl-tab[aria-selected=true]{border:2px solid var(--kin);font-weight:700;background:rgba(194,163,93,.12)}
+#modal-body .hl-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:10px}
+#modal-body .hl-card{background:var(--ink2);border:1px solid var(--hair2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#modal-body .hl-card h3{margin:0;font-size:.95rem;color:var(--kinari);display:flex;align-items:center;gap:8px;letter-spacing:.04em}
+#modal-body .hl-no{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--kin);font-size:.75rem}
+#modal-body .hl-card p{margin:0;font-size:.86rem;line-height:1.7}
+#modal-body .hl-gos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+#modal-body .hl-go{min-height:40px;display:inline-flex;align-items:center;gap:8px;color:var(--kinari);text-align:left;border-color:var(--aoi)}
+#modal-body .hl-go .hl-min{font-size:.72rem;color:var(--gin)}
+#modal-body .hl-k{display:inline-flex;align-items:center;justify-content:center;width:28px;height:34px;padding-top:4px;margin:1px;background:linear-gradient(var(--koma-face0),var(--koma-face1));color:var(--koma-ink);
+  clip-path:polygon(50% 0,92% 16%,100% 100%,0 100%,8% 16%);font-family:var(--serif);font-weight:700;font-size:.9rem;line-height:1;flex:none}
+#modal-body .hl-k.hl-fuse{background:repeating-linear-gradient(45deg,#3a4a60 0 4px,#2c3a4f 4px 8px);color:var(--kin)}
+#modal-body .hl-legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 8px}
+#modal-body .hl-lg{display:inline-flex;align-items:center;gap:6px}
+#modal-body .hl-lg small,#modal-body .hl-fs small,#modal-body .hl-pt small{font-size:.72rem;color:var(--gin)}
+#modal-body .hl-k.hl-uke{box-shadow:inset 0 0 0 2px var(--aoi)}
+#modal-body .hl-k.hl-sem{box-shadow:inset 0 0 0 2px var(--kin)}
+#modal-body .hl-seats{display:grid;grid-template-columns:repeat(3,minmax(0,4.6rem));gap:4px;justify-content:start;text-align:center;font-size:.75rem}
+#modal-body .hl-seat{border-radius:8px;padding:2px 4px;border:2px solid var(--hair2);background:var(--ink3);color:var(--kinari)}
+#modal-body .hl-seat.hl-me{border-color:var(--kin)}
+#modal-body .hl-seat.hl-pa{border-color:var(--aoi)}
+#modal-body .hl-seat.hl-foe{border-color:var(--foe)}
+#modal-body .hl-turn{align-self:center;color:var(--gin)}
+#modal-body .hl-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#modal-body .hl-fs{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:10px;background:var(--ink3);font-size:.78rem;min-width:4.2rem}
+#modal-body .hl-fs b{color:var(--kinari);font-size:.78rem}
+#modal-body .hl-arr{color:var(--gin)}
+#modal-body .hl-pts{display:flex;flex-wrap:wrap;gap:4px 6px}
+#modal-body .hl-pt{display:inline-flex;flex-direction:column;align-items:center}
+#modal-body .hl-pane>h3{margin:4px 0 6px;font-size:.95rem}
+#modal-body .hl-pane ul{margin:6px 0 0;padding-left:1.2em}
+#modal-body .hl-nn{margin-top:8px}
+#modal-body .hl-nn>summary{cursor:pointer;color:var(--gin);min-height:32px;font-size:.8rem}
+#modal-body .hl-foot{position:sticky;bottom:-20px;margin:12px -20px -20px;padding:10px 20px 16px;background:var(--ink1);border-top:1px solid var(--hair);justify-content:flex-end}
+@media (pointer:coarse){#modal-body .hl-tab,#modal-body .hl-go{min-height:44px}}
+@media (max-width:380px){#modal-body .hl-tabs{gap:5px}#modal-body .hl-tab{padding:4px 10px;font-size:.8rem}}
+@media (forced-colors:active){#modal-body .hl-tab[aria-selected=true]{border:2px solid Highlight}#modal-body .hl-k{forced-color-adjust:none}}
+/* v246.3 JK: 定石カタログ（5 組・絞り込みのピル・行に「▶ 打てる」「例」の札・PC は一覧の右に中身）と 1 件の 3 枚の流れ・例の駒の絵 */
+@media (min-width:900px){
+  #modal-body:has(.jk2-md){max-width:1000px}
+  #modal-body .jk2-md{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+  #modal-body .jk2-detail{display:block;position:sticky;top:0;max-height:calc(88dvh - 60px);overflow-y:auto;padding:2px 4px}
+}
+#modal-body .jk2-detail:empty,#modal-body .jk2-md[hidden],#modal-body .jk2-grp[hidden],#modal-body .jk2-side .jk-row[hidden]{display:none}
+@media (max-width:899px){#modal-body .jk2-detail{display:none}}
+#modal-body .jk2-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#modal-body .jk2-tab{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--ink2);border:1px solid var(--hair2);color:var(--kinari);font-size:.85rem;white-space:nowrap}
+#modal-body .jk2-tab[aria-pressed=true]{border:2px solid var(--kin);font-weight:700;background:rgba(194,163,93,.12)}
+#modal-body .jk2-gh{display:flex;align-items:baseline;gap:6px;margin:14px 0 4px;font-size:.88rem;letter-spacing:.04em;color:var(--kinari)}
+#modal-body .jk2-gh small{color:var(--gin);font-size:.72rem}
+#modal-body .jk2-grp:first-child .jk2-gh{margin-top:0}
+#modal-body .jk2-side .jk-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:6px 0;min-height:52px;padding:8px 12px;border-radius:12px}
+#modal-body .jk2-nm{flex:1 1 auto;min-width:0}
+#modal-body .jk2-side .jk-row .jk-sum{color:var(--gin)}
+#modal-body .jk2-tag{flex:none;font-size:.7rem;padding:1px 8px;border-radius:999px;border:1px solid var(--aoi);color:var(--kinari);white-space:nowrap}
+#modal-body .jk2-tag.jk2-tag-ex{border-color:var(--kin)}
+#modal-body .jk2-side .jk-row[aria-current=true]{border-color:var(--kin);background:rgba(194,163,93,.12)}
+#modal-body .jk2-dt{margin:0 0 4px;font-size:1.05rem;color:var(--kinari)}
+#modal-body .jk2-flow{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:1100px){#modal-body .jk2-detail .jk2-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#modal-body .jk2-st{background:var(--ink2);border-radius:12px;padding:10px 12px;border-top:3px solid var(--kin);display:flex;flex-direction:column;gap:2px;font-size:.88rem;line-height:1.65;min-width:0}
+#modal-body .jk2-st.jk2-do{border-top-color:var(--aoi)}
+#modal-body .jk2-st.jk2-read{border-top-color:var(--foe)}
+#modal-body .jk2-sh{font-size:.72rem;color:var(--gin);letter-spacing:.06em}
+#modal-body .jk2-more{margin:8px 0;background:var(--ink2);border-radius:12px;padding:4px 12px}
+#modal-body .jk2-more>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--kinari);font-size:.85rem}
+#modal-body .jk2-more>div{font-size:.84rem;line-height:1.7;padding:0 0 8px}
+#modal-body .jk2-acts{flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#modal-body .jk2-foot{position:sticky;bottom:-20px;margin:12px -20px -20px;padding:10px 20px 16px;background:var(--ink1);border-top:1px solid var(--hair);justify-content:flex-end}
+#modal-body .jk-ex .jk-ex-row{display:flex;align-items:center;gap:8px;margin:4px 0}
+#modal-body .jk-ex .jk-ex-seat{flex:0 0 3.4em;font-size:.78rem}
+#modal-body .jk-ex .jk-ex-hand{display:flex;flex-wrap:wrap}
+#modal-body .hl-k.jk2-on{background:linear-gradient(#ffe39a,#d9a93a);transform:translateY(-4px);font-size:1rem}
+#modal-body .jk2-hlnote{border-left:3px solid var(--kin);padding-left:8px}
+@media (pointer:coarse){#modal-body .jk2-tab{min-height:44px}}
+@media (forced-colors:active){#modal-body .jk2-tab[aria-pressed=true],#modal-body .jk2-side .jk-row[aria-current=true]{border:2px solid Highlight}#modal-body .hl-k.jk2-on{outline:2px solid Highlight}}
 </style>
 </head>
 <body>
@@ -2315,7 +2396,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v246.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v246.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v246.3 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v246.3</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2416,6 +2497,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
     <h2 class="serif" id="ent-ttl">学ぶ・記録</h2>
     <div class="ent-grid">
       <button type="button" class="btn" id="ent-career">成績</button>
+      <button type="button" class="btn" id="ent-help">遊び方</button>
       <button type="button" class="btn" id="ent-puzzle">詰めごいた</button>
       <button type="button" class="btn" id="ent-joseki">定石</button>
       <button type="button" class="btn" id="ent-drill">協調ドリル</button>
@@ -17039,32 +17121,82 @@ if (typeof document !== "undefined") (() => {
     }
     return segs.map(g => g.t).join("");
   }
+  /* v246.3 JK: 定石を「いつ使うか」の 5 組に分け、1 件は いつ → 出す側 → 受ける側 の 3 枚で見せる。PC（幅 900px 以上）は一覧の右に中身。id（jk-ex・jk-try・jk-close・jk-l-close）は前のまま */
+  /** @type {Array<[string, string[]]>} */
+  const JK_GROUPS = [["合図（出す・読む）", ["ou_signal", "shi_signal", "kakari", "kgb_pair", "kyo2", "barabara", "damashi_kyo", "signal_honesty"]],
+    ["攻めの運び", ["shi_attack", "kyo_renda", "ou_pair", "ou_giri"]], ["受ける・受けない", ["nashi", "aikata_uke", "ukewidth", "teki_kyo"]],
+    ["数えて読む", ["agari_cnt", "kazoeru", "occupancy", "tensuu", "aite_yomi"]], ["配りと親", ["goshi", "oya_value", "shi_keep"]]];
+  const JK_WIDE = "(min-width:900px)";
+  const jkPlain = t => String(t || "").replace(/PAIR_SIGNAL/g, "ペアの合図");
+  const jkQ = (r, sel) => /** @type {HTMLElement|null} */ (r.querySelector(sel));
+  function jkFlowHtml(j) {
+    return '<ol class="jk2-flow">' +
+      '<li class="jk2-st jk2-when"><span class="jk2-sh">いつ</span><span>' + jkPlain(j.when || "—") + '</span></li>' +
+      '<li class="jk2-st jk2-do"><span class="jk2-sh">出す側はこうする</span><span>' + jkPlain(j.send || "—") + '</span></li>' +
+      '<li class="jk2-st jk2-read"><span class="jk2-sh">受ける側はこう応じる</span><span>' + jkPlain(j.recv || "—") + '</span></li></ol>';
+  }
+  function jkDetailHtml(key, inPane) {
+    const j = JOSEKI[key], x = JK_EXTRA[key] || {}, tut = x.tut && TUT[x.tut] ? TUT[x.tut] : null;
+    return (inPane ? '<h3 class="serif jk2-dt">' + j.name + '</h3>' : '<h2 class="serif">定石: ' + j.name + '</h2>') +
+      '<p class="note">' + j.sum + '</p>' + jkFlowHtml(j) +
+      (j.cnt ? '<details class="jk2-more"><summary>逆用・例外</summary><div>' + jkPlain(j.cnt) + '</div></details>' : '') +
+      ((j.detail || JK_DEEP[key]) ? '<details class="jk-deep jk2-more"><summary>詳しく</summary>' + (JK_DEEP[key] ? '<div>' + JK_DEEP[key] + '</div>' : '') + (j.detail ? '<div class="note">' + j.detail + '</div>' : '') + '</details>' : "") +
+      '<p class="note">これは <b>AI相方の符丁</b>です。人間相手では流派が異なることがあります。</p>' +
+      '<div class="row jk2-acts">' +
+        (x.deal ? '<button class="btn ghost" id="jk-ex">🔍 例を見る</button>' : '') +
+        (tut ? '<button class="btn ghost" id="jk-try">▶ 試す：' + tut.title + '</button>' : '') +
+        (inPane ? '' : '<button class="btn ghost" id="jk-back">← 一覧へ</button><button class="btn primary" id="jk-close">閉じる</button>') + '</div>';
+  }
+  function jkWire(key, root) {
+    const _x = JK_EXTRA[key];
+    const b = jkQ(root, "#jk-close"); if (b) b.onclick = closeModal;
+    const bk = jkQ(root, "#jk-back"); if (bk) bk.onclick = ev => { ev.stopPropagation(); openJosekiCatalog(); };
+    const ex = jkQ(root, "#jk-ex"); if (ex) ex.onclick = function(){ showJosekiExample(key); };
+    const tr = jkQ(root, "#jk-try"); if (tr && _x && _x.tut) tr.onclick = function(){ srsAddJoseki(key); closeModal(); startTutorial(_x.tut); };
+  }
   function openJoseki(key) {
     const j = JOSEKI[key]; if (!j) return;
-    modal(
-      '<h2 class="serif">定石: ' + j.name + '</h2>' +
-      '<p class="note">' + j.sum + '</p>' +
-      '<div class="jk-grid">' +
-        '<div><b>発信側の意図</b><div>' + (j.send || "—") + '</div></div>' +
-        '<div><b>受信側の応答</b><div>' + (j.recv || "—") + '</div></div>' +
-        '<div><b>成立条件</b><div>' + (j.when || "—") + '</div></div>' +
-        '<div><b>逆用・例外</b><div>' + (j.cnt  || "—") + '</div></div>' +
-      '</div>' +
-      ((j.detail || JK_DEEP[key]) ? '<details class="jk-deep"><summary>詳しく</summary>' + (JK_DEEP[key] ? '<div>' + JK_DEEP[key] + '</div>' : '') + (j.detail ? '<div class="note">' + j.detail + '</div>' : '') + '</details>' : "") +
-      '<p class="note">これは <b>AI相方の符丁</b>です。人間相手では流派が異なることがあります。</p>' +
-      '<div class="row">' +
-        (JK_EXTRA[key] && JK_EXTRA[key].deal ? '<button class="btn ghost" id="jk-ex">🔍 例を見る</button>' : '') +
-        (JK_EXTRA[key] && JK_EXTRA[key].tut ? '<button class="btn ghost" id="jk-try">▶ 試す</button>' : '') +
-        '<button class="btn primary" id="jk-close">閉じる</button></div>'
-    );
-    const b = document.querySelector("#jk-close"); if (b) b.onclick = closeModal;
-    { const _x = JK_EXTRA[key];
-      const ex = document.querySelector("#jk-ex"); if (ex) ex.onclick = function(){ showJosekiExample(key); };
-      const tr = document.querySelector("#jk-try"); if (tr && _x && _x.tut) tr.onclick = function(){ srsAddJoseki(key); closeModal(); startTutorial(_x.tut); }; }   
+    const pane = jkQ(document, "#ov-modal.show #jk-detail");
+    if (pane && matchMedia(JK_WIDE).matches) {
+      pane.replaceChildren(document.createRange().createContextualFragment(jkDetailHtml(key, true)));   /* 中身は定石の表（アプリの中の定数）だけ */ jkWire(key, pane);
+      /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("#modal-body .jk-row")).forEach(r => r.setAttribute("aria-current", r.dataset.jk === key ? "true" : "false"));
+      return;
+    }
+    modal(jkDetailHtml(key, false));
+    jkWire(key, document.getElementById("modal-body"));
+  }
+  function openJosekiCatalog() {
+    const keys = Object.keys(JOSEKI), seen = new Set();
+    const row = k => { seen.add(k); const x = JK_EXTRA[k] || {};
+      return '<button class="btn jk-row" data-jk="' + k + '"' + (x.tut ? ' data-try="1"' : '') + '><span class="jk2-nm">' + JOSEKI[k].name + '<span class="jk-sum">' + JOSEKI[k].sum + '</span></span>' +
+        (x.tut ? '<span class="jk2-tag">▶ 打てる</span>' : '') + (x.deal ? '<span class="jk2-tag jk2-tag-ex">例</span>' : '') + '</button>'; };
+    const grp = (g, ks) => ks.length ? '<section class="jk2-grp"><h3 class="jk2-gh">' + g + '<small>' + ks.length + '</small></h3>' + ks.map(row).join("") + '</section>' : "";
+    let groups = JK_GROUPS.map(([g, ks]) => grp(g, ks.filter(k => JOSEKI[k]))).join("");
+    groups += grp("その他", keys.filter(k => !seen.has(k)));
+    const nTry = keys.filter(k => JK_EXTRA[k] && JK_EXTRA[k].tut).length;
+    const terms = Object.keys(GLOSSARY).map(t => '<div class="gl-row"><b>' + t + '</b><span>' + GLOSSARY[t] + '</span></div>').join("");
+    const m = modal('<h2 class="serif">定石カタログ</h2><p class="note">AI の相方と同じ約束ごとを、いつ使うかで分けました。</p>' +
+      '<div class="jk2-tabs" role="group" aria-label="定石の絞り込み">' +
+        '<button type="button" class="jk2-tab" id="jk-f-all" aria-pressed="true">全部 ' + keys.length + '</button>' +
+        '<button type="button" class="jk2-tab" id="jk-f-try" aria-pressed="false">▶ 打てる ' + nTry + '</button>' +
+        '<button type="button" class="jk2-tab" id="jk-f-gl" aria-pressed="false">用語</button></div>' +
+      '<div class="jk2-md" id="jk-md"><div class="jk2-side">' + groups + '</div><div class="jk2-detail" id="jk-detail" aria-live="polite"></div></div>' +
+      '<div class="gl-list" id="jk-gl" hidden>' + terms + '</div>' +
+      '<div class="row jk2-foot"><button class="btn primary" id="jk-l-close">閉じる</button></div>');
+    const c = jkQ(m, "#jk-l-close"); if (c) c.onclick = closeModal;
+    const fs = /** @type {HTMLButtonElement[]} */ ([...m.querySelectorAll(".jk2-tab")]);
+    fs.forEach(f => { f.onclick = () => {
+      fs.forEach(x => x.setAttribute("aria-pressed", x === f ? "true" : "false"));
+      const gl = f.id === "jk-f-gl", only = f.id === "jk-f-try";
+      const md = jkQ(m, "#jk-md"), g = jkQ(m, "#jk-gl"); if (md) md.hidden = gl; if (g) g.hidden = !gl;
+      /** @type {NodeListOf<HTMLElement>} */ (m.querySelectorAll(".jk2-side .jk-row")).forEach(r => { r.hidden = only && !r.dataset.try; });
+      /** @type {NodeListOf<HTMLElement>} */ (m.querySelectorAll(".jk2-grp")).forEach(s => { s.hidden = !s.querySelector(".jk-row:not([hidden])"); });
+    }; });
+    if (matchMedia(JK_WIDE).matches && keys.length) openJoseki(keys[0]);
   }
   
   const JK_EXTRA = {
-    barabara:  {tut:"barabara", parent:"S", deal:{S:["飛","金","銀","馬","香","し","し","し"], N:["王","飛","角","金","銀","馬","香","し"], W:["王","角","金","銀","馬","香","し","し"], E:["金","銀","馬","香","し","し","し","し"]}},
+    barabara:  {tut:"barabara", parent:"S", hl:["角","し"], hlNote:"「▶ 試す」の巻（中級「バラバラの合図」）と同じ配りです。光っている駒（角か し）が、この手で合図になる初手。1枚しかない金で攻めると、相方がかかり応えと読み違えます（この手は し が 3 枚なので、巻では角と し の両方を正解にしています）。", deal:{S:["金","銀","角","し","馬","香","し","し"], N:["金","銀","馬","香","飛","し","し","し"], W:["角","飛","銀","銀","馬","香","し","し"], E:["金","金","王","王","馬","香","し","し"]}},   /* v246.3 JK: 例の配りを巻と同じにし、合図になる駒（巻の答え 角・し）を光らせる */
     kakari:{tut:"kakari"}, kgb_pair:{tut:"kakari"}, kyo2:{tut:"kakari"},
     ou_signal:{tut:"ou"}, ou_pair:{tut:"ou"},
     shi_signal:{tut:"goshi"}, shi_attack:{tut:"goshi"},
@@ -17082,17 +17214,17 @@ if (typeof document !== "undefined") (() => {
     signal_honesty: "脅威モデル: 受けも攻めも相手に手の内を教える行為。嘘の合図(騙し香・偽し攻め・偽ペア)は一度は欺けるが、読まれると二度と信用されず相方も混乱する。対人プレイでは読める符丁だけを出すのが基本。熟練した相手では裏をかくこともある。",
     ou_signal: "脅威モデル: 相方が王を持ち上がり間近なのにこちらが点を取りに動くと相方の上がりを潰す。相方の予想応手: 王合図を読んだら点を渡さず相方の上がりを通す。やらないと: 二人で競合し敵に付け込まれる。",
   };
-  function showJosekiExample(key) {
+  function showJosekiExample(key) {   /* v246.3 JK: 配りを駒の絵で並べ、合図になる駒を光らせる。中身は 3 枚の流れ（id jk-ex-try・jk-ex-close は前のまま） */
     const j = JOSEKI[key], jx = JK_EXTRA[key]; if (!j || !jx || !jx.deal) return;
-    const nm = function(se){ return se === "S" ? "あなた" : seatDisp(se); };   
+    const nm = function(se){ return se === "S" ? "あなた" : seatDisp(se); };
+    const hl = new Set(jx.hl || []);
     const rows = ["S","N","E","W"].map(function(se){
-      return '<div class="jk-ex-row"><span class="jk-ex-seat">'+nm(se)+'</span><span class="jk-ex-hand">'+jx.deal[se].join(" ")+'</span></div>';
+      return '<div class="jk-ex-row"><span class="jk-ex-seat">'+nm(se)+'</span><span class="jk-ex-hand">'+jx.deal[se].map(function(p){ return '<span class="hl-k'+(se === "S" && hl.has(p) ? ' jk2-on' : '')+'">'+p+'</span>'; }).join("")+'</span></div>';
     }).join("");
     modal('<h2 class="serif">例: '+j.name+'</h2>'+
       '<p class="note">配牌（親＝'+nm(jx.parent||"S")+'）</p>'+
       '<div class="jk-ex">'+rows+'</div>'+
-      '<div class="jk-grid"><div><b>この局面の狙い</b><div>'+(j.send||j.recv||"")+'</div></div>'+
-      '<div><b>相方の応じ方</b><div>'+(j.recv||"—")+'</div></div></div>'+
+      (jx.hlNote ? '<p class="note jk2-hlnote">'+jx.hlNote+'</p>' : '')+ jkFlowHtml(j) +
       (jx.tut ? '<p class="note">「▶ 試す」で対応レッスンを実際に打てます。</p>' : '')+
       '<div class="row">'+(jx.tut?'<button class="btn ghost" id="jk-ex-try">▶ 試す</button>':'')+'<button class="btn primary" id="jk-ex-close">閉じる</button></div>');
     const c = document.querySelector("#jk-ex-close"); if (c) c.onclick = closeModal;
@@ -28065,6 +28197,16 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v246.3", d: "2026-12-10", tag: "ui", tagJa: "改善", t: "定石を、いつ使うかで分けて読みやすくしました", p: [
+      "定石カタログを 5 つの組（合図・攻めの運び・受ける受けない・数えて読む・配りと親）に分け、巻で打てる物に印を付けました。「▶ 打てる」と「用語」で絞り込めます。",
+      "1 つの定石は「いつ」「出す側はこうする」「受ける側はこう応じる」の 3 枚で見せます。逆用・例外は畳みました。",
+      "バラバラの合図の例は、巻と同じ配りにして、合図になる駒を光らせました。",
+      "PC では一覧の右に中身が出るので、窓を開き直さずに次々読めます。"]},
+    {v: "v246.2", d: "2026-12-10", tag: "ui", tagJa: "改善", t: "遊び方の説明を、図のついた札と段に分けました", p: [
+      "ルールを 5 枚の札（席と組・1手の流れ・上がりと点・王と切れない駒・特別な配り）にし、席の図や駒の絵を添えました。",
+      "画面の見方・AIとコーチ・用語・竹駒と宇出津は上の段で切り替えます。前の説明の文はそのまま残しています。",
+      "はじめの画面では、札から同じ所を教える体験型の巻へ進めます。",
+      "はじめの画面の「学ぶ・記録」に「遊び方」を足しました。"]},
     {v: "v246.1", d: "2026-12-10", tag: "ui", tagJa: "改善", t: "勝負の終わりの窓を、成績と振り返りの見た目にそろえました", p: [
       "最終得点を 2 枚の札の大きな数で出し、勝った組の札を金の縁にしました。組の色は盤の点のゲージと同じです。",
       "コーチの数（AI と同じ手・読み切り逃し）は局ごとの行に出します。前の 1 行の推移は畳んで残しました。",
@@ -28716,6 +28858,7 @@ if (typeof document !== "undefined") (() => {
   { const bp = document.getElementById("btn-patterns"); if (bp) bp.addEventListener("click", () => openPatterns()); }
   $("btn-career").addEventListener("click", openCareer);
   { const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };   /* v223.12 ENT */
+    on("ent-help", () => { const hb = $("btn-help"); if (hb) hb.click(); });   /* v246.2 HL: はじめの画面の「遊び方」は対局中の上の帯の「遊び方」と同じ窓 */
     on("ent-career", () => openCareer()); on("ent-puzzle", () => openPuzzle()); on("ent-joseki", () => { const jb = $("btn-joseki"); if (jb) jb.click(); });
     on("ent-drill", () => openDrillList()); on("ent-adjust", () => openAdjustFromSetup()); on("setup-adj-open", () => openAdjustFromSetup()); on("ent-games", () => openPastGames()); on("ent-miss", () => openMissDrill()); on("ent-srs", () => srsReviewStart()); }
   $("file-career").addEventListener("change", ev => {
@@ -28952,40 +29095,89 @@ if (typeof document !== "undefined") (() => {
       more.addEventListener("focusout", e => { const to = e.relatedTarget; if (to && !more.contains(to) && to !== mb && more.classList.contains("open")) closeMore(false); });
     }
   })();
-  $("btn-help").addEventListener("click", () => {
+  $("btn-help").addEventListener("click", () => {   /* v246.2 HL: 遊び方の窓を段（ルール・画面の見方・AIとコーチ・用語・竹駒と宇出津）と札 5 枚に。前の文はそのまま札と段へ分けた・id（h-close・h-ushitsu-link）は前のまま */
+    const inGame = !!($("main-screen") && $("main-screen").classList.contains("show"));
+    let hlDone = new Set(); try { hlDone = new Set((tutLoad().cleared || [])); } catch { /* 進みが読めない時は印なし */ }
+    const hlGo = keys => inGame ? "" : `<div class="hl-gos">` + keys.filter(k => TUT[k]).map(k =>
+      `<button type="button" class="btn small hl-go" data-tk="${k}">${hlDone.has(k) ? "✓ " : "▶ "}${TUT[k].title}<span class="hl-min">${tutMinutesLabel(k)}</span></button>`).join("") + `</div>`;
+    const K = (k, cls) => `<span class="hl-k${cls ? " " + cls : ""}" aria-hidden="true">${k}</span>`;
+    const pts = [["王", 50], ["飛", 40], ["角", 40], ["金", 30], ["銀", 30], ["馬", 20], ["香", 20], ["し", 10]];
+    const gl = Object.keys(GLOSSARY).map(t => `<div class="gl-row"><b>${t}</b><span>${GLOSSARY[t]}</span></div>`).join("");
     const m = modal(`
       <h2 class="serif">ごいたの遊び方</h2>
       <p class="note">ごいたは能登・宇出津に伝わる、<b>竹駒</b>（竹製の小さな駒）で打つ2対2の伝承遊戯です。トランプ等の札ではなく、将棋に似た駒を使います。</p>
-      <ul>
-        <li>2対2の組戦。向かいの席が相方、自分の次に手番が回る隣が下家、前に手番を持つ隣が上家です。</li>
-        <li>親は駒を1枚<strong>伏せ</strong>てから1枚で<strong>攻め</strong>ます。</li>
-        <li>攻められたら<strong>同じ駒</strong>か<strong>王</strong>（香・し・王は切れない）を手駒から${tapWord()}して受けるか、「なし」。受けた人がそのまま次の攻めをします。</li>
-        <li>誰も受けなければ、攻めた人が伏せて攻め直します。</li>
-        <li><strong>最後の1枚を攻めで出した人の組</strong>に、その駒の点が入ります。伏せた駒と同じ駒なら2倍。</li>
-        <li>王で攻めるには、王2枚を持つか、場に王が出ている必要があります。</li>
-        <li>し5枚の配牌は、保持者の<strong>相方が自分の手だけを見て</strong>続行か配り直しを決めます。</li>
-        <li>点数: 王50 ／ 飛・角40 ／ 金・銀30 ／ 馬・香20 ／ し10。</li>
-        <li>PC のキー: 数字 1〜8 で手駒を選び Enter で出す ／ N か 0 で「なし」／ 振り返りは ← → ／ ? で一覧（調整の ④ で切れます）。</li>
-      </ul>
-      <h3 class="serif" style="margin-top:14px">竹駒の話</h3>
-      <p class="note">手にしている竹駒は、ただの記号ではありません。ごいたは2008年に能登町の無形文化財に登録された、宇出津だけの伝承遊戯です。能登ごいた保存会は駒づくり教室も開いており、竹を削るところから自分の駒を作る体験ができます。<button type="button" class="title-link" id="h-ushitsu-link" style="font-size:inherit;padding:0">宇出津とごいたの詳しい話 →</button></p>
-      <p class="note">打ち場は各プレイヤーの正面向きに表示されます（奥段＝受け・伏せ、手前段＝攻め）。
-      <b>伏せ駒</b>は斜め縞の裏地で表示され、表向きの駒と一目で区別できます — 自分の伏せ駒（と終局公開時）は裏地に金文字＋「伏」札、他家の伏せは「伏」のみ。受け駒は緑枠、攻め駒は金枠です。上がりは最後の1枚を<b>攻め</b>で出したときだけで、手駒が1枚のときは受けられません。局が終わると「振り返り」から全ての手を再現でき、任意の手の直前から再プレイもできます。AIの各手には、コードが実際に通った判断根拠（Solver読み切り・受けMC期待値・定石名）が記録されます。
-      振り返りの<b>パー</b>ボタンは、全員の手を公開した神視点で各合法手の厳密値を表示します（ブリッジの事後解析と同形式）。情報的に正しい手がパー損失を示すこともある点に注意してください。終盤（総駒20以下）で計算可能です。</p>
-      <div class="row"><button class="btn primary" id="h-close">閉じる</button></div>
-      <h3 class="serif" style="margin-top:14px">コーチ機能の見かた</h3>
+      <div class="hl-tabs" role="tablist" aria-label="遊び方の中身">
+        <button type="button" class="hl-tab" role="tab" id="hl-t-rule" aria-controls="hl-p-rule" aria-selected="true">ルール</button>
+        <button type="button" class="hl-tab" role="tab" id="hl-t-view" aria-controls="hl-p-view" aria-selected="false" tabindex="-1">画面の見方</button>
+        <button type="button" class="hl-tab" role="tab" id="hl-t-ai" aria-controls="hl-p-ai" aria-selected="false" tabindex="-1">AIとコーチ</button>
+        <button type="button" class="hl-tab" role="tab" id="hl-t-gl" aria-controls="hl-p-gl" aria-selected="false" tabindex="-1">用語</button>
+        <button type="button" class="hl-tab" role="tab" id="hl-t-koma" aria-controls="hl-p-koma" aria-selected="false" tabindex="-1">竹駒の話</button>
+      </div>
+      <div class="hl-pane" role="tabpanel" id="hl-p-rule" aria-labelledby="hl-t-rule">
+        <div class="hl-cards">
+          <section class="hl-card"><h3><span class="hl-no" aria-hidden="true">1</span>席と組</h3>
+            <div class="hl-seats" aria-hidden="true"><span></span><span class="hl-seat hl-pa">相方</span><span></span><span class="hl-seat hl-foe">上家</span><span class="hl-turn">↻</span><span class="hl-seat hl-foe">下家</span><span></span><span class="hl-seat hl-me">あなた</span><span></span></div>
+            <p>2対2の組戦。向かいの席が相方、自分の次に手番が回る隣が下家、前に手番を持つ隣が上家です。</p>
+            ${hlGo(["jo"])}</section>
+          <section class="hl-card"><h3><span class="hl-no" aria-hidden="true">2</span>1手の流れ</h3>
+            <div class="hl-flow" aria-hidden="true"><span class="hl-fs"><b>伏せ</b>${K("伏", "hl-fuse")}</span><span class="hl-arr">→</span><span class="hl-fs"><b>攻め</b>${K("金")}</span><span class="hl-arr">→</span><span class="hl-fs"><b>受け／なし</b>${K("金")}<small>か「なし」</small></span></div>
+            <p>親は駒を1枚<strong>伏せ</strong>てから1枚で<strong>攻め</strong>ます。</p>
+            <p>攻められたら<strong>同じ駒</strong>か<strong>王</strong>（香・し・王は切れない）を手駒から${tapWord()}して受けるか、「なし」。受けた人がそのまま次の攻めをします。</p>
+            <p>誰も受けなければ、攻めた人が伏せて攻め直します。</p>
+            ${hlGo(["uke", "fuse"])}</section>
+          <section class="hl-card"><h3><span class="hl-no" aria-hidden="true">3</span>上がりと点</h3>
+            <div class="hl-pts" aria-hidden="true">${pts.map(([k, v]) => `<span class="hl-pt">${K(k)}<small>${v}</small></span>`).join("")}</div>
+            <p><strong>最後の1枚を攻めで出した人の組</strong>に、その駒の点が入ります。伏せた駒と同じ駒なら2倍。</p>
+            <p>点数: 王50 ／ 飛・角40 ／ 金・銀30 ／ 馬・香20 ／ し10。</p>
+            ${hlGo(["ten"])}</section>
+          <section class="hl-card"><h3><span class="hl-no" aria-hidden="true">4</span>王と切れない駒</h3>
+            <div class="hl-flow" aria-hidden="true"><span class="hl-fs"><b>受けられる</b>${K("王")}<small>飛角金銀馬の代わり</small></span><span class="hl-fs"><b>切れない</b>${K("香")}${K("し")}<small>王では受けない</small></span></div>
+            <p>王で攻めるには、王2枚を持つか、場に王が出ている必要があります。</p>
+            ${hlGo(["ou"])}</section>
+          <section class="hl-card"><h3><span class="hl-no" aria-hidden="true">5</span>特別な配り</h3>
+            <p>し5枚の配牌は、保持者の<strong>相方が自分の手だけを見て</strong>続行か配り直しを決めます。</p>
+            ${hlGo(["goshi", "yaku"])}</section>
+        </div>
+        ${inGame ? `<p class="note hl-later">打って覚える巻は、はじめの画面の「初心者向け・完全ガイド」から始められます。</p>` : ""}
+      </div>
+      <div class="hl-pane" role="tabpanel" id="hl-p-view" aria-labelledby="hl-t-view" hidden>
+        <div class="hl-legend" aria-hidden="true"><span class="hl-lg">${K("伏", "hl-fuse")}<small>伏せ駒（斜め縞）</small></span><span class="hl-lg">${K("金", "hl-uke")}<small>受け（緑枠）</small></span><span class="hl-lg">${K("金", "hl-sem")}<small>攻め（金枠）</small></span></div>
+        <p class="note">打ち場は各プレイヤーの正面向きに表示されます（奥段＝受け・伏せ、手前段＝攻め）。
+        <b>伏せ駒</b>は斜め縞の裏地で表示され、表向きの駒と一目で区別できます — 自分の伏せ駒（と終局公開時）は裏地に金文字＋「伏」札、他家の伏せは「伏」のみ。受け駒は緑枠、攻め駒は金枠です。上がりは最後の1枚を<b>攻め</b>で出したときだけで、手駒が1枚のときは受けられません。局が終わると「振り返り」から全ての手を再現でき、任意の手の直前から再プレイもできます。AIの各手には、コードが実際に通った判断根拠（Solver読み切り・受けMC期待値・定石名）が記録されます。
+        振り返りの<b>パー</b>ボタンは、全員の手を公開した神視点で各合法手の厳密値を表示します（ブリッジの事後解析と同形式）。情報的に正しい手がパー損失を示すこともある点に注意してください。終盤（総駒20以下）で計算可能です。</p>
+        <ul><li>PC のキー: 数字 1〜8 で手駒を選び Enter で出す ／ N か 0 で「なし」／ 振り返りは ← → ／ ? で一覧（調整の ④ で切れます）。</li></ul>
+      </div>
+      <div class="hl-pane" role="tabpanel" id="hl-p-ai" aria-labelledby="hl-t-ai" hidden>
+      <h3 class="serif">コーチ機能の見かた</h3>
       <p class="note">局が終わると「振り返り」で全手にAIの注釈が付きます。
       <b>✓一致</b>はAI（定石+Solver）と同じ手、<b>⚠読み切りの逃し</b>はSolverが確実な上がりを証明していた局面（「手順」で読み筋を表示）。
       <b>☆学習対象</b>は「際どさ分析」でMC期待値が明確に傾いていたのに逸れた手 — 際どい局面の逸脱はノイズなので咎めません。</p>
-      <p class="note"><b>「AI:最強（NN＠oui2039）」利用時の注意</b>: このAIはSolverやモンテカルロ評価ではなくニューラルネットワークで着手を決めているため、上記の判断根拠表示・振り返りのMC評価（際どさ分析・☆学習対象判定）は、このAI自身が実際に着手した根拠とは連動しません（あくまでルールベース側の目安です）。同様に「難所で長考」の間合いも、このAIの実際の確信度とは独立したルールベース側の目安に基づく演出であり、このAIの思考の深さそのものを表すものではない点にご留意ください。</p>
-      <p class="note"><b>逃し復習</b>（成績・結果画面から）は逃した局面を貯めて解き直す練習帳、
-      <b>詰めごいた</b>（上部「詰め」）は確実に上がれる局面の自動出題です。どちらも練習扱いで得点・成績には影響しません。
+      <p class="note"><b>逃し復習</b>（はじめの画面・成績・勝負の終わりの窓から）は逃した局面を貯めて解き直す練習帳、
+      <b>詰めごいた</b>（はじめの画面の「詰めごいた」・対局中は上の帯の「詰め」）は確実に上がれる局面の自動出題です。どちらも練習扱いで得点・成績には影響しません。
       対局中の<b>推奨手</b>（調整でON）はAIの推奨手と理由を常時表示します。表示した実戦局は成績集計から除外され、練習中は表示されません。</p>
       <p class="note"><b>推定グリッド</b>（調整でON）は「上家が香を持つ確率80%」式のベイズ推定です。
       振り返り中は選んだ手の時点の推定に切り替わるので、「あの時点で王の在処はどこまで読めたか」を検証できます。
-      数値は自分の視点情報だけから計算され、3方式（数え上げ／伏せ事前MC／+「なし」尤度）はいずれも数万件の較正検証済みです。</p>`);
+      数値は自分の視点情報だけから計算され、3方式（数え上げ／伏せ事前MC／+「なし」尤度）はいずれも数万件の較正検証済みです。</p>
+      <details class="hl-nn"><summary>「AI:最強（NN＠oui2039）」利用時の注意</summary>
+      <p class="note">このAIはSolverやモンテカルロ評価ではなくニューラルネットワークで着手を決めているため、上記の判断根拠表示・振り返りのMC評価（際どさ分析・☆学習対象判定）は、このAI自身が実際に着手した根拠とは連動しません（あくまでルールベース側の目安です）。同様に「難所で長考」の間合いも、このAIの実際の確信度とは独立したルールベース側の目安に基づく演出であり、このAIの思考の深さそのものを表すものではない点にご留意ください。</p></details>
+      </div>
+      <div class="hl-pane" role="tabpanel" id="hl-p-gl" aria-labelledby="hl-t-gl" hidden>
+        <div class="gl-list">${gl}</div>
+      </div>
+      <div class="hl-pane" role="tabpanel" id="hl-p-koma" aria-labelledby="hl-t-koma" hidden>
+      <h3 class="serif">竹駒の話</h3>
+      <p class="note">手にしている竹駒は、ただの記号ではありません。ごいたは2008年に能登町の無形文化財に登録された、宇出津だけの伝承遊戯です。能登ごいた保存会は駒づくり教室も開いており、竹を削るところから自分の駒を作る体験ができます。<button type="button" class="title-link" id="h-ushitsu-link" style="font-size:inherit;padding:0">宇出津とごいたの詳しい話 →</button></p>
+      </div>
+      <div class="row hl-foot"><button class="btn primary" id="h-close">閉じる</button></div>`);
     m.querySelector("#h-close").onclick = closeModal;
     { const hul = m.querySelector("#h-ushitsu-link"); if (hul) hul.onclick = openUshitsuInfo; }
+    { const tabs = /** @type {HTMLButtonElement[]} */ ([...m.querySelectorAll(".hl-tab")]);
+      const pick = (t, focus) => { tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
+        const p = /** @type {HTMLElement|null} */ (m.querySelector("#" + x.getAttribute("aria-controls"))); if (p) p.hidden = !on; }); if (focus) t.focus(); m.scrollTop = 0; };
+      tabs.forEach((t, i) => { t.onclick = () => pick(t, false);
+        t.onkeydown = ev => { const d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : ev.key === "Home" ? -i : ev.key === "End" ? tabs.length - 1 - i : 0;
+          if (!d) return; ev.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }; }); }
+    /** @type {NodeListOf<HTMLButtonElement>} */ (m.querySelectorAll(".hl-go[data-tk]")).forEach(b => { b.onclick = () => { closeModal(); startTutorial(b.dataset.tk); }; });
   });
    
 
@@ -29023,18 +29215,7 @@ if (typeof document !== "undefined") (() => {
   { const bu2 = $("btn-ushitsu"); if (bu2) bu2.addEventListener("click", openUshitsuInfo); }
   { const btc = $("btn-tour-checklist"); if (btc) btc.addEventListener("click", openReadinessChecklist); }   
   { const bqr = $("btn-qr-scan"); if (bqr) bqr.addEventListener("click", openQrScanModal); }   
-  { const jb = document.querySelector("#btn-joseki"); if (jb) jb.addEventListener("click", function(){
-      var rows = Object.keys(JOSEKI).map(function(k){
-        return '<button class="btn jk-row" data-jk="'+k+'">'+JOSEKI[k].name+'<span class="jk-sum">'+JOSEKI[k].sum+'</span></button>';
-      }).join("");
-      var terms = Object.keys(GLOSSARY).map(function(t){
-        return '<div class="gl-row"><b>'+t+'</b><span>'+GLOSSARY[t]+'</span></div>';
-      }).join("");
-      modal('<h2 class="serif">定石カタログ</h2><div class="jk-list">'+rows+'</div>'+
-            '<h2 class="serif" style="margin-top:14px">用語</h2><div class="gl-list">'+terms+'</div>'+
-            '<div class="row"><button class="btn primary" id="jk-l-close">閉じる</button></div>');
-      var c = document.querySelector("#jk-l-close"); if (c) c.onclick = closeModal;
-    }); }
+  { const jb = document.querySelector("#btn-joseki"); if (jb) jb.addEventListener("click", openJosekiCatalog); }   /* v246.3 JK: 定石カタログは openJosekiCatalog（5 組・絞り込み・PC は右に中身） */
   document.addEventListener("click", function(ev){
     var t = ev.target && ev.target.closest ? ev.target.closest(".jk-chip,.jk-row") : null;
     if (t && t.dataset && t.dataset.jk) { ev.preventDefault(); ev.stopPropagation(); openJoseki(t.dataset.jk); }
