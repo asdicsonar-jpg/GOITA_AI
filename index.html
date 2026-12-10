@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-rvqhAcRR/QjEo8p8Ia5aP7Lk02SVNd1XnyGqi96vIN8=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-rKLQyW5dLQ9+KO4aP9ZTZ5qKEW/TiIoZvkgD9k+aQVc=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-rvqhAcRR/QjEo8p8Ia5aP7Lk02SVNd1XnyGqi96vIN8=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-KCJBxMJFvuoNsMW7KHHQ6FfAYV7N0OsrtnQ0tbnUGqo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2257,6 +2257,50 @@ body.theme-kinari #rv-lesson:has(#rv-lesson-actions:not([hidden])){background:rg
   #rv-lesson:has(#rv-lesson-actions:not([hidden])){border:2px solid CanvasText}
   #review .rv-head label:has(input:checked),.rv-item.cur{border-color:Highlight}
 }
+/* v246.1 ME: 勝負の終わりの窓（最終得点の 2 枚の札・組の色は盤の点のゲージと同じ＝味方の組 --aoi・相手の組 --foe・釦は 3 段・触る端末は 44px 以上） */
+#modal-body .me-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#modal-body .me-res{display:inline-flex;align-items:center;padding:2px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.12em;border:1px solid currentColor;line-height:1.6}
+#modal-body .me-res.me-win{color:var(--kin)}
+#modal-body .me-res.me-lose{color:var(--gin)}
+#modal-body .me-dash{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#modal-body .me-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px 8px;margin:4px 0 12px}
+#modal-body .me-score .me-l{grid-column:1 / -1;font-size:.72rem;letter-spacing:.2em;color:var(--gin)}
+#modal-body .me-score .me-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;border:1px solid var(--hair2);border-radius:12px;background:var(--ink2);min-width:0}
+#modal-body .me-score .me-t.me-w{border-color:rgba(194,163,93,.7);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#modal-body .me-score .me-tn{font-size:.75rem;color:var(--gin);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#modal-body .me-score .me-n{font-family:var(--serif);font-size:2.1rem;line-height:1.05;font-variant-numeric:tabular-nums}
+#modal-body .me-score .me-ns .me-n{color:var(--aoi)}
+#modal-body .me-score .me-ew .me-n{color:var(--foe)}
+#modal-body .me-score .me-sep{align-self:center;color:var(--gin-d);font-size:.9rem}
+#modal-body .me-score .me-g{grid-column:1 / -1;text-align:center;font-size:.72rem;color:var(--gin)}
+body.theme-kinari #modal-body .me-score .me-t.me-w{border-color:rgba(116,93,32,.6);box-shadow:0 6px 18px rgba(60,48,24,.10)}
+body.theme-hc #modal-body .me-score .me-t.me-w{border-color:var(--kin);border-width:2px}
+#mf-list{border:1px solid var(--line);border-radius:12px;padding:0 4px}
+#mf-list .mf-f{color:var(--foe)}
+#mf-list .mf-c{display:block;font-size:.7rem;color:var(--gin);margin-top:1px}
+#mf-list .mf-c .mf-cm{color:var(--shu)}
+#modal-body .me-cl{font-size:.66rem;line-height:1.5;margin:0 0 4px}
+#modal-body .me-ct{margin:0 0 8px;font-size:.72rem}
+#modal-body .me-ct>summary{cursor:pointer;color:var(--gin);min-height:28px;display:flex;align-items:center}
+#modal-body .me-acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+#modal-body .me-acts .me-main{width:100%;min-height:48px;font-size:1rem}
+#modal-body .me-r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#modal-body .me-r2.me-one{grid-template-columns:1fr}
+#modal-body .me-r2 .btn{min-height:44px}
+#modal-body .me-r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.9em,1fr));gap:6px}
+#modal-body .me-r3 .btn{min-height:36px;padding-left:4px;padding-right:4px;white-space:nowrap}
+@media (pointer:coarse){#modal-body .me-r3 .btn{min-height:44px}}
+@media (forced-colors:active){#modal-body .me-score .me-t.me-w{border:2px solid Highlight}}
+/* v246.1 FX: 外のレビュー（ui_v246_0.md）で再現した 3 つ。①振り返りの札と ⏮◀▶⏭ は触る端末で 44px（v244.15 の 32px・36px はマウスだけ）②上の帯の題は 1 行（スマホの字間 .22em が後ろの .4em に上書きされていた・幅 360〜419px で録画の釦が出ている時は題を隠す＝入りきらない）③振り返りの図・帯・悪手の一覧の地を紺に（夜のテーマ） */
+@media (pointer:coarse){
+  #review .rv-head label.touch-choice,#review .rv-head>label:not([id]){min-height:44px}
+  #rv-seek-row .btn.small{min-width:44px;min-height:44px}
+}
+@media (max-width:619px){#topbar .ttl{font-size:.95rem;letter-spacing:.22em}}
+@media (min-width:360px){#topbar .ttl{white-space:nowrap}}
+@media (min-width:360px) and (max-width:419px){#topbar.has-rec .ttl{display:none}}
+body:not(.theme-kinari):not(.theme-hc) #rv-graph,body:not(.theme-kinari):not(.theme-hc) #review>#rv-graph+#rv-seek-row{background:rgba(28,40,57,.5)}
+body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 </style>
 </head>
 <body>
@@ -2271,7 +2315,7 @@ body.theme-kinari #rv-lesson:has(#rv-lesson-actions:not([hidden])){background:rg
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v246.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v246.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v246.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v246.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -20792,6 +20836,7 @@ if (typeof document !== "undefined") (() => {
     if (!f.length) return "";
     const myT = app.humanSeat ? G.team(app.humanSeat) : "NS";
     const cls = t => t === myT ? "mf-a" : "mf-f";
+    const mfCoach = new Map((app.coachHistory || []).map(c => [c.g, c]));   /* v246.1 ME: その局のコーチの数（AI一致・逃し）を行に足す */
     const rows = f.map((r, i) => {
       let what;
       if (r.kind === "resume") what = (r.g > 1 ? `第1〜${r.g}局` : "第1局") + "（再開の前）";
@@ -20800,8 +20845,10 @@ if (typeof document !== "undefined") (() => {
       else what = `<span class="${cls(G.team(r.seat))}">${escapeHtml(seatDisp(r.seat) || "")}「${escapeHtml(r.koma)}」${r.recv ? "受け上がり" : ""}${r.dbl ? "（同駒2倍）" : ""}</span> ${r.pts}点`;
       const g = r.kind === "resume" ? "" : `第${r.g}局`;
       const sc = `${r.NS}–${r.EW}`;
-      const inner = `<span class="mf-g">${g}</span><span class="mf-w">${what}</span><span class="mf-sc">${sc}</span>`;
-      return r.rec ? `<li><button type="button" class="mf-row" data-i="${i}" aria-label="${g}を振り返る（${what.replace(/<[^>]+>/g, "")}・${teamDisp("NS")} ${r.NS}・${teamDisp("EW")} ${r.EW}）">${inner}</button></li>`
+      const ch = r.kind === "resume" ? null : mfCoach.get(r.g);
+      const chT = ch ? `${ch.hinted ? (ch.undone ? "戻 " : "推 ") : ""}一致 ${ch.agree}/${ch.h}・逃し ${ch.miss}` : "";
+      const inner = `<span class="mf-g">${g}</span><span class="mf-w">${what}${ch ? `<span class="mf-c">${ch.hinted ? (ch.undone ? "戻 " : "推 ") : ""}一致 ${ch.agree}/${ch.h}・<span${ch.miss ? ' class="mf-cm"' : ""}>逃し ${ch.miss}</span></span>` : ""}</span><span class="mf-sc">${sc}</span>`;
+      return r.rec ? `<li><button type="button" class="mf-row" data-i="${i}" aria-label="${g}を振り返る（${what.replace(/<[^>]+>/g, "")}・${teamDisp("NS")} ${r.NS}・${teamDisp("EW")} ${r.EW}${chT ? "・" + chT : ""}）">${inner}</button></li>`
                    : `<li><div class="mf-row">${inner}</div></li>`;
     }).join("");
     const any = f.some(r => r.rec);
@@ -20846,22 +20893,27 @@ if (typeof document !== "undefined") (() => {
       app._tourWinRecorded = true;
     }
     const winTeam = nsWin ? "NS" : "EW";   
+    const nsW = nsWin ? " me-w" : "", ewW = nsWin ? "" : " me-w";   /* v246.1 ME: 勝負の終わりの窓を成績・振り返りの形に（最終得点を大きな数 2 つ・釦を 3 段・コーチの数は局ごとの行へ。文と id は前のまま） */
+    const meMiss = allMisses().length;
     const m = modal(`
-      <h2 class="serif">${(youWin === null ? "" : (youWin ? "勝利 — " : "敗北 — ")) + teamDisp(winTeam) + "の勝ち"}</h2>
-      <p>最終得点　${teamDisp("NS")} ${app.scores.NS} ／ ${teamDisp("EW")} ${app.scores.EW}（第${app.gameNo}局まで）</p>
+      <h2 class="serif me-h">${youWin === null ? "" : `<span class="me-res ${youWin ? "me-win" : "me-lose"}">${youWin ? "勝利" : "敗北"}<span class="me-dash"> — </span></span>`}${teamDisp(winTeam) + "の勝ち"}</h2>
+      <p class="me-score"><span class="me-l">最終得点　</span><span class="me-t me-ns${nsW}"><span class="me-tn">${teamDisp("NS")}</span> <b class="me-n">${app.scores.NS}</b></span><span class="me-sep"> ／ </span><span class="me-t me-ew${ewW}"><span class="me-tn">${teamDisp("EW")}</span> <b class="me-n">${app.scores.EW}</b></span><span class="me-g">（第${app.gameNo}局まで）</span></p>
       ${mfHtml()}
-      ${app.coachHistory.length ? `<p class="note">コーチ推移（AI一致／読み切り逃し）: ` +
+      ${app.coachHistory.length ? `<p class="note me-cl">一致＝その局で AI と同じ手の数（参考・成績の「判断の一致」とは別の数え方）。逃し＝Solver の証明に基づく読み切り逃し。推＝推奨手を表示・戻＝1手戻し。</p>
+      <details class="me-ct"${(app.matchFlow || []).length ? "" : " open"}><summary>局ごとの推移を 1 行で見る</summary><p class="note">コーチ推移（AI一致／読み切り逃し）: ` +
         app.coachHistory.map(c => `${c.hinted ? (c.undone ? "戻" : "推") : ""}第${c.g}局 ${c.agree}/${c.h}・逃し${c.miss}`).join(" → ") +
-        `<br>一致は参考指標、「読み切り逃し」はSolver証明に基づく正解基準です。</p>` : ""}
-      <div class="row">
-        <button class="btn" id="m-review">最終局を振り返る</button>
-        <button class="btn primary" id="m-new">もう一勝負</button>
-      </div>
-      <div class="row" style="margin-top:6px">
-        ${allMisses().length ? `<button class="btn small" id="m-miss">逃し復習 (${allMisses().length})</button>` : ""}
-        <button class="btn small" id="m-share">局を選んで共有</button>
-        <button class="btn small" id="m-kifu">棋譜を保存</button>
-        <button class="btn small" id="m-setup">はじめの画面へ</button>
+        `<br>一致は参考指標、「読み切り逃し」はSolver証明に基づく正解基準です。</p></details>` : ""}
+      <div class="me-acts">
+        <button class="btn primary me-main" id="m-new">もう一勝負</button>
+        <div class="me-r2${meMiss ? "" : " me-one"}">
+          <button class="btn" id="m-review">最終局を振り返る</button>
+          ${meMiss ? `<button class="btn" id="m-miss">逃し復習 (${meMiss})</button>` : ""}
+        </div>
+        <div class="me-r3">
+          <button class="btn small" id="m-share">局を選んで共有</button>
+          <button class="btn small" id="m-kifu">棋譜を保存</button>
+          <button class="btn small" id="m-setup">はじめの画面へ</button>
+        </div>
       </div>`);
     m.querySelector("#m-new").onclick = () => { closeModal(); newMatch(); };
     m.querySelector("#m-setup").onclick = () => { closeModal(); stopToSetup(); };
@@ -23243,6 +23295,7 @@ if (typeof document !== "undefined") (() => {
   function vidLivePlace() {
     const p = vidLive.pill, bar = document.getElementById("topbar"), ttl = bar && bar.querySelector(".ttl");
     { const rb = document.getElementById("btn-rec"); if (rb) { rb.style.display = (vidLiveSupported() && !vidLive.mr) ? "" : "none"; const l = rb.querySelector(".vrec-lbl"); if (l) l.style.display = matchMedia("(max-width:619px)").matches ? "none" : ""; } }   /* v243.5 RB: 録画中は札の「止める」に替わる。幅が狭い時は印（●）だけ */
+    { const rb = document.getElementById("btn-rec"), tb = document.getElementById("topbar"); if (tb) tb.classList.toggle("has-rec", !!(rb && rb.style.display !== "none")); }   /* v246.1 FX: 録画の釦が出ている印（幅 360〜419px は上の帯の題を隠す） */
     const inBar = !!(p && bar && bar.getClientRects().length);
     if (ttl) ttl.style.display = (inBar && matchMedia("(max-width:619px)").matches) ? "none" : "";
     if (!p) return;
@@ -28012,6 +28065,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v246.1", d: "2026-12-10", tag: "ui", tagJa: "改善", t: "勝負の終わりの窓を、成績と振り返りの見た目にそろえました", p: [
+      "最終得点を 2 枚の札の大きな数で出し、勝った組の札を金の縁にしました。組の色は盤の点のゲージと同じです。",
+      "コーチの数（AI と同じ手・読み切り逃し）は局ごとの行に出します。前の 1 行の推移は畳んで残しました。",
+      "釦を 3 段に分け、もう一勝負を一番上の大きな釦にしました。振り返りと逃し復習はその下に並べます。",
+      "スマホの振り返りで、上の札と手を進める釦を押しやすい大きさに戻しました。対局中の上の帯の題が 2 行に折れないようにしました。数の数え方は変えていません。"]},
     {v: "v246.0", d: "2026-12-10", tag: "", tagJa: "AI", t: "AIが、まだ1枚も出していない時でも、敵のリーチを見て相方の攻めを受けるか考えるようになりました", p: [
       "相方の攻めに答える時、自分の次の敵がリーチ（残り2枚）なら、AIは受けるか通すかを読みで比べます。これまでは手駒が8枚の時だけ、読まずに通していました。その時も読むようにしました。",
       "ほかの局面のAIの打ち方と、保存の形は変わりません。"]},

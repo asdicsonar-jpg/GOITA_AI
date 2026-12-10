@@ -1,14 +1,14 @@
-// ごいた — Service Worker（Web 公開版 v246.0）
-// index.html sha256 b3de24579ce7fe4b61f7cebc3f927821cd4f755e622ed7120a8250d63d6ea702
+// ごいた — Service Worker（Web 公開版 v246.1）
+// index.html sha256 42b2f3f3aa8261eb99f2aceb2691b14888a57e390ec6bfeb16e1fc7bb52aea4a
 // t1w.84589aaf8f4a.js sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae
 // gb.88512f76af3e.js sha256 88512f76af3e14df85aeadab8fb5dbd5b45eae16b675c34d6a8fad8aaf4339c1
 
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v246.0+b3de24579ce7";
+const BUILD = "v246.1+42b2f3f3aa82";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "b3de24579ce7fe4b61f7cebc3f927821cd4f755e622ed7120a8250d63d6ea702";
+const INDEX_SHA = "42b2f3f3aa8261eb99f2aceb2691b14888a57e390ec6bfeb16e1fc7bb52aea4a";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}, {"u": "gb.88512f76af3e.js", "sha256": "88512f76af3e14df85aeadab8fb5dbd5b45eae16b675c34d6a8fad8aaf4339c1", "bytes": 503881}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
 const PRECACHE_OPTIONAL = [
