@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-3H3DMbPQ1UgWXHBEnqKNwMzLkW+qJs6a2GwKuYQMMeA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-zJP680FNXa3BzEAI0lLtooh9BDz+yEVZwzm6SD2YPcI=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -1125,7 +1125,14 @@ body.theme-kinari #advice-pill .ap-tag{color:#fff8ec}
 #beliefbox .bfoot{margin-top:4px;display:flex;flex-direction:column;gap:2px}
 #beliefbox .bf-main{font-size:.68rem;color:var(--gin);line-height:1.4}
 #beliefbox .bf-sub{font-size:.62rem;color:var(--gin-d);line-height:1.35}
-#beliefbox .bf-basis{font-size:.62rem;color:var(--gin-d);opacity:.85;line-height:1.3}
+#beliefbox .bf-basis{font-size:.62rem;color:var(--gin-d);line-height:1.3}   /* v247.1 AS: 薄めをやめる（文字の濃さが足りなかった） */
+#beliefbox .bf-sum{display:flex;flex-direction:column;gap:3px;margin:0 0 6px;padding:0 0 6px;border-bottom:1px solid var(--hair)}   /* v247.1 AS: 手駒の推定の要約 */
+#beliefbox .bs-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:.74rem;line-height:1.45}
+#beliefbox .bs-seat{min-width:4.6em;color:var(--gin)}#beliefbox .bs-seat small{margin-left:3px;color:var(--gin-d);font-size:.62rem}
+#beliefbox .bs-up{color:var(--kinari);font-weight:600}#beliefbox .bs-dn{color:var(--gin-d)}#beliefbox .bs-none{color:var(--gin-d)}
+#beliefbox .bs-note{font-size:.62rem;color:var(--gin-d);line-height:1.35}
+body.theme-kinari #beliefbox{--gin-d:#675f50;--kin:#745d20}
+#beliefbox .bl-offer-t{font-size:.74rem;color:var(--gin);line-height:1.45}#beliefbox .bl-offer-b{align-self:flex-start;min-height:44px}
 #readingbox{display:none;flex-direction:column;gap:3px;margin:2px 0;padding:8px 10px;background:rgba(20,28,30,.5);border:1px solid var(--line);border-radius:8px}
 #readingbox.show{display:flex}
 #readingbox .rd-head{font-size:.66rem;color:var(--gin-d);margin-bottom:2px}
@@ -1308,10 +1315,27 @@ body:not(.theme-kinari):not(.theme-hc) .tf-step[data-active="true"] .tf-label{co
 #sheet-grab .grab-bar{position:absolute;left:50%;top:7px;transform:translateX(-50%);
   width:38px;height:4px;border-radius:3px;background:var(--gin-d);opacity:.55}
 #sheet-grab .grab-ttl{font-size:.8rem;color:var(--gin);font-weight:500}
-#sheet-grab .grab-x{margin-left:auto;color:var(--gin-d);font-size:.85rem}
+#sheet-grab .grab-x{margin-left:auto;color:var(--gin);font-size:.75rem;padding:5px 14px;border:1px solid var(--hair2);border-radius:999px;line-height:1.2}   /* v247.1 AS: ✕ を「閉じる」の札に */
 #sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   padding:8px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 #sheet-body #beliefbox,#sheet-body #readingbox,#sheet-body #advicebox{margin:0}
+#linebox{display:none;flex-direction:column;gap:4px;margin:0;padding:8px 10px;border:1px solid var(--hair2);border-radius:8px}   /* v247.4 LN: この先の一例 */
+#linebox.show{display:flex}#linebox .ln-head{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--gin)}
+#linebox .ln-badge{font-size:.62rem;padding:1px 8px;border-radius:999px;border:1px solid var(--kin);color:var(--kin)}#linebox .ln-badge.ln-guess{border-color:var(--gin-d);color:var(--gin-d)}
+#linebox .ln-exact{font-size:.72rem;color:var(--fg)}
+#linebox .ln-steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 4px;font-size:.72rem}
+#linebox .ln-step{padding:2px 8px;border-radius:6px;border:1px solid var(--hair2);color:var(--fg)}#linebox .ln-step.me{border-color:var(--kin)}
+#linebox .ln-arrow{color:var(--gin-d)}#linebox .ln-end{font-weight:600;color:var(--fg)}
+#linebox .ln-foot{font-size:.62rem;color:var(--gin-d);line-height:1.35}
+body.theme-kinari #linebox{--gin-d:#675f50;--kin:#745d20}   /* v247.4 LN */
+#advicebox .cd-more{display:block;font-size:.66rem;color:var(--gin-d);margin-top:2px}   /* v247.3 CA */
+#eqgraphbox{display:none;flex-direction:column;gap:2px;margin:0;padding:8px 10px;border:1px solid var(--hair2);border-radius:8px}   /* v247.2 EQ: 形勢の推移 */
+#eqgraphbox.show{display:flex}#eqgraphbox svg{display:block;width:100%;height:auto}
+#eqgraphbox .eg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--gin)}
+#eqgraphbox .eg-now-t{color:var(--aoi);font-weight:600;font-variant-numeric:tabular-nums}
+#eqgraphbox .eg-foot{display:flex;justify-content:space-between;font-size:.62rem;color:var(--gin-d)}
+body.theme-kinari #eqgraphbox{--gin-d:#675f50;--kin:#745d20;--aoi:#32695b;--shu:#aa3824}
+@media (forced-colors:active){#eqgraphbox .eg-line{stroke:CanvasText}#eqgraphbox .eg-now{fill:Highlight}#eqgraphbox polygon{display:none}}
 #side-ai[hidden]{display:none!important}#side-ai{padding:0;overflow:hidden}
 .side-ai-h{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:8px 12px;border:0;background:none;color:var(--gin);font:inherit;font-size:.8rem;text-align:left;cursor:pointer}
 .side-ai-h .st-dot{width:7px;height:7px;border-radius:50%;background:var(--shu);opacity:0}.side-ai-h.fresh .st-dot{opacity:1}
@@ -2431,7 +2455,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.4 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.4</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2621,7 +2645,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
   <div id="topbar" role="banner">
     <span class="ttl serif">ごいた</span>
     <span class="round" id="round-label"></span>
-    <button class="btn small ghost" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="analysis-sheet" title="AI分析（信念推定・読み筋・推奨手）を引き上げ"><span class="st-dot" aria-hidden="true"></span>AI分析<span class="st-chev" aria-hidden="true">▴</span></button>
+    <button class="btn small ghost" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="analysis-sheet" title="AI分析（相手の手駒の推定・読み筋・推奨手）を開く"><span class="st-dot" aria-hidden="true"></span>AI分析<span class="st-chev" aria-hidden="true">▴</span></button>
     <span class="sp"></span>
     <button class="btn small ghost" id="btn-rec" style="display:none;flex:0 0 auto" aria-label="打っている画面を録画する"><span style="color:var(--shu)" aria-hidden="true">●</span><span class="vrec-lbl"> 録画</span></button>
     <button class="btn small ghost" id="btn-settings">調整</button>
@@ -2714,12 +2738,14 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 
   <div id="sheet-scrim" aria-hidden="true"></div>
   <aside id="analysis-sheet" role="dialog" aria-modal="true" aria-labelledby="analysis-sheet-title" aria-hidden="true" inert>
-    <button id="sheet-grab" type="button" aria-label="AI分析を閉じる（下にドラッグでも閉じる）"><span class="grab-bar" aria-hidden="true"></span><span class="grab-ttl" id="analysis-sheet-title">AI分析</span><span class="grab-x" aria-hidden="true">✕</span></button>
+    <button id="sheet-grab" type="button" aria-label="AI分析を閉じる（下にドラッグでも閉じる）"><span class="grab-bar" aria-hidden="true"></span><span class="grab-ttl" id="analysis-sheet-title">AI分析</span><span class="grab-x" aria-hidden="true">閉じる</span></button>
     <div id="sheet-body">
+      <div id="eqgraphbox" role="region" aria-label="形勢の推移"></div>
       <div id="declbox"></div>
       <div id="beliefbox"></div>
       <div id="readingbox"></div>
       <div id="advicebox"></div>
+      <div id="linebox" role="region" aria-label="この先の一例"></div>
     </div>
   </aside>
 
@@ -16818,8 +16844,7 @@ if (typeof document !== "undefined") (() => {
     head.setAttribute("aria-expanded", app.collapse[key] ? "false" : "true");
   }
   const COUNT_ORDER = ["王", "飛", "角", "金", "銀", "馬", "香", "し"];
-  const BELIEF_LABEL = {A: "数え上げ（一様事前・厳密）", B: "MC 伏せ事前 K160", C: "MC 伏せ事前+「なし」尤度 λ0.2 K256"};
-  const BELIEF_LABEL_SHORT = {A: "数え上げ（厳密）", B: "MC K160", C: "MC+行動 K256"};
+  /* v247.1 AS: 箱の下の行の横文字（MC K160 など）は beliefBasisPlain に替えた（前の BELIEF_LABEL・BELIEF_LABEL_SHORT は使わなくなったので外した） */
 
    
   
@@ -17328,7 +17353,24 @@ if (typeof document !== "undefined") (() => {
   function renderBelief(st) {
     const el = $("beliefbox");
     const on = app.cfg.belief !== "off" && app.humanSeat && st && st.phase !== "over";
-    if (!on) { el.classList.remove("show"); el.innerHTML = ""; app.beliefKey = null; return; }
+    el.classList.remove("bl-offer");
+    if (!on) {
+      /* v247.1 AS: 推定を切っている時、ほかの箱が出る対局中だけ「簡易の推定を使う」の 1 枚。大会仕様（コーチ切り）・入門・振り返りでは出さない */
+      const offer = app.cfg.belief === "off" && app.humanSeat && st && st.phase !== "over" && !app.review && !app.tutorial &&
+        !document.body.classList.contains("tut") && !(app.rec && app.rec.practice) && !!(app.cfg.reading || app.cfg.advice);
+      if (offer) {
+        if (!el.querySelector(".bl-offer-b")) {
+          el.textContent = "";
+          const t = document.createElement("div"); t.className = "bl-offer-t"; t.textContent = "相手の手駒の推定は切ってあります。";
+          const b = document.createElement("button"); b.type = "button"; b.className = "btn small bl-offer-b"; b.textContent = "簡易の推定（160 通り）を使う";
+          b.addEventListener("click", () => { app.cfg.belief = "B"; try { saveCfgToStorage(); } catch { /* 保存できなくても今の対局では使う */ } app.beliefKey = null; renderAll(); });
+          el.appendChild(t); el.appendChild(b);
+        }
+        el.classList.add("show", "bl-offer"); app.beliefKey = null; return;
+      }
+      el.classList.remove("show"); el.innerHTML = ""; app.beliefKey = null; return;
+    }
+    if (el.querySelector(".bl-offer-b")) el.textContent = "";
     const key = app.cfg.belief + "|" +
       (app.review ? `r${app.reviewRec.gameNo}-${app.review.idx}` : `l${app.gameNo}-${app.st.history.length}`);
     if (app.beliefKey === key) { el.classList.add("show"); return; }
@@ -17349,15 +17391,37 @@ if (typeof document !== "undefined") (() => {
           return `<td${k === "王" ? ' class="ou"' : ""} style="${bg}" title="期待${pp.exp[k].toFixed(2)}枚">${Math.round(v * 100)}</td>`;
         }).join("") + `</tr>`;
     }).join("");
-    const err = b.basis === "A" ? "" : ` 誤差±${Math.round(100 / Math.sqrt(b.ess || b.K))}pt（ESS ${b.ess || b.K}）`;
-    el.innerHTML = `<table>${head}${rows}</table>` +
+    const err = b.basis === "A" ? "" : `・誤差 ±${Math.round(100 / Math.sqrt(b.ess || b.K))} ポイントほど`;   /* v247.1 AS: 横文字を出さない */
+    el.innerHTML = beliefSummaryHtml(st, b) + `<table>${head}${rows}</table>` +
       `<div class="bfoot">` +
         `<div class="bf-main">数字＝各家がその駒を1枚以上持つ確率%</div>` +
         `<div class="bf-sub">長押しで期待枚数・自分の視点情報のみ</div>` +
-        `<div class="bf-basis">基準 ${BELIEF_LABEL_SHORT[b.basis] || BELIEF_LABEL[b.basis]}${err}</div>` +
+        `<div class="bf-basis">${beliefBasisPlain(b)}${err}</div>` +
       `</div>`;
     el.classList.add("show");
-    applyCollapse(el, "belief", "信念（手駒の推定）");
+    applyCollapse(el, "belief", "相手の手駒の推定");   /* v247.1 AS */
+  }
+  /* v247.1 AS: 手駒の推定の要約。席ごとに、期待の枚数が「残りの駒を等しく分けた時」より 0.2 枚以上多い駒・少ない駒を 3 つまで。
+     「1 枚以上持つ確率」で並べると枚数の多い し・香・馬 がいつも上に来るので、読みの前との差で並べる。自分の視点（makeView）だけを使う。 */
+  function beliefBasisPlain(b) {
+    if (b.basis === "A") return "数え上げ（厳密）";
+    return (b.K || 0) + " 通りで推定" + (b.basis === "C" || b.basis === "D" ? "（なしの打ち方も加味）" : "");
+  }
+  function beliefSummaryHtml(st, b) {
+    let u; try { const v = G.makeView(st, app.humanSeat); u = G.unseenCounts(v.hand, v.hist); } catch { return ""; }
+    const U = COUNT_ORDER.reduce((a, k) => a + (u[k] || 0), 0); if (!U) return "";
+    const rows = ["N", "W", "E"].map(p => {
+      const pp = b.players[p]; if (!pp || !pp.n) return "";
+      const d = COUNT_ORDER.filter(k => (u[k] || 0) > 0).map(k => ({k, d: pp.exp[k] - u[k] * pp.n / U}));
+      const up = d.filter(x => x.d >= 0.2).sort((x, y) => y.d - x.d).slice(0, 3).map(x => x.k);
+      const dn = d.filter(x => x.d <= -0.2).sort((x, y) => x.d - y.d).slice(0, 3).map(x => x.k);
+      return `<div class="bs-row"><span class="bs-seat">${escapeHtml(seatDisp(p))}<small>残${pp.n}</small></span>` +
+        (up.length || dn.length
+          ? (up.length ? `<span class="bs-up">多め ${up.join("・")}</span>` : "") + (dn.length ? `<span class="bs-dn">少なめ ${dn.join("・")}</span>` : "")
+          : `<span class="bs-none">かたよりは見えない</span>`) + `</div>`;
+    }).join("");
+    if (!rows) return "";
+    return `<div class="bf-sum">${rows}<div class="bs-note">多め・少なめ＝残りの駒を等しく分けた時より多い・少ない駒（あなたの視点だけで推定）</div></div>`;
   }
   
   function renderLiveBar(bar, nsPct) {
@@ -17389,9 +17453,44 @@ if (typeof document !== "undefined") (() => {
     else { const next = app._lbDisp + 0.35 * (raw - app._lbDisp); if (Math.abs(next - app._lbDisp) >= 0.6) app._lbDisp = next; }
     const nsPct = Math.max(0, Math.min(100, Math.round(app._lbDisp)));
     renderLiveBar(bar, nsPct);
+    { if (!app._eqLive || app._eqLive.rec !== app.rec) app._eqLive = {rec: app.rec, pts: []};   /* v247.2 EQ: 形勢の推移の点（バーと同じ値・手数ごと） */
+      const P = app._eqLive.pts.filter(p => p[0] < key); P.push([key, nsPct / 100]); app._eqLive.pts = P; }
     const _fill = document.querySelector("#equity-edge .ee-ns"); if (_fill) _fill.style.height = nsPct + "%";
   }
   
+  /* v247.2 EQ: AI分析の「形勢の推移」。形勢バー（livebar）が出している値を手数ごとに線で描く。振り返りの間は出さない（#rv-graph がある） */
+  function renderEqGraph() {
+    const el = $("eqgraphbox"); if (!el) return;
+    const tut = document.body.classList.contains("tut");
+    if (!app.cfg.livebar || !app.st || app.review || tut) { if (el.classList.contains("show") || el.firstChild) { el.classList.remove("show"); el.textContent = ""; } app._eqgKey = null; return; }
+    const L = app._eqLive, n = app.st.history ? app.st.history.length : 0;
+    const pts = (L && L.rec === app.rec ? L.pts : []).filter(p => p[0] <= n);
+    const k = n + "|" + pts.map(p => p[0] + ":" + p[1]).join(",");
+    if (app._eqgKey === k && el.classList.contains("show")) return;
+    app._eqgKey = k;
+    const W = 600, H = 112, padL = 8, padR = 8, padT = 10, padB = 14, iw = W - padL - padR, ih = H - padT - padB;
+    const N = Math.max(12, n), X = i => padL + (i / N) * iw, Y = v => padT + (1 - v) * ih;
+    const last = pts.length ? pts[pts.length - 1][1] : null;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, at, cls) => { const e = document.createElementNS(NS, tag); for (const kk in at) e.setAttribute(kk, String(at[kk])); if (cls) e.setAttribute("class", cls); return e; };
+    const div = (cls, txt) => { const e = document.createElement(cls === "eg-head" || cls === "eg-foot" ? "div" : "span"); e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const nowT = last == null ? "計算中…" : teamDisp("NS") + " " + Math.round(last * 100) + "%";
+    const svg = mk("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "形勢の推移。" + (last == null ? "計算中" : "今 " + nowT)});
+    svg.appendChild(mk("line", {x1: padL, y1: Y(0.5).toFixed(1), x2: padL + iw, y2: Y(0.5).toFixed(1), stroke: "var(--hair)", "stroke-width": 0.8, "stroke-dasharray": "3 3"}, "eg-mid"));
+    if (pts.length >= 2) {
+      let line = "";
+      for (const p of pts) line += `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)} `;
+      const x0 = X(pts[0][0]).toFixed(1), x1 = X(pts[pts.length - 1][0]).toFixed(1);
+      svg.appendChild(mk("polygon", {points: `${x0},${padT + ih} ${line}${x1},${padT + ih}`, fill: "var(--aoi)", "fill-opacity": 0.26}));
+      svg.appendChild(mk("polygon", {points: `${x0},${padT} ${line}${x1},${padT}`, fill: "var(--shu)", "fill-opacity": 0.18}));
+      svg.appendChild(mk("polyline", {points: line.trim(), fill: "none", stroke: "var(--kinari)", "stroke-width": 1.6}, "eg-line"));
+    }
+    if (pts.length) { const p = pts[pts.length - 1]; svg.appendChild(mk("circle", {cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: 4.5, fill: "var(--kin)"}, "eg-now")); }
+    const head = div("eg-head"); head.appendChild(div("eg-ttl", "形勢の推移（この局の勝率・自視点推定）")); head.appendChild(div("eg-now-t", nowT));
+    const foot = div("eg-foot"); foot.appendChild(div("eg-f0", "初手")); foot.appendChild(div("eg-f1", pts.length >= 2 ? "第" + n + "手" : "手が進むと推移が描かれます"));
+    el.replaceChildren(head, svg, foot);
+    el.classList.add("show");
+  }
   function computeRiverSeq(st) {
     const map = {}, cells = {N: [], W: [], S: [], E: []};
     let seq = 0;
@@ -17638,12 +17737,14 @@ if (typeof document !== "undefined") (() => {
     renderScores();
     renderWatchInfo(st);
     updateLiveBar();
+    renderEqGraph();   /* v247.2 EQ */
     renderCountBar();
     if (app._countHold) renderCountOverlay();
     renderPartnerDecl(st);
     renderBelief(st);
     renderReading(st);
     renderAdvice(st);
+    renderLine(st);   /* v247.4 LN */
     updateSheet(st);
     renderTurnFocus();
     _flipPlay();
@@ -17805,8 +17906,46 @@ if (typeof document !== "undefined") (() => {
   /* v243.3 U3: 候補手バッジの「互角」は、探索の差が実測でも 0 と区別できない幅だけにする（X4: 模擬は 0.02 未満・全読みは 0.05 未満）。
      「明確」の線 0.25 は変えない（受けの助言・☆明確局面での逸脱の判定に使うため）。振り返りの「実戦レンズ際どさ」は別の目盛りなので触らない。 */
   function candClarityOf(margin, note) { const viaDD = /^受け全読み/.test(note || ""); const evenTh = viaDD ? 0.05 : 0.02; return margin < evenTh ? "互角" : margin < 0.25 ? "際どい" : "明確"; }
+  /* v247.3 CA: 攻め・伏せの候補の評価（画面の側・エンジンは変えない）。世界を CAND_PLAY_DETS 通り引き、どの候補にも同じ世界を使う。
+     値は受けの候補と同じ目盛り (試合の勝率 − 0.5) × 2。本物の局面は写してから打つので、AI の手・solverCache・エンジンの乱数は変わらない。 */
+  const CAND_PLAY_DETS = 24;
+  function candEvalPlay(st, seat) {
+    if (!st || (st.phase !== "attack" && st.phase !== "bury") || st.actor !== seat) return null;
+    const view = G.makeView(st, seat);
+    const cands = st.phase === "attack" ? G.legalAttacks(view.hand, st.history, seat) : [...new Set(view.hand)];
+    if (!cands || cands.length < 2) return null;
+    const rng = G.mulberry32((((aiGameNo() + 1) * 7919) ^ (st.history.length * 131 + 17)) >>> 0);
+    let cache; try { cache = G.makePassEvCache(view, true); } catch { cache = null; }
+    const myT = G.team(seat), ms0 = st.matchScores || {NS: 0, EW: 0}, opT = myT === "NS" ? "EW" : "NS";
+    const valueOf = res => { if (!res || !res.winner) return 0; const a = ms0[myT] || 0, b = ms0[opT] || 0, pts = Number.isFinite(res.pts) ? res.pts : 0;
+      const Wv = G.team(res.winner) === myT ? G.matchEquity(a + pts, b, true, st.matchTarget) : G.matchEquity(a, b + pts, false, st.matchTarget); return (Wv - 0.5) * 2; };
+    const sum = new Map(cands.map(k => [k, 0])); let n = 0;
+    for (let d = 0; d < CAND_PLAY_DETS; d++) {
+      let w; try { w = cache ? G.sampleWorldW(view, rng, cache, 0.2, 6) : G.sampleWorld(view, rng); } catch { w = null; }
+      if (!w) continue;
+      n++;
+      for (const k of cands) {
+        const sim = G.diagnosticCloneStateForRollout(st, seat, w);
+        let ev = G.advance(sim, {type: st.phase, koma: k}), it = 0;
+        while (!(ev && ev.gameOver) && sim.phase !== "over" && it++ < 150) {
+          let a = G.policyAction(sim, sim.actor, {noMC: true}) || {type: "pass"};
+          if (a.type === "receive" && !G.validReceive(a.koma, sim.pendingAttack)) a = {type: "pass"};
+          if ((a.type === "bury" || a.type === "attack") && !sim.hands[sim.actor].includes(a.koma)) a = {type: a.type, koma: sim.hands[sim.actor][0]};
+          ev = G.advance(sim, a);
+        }
+        sum.set(k, sum.get(k) + valueOf(ev && ev.gameOver));
+      }
+    }
+    if (n < 3) return null;
+    return {ok: true, note: "攻め伏せの目安 " + n + "世界", means: cands.map(k => ({c: k, m: sum.get(k) / n}))};
+  }
+  function candShow(label) {
+    if (label === "なし") return "なし";
+    const k = label.slice(1), t = label[0];
+    return t === "受" ? (k === "王" ? "王で切る" : k + "で受ける") : t === "攻" ? k + "で攻める" : t === "伏" ? k + "を伏せる" : label;
+  }
   function candidateRanking(st, seat) {
-    if (!st || st.phase !== "respond" || st.actor !== seat) return null;
+    if (!st || !(st.phase === "respond" || st.phase === "attack" || st.phase === "bury") || st.actor !== seat) return null;   /* v247.3 CA: 攻め・伏せも */
     
     const ck = "c" + aiGameNo() + "-" + st.history.length + "-" + seat;
     if (app._crKey === ck) return app._cr;
@@ -17816,12 +17955,16 @@ if (typeof document !== "undefined") (() => {
     
     
     
-    const r = G.mcEvalReceive(st, seat, adviceOpts());
-    if (!r.ok || !Array.isArray(r.means) || !r.means.length) { app._crKey = ck; app._cr = null; return null; }
+    let r;
+    if (st.phase === "respond") r = G.mcEvalReceive(st, seat, adviceOpts());
+    else { try { r = candEvalPlay(st, seat); } catch { r = null; } }   /* v247.3 CA */
+    if (!r || !r.ok || !Array.isArray(r.means) || !r.means.length) { app._crKey = ck; app._cr = null; return null; }
     const ms = r.means.slice().sort((a, b) => b.m - a.m);
     const margin = ms.length >= 2 ? (ms[0].m - ms[1].m) : 1;
     const clarity = candClarityOf(margin, r.note);   /* v243.3 U3 */
-    const out = {list: ms.slice(0, 3).map(x => ({label: x.c === null ? "なし" : ("受" + x.c), m: x.m})), margin, clarity};
+    const pre = st.phase === "respond" ? "受" : st.phase === "attack" ? "攻" : "伏";   /* v247.3 CA */
+    const lab = x => ({label: x.c === null ? "なし" : (pre + x.c), m: x.m});
+    const out = {list: ms.slice(0, 3).map(lab), all: ms.map(lab), margin, clarity, phase: st.phase};
     app._crKey = ck; app._cr = out;
     return out;
   }
@@ -17832,18 +17975,27 @@ if (typeof document !== "undefined") (() => {
     const r = candidateRanking(st, app.humanSeat);
     if (!r) return "";
     const cls = r.clarity === "明確" ? "cl-clear" : r.clarity === "際どい" ? "cl-close" : "cl-even";
-    const recLabel2 = hint ? (hint.type === "pass" ? "なし" : (hint.koma ? ("受" + hint.koma) : null)) : null;
-    const rows = r.list.map(function(x, i){
+    const pre = r.phase === "attack" ? "攻" : r.phase === "bury" ? "伏" : "受";   /* v247.3 CA: 攻め・伏せも・数は 1 位との差 */
+    const recLabel2 = hint ? (hint.type === "pass" ? "なし" : (hint.koma ? (pre + hint.koma) : null)) : null;
+    const all = r.all || r.list, top = all[0].m;
+    const row = function(x, i){
       const isRec = recLabel2 !== null && x.label === recLabel2;
-      return '<span class="cd-row">' + (i === 0 ? "◎" : "・") + x.label +
+      const d = (x.m - top) * 50;
+      return '<span class="cd-row">' + (i === 0 ? "◎" : "・") + escapeHtml(candShow(x.label)) +
         (isRec ? ' <span class="cd-recmark">推</span>' : "") +
-        ' <span class="cd-m">' + x.m.toFixed(2) + '</span></span>';
-    }).join("");
+        ' <span class="cd-m">' + (i === 0 ? "1位" : (d <= -0.05 ? "−" + Math.abs(d).toFixed(1) : "±0.0")) + '</span></span>';
+    };
+    let rows = all.slice(0, 3).map(row).join("");
+    if (all.length > 3) {
+      const ri = recLabel2 === null ? -1 : all.findIndex(x => x.label === recLabel2);
+      rows += '<span class="cd-more">ほかに ' + (all.length - 3) + ' 手' + (ri >= 3 ? '（推奨の ' + escapeHtml(candShow(all[ri].label)) + ' は ' + (ri + 1) + ' 位・' + "−" + Math.abs((all[ri].m - top) * 50).toFixed(1) + '）' : '') + '</span>';
+    }
     const tip = r.clarity === "明確" ? "1位が明確。決断してよい。" : r.clarity === "互角" ? "どれも近い。悩みすぎ無用。" : r.margin < 0.10 ? "差は小さいが、1位がやや良い。" : "僅差。慎重に。";   /* v243.3 U3（D3） */
-    return '<details class="av-cand"><summary>候補手・際どさ <span class="cd-cl ' + cls + '">' + r.clarity + '</span></summary>' +
+    return '<details class="av-cand" open><summary>候補手・際どさ <span class="cd-cl ' + cls + '">' + r.clarity + '</span></summary>' +
       '<div class="cd-list">' + rows + '</div>' +
-      '<div class="cd-note">数字はMC評価(高いほど有利)。1・2位差 ' + (r.margin * 100).toFixed(0) + 'pt — ' + tip + '</div>' +
-      '<div class="cd-note">◎はMC評価の1位。推奨（推）は定石・読み切りも踏まえたAIの選択で、異なることがあります。</div></details>';
+      '<div class="cd-note">数字は 1 位との差（試合に勝つ見込み・ポイント）。1・2位差 ' + (r.margin * 50).toFixed(1) + ' — ' + tip + '</div>' +
+      (r.phase === "respond" ? '' : '<div class="cd-note">攻め・伏せの候補は、この先を ' + CAND_PLAY_DETS + ' 通り打ってみた目安です。</div>') +
+      '<div class="cd-note">◎は打ってみた目安の1位。推奨（推）は定石・読み切りも踏まえたAIの選択で、異なることがあります。</div></details>';
   }
   
   
@@ -17919,6 +18071,61 @@ if (typeof document !== "undefined") (() => {
     if (f.type === hint.type && fk === hk) return "";
     return "定石だけなら「" + recLabel(f.type, fk) + "」になりやすい所です。ここは「" + hint.label + "」を推します。";
   }
+  /* v247.4 LN: この先の一例。推奨の手を打った後を、あなたの視点で引いた世界 1 つの写しで最大 7 手打って並べる（確定ではない）。
+     本物の局面は写してから打つので、AI の手・solverCache・エンジンの乱数は変わらない。推奨の箱と同じ条件の時だけ出す（成績の扱いも同じ）。 */
+  const LINE_PLIES = 7;
+  function lineAhead(st, seat, first) {
+    const view = G.makeView(st, seat);
+    const rng = G.mulberry32((((aiGameNo() + 3) * 104729) ^ (st.history.length * 977 + 5)) >>> 0);
+    let cache; try { cache = G.makePassEvCache(view, true); } catch { cache = null; }
+    let w; try { w = cache ? G.sampleWorldW(view, rng, cache, 0.2, 6) : G.sampleWorld(view, rng); } catch { w = null; }
+    if (!w) return null;
+    const sim = G.diagnosticCloneStateForRollout(st, seat, w);
+    const steps = []; let a = first, end = null;
+    for (let i = 0; i < LINE_PLIES && sim.phase !== "over"; i++) {
+      if (i > 0) a = G.policyAction(sim, sim.actor, {noMC: true}) || {type: "pass"};
+      if (a.type === "receive" && !G.validReceive(a.koma, sim.pendingAttack)) a = {type: "pass"};
+      if ((a.type === "bury" || a.type === "attack") && !sim.hands[sim.actor].includes(a.koma)) a = {type: a.type, koma: sim.hands[sim.actor][0]};
+      const who = sim.actor;
+      const ev = G.advance(sim, a);
+      steps.push({seat: who, type: a.type, koma: a.koma || null});
+      if (ev && ev.gameOver) { end = ev.gameOver; break; }
+    }
+    return {steps, end};
+  }
+  function lineStepText(s, me) {
+    const who = s.seat === me ? "あなた" : seatDisp(s.seat);
+    const act = s.type === "pass" ? "なし" : s.type === "receive" ? (s.koma === "王" ? "王で切る" : s.koma + "で受ける") : s.type === "attack" ? s.koma + "で攻める" : (s.seat === me ? s.koma + "を伏せる" : "伏せる");
+    return who + " " + act;
+  }
+  function renderLine(st) {
+    const el = $("linebox"); if (!el) return;
+    const adv = $("advicebox");
+    const on = !!(app.cfg.advice && app.humanSeat && st && st.phase !== "over" && st.actor === app.humanSeat && !app.review &&
+      adv && adv.classList.contains("show") && !adviceHiddenNow(st));
+    if (!on) { if (el.classList.contains("show") || el.firstChild) { el.classList.remove("show"); el.textContent = ""; } app._lineKey = null; return; }
+    const key = "l" + aiGameNo() + "-" + st.history.length + "-" + st.phase;
+    if (app._lineKey === key) { el.classList.add("show"); return; }
+    const hint = getRec(st, app.humanSeat);
+    if (!hint) { el.classList.remove("show"); el.textContent = ""; app._lineKey = key; return; }
+    const first = hint.type === "pass" ? {type: "pass"} : {type: hint.type === "receive" ? "receive" : st.phase, koma: hint.koma};
+    let probe = null; if (hint.solver) { try { probe = G.freshSolverProbe(st, app.humanSeat, false); } catch { probe = null; /* 読み切りが使えない時は一例だけ */ } }
+    let ln; try { ln = lineAhead(st, app.humanSeat, first); } catch { ln = null; /* 一例が作れない時は出さない */ }
+    app._lineKey = key;
+    if (!ln || !ln.steps.length) { el.classList.remove("show"); el.textContent = ""; return; }
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const arrow = () => { const a = mk("span", "ln-arrow", "→"); a.setAttribute("aria-hidden", "true"); return a; };
+    const head = mk("div", "ln-head", "この先の一例"); head.appendChild(probe ? mk("span", "ln-badge", "読み切り") : mk("span", "ln-badge ln-guess", "ためし打ち"));
+    const steps = mk("div", "ln-steps");
+    ln.steps.forEach((s, i) => { if (i) steps.appendChild(arrow()); steps.appendChild(mk("span", "ln-step" + (s.seat === app.humanSeat ? " me" : ""), lineStepText(s, app.humanSeat))); });
+    steps.appendChild(arrow());
+    steps.appendChild(mk("span", "ln-end", ln.end ? (ln.end.winner ? (ln.end.winner === app.humanSeat ? "あなた" : seatDisp(ln.end.winner)) + " 上がり " + ln.end.pts + "点" : "流れ") : "…"));
+    const kids = [head];
+    if (probe) kids.push(mk("div", "ln-exact", "読み切り: この手から " + probe.score + " 点で上がれます（相手が何を受けても）。"));
+    kids.push(steps, mk("div", "ln-foot", "あなたの視点で、ありそうな相手の手駒を 1 通り引いて打ってみた一例です（確定ではありません）。"));
+    el.replaceChildren(...kids);
+    el.classList.add("show");
+  }
   function renderAdvice(st) {
     const el = $("advicebox");
     if (!el) return;
@@ -17966,7 +18173,7 @@ if (typeof document !== "undefined") (() => {
     const pl = $("advice-pill");
     if (pl) {
       const pat = recPattern(hint);
-      const cr = candidateRanking(st, app.humanSeat);
+      const cr = st.phase === "respond" ? candidateRanking(st, app.humanSeat) : null;   /* v247.3 CA: 札の際どさは受けの時だけ */
       let ph2 = "";
       if (pat) ph2 += '<span class="ap-tag">' + pat.tag + '</span>';
       if (cr) {
@@ -17994,7 +18201,7 @@ if (typeof document !== "undefined") (() => {
   
    
   /* v243.7 SA: PC の 2 列の時は、AI分析の中身を右の列の欄に出す（覆い・scrim・inert・フォーカスの閉じ込めは使わない）。既定は畳む */
-  const SIDE_BOXES = ["declbox", "beliefbox", "readingbox", "advicebox"];
+  const SIDE_BOXES = ["eqgraphbox", "declbox", "beliefbox", "readingbox", "advicebox", "linebox"];   /* v247.4 LN */   /* v247.2 EQ: 形勢の推移を頭に */
   function sideMQ() { if (sideMQ._m === undefined) { try { sideMQ._m = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"); } catch (e) { sideMQ._m = null; } } return sideMQ._m; }
   function sideMode() {
     const mq = sideMQ(), b = document.body;
@@ -18086,7 +18293,7 @@ if (typeof document !== "undefined") (() => {
     },
     markFresh() { const t = $("sheet-toggle"); if (t && !this.isOpen && !(sideMode() && app.cfg.sideAi)) t.classList.add("fresh"); if (sideMode() && !app.cfg.sideAi) { const sb = $("side-ai-btn"); if (sb) sb.classList.add("fresh"); } },   /* v243.7 SA */
     refresh() {
-      const any = ["beliefbox", "readingbox", "advicebox"].some(id => { const e = $(id); return e && e.classList.contains("show"); });
+      const any = ["eqgraphbox", "beliefbox", "readingbox", "advicebox"].some(id => { const e = $(id); return e && e.classList.contains("show") && !e.classList.contains("bl-offer"); });   /* v247.1 AS: 推定の誘いだけでは開ける印にしない */
       const t = $("sheet-toggle"); if (t) t.classList.toggle("avail", any);
       if (!any && this.isOpen) this.setOpen(false);
     },
@@ -28528,6 +28735,18 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.4", d: "2026-12-11", tag: "ui", tagJa: "AI分析", t: "推奨手の下に「この先の一例」を足しました", p: [
+      "推奨手を出している時、その手から先がどう進みそうかを、ありそうな相手の手駒を 1 通り引いて打ってみた例で見せます（確定ではありません）。",
+      "読み切れている局面では「読み切り」と点を出します。推奨手を「自分で開くまで出さない」にしている時は、開くまで出ません。AI の打つ手は変わりません。"]},
+    {v: "v247.3", d: "2026-12-11", tag: "ui", tagJa: "AI分析", t: "攻め・伏せの番でも候補手を比べて見られます", p: [
+      "「候補手・際どさ」を入れている時、受けの番だけでなく攻め・伏せの番でも、候補を上から 3 つ並べます。攻め・伏せは、この先を 24 通り打ってみた目安です。",
+      "数字は 1 位との差（試合に勝つ見込み・ポイント）で出します。「王で切る」など、言葉もそろえました。AI の打つ手は変わりません。"]},
+    {v: "v247.2", d: "2026-12-11", tag: "ui", tagJa: "AI分析", t: "AI分析に「形勢の推移」を足しました", p: [
+      "形勢バーを入れている時、この局のあなた組の勝率（自分の視点の推定）が手ごとにどう動いたかを、AI分析の一番上に線で描きます。",
+      "形勢バーを切っている時（大会仕様など）は出ません。振り返りでは今までどおり振り返りのグラフを使います。"]},
+    {v: "v247.1", d: "2026-12-11", tag: "ui", tagJa: "AI分析", t: "AI分析の「相手の手駒の推定」に要約を足しました", p: [
+      "席ごとに、残りの駒を等しく分けた時より多そうな駒・少なそうな駒を「多め」「少なめ」で示します。今までの表はその下にあります。",
+      "推定を切っている時は、AI分析の中から 1 回押すだけで簡易の推定（160 通り）を使えます。覆いの右上は「閉じる」の札にしました。"]},
     {v: "v247.0", d: "2026-12-11", tag: "", tagJa: "AI", t: "AIが、自分の上がりで試合が決まる時は、相方に上がりを譲らずに受けて上がるようになりました", p: [
       "相方が王を持っている合図を出していると、AIは自分の上がりより相方の王の上がりを優先して、受けずに譲ることがあります。でも合図だけでは、相方が本当に王を持っているかは分かりません。",
       "自分が受けて上がれば試合が決まり、相方の上がりが一番低い点だと決まらない時は、譲らずに受けて上がるようにしました。ほかの局面のAIの打ち方と、保存の形は変わりません。"]},
