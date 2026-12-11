@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-rvqhAcRR/QjEo8p8Ia5aP7Lk02SVNd1XnyGqi96vIN8=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-fjhjLiqY/WryfsmxF7Rtyc461qk0x8oJp+mcXbMG9Kw=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-3H3DMbPQ1UgWXHBEnqKNwMzLkW+qJs6a2GwKuYQMMeA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2431,7 +2431,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v246.7 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v246.7</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -4655,7 +4655,7 @@ const G = (() => {
     return null;                                                                     // 推定できない(段 3 以下)
   }
   // 自分が受けたときの確定上がり点(worst-case プランの得点)。プランが無ければ -1
-  function myCertainPts(plan) { return plan && typeof plan.score === "number" ? plan.score : -1; }   let MATCH_WIN_GUARD = 1; const MATCH_WIN_DIAG = {c07: 0, c18: 0}; function setMatchWinGuard(n) { MATCH_WIN_GUARD = n ? 1 : 0; } function matchWinDiag() { return Object.assign({}, MATCH_WIN_DIAG); } function certainWinsMatch(st, seat, pts) { return MATCH_WIN_GUARD === 1 && !!st && !!st.matchScores && Number.isFinite(st.matchScores[team(seat)]) && Number.isFinite(st.matchTarget) && st.matchTarget > 0 && typeof pts === "number" && pts > 0 && st.matchScores[team(seat)] + pts >= st.matchTarget; }   /* v245.0 MW: 確定上がりの点で自軍がマッチ（先取点）に届くか（v225.0 の支配の守りと同じ条件。点・先取点が数でなければ偽） */
+  function myCertainPts(plan) { return plan && typeof plan.score === "number" ? plan.score : -1; }   let YIELD_MATCH_GUARD = 1; const YIELD_MATCH_DIAG = {n: 0}; function setYieldMatchGuard(n) { YIELD_MATCH_GUARD = n ? 1 : 0; } function yieldMatchDiag() { return Object.assign({}, YIELD_MATCH_DIAG); }   let MATCH_WIN_GUARD = 1; const MATCH_WIN_DIAG = {c07: 0, c18: 0}; function setMatchWinGuard(n) { MATCH_WIN_GUARD = n ? 1 : 0; } function matchWinDiag() { return Object.assign({}, MATCH_WIN_DIAG); } function certainWinsMatch(st, seat, pts) { return MATCH_WIN_GUARD === 1 && !!st && !!st.matchScores && Number.isFinite(st.matchScores[team(seat)]) && Number.isFinite(st.matchTarget) && st.matchTarget > 0 && typeof pts === "number" && pts > 0 && st.matchScores[team(seat)] + pts >= st.matchTarget; }   /* v245.0 MW: 確定上がりの点で自軍がマッチ（先取点）に届くか（v225.0 の支配の守りと同じ条件。点・先取点が数でなければ偽） */
   // C-18: 確定 Solver が相方リーチの し攻めを受けようとしたとき、通すべきなら false
   //   注: st.pendingAttack は駒名の文字列なので、呼び出し側の attack をそのまま受け取る
   function shiProtoC18Ok(view, plan, attack, st, o) {
@@ -8195,7 +8195,7 @@ const G = (() => {
           const un = unseenCounts(view.hand, view.hist);   // v96: 変種2と同じ生の未見(相方控除しない・過剰譲り防止)
           const enemySafe = (un[attack] || 0) <= 0 &&
                             (UNCUTTABLE.has(attack) || (un["王"] || 0) <= 0);
-          if (enemySafe)
+          if (enemySafe && YIELD_MATCH_GUARD === 1 && certainWinsMatch(st, seat, myBest) && !certainWinsMatch(st, seat, POINTS["し"])) { const ygK = lr.find(r => { const x = view.hand.slice(); x.splice(x.indexOf(r), 1); return (POINTS[x[0]] || 0) === myBest; }); if (ygK) { YIELD_MATCH_DIAG.n++; return {type: "receive", koma: ygK, src: "rule", why: `上がり譲りをしない — 自分の上がり(${myBest}点)で試合が決まる。相方の上がり点は合図だけで確かでない`}; } }   /* v247.0 YG: 試合が決まる確定上がりは、合図だけを根拠に譲らない */ if (enemySafe)
             return {type: "pass", src: "rule",
                     why: `上がり譲り — 相方の王上がり(50点)を優先 (自分は${myBest}点)`};
         }
@@ -9747,7 +9747,7 @@ const G = (() => {
     }
     return decided ? nsWins / decided : null;
   }
-  return {setMcGateEarlyReach, setMatchWinGuard, matchWinDiag, setDeterminizationV2, worldV2Metadata, diagnosticCloneStateForRollout: cloneStateForRollout, setTblTrust, tblFactorAt, setOuSignal, setAtkCwFlat, atkCwDiag, setGoshiModel, goshiModelDiag, isUnblockable, solveAttackTurn, setOuTrust, detectOuSignals, partnerSignaledOu, partnerSignaledShi, kakariGotae, shiStarted, canShiAttackC, setOppProfile, oppRatesFromCounts, setEvLambdaGate, inferPartnerHoldings, setKyouMix, setShiKyoFix, setShiCommit, setShiCommitReal, setKakariEv, kakariEvidence, setPassMirror, setShiPairEv, shiPairEvidence, setKPairEv, pairAttackEvidence, setKyoNeg, setKyoNegScope, setKyoNegClosed, kyoNegAttackEvidence, _kyClsProbe, setLedgerCal, calP, setKamizaWait, kakuSigEvidence, setKyoCode, kyoCodeEvidence, setKyoRetention, kyoBiasOf, setBeliefSharpen, setFaTemper, setBuryPairShi, setKeepShiEshi, setBuryCover, buryCoverPick, setCoopSignal, setConvTrust, convTrustOf, moveHint, coopContext, setShiRejectStrong, setShiRideKeep, setFlowbackYield, setFlowbackTh, setFlowbackPreMc, flowbackYieldPass, setShiAtkAvoid, setShiAtkAvoidMin, setUncutAtkAvoid, setOuSigShiGuard, strongNonShi, setKyoR1Wait, setKyoCertainRecv, setRuleLevel, setDiag, setRolloutOpp, modelRespAction, setLeafDd, setLeafDdLimit, setLeafDdCap, matchEquity, ddSolve, ddSolveNaive, ddRootValues, ddParAnalyze, sampleWorldW, makePassEvCache, readingNotes, komaLedger, setCountRead, setCountGate, setCountPlanConf, setCountPlanRisk, planRisk, unseenMinusPartnerLedger, sampleWorldC, setCountSample, setCountRecvp, setCountBelief, setCountBeliefMaxHand, setCountBeliefMinHist, setCountBeliefMinEss, minEssDiag, setBeliefEst, beliefEstDiag, ledgerRefine, komaLedgerMaybeRefine, setSoloSig, setOuTakeTurn, setOuTtMaxHand, setOuTtMinChain, setOuTtMargin, setOuTtDets, ouTakeTurnPick, ouChainThroughP, mcDecideReceive, pCanReceive, setRecv8OuVeto, recv8OuVetoDiag, setOukH8, oukH8Diag, setOukH2, oukH2Diag, setOukH6, oukH6Diag, setAtkConsW, setAtkConsTrust, atkConsDiag, setShiProto, shiProtoDiag, shiCommitLive, shiCommitReleased, shiProtoDeviation, shiSelfCommitted, recvWidthNonShi, partnerFinishPtsEst, enemyShiRemaining, partnerFinishPLess, shiProtoC18OkNC, shiImmune, enemyShiExhausted, pEnemyReceives, isFirstRound, SEATS, KOMA_COUNT, POINTS, UNCUTTABLE, team, nextSeat, partnerOf, mcEvalReceive, gameEquityMC, countsFor, freshSolverProbe, puzzleTruthProbe, beliefExact, beliefMC,
+  return {setYieldMatchGuard, yieldMatchDiag, setMcGateEarlyReach, setMatchWinGuard, matchWinDiag, setDeterminizationV2, worldV2Metadata, diagnosticCloneStateForRollout: cloneStateForRollout, setTblTrust, tblFactorAt, setOuSignal, setAtkCwFlat, atkCwDiag, setGoshiModel, goshiModelDiag, isUnblockable, solveAttackTurn, setOuTrust, detectOuSignals, partnerSignaledOu, partnerSignaledShi, kakariGotae, shiStarted, canShiAttackC, setOppProfile, oppRatesFromCounts, setEvLambdaGate, inferPartnerHoldings, setKyouMix, setShiKyoFix, setShiCommit, setShiCommitReal, setKakariEv, kakariEvidence, setPassMirror, setShiPairEv, shiPairEvidence, setKPairEv, pairAttackEvidence, setKyoNeg, setKyoNegScope, setKyoNegClosed, kyoNegAttackEvidence, _kyClsProbe, setLedgerCal, calP, setKamizaWait, kakuSigEvidence, setKyoCode, kyoCodeEvidence, setKyoRetention, kyoBiasOf, setBeliefSharpen, setFaTemper, setBuryPairShi, setKeepShiEshi, setBuryCover, buryCoverPick, setCoopSignal, setConvTrust, convTrustOf, moveHint, coopContext, setShiRejectStrong, setShiRideKeep, setFlowbackYield, setFlowbackTh, setFlowbackPreMc, flowbackYieldPass, setShiAtkAvoid, setShiAtkAvoidMin, setUncutAtkAvoid, setOuSigShiGuard, strongNonShi, setKyoR1Wait, setKyoCertainRecv, setRuleLevel, setDiag, setRolloutOpp, modelRespAction, setLeafDd, setLeafDdLimit, setLeafDdCap, matchEquity, ddSolve, ddSolveNaive, ddRootValues, ddParAnalyze, sampleWorldW, makePassEvCache, readingNotes, komaLedger, setCountRead, setCountGate, setCountPlanConf, setCountPlanRisk, planRisk, unseenMinusPartnerLedger, sampleWorldC, setCountSample, setCountRecvp, setCountBelief, setCountBeliefMaxHand, setCountBeliefMinHist, setCountBeliefMinEss, minEssDiag, setBeliefEst, beliefEstDiag, ledgerRefine, komaLedgerMaybeRefine, setSoloSig, setOuTakeTurn, setOuTtMaxHand, setOuTtMinChain, setOuTtMargin, setOuTtDets, ouTakeTurnPick, ouChainThroughP, mcDecideReceive, pCanReceive, setRecv8OuVeto, recv8OuVetoDiag, setOukH8, oukH8Diag, setOukH2, oukH2Diag, setOukH6, oukH6Diag, setAtkConsW, setAtkConsTrust, atkConsDiag, setShiProto, shiProtoDiag, shiCommitLive, shiCommitReleased, shiProtoDeviation, shiSelfCommitted, recvWidthNonShi, partnerFinishPtsEst, enemyShiRemaining, partnerFinishPLess, shiProtoC18OkNC, shiImmune, enemyShiExhausted, pEnemyReceives, isFirstRound, SEATS, KOMA_COUNT, POINTS, UNCUTTABLE, team, nextSeat, partnerOf, mcEvalReceive, gameEquityMC, countsFor, freshSolverProbe, puzzleTruthProbe, beliefExact, beliefMC,
           mulberry32, shuffle, fullDeck, counter,
           newGameState, advance, canAttackKing, validReceive, legalReceives, legalAttacks,
           maskHistoryFor, makeView, unseenCounts, solveWin, checkKingAtkOk,
@@ -9778,7 +9778,7 @@ const G = (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = G;
 
 </script>
-<script src="gb.88512f76af3e.js"></script>
+<script src="gb.b4e18f2aef98.js"></script>
 
 <!-- ===== GOITA-T1 (transformer) NN engine: 別枠対戦相手ティア t1 — 自己完結3ブロック(重み/エンジン/アダプタ)。既存エンジン・コーチングには非干渉 ===== -->
 <script src="t1w.84589aaf8f4a.js"></script>
@@ -28528,6 +28528,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.0", d: "2026-12-11", tag: "", tagJa: "AI", t: "AIが、自分の上がりで試合が決まる時は、相方に上がりを譲らずに受けて上がるようになりました", p: [
+      "相方が王を持っている合図を出していると、AIは自分の上がりより相方の王の上がりを優先して、受けずに譲ることがあります。でも合図だけでは、相方が本当に王を持っているかは分かりません。",
+      "自分が受けて上がれば試合が決まり、相方の上がりが一番低い点だと決まらない時は、譲らずに受けて上がるようにしました。ほかの局面のAIの打ち方と、保存の形は変わりません。"]},
     {v: "v246.7", d: "2026-12-10", tag: "ui", tagJa: "詰めごいた", t: "詰めごいたに「あなたの局」の組を足しました", p: [
       "あなたの対局で、AI が上がりを読み切っていたのに逃した局面（逃し復習と同じ物）が、詰めごいたの窓の「あなたの局」に並びます。",
       "全員の手駒が見える形で始まり、目当ての帯と残り駒のメモが使えます。判定と「克服」などの記録は、逃し復習と同じです。"]},
