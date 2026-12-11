@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-zJP680FNXa3BzEAI0lLtooh9BDz+yEVZwzm6SD2YPcI=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-mqaL4LFaDvWDlqF0pk9aF3tyYkAV0XK+kN7YDukRCfA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -1340,6 +1340,63 @@ body.theme-kinari #eqgraphbox{--gin-d:#675f50;--kin:#745d20;--aoi:#32695b;--shu:
 .side-ai-h{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:8px 12px;border:0;background:none;color:var(--gin);font:inherit;font-size:.8rem;text-align:left;cursor:pointer}
 .side-ai-h .st-dot{width:7px;height:7px;border-radius:50%;background:var(--shu);opacity:0}.side-ai-h.fresh .st-dot{opacity:1}
 .side-ai-h .sa-chev{margin-left:auto;color:var(--gin-d);font-size:.7rem}.side-ai-h[aria-expanded="true"] .sa-chev{transform:rotate(180deg)}
+.cd-hd,.rd-hd,.cd-bar{display:none}   /* v247.6 TB: 表の頭は表の形の時だけ（高コントラストでは箱の色と形を前のままにする） */
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-list{display:block;margin:6px 0 4px}   /* v247.6 TB: 候補手の表 */
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) :is(.cd-hd,.cd-row){display:grid;grid-template-columns:1.5em minmax(0,1fr) auto minmax(56px,30%) 4.4em;align-items:center;column-gap:8px;padding:7px 6px;counter-increment:cdr}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-list{counter-reset:cdr -1}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-hd{padding:0 6px 5px;white-space:nowrap;font-size:.62rem;color:var(--gin);letter-spacing:.05em}.cd-hd>span:nth-child(5),body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-m{text-align:right}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-row{border-top:1px solid var(--hair);font-size:.8rem}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-mk{grid-column:1;font-size:0;text-align:center}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-mk::before{content:counter(cdr);font-size:.74rem;color:var(--gin);font-variant-numeric:tabular-nums}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-nm{grid-column:2;font-weight:700;color:var(--kinari);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-recmark{grid-column:3;font-size:0;color:var(--kinari)}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-recmark::after{content:"AI の推奨";font-size:.6rem;font-weight:400;color:var(--kin);border:1px solid var(--kin);border-radius:999px;padding:1px 7px;white-space:nowrap}@media (max-width:359px){body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-recmark::after{content:"推奨";padding:1px 5px}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) :is(.cd-hd,.cd-row){grid-template-columns:1.5em minmax(0,1fr) auto minmax(44px,22%) 3.4em;column-gap:6px}}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-bar{grid-column:4;display:block;height:6px;border-radius:3px;background:var(--ink3)}.cd-bar>i{display:block;height:100%;border-radius:3px;background:var(--aoi)}.cd-rec .cd-bar>i{background:var(--kin)}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-m{grid-column:5;color:var(--kinari);font-variant-numeric:tabular-nums}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-row.cd-rec{background:color-mix(in srgb,var(--kin) 10%,transparent);box-shadow:inset 2px 0 0 var(--kin)}
+.cd-bw5{width:5%}.cd-bw10{width:10%}.cd-bw15{width:15%}.cd-bw20{width:20%}.cd-bw25{width:25%}.cd-bw30{width:30%}.cd-bw35{width:35%}.cd-bw40{width:40%}.cd-bw45{width:45%}.cd-bw50{width:50%}.cd-bw55{width:55%}.cd-bw60{width:60%}.cd-bw65{width:65%}.cd-bw70{width:70%}.cd-bw75{width:75%}.cd-bw80{width:80%}.cd-bw85{width:85%}.cd-bw90{width:90%}.cd-bw95{width:95%}.cd-bw100{width:100%}
+#linebox .ln-grid{display:grid;grid-template-columns:3.6em repeat(var(--ln-n,7),minmax(0,1fr));align-items:center;justify-items:center;gap:0;font-size:.72rem}   /* v247.6 TB: この先の一例を席×手順の表に */
+#linebox .ln-no{font-size:.62rem;color:var(--gin);padding-bottom:4px;font-variant-numeric:tabular-nums}
+#linebox .ln-seat{justify-self:start;font-size:.7rem;white-space:nowrap;z-index:1}#linebox .ln-seat.ally{color:var(--aoi)}#linebox .ln-seat.foe{color:var(--foe)}
+#linebox .ln-rowbg{align-self:stretch;justify-self:stretch;border-top:1px solid var(--hair);min-height:42px}
+#linebox .ln-grid .ln-step{z-index:1;padding:0;border:1px solid var(--hair2);border-radius:5px 5px 4px 4px;background:var(--ink3);width:30px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0;line-height:1}
+#linebox .ln-grid .ln-step::before{content:attr(data-a);content:attr(data-a) / "";font-size:.5rem;color:var(--gin);margin-bottom:2px}
+#linebox .ln-grid .ln-step::after{content:attr(data-k);content:attr(data-k) / "";font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--kinari)}
+#linebox .ln-grid .ln-step.ally{border-color:var(--aoi)}#linebox .ln-grid .ln-step.foe{border-color:var(--foe)}#linebox .ln-grid .ln-step.me{border-color:var(--kin)}
+#linebox .ln-grid .ln-step.ps{border:0;background:transparent;width:auto;height:auto}#linebox .ln-grid .ln-step.ps::after{font-family:inherit;font-size:.62rem;font-weight:400;color:var(--gin-d)}#linebox .ln-grid .ln-step.ps::before{content:none}
+#linebox .ln-result{display:flex;align-items:center;gap:8px;border-top:1px solid var(--hair);padding-top:7px;font-size:.78rem}#linebox .ln-result-l{font-size:.62rem;color:var(--gin);letter-spacing:.05em}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox :is(.rd-hd,.rd-row){display:grid;grid-template-columns:3.6em minmax(0,1.1fr) minmax(0,1fr);column-gap:10px;align-items:center}   /* v247.7 TC: 読み筋を表に */
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-hd{font-size:.62rem;color:var(--gin);letter-spacing:.05em;padding:2px 0 5px}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-row{border-top:1px solid var(--hair);padding:7px 0;font-size:.76rem;line-height:1.4}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-txt{display:contents}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-sep{display:none}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-f{color:var(--kinari)}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-r{color:var(--gin)}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-solo{grid-column:2 / -1}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #readingbox .rd-rel{justify-self:start;min-width:3.2em;border-radius:999px;padding:2px 6px;font-size:.62rem}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bf-sum{gap:0;margin:0 0 10px;padding:0;border-bottom:0}   /* v247.7 TC: 手駒の推定の要約を表の形に・色の見方 */
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bf-sum::before{content:"かたより（残りを等しく分けた時との違い）";font-size:.62rem;color:var(--gin);letter-spacing:.05em;padding:2px 0 5px}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bs-row{display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:center;gap:6px 8px;border-top:1px solid var(--hair);padding:6px 0;font-size:.76rem}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bs-row>:is(.bs-up,.bs-dn,.bs-none){grid-column:2;justify-self:start}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox :is(.bs-up,.bs-dn){border:1px solid var(--hair2);border-radius:999px;padding:1px 9px;font-size:.7rem;font-weight:400}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bs-up{border-color:var(--aoi);color:var(--aoi)}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bs-dn{color:var(--gin)}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bs-note{display:none}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox table{border-collapse:separate;border-spacing:2px}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox td:not(.pl){border-radius:5px;padding:6px 1px;font-size:.7rem;font-variant-numeric:tabular-nums}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bfoot::before{content:"色が濃いほど持っていそう";align-self:flex-end;font-size:.6rem;color:var(--gin-d);padding-left:78px;background:linear-gradient(90deg,transparent,rgba(116,176,161,.5)) left center / 70px 6px no-repeat}
+#aikpibox{display:none;flex:none;margin:0;gap:1px;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--hair)}   /* v247.5 DS: 今の要点の帯 */
+#aikpibox.show{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#aikpibox .kp{background:var(--ink2);padding:9px 11px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
+#aikpibox .kp-l{font-size:.64rem;color:var(--gin);letter-spacing:.06em}
+#aikpibox .kp-v{font-size:.92rem;font-weight:700;color:var(--kinari);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aikpibox .kp-v.num{font-size:1.42rem;line-height:1.15;font-variant-numeric:tabular-nums}#aikpibox .kp-u{font-size:.7rem;font-weight:400;color:var(--gin);margin-left:2px}
+#aikpibox .kp-v.kc-close{color:var(--kin)}#aikpibox .kp-v.kc-clear{color:var(--aoi)}
+#aikpibox .kp-s{font-size:.62rem;color:var(--gin-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1em}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body)>:is(#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){background:var(--ink2);border:1px solid var(--hair);border-radius:12px;padding:11px 12px 10px}   /* v247.5 DS: 札の形をそろえる */
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body)>#advicebox{box-shadow:inset 3px 0 0 var(--kin)}
+:is(#sheet-body,#side-ai-body)>:is(#beliefbox,#readingbox){padding-top:3px}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) :is(.eg-ttl,.ln-head,.av-head,.collapse-head){font-size:.8rem;font-weight:700;color:var(--kinari);letter-spacing:.03em}
+@media (prefers-contrast:no-preference){body:not(.theme-kinari):not(.theme-hc) :is(#sheet-body,#side-ai-body)>:is(#aikpibox,#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){--gin-d:#8b9cb0}}
+body.theme-kinari :is(#sheet-body,#side-ai-body)>:is(#aikpibox,#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){--gin-d:#5f5746;--kin:#6b5519;--aoi:#2b5f51}
+body:not(.theme-kinari):not(.theme-hc) :is(#sheet-body,#side-ai-body)>#beliefbox :is(td.ou,th.ou){color:#dcc388}
+#analysis-sheet #sheet-body,#side-ai #side-ai-body{gap:10px}
+#eqgraphbox .eg-now-t{white-space:nowrap}
+#eqgraphbox .eg-ax{font-size:10px;fill:var(--gin-d);font-variant-numeric:tabular-nums}   /* v247.5 DS */
 #side-ai-body{display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;max-height:min(60dvh,560px);overflow-y:auto;border-top:1px solid var(--hair)}
 #side-ai-body[hidden]{display:none}#side-ai-body #beliefbox,#side-ai-body #readingbox,#side-ai-body #advicebox{margin:0}
 body.sheet-open{overflow:hidden}
@@ -2455,7 +2512,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.4 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.4</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.6 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.6</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2740,6 +2797,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
   <aside id="analysis-sheet" role="dialog" aria-modal="true" aria-labelledby="analysis-sheet-title" aria-hidden="true" inert>
     <button id="sheet-grab" type="button" aria-label="AI分析を閉じる（下にドラッグでも閉じる）"><span class="grab-bar" aria-hidden="true"></span><span class="grab-ttl" id="analysis-sheet-title">AI分析</span><span class="grab-x" aria-hidden="true">閉じる</span></button>
     <div id="sheet-body">
+      <div id="aikpibox" role="region" aria-label="今の要点"></div>
       <div id="eqgraphbox" role="region" aria-label="形勢の推移"></div>
       <div id="declbox"></div>
       <div id="beliefbox"></div>
@@ -17468,7 +17526,7 @@ if (typeof document !== "undefined") (() => {
     const k = n + "|" + pts.map(p => p[0] + ":" + p[1]).join(",");
     if (app._eqgKey === k && el.classList.contains("show")) return;
     app._eqgKey = k;
-    const W = 600, H = 112, padL = 8, padR = 8, padT = 10, padB = 14, iw = W - padL - padR, ih = H - padT - padB;
+    const W = 360, H = 132, padL = 26, padR = 8, padT = 8, padB = 18, iw = W - padL - padR, ih = H - padT - padB;   /* v247.5 DS: 目盛りを入れる（字が小さくならない幅に） */
     const N = Math.max(12, n), X = i => padL + (i / N) * iw, Y = v => padT + (1 - v) * ih;
     const last = pts.length ? pts[pts.length - 1][1] : null;
     const NS = "http://www.w3.org/2000/svg";
@@ -17476,7 +17534,13 @@ if (typeof document !== "undefined") (() => {
     const div = (cls, txt) => { const e = document.createElement(cls === "eg-head" || cls === "eg-foot" ? "div" : "span"); e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const nowT = last == null ? "計算中…" : teamDisp("NS") + " " + Math.round(last * 100) + "%";
     const svg = mk("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "形勢の推移。" + (last == null ? "計算中" : "今 " + nowT)});
-    svg.appendChild(mk("line", {x1: padL, y1: Y(0.5).toFixed(1), x2: padL + iw, y2: Y(0.5).toFixed(1), stroke: "var(--hair)", "stroke-width": 0.8, "stroke-dasharray": "3 3"}, "eg-mid"));
+    svg.appendChild(mk("rect", {x: padL, y: padT, width: iw, height: ih / 2, fill: "var(--shu)", "fill-opacity": 0.06}, "eg-zone"));   /* v247.5 DS: 目盛り（0・50・100 と手数） */
+    svg.appendChild(mk("rect", {x: padL, y: padT + ih / 2, width: iw, height: ih / 2, fill: "var(--aoi)", "fill-opacity": 0.06}, "eg-zone"));
+    for (const yv of [1, 0.5, 0]) {
+      svg.appendChild(mk("line", {x1: padL, y1: Y(yv).toFixed(1), x2: padL + iw, y2: Y(yv).toFixed(1), stroke: "var(--hair2)", "stroke-width": 0.8, "stroke-dasharray": yv === 0.5 ? "0" : "2 4"}, yv === 0.5 ? "eg-mid" : "eg-grid"));
+      const t = mk("text", {x: padL - 5, y: (Y(yv) + 3.5).toFixed(1), "text-anchor": "end"}, "eg-ax"); t.textContent = String(yv * 100); svg.appendChild(t);
+    }
+    for (let i = 0; i <= N; i += (N > 40 ? 10 : 5)) { const t = mk("text", {x: X(i).toFixed(1), y: H - 4, "text-anchor": i === 0 ? "start" : "middle"}, "eg-ax"); t.textContent = i === 0 ? "初手" : String(i); svg.appendChild(t); }
     if (pts.length >= 2) {
       let line = "";
       for (const p of pts) line += `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)} `;
@@ -17487,8 +17551,42 @@ if (typeof document !== "undefined") (() => {
     }
     if (pts.length) { const p = pts[pts.length - 1]; svg.appendChild(mk("circle", {cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: 4.5, fill: "var(--kin)"}, "eg-now")); }
     const head = div("eg-head"); head.appendChild(div("eg-ttl", "形勢の推移（この局の勝率・自視点推定）")); head.appendChild(div("eg-now-t", nowT));
-    const foot = div("eg-foot"); foot.appendChild(div("eg-f0", "初手")); foot.appendChild(div("eg-f1", pts.length >= 2 ? "第" + n + "手" : "手が進むと推移が描かれます"));
+    const foot = div("eg-foot"); foot.appendChild(div("eg-f0", "線が上ほど" + teamDisp("NS") + "が有利")); foot.appendChild(div("eg-f1", pts.length >= 2 ? "第" + n + "手" : "手が進むと推移が描かれます"));
     el.replaceChildren(head, svg, foot);
+    el.classList.add("show");
+  }
+  // v247.5 DS: AI分析の一番上の「今の要点」の帯。下の箱が出している値を読んで並べるだけ（新しい計算はしない）。出ていない物の升は作らない
+  function renderKpi(st) {
+    const el = $("aikpibox"); if (!el) return;
+    const cells = [], eg = $("eqgraphbox"), adv = $("advicebox");
+    const tut = document.body.classList.contains("tut");
+    if (st && !app.review && !tut) {
+      const L = app._eqLive, n = st.history ? st.history.length : 0;
+      const P = eg && eg.classList.contains("show") && L && L.rec === app.rec ? L.pts.filter(p => p[0] <= n) : [];
+      if (P.length) {
+        const cur = Math.round(P[P.length - 1][1] * 100); let prev = null;
+        for (const p of P) if (p[0] <= n - 10) prev = Math.round(p[1] * 100);
+        const d = prev == null ? null : cur - prev;
+        cells.push({k: "eq", l: "この局の勝率", v: String(cur), u: "%", s: d == null ? teamDisp("NS") : "10 手前から " + (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d)});
+      }
+      if (adv && adv.classList.contains("show") && !adviceHiddenNow(st)) {
+        const mv = adv.querySelector(".av-move"), cl = adv.querySelector(".cd-cl");
+        if (mv && mv.textContent) cells.push({k: "rec", l: "AI の推奨", v: mv.textContent, u: "", s: "理由は下の箱"});
+        if (cl && cl.textContent) cells.push({k: "cl", l: "際どさ", v: cl.textContent, u: "", c: cl.classList.contains("cl-clear") ? "kc-clear" : cl.classList.contains("cl-close") ? "kc-close" : "kc-even",
+          s: app._cr && typeof app._cr.margin === "number" ? "1・2 位の差 " + (app._cr.margin * 50).toFixed(1) : ""});
+      }
+    }
+    if (!cells.length) { if (el.classList.contains("show") || el.firstChild) { el.classList.remove("show"); el.textContent = ""; } app._kpiKey = null; return; }
+    const key = cells.map(c => c.k + ":" + c.v + ":" + c.s).join("|");
+    if (app._kpiKey === key && el.classList.contains("show")) return;
+    app._kpiKey = key;
+    const mk = (cls, txt) => { const e = document.createElement("span"); e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    el.replaceChildren(...cells.map(c => {
+      const d = document.createElement("div"); d.className = "kp kp-" + c.k;
+      const v = mk("kp-v" + (c.u ? " num" : "") + (c.c ? " " + c.c : ""), c.v); if (c.u) v.appendChild(mk("kp-u", c.u));
+      d.appendChild(mk("kp-l", c.l)); d.appendChild(v); d.appendChild(mk("kp-s", c.s));
+      return d;
+    }));
     el.classList.add("show");
   }
   function computeRiverSeq(st) {
@@ -17745,6 +17843,7 @@ if (typeof document !== "undefined") (() => {
     renderReading(st);
     renderAdvice(st);
     renderLine(st);   /* v247.4 LN */
+    renderKpi(st);
     updateSheet(st);
     renderTurnFocus();
     _flipPlay();
@@ -17835,10 +17934,12 @@ if (typeof document !== "undefined") (() => {
     app.readKey = key;
     if (!notes.length) { el.classList.remove("show"); el.innerHTML = ""; return; }
     const relCls = r => r === "相方" ? "rd-ally" : r === "上家" ? "rd-kami" : r === "下家" ? "rd-shimo" : "rd-foe";
+    const rdCut = t => { const i = t.indexOf(" — ");   /* v247.7 TC: 「見えた事 — 読み」を 2 つの升に分ける（字は前と同じ） */
+      return i < 0 ? "<span class=\"rd-f rd-solo\">" + t + "</span>" : "<span class=\"rd-f\">" + t.slice(0, i) + "</span><span class=\"rd-sep\"> — </span><span class=\"rd-r\">" + t.slice(i + 3) + "</span>"; };
     const rows = notes.slice(0, 6).map(n =>
       "<div class=\"rd-row\"><span class=\"rd-rel " + relCls(n.rel) + "\">" + n.rel + "</span>" +
-      "<span class=\"rd-txt\">" + n.text + "</span></div>").join("");
-    el.innerHTML = "<div class=\"rd-head\">AIの読み筋（あなたの手番情報のみ）</div>" + rows +
+      "<span class=\"rd-txt\">" + rdCut(n.text) + "</span></div>").join("");
+    el.innerHTML = "<div class=\"rd-head\">AIの読み筋（あなたの手番情報のみ）</div><div class=\"rd-hd\" aria-hidden=\"true\"><span>誰</span><span>見えた事</span><span>読み</span></div>" + rows +
       "<div class=\"rd-foot\">相手の打ち方から推定した手駒の傾向です。確定ではありません。</div>";
     el.classList.add("show");
     applyCollapse(el, "reading");
@@ -17981,9 +18082,10 @@ if (typeof document !== "undefined") (() => {
     const row = function(x, i){
       const isRec = recLabel2 !== null && x.label === recLabel2;
       const d = (x.m - top) * 50;
-      return '<span class="cd-row">' + (i === 0 ? "◎" : "・") + escapeHtml(candShow(x.label)) +
+      const bw = Math.max(4, Math.min(100, Math.round(100 + d * 18)));   /* v247.6 TB: 表の形（順・手・差の棒・ポイント）。字は前と同じ並び */
+      return '<span class="cd-row' + (isRec ? " cd-rec" : "") + '"><span class="cd-mk">' + (i === 0 ? "◎" : "・") + '</span><span class="cd-nm">' + escapeHtml(candShow(x.label)) + '</span>' +
         (isRec ? ' <span class="cd-recmark">推</span>' : "") +
-        ' <span class="cd-m">' + (i === 0 ? "1位" : (d <= -0.05 ? "−" + Math.abs(d).toFixed(1) : "±0.0")) + '</span></span>';
+        ' <span class="cd-bar" aria-hidden="true"><i class="cd-bw' + Math.round(bw / 5) * 5 + '"></i></span><span class="cd-m">' + (i === 0 ? "1位" : (d <= -0.05 ? "−" + Math.abs(d).toFixed(1) : "±0.0")) + '</span></span>';
     };
     let rows = all.slice(0, 3).map(row).join("");
     if (all.length > 3) {
@@ -17992,10 +18094,10 @@ if (typeof document !== "undefined") (() => {
     }
     const tip = r.clarity === "明確" ? "1位が明確。決断してよい。" : r.clarity === "互角" ? "どれも近い。悩みすぎ無用。" : r.margin < 0.10 ? "差は小さいが、1位がやや良い。" : "僅差。慎重に。";   /* v243.3 U3（D3） */
     return '<details class="av-cand" open><summary>候補手・際どさ <span class="cd-cl ' + cls + '">' + r.clarity + '</span></summary>' +
-      '<div class="cd-list">' + rows + '</div>' +
+      '<div class="cd-list"><span class="cd-hd" aria-hidden="true"><span>順</span><span>手</span><span></span><span>1 位との差</span><span>ポイント</span></span>' + rows + '</div>' +
       '<div class="cd-note">数字は 1 位との差（試合に勝つ見込み・ポイント）。1・2位差 ' + (r.margin * 50).toFixed(1) + ' — ' + tip + '</div>' +
       (r.phase === "respond" ? '' : '<div class="cd-note">攻め・伏せの候補は、この先を ' + CAND_PLAY_DETS + ' 通り打ってみた目安です。</div>') +
-      '<div class="cd-note">◎は打ってみた目安の1位。推奨（推）は定石・読み切りも踏まえたAIの選択で、異なることがあります。</div></details>';
+      '<div class="cd-note">AI の推奨は定石・読み切りも踏まえた手で、1 位と異なることがあります。</div></details>';
   }
   
   
@@ -18114,15 +18216,26 @@ if (typeof document !== "undefined") (() => {
     app._lineKey = key;
     if (!ln || !ln.steps.length) { el.classList.remove("show"); el.textContent = ""; return; }
     const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-    const arrow = () => { const a = mk("span", "ln-arrow", "→"); a.setAttribute("aria-hidden", "true"); return a; };
+    let kidsEnd;
     const head = mk("div", "ln-head", "この先の一例"); head.appendChild(probe ? mk("span", "ln-badge", "読み切り") : mk("span", "ln-badge ln-guess", "ためし打ち"));
-    const steps = mk("div", "ln-steps");
-    ln.steps.forEach((s, i) => { if (i) steps.appendChild(arrow()); steps.appendChild(mk("span", "ln-step" + (s.seat === app.humanSeat ? " me" : ""), lineStepText(s, app.humanSeat))); });
-    steps.appendChild(arrow());
-    steps.appendChild(mk("span", "ln-end", ln.end ? (ln.end.winner ? (ln.end.winner === app.humanSeat ? "あなた" : seatDisp(ln.end.winner)) + " 上がり " + ln.end.pts + "点" : "流れ") : "…"));
+    const steps = mk("div", "ln-steps ln-grid");   /* v247.6 TB: 席×手順の表。升の字（「あなた 馬で攻める」）は前と同じで、見える形は data 属性から CSS が描く */
+    const order = [0, 1, 2, 3].map(k => G.SEATS[(G.SEATS.indexOf(app.humanSeat) + k) % 4]);
+    steps.style.setProperty("--ln-n", String(ln.steps.length));
+    const at = (n, c, r) => { n.style.gridColumn = String(c); n.style.gridRow = String(r); return n; };
+    ln.steps.forEach((s, i) => { const h = at(mk("span", "ln-no", String(i + 1)), i + 2, 1); h.setAttribute("aria-hidden", "true"); steps.appendChild(h); });
+    order.forEach((seat, r) => { const h = at(mk("span", "ln-seat" + (G.team(seat) === G.team(app.humanSeat) ? " ally" : " foe"), seat === app.humanSeat ? "あなた" : seatDisp(seat)), 1, r + 2); h.setAttribute("aria-hidden", "true"); steps.appendChild(h);
+      const bg = mk("span", "ln-rowbg"); bg.style.gridColumn = "1 / -1"; bg.style.gridRow = String(r + 2); bg.setAttribute("aria-hidden", "true"); steps.appendChild(bg); });
+    ln.steps.forEach((s, i) => {
+      const c = at(mk("span", "ln-step" + (s.seat === app.humanSeat ? " me" : "") + (G.team(s.seat) === G.team(app.humanSeat) ? " ally" : " foe") + (s.type === "pass" ? " ps" : ""), lineStepText(s, app.humanSeat)), i + 2, order.indexOf(s.seat) + 2);
+      c.dataset.a = s.type === "pass" ? "" : s.type === "receive" ? (s.koma === "王" ? "切る" : "受け") : s.type === "attack" ? "攻め" : "伏せ";
+      c.dataset.k = s.type === "pass" ? "なし" : (s.type !== "receive" && s.type !== "attack" && s.seat !== app.humanSeat) ? "伏" : s.koma;
+      steps.appendChild(c);
+    });
+    const endRow = mk("div", "ln-result"); endRow.appendChild(mk("span", "ln-result-l", "結果")); kidsEnd = endRow;
+    endRow.appendChild(mk("span", "ln-end", ln.end ? (ln.end.winner ? (ln.end.winner === app.humanSeat ? "あなた" : seatDisp(ln.end.winner)) + " 上がり " + ln.end.pts + "点" : "流れ") : "…"));
     const kids = [head];
     if (probe) kids.push(mk("div", "ln-exact", "読み切り: この手から " + probe.score + " 点で上がれます（相手が何を受けても）。"));
-    kids.push(steps, mk("div", "ln-foot", "あなたの視点で、ありそうな相手の手駒を 1 通り引いて打ってみた一例です（確定ではありません）。"));
+    kids.push(steps, kidsEnd, mk("div", "ln-foot", "あなたの視点で、ありそうな相手の手駒を 1 通り引いて打ってみた一例です（確定ではありません）。"));
     el.replaceChildren(...kids);
     el.classList.add("show");
   }
@@ -18201,7 +18314,7 @@ if (typeof document !== "undefined") (() => {
   
    
   /* v243.7 SA: PC の 2 列の時は、AI分析の中身を右の列の欄に出す（覆い・scrim・inert・フォーカスの閉じ込めは使わない）。既定は畳む */
-  const SIDE_BOXES = ["eqgraphbox", "declbox", "beliefbox", "readingbox", "advicebox", "linebox"];   /* v247.4 LN */   /* v247.2 EQ: 形勢の推移を頭に */
+  const SIDE_BOXES = ["aikpibox", "eqgraphbox", "declbox", "beliefbox", "readingbox", "advicebox", "linebox"];   /* v247.4 LN */   /* v247.2 EQ: 形勢の推移を頭に */
   function sideMQ() { if (sideMQ._m === undefined) { try { sideMQ._m = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"); } catch (e) { sideMQ._m = null; } } return sideMQ._m; }
   function sideMode() {
     const mq = sideMQ(), b = document.body;
@@ -28735,6 +28848,12 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.6", d: "2026-12-12", tag: "ui", tagJa: "AI分析", t: "AI分析の見た目をそろえました（その 2）", p: [
+      "候補手を表にしました（順・手・1 位との差の棒・ポイント）。AI の推奨の行は金の帯で示します。",
+      "「この先の一例」を席×手順の表に、「AIの読み筋」を表（誰・見えた事・読み）にしました。相手の手駒の推定は、かたよりを札で示し、色の見方を足しました。"]},
+    {v: "v247.5", d: "2026-12-12", tag: "ui", tagJa: "AI分析", t: "AI分析の見た目をそろえました（その 1）", p: [
+      "AI分析の一番上に、今の要点（この局の勝率・AI の推奨・際どさ）を並べた帯を足しました。",
+      "箱の形・題の字をそろえ、形勢の推移のグラフに目盛り（0・50・100 と手数）を入れました。"]},
     {v: "v247.4", d: "2026-12-11", tag: "ui", tagJa: "AI分析", t: "推奨手の下に「この先の一例」を足しました", p: [
       "推奨手を出している時、その手から先がどう進みそうかを、ありそうな相手の手駒を 1 通り引いて打ってみた例で見せます（確定ではありません）。",
       "読み切れている局面では「読み切り」と点を出します。推奨手を「自分で開くまで出さない」にしている時は、開くまで出ません。AI の打つ手は変わりません。"]},
