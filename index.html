@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-mqaL4LFaDvWDlqF0pk9aF3tyYkAV0XK+kN7YDukRCfA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-HjMaJM1LEveSQfu3nfqj4i37j+bqpaps355gHZC700E=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -1398,6 +1398,9 @@ body:not(.theme-kinari):not(.theme-hc) :is(#sheet-body,#side-ai-body)>#beliefbox
 #eqgraphbox .eg-now-t{white-space:nowrap}
 #eqgraphbox .eg-ax{font-size:10px;fill:var(--gin-d);font-variant-numeric:tabular-nums}   /* v247.5 DS */
 #side-ai-body{display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;max-height:min(60dvh,560px);overflow-y:auto;border-top:1px solid var(--hair)}
+#side-ai{container-type:inline-size}   /* v247.7 TG: 右の欄が 560px 以上の時は札を 2 列に（要点の帯とこの先の一例は幅いっぱい・グラフと手がかり、手駒の推定と推奨手が並ぶ）。狭い札の中は幅 320 の時と同じ詰め方。画面の幅が 1480px 以上の時は、盤の幅はそのままに右の欄を 620px に広げる（振り返りの時は前のまま） */
+@media (min-width:1480px) and (hover:hover) and (pointer:fine){body:not(.reviewing) #main-screen.show{max-width:1420px;grid-template-columns:minmax(0,1fr) 620px}}
+@container (min-width:560px){#side-ai-body:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}#side-ai-body>:is(#aikpibox,#linebox){grid-column:1/-1}#side-ai-body>#eqgraphbox{order:1}#side-ai-body>#readingbox{order:2}#side-ai-body>#beliefbox{order:3}#side-ai-body>#advicebox{order:4}#side-ai-body>#linebox{order:5}body:not(.theme-hc) #side-ai-body .cd-recmark::after{content:"推奨";padding:1px 5px}body:not(.theme-hc) #side-ai-body :is(.cd-hd,.cd-row){grid-template-columns:1.5em minmax(0,1fr) auto minmax(44px,22%) 3.4em;column-gap:6px}}
 #side-ai-body[hidden]{display:none}#side-ai-body #beliefbox,#side-ai-body #readingbox,#side-ai-body #advicebox{margin:0}
 body.sheet-open{overflow:hidden}
 @media(min-width:760px){#sheet-body{width:100%;max-width:720px;margin:0 auto}}
@@ -2512,7 +2515,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.6 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.6</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.7 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.7</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2702,7 +2705,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
   <div id="topbar" role="banner">
     <span class="ttl serif">ごいた</span>
     <span class="round" id="round-label"></span>
-    <button class="btn small ghost" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="analysis-sheet" title="AI分析（相手の手駒の推定・読み筋・推奨手）を開く"><span class="st-dot" aria-hidden="true"></span>AI分析<span class="st-chev" aria-hidden="true">▴</span></button>
+    <button class="btn small ghost" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="analysis-sheet" title="AI分析（相手の手駒の推定・手がかり・推奨手）を開く"><span class="st-dot" aria-hidden="true"></span>AI分析<span class="st-chev" aria-hidden="true">▴</span></button>
     <span class="sp"></span>
     <button class="btn small ghost" id="btn-rec" style="display:none;flex:0 0 auto" aria-label="打っている画面を録画する"><span style="color:var(--shu)" aria-hidden="true">●</span><span class="vrec-lbl"> 録画</span></button>
     <button class="btn small ghost" id="btn-settings">調整</button>
@@ -12299,7 +12302,7 @@ if (typeof document !== "undefined") (() => {
     solver: {label: "終盤Solver", desc: "確実な上がり手順を厳密探索。オフで読み切りをしなくなる。"},
     explain: {label: "AIの思考を表示", desc: "各手の根拠（Solver確定／受けMC／定石）を棋譜ログに添える。"},
     hints: {label: "操作ヒント・切れない駒の注意", desc: "手番の案内、五し相談の参考値、王で切れない香/しや王攻め条件の注記。"},
-    reading: {label: "AIの読み筋", desc: "相手の手駒の推定を日本語で解説します。"},
+    reading: {label: "手がかり", desc: "相手の手駒の推定を日本語で解説します。"},
     advice: {label: "推奨手の提案・パターンタグ・なぜ？", desc: "あなたの手番でAIの推奨手・理由・パターンタグ・「なぜ？」を表示。表示局は成績集計から除外。"},
     cand: {label: "候補手・難度バッジ", desc: "受け局面で上位手と「明確／際どい／互角」を表示（推奨手ON時）。"},
     adviceAsk: {label: "推奨は自分で開くまで出さない", desc: "推奨手の提案がONの時、手番ごとに「推奨を見る」を押すまで、推奨の文・手駒の光り・場の影・読みヒントの印を出しません。開かずに打った局は成績に入ります（既定OFF）。コーチ濃度とは別に切り替えます。"},   /* v243.4 U1 */
@@ -12790,7 +12793,7 @@ if (typeof document !== "undefined") (() => {
     {key: "livebar",   sc: "lb", order: 6,  label: "形勢バー",                   concept: null,   def: false},
     {key: "tempo",     sc: "tp", order: 7,  label: "難所で長考",                 concept: "read", def: true},
     {key: "explain",   sc: "ex", order: 8,  label: "AIの思考を表示",             concept: "read", def: true},
-    {key: "reading",   sc: "rd", order: 9,  label: "AIの読み筋",                 concept: "read", def: true},
+    {key: "reading",   sc: "rd", order: 9,  label: "手がかり",                 concept: "read", def: true},
     {key: "hints",     sc: "ht", order: 10, label: "操作ヒント",                 concept: null,   def: true},
   ];
 
@@ -17939,7 +17942,7 @@ if (typeof document !== "undefined") (() => {
     const rows = notes.slice(0, 6).map(n =>
       "<div class=\"rd-row\"><span class=\"rd-rel " + relCls(n.rel) + "\">" + n.rel + "</span>" +
       "<span class=\"rd-txt\">" + rdCut(n.text) + "</span></div>").join("");
-    el.innerHTML = "<div class=\"rd-head\">AIの読み筋（あなたの手番情報のみ）</div><div class=\"rd-hd\" aria-hidden=\"true\"><span>誰</span><span>見えた事</span><span>読み</span></div>" + rows +
+    el.innerHTML = "<div class=\"rd-head\">手がかり（あなたの手番情報のみ）</div><div class=\"rd-hd\" aria-hidden=\"true\"><span>誰</span><span>見えた事</span><span>読み</span></div>" + rows +
       "<div class=\"rd-foot\">相手の打ち方から推定した手駒の傾向です。確定ではありません。</div>";
     el.classList.add("show");
     applyCollapse(el, "reading");
@@ -28848,6 +28851,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.7", d: "2026-12-12", tag: "ui", tagJa: "AI分析", t: "「AIの読み筋」を「手がかり」に改め、PC では札を 2 列に並べます", p: [
+      "AI分析の「AIの読み筋」の題を「手がかり」に改めました（設定の名も同じです）。中身は前と同じです。",
+      "PC で画面の幅が 1480px 以上の時は、盤の大きさはそのままに右の欄を広げ、札を 2 列に並べます（形勢のグラフと手がかり、手駒の推定と推奨手が横に並びます）。"]},
     {v: "v247.6", d: "2026-12-12", tag: "ui", tagJa: "AI分析", t: "AI分析の見た目をそろえました（その 2）", p: [
       "候補手を表にしました（順・手・1 位との差の棒・ポイント）。AI の推奨の行は金の帯で示します。",
       "「この先の一例」を席×手順の表に、「AIの読み筋」を表（誰・見えた事・読み）にしました。相手の手駒の推定は、かたよりを札で示し、色の見方を足しました。"]},
