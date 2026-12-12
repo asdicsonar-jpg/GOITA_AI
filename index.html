@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Wtu48j1/1TF9Y5aug9Y7+eKOTtidzeKN8ZMQgXei5hs=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-wgvhpnTRQsuraTq7Stpd8Prs6MOihv6oMuA38PEpzC0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -144,7 +144,15 @@ button.btn.small::before{content:"";position:absolute;inset:-3px}
 .toggle{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;font-size:.88rem;color:var(--kinari);flex-wrap:wrap}
 .toggle input{width:18px;height:18px;accent-color:var(--kin);margin-top:1px;flex:0 0 auto}
 .toggle>span{flex:1 1 0;min-width:0}    
-.toggle .desc{display:block;font-size:.7rem;color:var(--gin);margin-top:4px;line-height:1.55;flex-basis:100%;width:100%}    
+.toggle .desc{display:block;font-size:.7rem;color:var(--gin);margin-top:4px;line-height:1.55;flex-basis:100%;width:100%}
+/* v247.14 AJ: 調整の窓。項目の説明は 1 行だけ見せ、「説明を表示」で全部開く（文は前のまま DOM に在る） */
+#modal-body .aj-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:-6px 0 8px}
+#modal-body .aj-bar .aj-hint{font-size:.7rem;color:var(--gin)}
+#modal-body:has(#aj-desc-btn) label.toggle>span{min-width:0;flex:1 1 0}
+#modal-body:has(#aj-desc-btn):not(.aj-full) label.toggle .desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modal-body.aj-full #aj-desc-btn{border-color:var(--kin)}
+#modal-body #aj-big-btn[aria-pressed=true]{border-color:var(--kin);color:var(--kinari)}
+#modal-body .aj-bar{flex-wrap:wrap}    
 .toggle.mg-idle>span{opacity:.62}
 .coach-tier-wrap{margin:10px 0 4px;padding:11px 12px;border:1px solid var(--gin-d);border-radius:9px;background:rgba(255,255,255,.02)}
 .coach-tier-wrap .lbl2{font-size:.78rem;color:var(--kin);letter-spacing:.18em;margin-bottom:8px;display:flex;align-items:center;gap:9px}
@@ -1699,7 +1707,21 @@ body.cud .pcard .phead .nm:not(.ally){color:#e8b89f}
 .pcard .phead .nm.ally::before{content:"\25CF";margin-right:4px;font-size:.58em;color:var(--aoi)}
 .pcard .phead .nm:not(.ally)::before{content:"\25C6";margin-right:4px;font-size:.58em;color:var(--foe)}
 .pcard .phead .nm.ally{color:var(--aoi)}
-.pcard .phead .nm:not(.ally){color:#c8bbe0}    
+.pcard .phead .nm:not(.ally){color:#c8bbe0}
+/* v247.12 KN: 生成りのテーマで読めない所。相手の組の名は生成りの --foe・「実戦」の印は濃い茶・窓と「⋯」と手駒の案内と短い入門は振り返りと同じ濃い金・灰・緑 */
+body.theme-kinari{--ab-top:rgba(233,226,209,.96)}
+body.theme-kinari .pcard .phead .nm:not(.ally){color:var(--foe)}
+body.theme-kinari .badge.b-live{color:#8a4310;border-color:#b4622b}
+body.theme-kinari :is(#ov-modal,#topbar-more,#hand-hint,#qsb-step,#qsi-head){--gin-d:#675f50;--kin:#745d20;--aoi:#32695b;--shu:#aa3824}
+/* v247.12 SM: 小さな直し。夜の色の差・成績の期間のピルとリンクの大きさ・現局面の知らせを窓に重ねない・幅のせまい画面の開始の釦 */
+body:not(.theme-kinari):not(.theme-hc) .coachbadge{color:#f08a73}
+body:not(.theme-kinari):not(.theme-hc) #ed-err{color:#f08a73!important}
+.ct-games .ct-ex{opacity:1}
+body:not(.theme-kinari):not(.theme-hc) .tbm-label{color:var(--gin)}
+@media (pointer:coarse){#modal-body button[data-ct-scope]{min-height:44px}}
+#modal-body #srank-ushitsu-link{display:inline-block;min-height:24px;line-height:24px}
+body:has(#ov-modal.show) #summary-toast{display:none}
+@media (max-width:359px){#setup-screen #setup-go :is(#btn-start,#btn-watch){font-size:.84rem;letter-spacing:0;padding-left:4px;padding-right:4px}}    
  
 #stage .att-label{font-size:.76rem;color:var(--gin);line-height:1.4}
 #stage .stag{font-weight:700}
@@ -1835,7 +1857,7 @@ body.cud .pcard .phead .nm:not(.ally){color:#e8b89f}
 @media (max-width:619px){
   #turn-focus:not([hidden]){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.4fr);gap:4px}    
   #actionbar{position:sticky;bottom:0;z-index:25;min-height:44px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-    margin:0 -2px;background:linear-gradient(180deg,rgba(13,19,29,.96),var(--ink0));border-top:1px solid var(--hair2)}
+    margin:0 -2px;background:linear-gradient(180deg,var(--ab-top,rgba(13,19,29,.96)),var(--ink0));border-top:1px solid var(--hair2)}
   #actionbar>span{order:-2;flex:1 0 100%;text-align:left;font-size:.72rem;line-height:1.35}
   #actionbar .btn.primary,#actionbar .btn.rec{order:-1;flex:1 1 9em;font-weight:700}
   #actionbar .btn:not(.primary):not(.rec){flex:0 1 auto}
@@ -2250,6 +2272,20 @@ body.bigtext #declbox .decl-foot,body.bigtext #declbox .decl-rel,body.bigtext #r
 body.bigtext #readingbox .rd-head{font-size:13px}
 body.bigtext #stage .idle .passed{font-size:1em}
 @media (max-width:340px){body.bigtext :where(#main-screen) .btn.small:not(:where(#review *)),body.bigtext :where(#main-screen) .tf-value:not(:where(#review *)){font-size:12px}}
+/* v247.15 FS: タブレットの幅（700〜1023px）では、設定が切でも対局画面の小さい字を「文字を大きく」と同じ大きさに（規則は v243.3 U4 の写し） */
+@media (min-width:700px) and (max-width:1023px){
+  body:not(.bigtext) .pcard .phead .ainame{font-size:11px}
+  body:not(.bigtext) .pcard .phead .cnt,body:not(.bigtext) .pcard .phead .oya,body:not(.bigtext) #tug-bar .tug-rd,body:not(.bigtext) #turn-token .serif,body:not(.bigtext) #log .ai-note{font-size:12px}
+  body:not(.bigtext) :where(#main-screen) .tf-label:not(:where(#review *)){font-size:12px;line-height:1.05}
+  body:not(.bigtext) :where(#main-screen) .tf-value:not(:where(#review *)){font-size:13px;line-height:1.15}
+  body:not(.bigtext) #hand-hint,body:not(.bigtext) #hand-name,body:not(.bigtext) #legend-wrap .lg,body:not(.bigtext) :where(#main-screen) .panel .em:not(:where(#review *)){font-size:13px}
+  body:not(.bigtext) #handarea .hd{line-height:1.1}
+  body:not(.bigtext) :where(#main-screen) .btn.small:not(:where(#review *)){font-size:13px}
+  body:not(.bigtext) :where(#main-screen) details>summary:not(:where(#review *)){font-size:13px}
+  body:not(.bigtext) #declbox .decl-foot,body:not(.bigtext) #declbox .decl-rel,body:not(.bigtext) #readingbox .rd-rel,body:not(.bigtext) #readingbox .rd-foot,body:not(.bigtext) :where(#main-screen) .legend .pc-lg:not(:where(#review *)){font-size:12px}
+  body:not(.bigtext) #readingbox .rd-head{font-size:13px}
+  body:not(.bigtext) #stage .idle .passed{font-size:1em}
+}
 /* v244.15 HM: はじめの画面を「対局ロビー」の形に（DOM の並びと id は変えない・幅 1024px 以上は 2 列）。色は今のテーマの変数（color-mix は使わない＝iOS 16.1 以前でも同じ見た目） */
 #setup-screen .setup-card{border-radius:14px}
 #setup-screen>#ladder-panel,#setup-screen>#ladder-panel+#setup-go{border-color:rgba(194,163,93,.55);box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -2331,6 +2367,16 @@ body.theme-kinari #setup-screen .ladder-btn.on .btn-sub-txt,body.theme-kinari #s
 #review .rv-head #rv-stats{padding:2px 10px;border:1px solid rgba(194,163,93,.55);border-radius:999px;line-height:1.6}
 body.theme-kinari #review .rv-head #rv-stats{border-color:rgba(116,93,32,.55)}
 body.theme-hc #review .rv-head #rv-stats{border-color:var(--kin)}
+/* v247.13 RV: 振り返りの操作の段。チェックは金の印・釦は下の 1 段・調べの内訳の文は小さい字。文と id は前のまま */
+@media (forced-colors:none){
+  #review .rv-head>label:not([id]) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;min-height:18px;margin:0;border:1.5px solid var(--gin);border-radius:5px;background:transparent;display:inline-grid;place-content:center;flex:none;cursor:pointer}
+  #review .rv-head>label:not([id]) input[type=checkbox]:checked{background:var(--kin);border-color:var(--kin)}
+  #review .rv-head>label:not([id]) input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--ink0);border-bottom:2px solid var(--ink0);transform:translateY(-1px) rotate(-45deg)}
+  #review .rv-head>label:not([id]) input[type=checkbox]:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+}
+#review .rv-head>label:not([id]):has(input:checked){color:var(--kinari)}
+#review .rv-head .sp{flex:1 1 100%;height:0}
+#review :is(#rv-kf,#rv-kfl,#rv-kfq){font-size:.74rem;line-height:1.6;color:var(--gin);margin:3px 0;padding-left:8px;border-left:2px solid var(--hair2)}
 #review>#rv-graph{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;margin-bottom:0}
 #review>#rv-graph+#rv-seek-row{margin:-8px 0 2px;padding:6px 8px;border:1px solid var(--line);border-top:1px dashed var(--hair);border-radius:0 0 12px 12px;background:rgba(20,28,30,.5)}
 body.theme-kinari #review>#rv-graph+#rv-seek-row{background:rgba(60,48,24,.05)}
@@ -2582,7 +2628,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.16 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.16</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -17301,6 +17347,7 @@ if (typeof document !== "undefined") (() => {
     [/\s*\((?:[CK]-\d+[^()]*|SHI_PROTO[^()]*|§[^()]*|margin[^()]*)\)/g, ""], [/C-\d+優先/g, "合図の約束を優先"], [/(^|[\s。、])C-\d+ — /g, "$1"],
     [/ベタオリ — 敵リーチ\(残2枚\)。/g, "受けに回る — 敵が残り2枚。"], [/相方リーチ/g, "相方が残り2枚"], [/敵リーチ/g, "敵が残り2枚"], [/リーチ阻止/g, "上がり間近を止める"], [/リーチ/g, "残り2枚"],
     [/上がり譲り/g, "相方の上がりを通す"], [/単騎/g, "1枚だけの駒"], [/受け被覆/g, "受けの広さ"], [/受け幅/g, "受けられる駒の種類"], [/敵の手番奪取を防ぐ/g, "敵に手番を取らせない"], [/手番奪取/g, "手番を取る"],
+    [/占有率(\d\.\d\d)で(.)が最有力/g, "$2が最有力（まだ場に出ていない$2を多く持っているため・強さの目安 $1）"], [/（敵の受け確率(\d+)%を加味して選択）/g, "（敵に受けられる見込み $1% も入れて選びました）"], [/（通り目安が近い候補(\d+)pt以内に絞り込んだ上で占有率が最有力）/g, "（通りやすさの差が $1 ポイント以内の候補の中から選びました）"],
     [/王で受け/g, "王で切り"], [/死に王/g, "使い道の無い王"], [/占有率/g, "持っている割合"], [/枯渇推定/g, "枯渇という推定"], [/し ?枯渇/g, "しが尽きた"], [/枯渇/g, "尽きた"],
     [/ペアワイズ比較/g, "1対1の比べ"], [/し4枚\(ペア\)/g, "し4枚"], [/ペア信号/g, "2枚持ちの合図"], [/王ペア/g, "王玉"], [/王連打で/g, "王玉で続けて攻めて"], [/王連打/g, "王玉で続けて攻め"], [/敵が香連打で/g, "敵が香で攻め続けて"], [/香連打/g, "3香の攻め"],
     [/香ペア/g, "香2枚"], [/強ペア/g, "強い2枚持ち"], [/ペア/g, "2枚持ち"], [/符丁/g, "合図"], [/リード/g, "打ち出し"], [/初攻め/g, "打ち出し"],
@@ -27295,8 +27342,8 @@ if (typeof document !== "undefined") (() => {
     ranked.forEach(function(r) { (DRILLS_BY_CONCEPT[r.k] || []).forEach(function(d) { drills.push(d); }); });
     if (!drills.length) {
       const m = modal('<h2 class="serif">混ぜ稽古</h2><p class="note">まだデータが十分ではありません（各概念5手以上の対局が必要です）。対局を重ねてからお試しください。</p>' +
-        '<div class="row"><button class="btn primary" id="mx-close">閉じる</button></div>');
-      m.querySelector("#mx-close").onclick = closeModal; return;
+        '<div class="row"><button class="btn primary" id="mx-close">ドリルの一覧にもどる</button></div>');
+      m.querySelector("#mx-close").onclick = function() { closeModal(); openDrillList(); }; return;
     }
     for (let i = drills.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = drills[i]; drills[i] = drills[j]; drills[j] = t; }
     app._mixQueue = {drills: drills, idx: 0};
@@ -28919,6 +28966,21 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.16", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "推奨手の理由の文を、分かりやすい言い方にしました", p: [
+      "「占有率0.70で馬が最有力（…25pt以内に絞り込んだ上で…）」のような文を、「馬が最有力（まだ場に出ていない馬を多く持っているため…）」のような言い方にしました。",
+      "AI の打つ手と強さは前のままです。"]},
+    {v: "v247.15", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "タブレットで対局画面の字を大きくし、「文字を大きく」を調整の一番上から選べるようにしました", p: [
+      "幅の広い端末（タブレット）では、対局画面の小さい字を初めから大きめに出します。",
+      "「文字を大きく」を、調整の窓の一番上のボタンからすぐ切り替えられるようにしました。スマホの初めの字の大きさは前のままです。"]},
+    {v: "v247.14", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "調整の窓を短くしました（項目の説明は 1 行だけ出します）", p: [
+      "調整の窓の項目の説明は 1 行だけ出し、上の「説明を表示」で全部開けるようにしました。",
+      "項目の名前や働き、保存される設定は前のままです。"]},
+    {v: "v247.13", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "振り返りの上の操作の段を整えました", p: [
+      "「人間の手のみ」「実戦情報コーチ」「相方の視点」のチェックを、白い四角からほかの窓と同じ金の印にしました。",
+      "「仮説を試す」「局面を共有」「対局へ戻る」を 1 段にそろえ、調べの内訳の文は小さい字にしました。働きは前のままです。"]},
+    {v: "v247.12", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "生成り（明るい）のテーマで読みにくかった字を直しました", p: [
+      "生成りのテーマで、対局画面の下の案内の帯・上家と下家の名・協調ドリルの「実戦」の印・窓の中の金や灰の字が読みにくかったのを、はっきり読める色にしました。",
+      "夜のテーマの小さな印の色、成績の期間の切り替えの押しやすさ、幅のせまい画面の開始のボタンを整えました。混ぜ稽古は、記録が足りない時の窓からドリルの一覧に戻れます。"]},
     {v: "v247.11", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "はじめの画面の対局プリセットの枠を、文字を減らして見やすくしました", p: [
       "プリセットの副題（「標準AI相手・コーチ「詳しい」」など）を、強さと助言の目盛り（●○）にしました。",
       "プリセットの説明・要約の末尾・今日の一局（未挑戦の時）と録画して観戦の説明・下の注は、画面には出さず読み上げにだけ残しました。設定や動きは前のままです。"]},
@@ -29643,6 +29705,7 @@ if (typeof document !== "undefined") (() => {
   $("btn-settings").addEventListener("click", () => {
     const m = modal(`
       <h2 class="serif">調整</h2>
+      <div class="aj-bar"><span class="aj-hint">説明は 1 行だけ出しています</span><button type="button" class="btn small ghost" id="aj-big-btn" aria-pressed="${app.cfg.bigText ? "true" : "false"}">文字を大きく</button><button type="button" class="btn small ghost" id="aj-desc-btn" aria-pressed="false">説明を表示</button></div>
       <!-- O3(v70): 約20項目を5群のdetailsに整理。よく触る「コーチ」「操作」は既定open、他は既定closed。 -->
       <details class="settings-group" open>
         <summary>① コーチ</summary>
@@ -29807,6 +29870,8 @@ if (typeof document !== "undefined") (() => {
         </div>
       </details>
       <div class="row"><button class="btn primary" id="s-close">閉じる</button></div>`);
+    { const bb = m.querySelector("#aj-big-btn"), sb = /** @type {HTMLInputElement | null} */ (m.querySelector("#s-bigtext")); if (bb && sb) { bb.addEventListener("click", () => { sb.click(); document.body.classList.toggle("bigtext", !!sb.checked); }); sb.addEventListener("change", () => { bb.setAttribute("aria-pressed", String(!!sb.checked)); }); } }
+    { const ab = m.querySelector("#aj-desc-btn"); if (ab) ab.addEventListener("click", () => { const on = !m.classList.contains("aj-full"); m.classList.toggle("aj-full", on); ab.setAttribute("aria-pressed", String(on)); ab.textContent = on ? "説明をたたむ" : "説明を表示"; const h = m.querySelector(".aj-hint"); if (h) h.textContent = on ? "説明を全部出しています" : "説明は 1 行だけ出しています"; }); }
     wireCoachTier("s"); syncCoachTierUI("s"); perfSegWire(m);
     const commitAdjust = () => {   
       const _opBefore = app.cfg.opMode || "tap";   
