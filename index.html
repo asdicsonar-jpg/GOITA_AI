@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-tyo7sL6VkoA30pIti+JXgmnFhWi62IGHUytnhczLTAg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-igW2nQWxHQiW5GA0CHWARPiW5akClKgLW7MDKAxQZg4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -1492,6 +1492,31 @@ body.theme-kinari .tut-tag,body.theme-kinari .tut-toggle{color:#7a6221}
 .tut-map-row .tmr-min{font-size:.68rem;color:var(--gin)}
 .tut-map-row.done .tmr-num{border-color:var(--kin);color:var(--kin)}
 .tut-map-row.done .tmr-status{color:var(--kin)}
+/* v247.19 TM: 巻の一覧をまとまりと平易な 1 行に。済みの丸は塗る・次の行は金の枠・上に進みの棒 */
+.tut-map-list{gap:8px;max-height:58vh;padding:2px 2px 2px 0}
+.tut-map-list .tmr-group{flex:none;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:12px 2px 0;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--kin)}
+.tut-map-list .tmr-group:first-child{margin-top:0}
+.tut-map-list .tmr-gsub{font-size:.74rem;font-weight:500;letter-spacing:.02em;color:var(--gin)}
+.tut-map-row{flex:none;height:auto;border-radius:14px;padding:10px 12px;gap:12px}
+.tut-map-row .tmr-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tut-map-row .tmr-title{font-size:.9rem;font-weight:600}
+.tut-map-row .tmr-sub{font-size:.76rem;line-height:1.55;font-weight:400;color:var(--gin);white-space:normal}
+.tut-map-row .tmr-status:empty{display:none}
+.tut-map-row.done .tmr-num{background:var(--kin);color:#0d131d}
+.tut-map-row.next{border-color:var(--kin);box-shadow:inset 0 0 0 1px var(--kin)}
+.tut-map-row.next .tmr-status{color:var(--kin);font-weight:700}
+.tm-prog{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.tm-prog-txt{flex:none;font-size:.8rem;color:var(--gin)}
+.tm-prog-txt b{font-size:1.05rem;color:var(--kin)}
+.tm-prog-bar{flex:1 1 auto;height:6px;border-radius:3px;background:rgba(242,234,218,.14);overflow:hidden}
+.tm-prog-bar>span{display:block;height:100%;border-radius:3px;background:var(--kin)}
+body.theme-kinari .tut-map-list .tmr-group,body.theme-kinari .tut-map-row.next .tmr-status,body.theme-kinari .tm-prog-txt b,body.theme-kinari .tut-map-row.done .tmr-status{color:#745d20}
+body.theme-kinari .tut-map-list .tmr-gsub,body.theme-kinari .tut-map-row .tmr-sub,body.theme-kinari .tut-map-row .tmr-min,body.theme-kinari .tm-prog-txt{color:#5c5240}
+body.theme-kinari .tut-map-row.done .tmr-num,body.theme-kinari .tm-prog-bar>span{background:#745d20;color:#fff8ec}
+body.theme-kinari .tut-map-row.next{border-color:#745d20;box-shadow:inset 0 0 0 1px #745d20}
+body.theme-kinari .tm-prog-bar{background:rgba(60,48,24,.15)}
+body.theme-hc .tut-map-list .tmr-gsub,body.theme-hc .tut-map-row .tmr-sub,body.theme-hc .tm-prog-txt{color:var(--kinari)}
+@media (forced-colors:active){.tm-prog-bar{forced-color-adjust:none;background:GrayText}.tm-prog-bar>span{background:CanvasText}}
  
 #tut-overlay{position:fixed;inset:0;z-index:1500;pointer-events:none;display:none}
 #tut-overlay.on{display:block}
@@ -1526,6 +1551,41 @@ body.op-flick #hand .koma-slot.ks-act{touch-action:none;touch-action:pan-x pinch
 body{--fg:var(--kinari);--line:var(--hair)}
 #tut-bubble .tb-row{display:flex;gap:8px;justify-content:flex-end;align-items:center}
 #tut-bubble .tb-step{margin-right:auto;font-size:.66rem;color:var(--gin)}
+/* v247.18 TP: 説明の窓を作り直す。頭の段（進みの目盛り・お手本・たたむ・閉じる）・角の丸い板・本文を大きめに・用語は点線の下線・たたむと本文と釦を隠す */
+#tut-bubble{padding:0;border-radius:18px;border-color:rgba(194,163,93,.55);background:linear-gradient(180deg,var(--ink2),var(--ink1));box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04)}
+#tut-bubble .tb-head{display:flex;align-items:center;gap:2px;padding:0 2px 0 16px;flex:none}
+#tut-bubble .tb-head[hidden]{display:none}
+#tut-bubble .tb-prog{flex:1 1 auto;display:flex;gap:3px;min-width:0;margin-right:6px}
+#tut-bubble .tb-prog i{flex:1 1 0;height:3px;border-radius:2px;background:rgba(242,234,218,.18)}
+#tut-bubble .tb-prog i.done{background:rgba(194,163,93,.55)}
+#tut-bubble .tb-prog i.cur{height:5px;background:var(--kin)}
+#tut-bubble .tb-ico{flex:none;min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--gin);font-size:1.15rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#tut-bubble .tb-ico:hover,#tut-bubble .tb-demo:hover{background:rgba(194,163,93,.14);color:var(--kinari)}
+#tut-bubble .tb-demo{flex:none;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--kin);font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#tut-bubble .tb-demo[hidden]{display:none}
+#tut-bubble .tb-txt{padding:0 16px;margin-bottom:8px}
+#tut-bubble .tb-head[hidden]+.tb-txt{padding-top:14px}
+#tut-bubble:has(.tb-head:not([hidden])){max-height:calc(34vh + 44px)}
+#tut-bubble .tb-row{padding:0 12px 12px 16px}
+#tut-bubble .tb-learn{font-size:.78rem;font-weight:700;color:var(--kin);letter-spacing:.04em}
+#tut-bubble .tb-keep{margin-top:10px;padding:8px 12px;border-left:3px solid var(--kin);border-radius:0 10px 10px 0;background:rgba(194,163,93,.10)}
+#tut-bubble .gl-chip{display:inline;position:relative;min-width:0;min-height:0;padding:0 .06em;margin:0;border:0;border-bottom:1px dotted currentColor;border-radius:0;background:none;color:var(--kin);font:inherit;line-height:inherit;vertical-align:baseline}
+#tut-bubble .gl-chip::after{content:"";position:absolute;left:-2px;right:-2px;top:-10px;bottom:-10px}
+#tut-bubble .gl-chip:hover{background:rgba(194,163,93,.16)}
+#tut-bubble.folded .tb-txt,#tut-bubble.folded .tb-row{display:none}
+#tut-bubble.folded .tb-head{padding-bottom:4px}
+body.theme-kinari #tut-bubble{border-color:rgba(116,93,32,.5);box-shadow:0 12px 32px rgba(60,48,24,.25)}
+body.theme-kinari #tut-bubble .tb-prog i{background:rgba(60,48,24,.18)}
+body.theme-kinari #tut-bubble .tb-prog i.done{background:rgba(116,93,32,.5)}
+body.theme-kinari #tut-bubble .tb-prog i.cur,body.theme-kinari #tut-bubble .tb-keep{border-color:#745d20}
+body.theme-kinari #tut-bubble .tb-prog i.cur{background:#745d20}
+body.theme-kinari #tut-bubble .tb-demo,body.theme-kinari #tut-bubble .tb-learn,body.theme-kinari #tut-bubble .gl-chip{color:#745d20}
+body.theme-kinari #tut-bubble .tb-keep{background:rgba(116,93,32,.10)}
+body.theme-hc #tut-bubble{border-color:var(--kinari)}
+body.theme-hc #tut-bubble .tb-prog i{background:rgba(242,234,218,.45)}
+body.theme-hc #tut-bubble .tb-prog i.done{background:var(--kinari)}
+body.theme-hc #tut-bubble .tb-ico{color:var(--kinari)}
+@media (forced-colors:active){#tut-bubble .tb-prog i{forced-color-adjust:none;background:GrayText}#tut-bubble .tb-prog i.done,#tut-bubble .tb-prog i.cur{background:CanvasText}}
  
 body.tut #beliefbox,body.tut #readingbox,body.tut #review,body.tut #btn-summary,body.tut #statusline,body.tut #equity-bar{display:none!important}
 body.tut #analysis-sheet,body.tut #sheet-toggle,body.tut #sheet-scrim,body.tut #advice-pill{display:none!important}
@@ -2633,14 +2693,14 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="tut-overlay" aria-live="polite">
   <div id="tut-spot"></div>
   <div id="tut-spot-name" aria-hidden="true" hidden></div>
-  <div id="tut-bubble"><div class="tb-txt" id="tut-bubble-txt" tabindex="0"></div><div class="tb-row"><span class="tb-step" id="tut-bubble-step"></span><span id="tut-bubble-btns"></span></div></div>
+  <div id="tut-bubble"><div class="tb-head" id="tut-bubble-head" hidden><span class="tb-prog" id="tut-bubble-prog" aria-hidden="true"></span><button type="button" class="tb-demo" id="tut-demo" hidden>お手本を見る</button><button type="button" class="tb-ico" id="tut-fold" aria-expanded="true" aria-label="説明をたたむ" title="説明をたたむ">▾</button><button type="button" class="tb-ico" id="tut-close" aria-label="教材を閉じて、はじめの画面へ" title="閉じる">×</button></div><div class="tb-txt" id="tut-bubble-txt" tabindex="0"></div><div class="tb-row"><span class="tb-step" id="tut-bubble-step"></span><span id="tut-bubble-btns"></span></div></div>
 </div>
 
 <!-- ================= 設定画面 ================= -->
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.17 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.17</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.19 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.19</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -25891,6 +25951,15 @@ if (typeof document !== "undefined") (() => {
   
   
   const TUT_GUIDE = {"jo": {"learn": "盤の見方と、「攻め・受け・なし」の基本の流れ。", "keep": "同じ駒を持っていれば受け、無ければ「なし」。受けた人が次に攻める。手駒8枚を先に打ち切ると上がり。", "quiz": {"q": "攻められたとき、同じ駒を持っていなかったら、どうなりますか。", "c": ["「なし」になる", "手駒をもう1枚出して攻め返す", "相手の駒を1枚もらう"], "a": 0, "why": "同じ駒を持っていれば「受け」、無ければ「なし」です。"}}, "uke": {"learn": "攻めてきた駒を、同じ駒で受けること。", "keep": "受けは、攻めと同じ駒で。受けた人が次の手番になる。", "quiz": {"q": "一の巻で学んだ、受けの基本はどれですか。", "c": ["攻めより点の低い駒で受ける", "攻めと同じ駒で受ける", "攻めより強い駒で受ける"], "a": 1, "why": "攻めと同じ駒で受けるのが基本です。受けた人が次の手番になります。"}}, "fuse": {"learn": "親が、駒を1枚伏せてから攻める流れ。", "keep": "伏せは、要らない駒を1枚、裏向きに出すこと。中身は相手に見えない。", "quiz": {"q": "親が最初の手番で、まずすることはどれですか。", "c": ["「なし」と言う", "駒を2枚続けて攻める", "駒を1枚伏せる"], "a": 2, "why": "親はまず駒を1枚伏せてから攻めます。"}}, "ou": {"learn": "王で切るとき・王で攻めるときの決まり。", "keep": "王は香・し以外なら受けられる。王で攻められるのは、王を2枚持つときか、場に王が出ているときだけ。最後の1枚で上がるときは別。", "quiz": {"q": "王でも受けられない駒はどれですか。", "c": ["香と、し", "金と銀", "飛と角"], "a": 0, "why": "香と、しは同じ駒でしか受けられない“切れない駒”です。"}}, "ten": {"learn": "駒の点数と、上がったときに入る点。", "keep": "王50・飛角40・金銀30・馬香20・し10。最後に攻めた駒の点が入る。同じ駒2枚で上がると2倍。", "quiz": {"q": "残りが「金」と「馬」の2枚で、あなたの番です。点を高くして上がるには。", "c": ["どちらでも同じ点", "馬を伏せて、金で上がる", "金を伏せて、馬で上がる"], "a": 1, "why": "最後に攻めた駒の点が入ります。金は30点、馬は20点です。"}}, "goshi": {"learn": "配りで「し」が5枚来たとき、続行か配り直しかの決め方。"}, "yaku": {"learn": "配りで「し」が6枚以上あるときの点、手役。", "keep": "し6枚は残り2枚の点。違う駒なら高い方、同じ駒なら2倍。し7枚は残り1枚の2倍。", "quiz": {"q": "配りが、し6枚と「金」「馬」。手役の点はいくつですか。", "c": ["30点", "20点", "50点"], "a": 0, "why": "違う駒なら高い方の点です。金は30点です。"}}, "kakari": {"learn": "相方の1巡目の攻めに、同じ駒で応える定石。", "keep": "4枚ある駒、金・銀・馬・香で相方が攻めたら、自分も同じ駒で攻め返す。", "quiz": {"q": "かかり応えが成り立つ駒はどれですか。", "c": ["王・し", "金・銀・馬・香", "角・飛"], "a": 1, "why": "4枚ある駒、金・銀・馬・香だけです。"}}, "barabara": {"learn": "2枚持ちの無い手であることを、相方に伝える打ち方。", "keep": "2枚持ちが無い手は、1巡目に大駒（角か飛）か、しを打つ。1枚しかない金銀馬香は打たない。", "quiz": {"q": "金・銀・馬・香が1枚ずつの手です。1巡目に攻めるとよい駒はどれですか。", "c": ["金", "香", "角"], "a": 2, "why": "大駒（角か飛）か、しを打つのが2枚持ち無しの合図です。1枚しかない金銀馬香を打つと、相方がかかり応えと読み違えます。"}}, "ukenai": {"learn": "相方の攻めを受けない理由。", "keep": "相方の攻めは原則受けない。受けると手番と駒を失い、温存した敵を助ける。", "quiz": {"q": "相方が銀で攻めました。あなたも銀を持っています。原則はどうしますか。", "c": ["受けずに「なし」", "銀で受ける", "王で切る"], "a": 0, "why": "相方の攻めは原則受けません。受けると手番と駒を失い、敵を助けます。"}}, "ukenai2": {"learn": "受けてよい例外の1つ目、受けて確実に上がれるとき。", "keep": "受けて自分が確実に上がり切れるなら、相方の攻めを受けて手番を取ってよい。", "quiz": {"q": "相方の攻めを受けてよいのは、どんなときですか。", "c": ["自分の手が弱いとき", "受けて自分が確実に上がれるとき", "受けられる駒を持っているときは、いつでも"], "a": 1, "why": "例外の1つ目は、受けて自分が確実に上がり切れるときです。"}}, "ukenai3": {"learn": "受けてよい例外の2つ目、敵の上がりを止めるとき。", "keep": "駒を数えて敵の上がりが読めたら、相方の攻めを受けて止め、敵の持たない駒で攻め返す。", "quiz": {"q": "例外の2つ目で、相方の攻めを受けた後に攻める駒はどれですか。", "c": ["一番点の低い駒", "相方が攻めたのと同じ駒", "敵が持っていない駒"], "a": 2, "why": "敵が受けられない駒で攻め返して、主導権を取り戻します。"}}, "kyo": {"learn": "香を温存する理由と、香の合図。", "keep": "香が1枚なら、むやみに出さず持っておく。2枚以上あれば序盤に香で攻めて相方に伝える。", "quiz": {"q": "香を1枚だけ持っているときは、どうしますか。", "c": ["むやみに出さず持っておく", "最初の攻めに使う", "すぐに伏せる"], "a": 0, "why": "香は4枚しかなく、王でも受けられない駒です。1枚なら温存が基本です。"}}};
+  /* v247.19 TM: 巻ごとに何を学ぶかを、用語を使わずに 1 行で（巻の一覧とはじめの画面の釦の下に出す）・一覧のまとまり */
+  const TUT_PLAIN = {jo: "盤の見方と、攻める・受ける・パス（なし）の流れ", uke: "攻められた駒と同じ駒を出して受ける", fuse: "最初の人は1枚を裏向きに置いてから攻める",
+    ou: "いちばん強い「王」の使い方と、王でも止められない駒", ten: "駒の点数と、上がった時に入る点（同じ駒2枚なら2倍）",
+    goshi: "「し」が5枚配られた時の、続けるか配り直すかの決め方", yaku: "「し」が6枚以上配られた時に、すぐ点が入る決まり",
+    jissen: "やさしいAIを相手に、助言を見ながら1局打つ", kakari: "味方が最初に出した駒に、同じ駒で続ける作戦",
+    barabara: "同じ駒を2枚持っていない手だと、味方に伝える出し方", ukenai: "味方の攻めは、ふつうは受けずに見送る",
+    ukenai2: "見送らずに受けてよい時その1（自分が上がれる時）", ukenai3: "見送らずに受けてよい時その2（相手の上がりを止める時）"};
+  const TUT_MAP_GROUPS = [{from: "jo", name: "はじめの5巻", sub: "まず遊べるようになる"}, {from: "goshi", name: "特別な配り", sub: "「し」がたくさん来た時"},
+    {from: "jissen", name: "1局打ってみる", sub: "助言つきの実戦"}, {from: "kakari", name: "一歩先へ", sub: "味方と息を合わせる"}];
   function tutLoad() {
     let p = null;
     try { p = GoitaSec.safeJsonParse(DATA_STORAGE.getItem("goita_tutorial_progress")); } catch (e) { p = null; }
@@ -25954,7 +26023,7 @@ if (typeof document !== "undefined") (() => {
     if (nk) {
       const first = cleared.length === 0;
       const b = document.createElement("button"); b.className = "btn primary tutorial-btn";
-      b.innerHTML = `<span class="btn-main-txt serif">${TUT[nk].title}を学ぶ</span><span class="btn-sub-txt">${first ? "体験型チュートリアルを始める" : "続きから再開"}</span>`;
+      b.innerHTML = `<span class="btn-main-txt serif">${TUT[nk].title}を学ぶ</span><span class="btn-sub-txt">${first ? "" : "つづき："}${TUT_PLAIN[nk] || (first ? "体験型チュートリアルを始める" : "続きから再開")}・${tutMinutesLabel(nk)}</span>`;
       b.onclick = () => startTutorial(nk); acts.appendChild(b);
       if (!first) {
         const row = document.createElement("div"); row.className = "tutorial-actions-row";
@@ -25993,17 +26062,21 @@ if (typeof document !== "undefined") (() => {
     
     const p = tutLoad();
     const cleared = new Set((p.cleared || []).filter(k => TUT_ORDER.includes(k)));
+    const nk = tutNextKey(p);
     const rows = TUT_ORDER.map((k, i) => {
-      const done = cleared.has(k);
-      const sc = TUT[k];
-      return `<button type="button" class="btn tut-map-row${done ? " done" : ""}" data-tk="${k}">
+      const done = cleared.has(k), nx = !done && k === nk;
+      const sc = TUT[k], grp = TUT_MAP_GROUPS.find(g => g.from === k);
+      return (grp ? `<h3 class="tmr-group"><span class="tmr-gname">${grp.name}</span><span class="tmr-gsub">${grp.sub}</span></h3>` : "") +
+        `<button type="button" class="btn tut-map-row${done ? " done" : ""}${nx ? " next" : ""}" data-tk="${k}">
         <span class="tmr-num">${i + 1}</span>
-        <span class="tmr-title">${sc.title}</span>
-        <span class="tmr-side"><span class="tmr-status">${done ? "✓ 修了" : "未修了"}</span><span class="tmr-min">${tutMinutesLabel(k)}</span></span>
+        <span class="tmr-body"><span class="tmr-title">${sc.title}</span><span class="tmr-sub">${TUT_PLAIN[k] || ""}</span></span>
+        <span class="tmr-side"><span class="tmr-status">${done ? "✓ 済み" : nx ? "次はここ" : ""}</span><span class="tmr-min">${tutMinutesLabel(k)}</span></span>
       </button>`;
     }).join("");
+    const nDone = cleared.size, pct = Math.round(nDone / TUT_ORDER.length * 100);
     const m = modal(`<h2 class="serif">巻を選ぶ</h2>
-      <p class="note">好きな巻から始められます。修了済みの巻を選んで復習しても、進捗は消えません。</p>
+      <div class="tm-prog"><span class="tm-prog-txt">${TUT_ORDER.length}巻のうち <b>${nDone}</b>巻 済み</span><span class="tm-prog-bar" aria-hidden="true"><span style="width:${pct}%"></span></span></div>
+      <p class="note">どの巻からでも始められます。済んだ巻をもう一度やっても、記録は消えません。</p>
       <div class="tut-map-list">${rows}</div>
       <div class="row"><button class="btn" id="tm-reset">全13巻の進捗をリセット</button><button class="btn primary" id="tm-close">閉じる</button></div>`);
     const list = m.querySelector(".tut-map-list");
@@ -27101,6 +27174,7 @@ if (typeof document !== "undefined") (() => {
   function tutBubble(text, btns, opts) {
     const b = $("tut-bubble"); if (!b) return;
     const rawText = text;   
+    tutFold(false);   /* v247.18 TP: 新しい説明は開いて見せる */
     if ((app.cfg.opMode || "tap") === "flick") text = String(text).replace(/をタップして/g, "を上にはじいて").replace(/をタップ(?=[。！]|$)/g, "を上にはじく");   
     
     $("tut-bubble-txt").innerHTML = linkifyGlossary(text);
@@ -27119,6 +27193,7 @@ if (typeof document !== "undefined") (() => {
       el.setAttribute("aria-label", "1つ前の説明に戻る"); el.onclick = tutBack; bb.appendChild(el);
     }
     (btns || []).forEach(bn => { const el = document.createElement("button"); el.className = "btn small" + (bn.primary ? " primary" : " ghost"); el.textContent = bn.label; el.onclick = bn.fn; bb.appendChild(el); });
+    tutHead();   /* v247.18 TP */
     tutPlaceBubble();
     
     
@@ -27132,6 +27207,44 @@ if (typeof document !== "undefined") (() => {
       if (target) requestAnimationFrame(() => { try { target.focus(); } catch (e) {} });
     }
   }
+  /* v247.18 TP: 説明の窓の頭の段（進みの目盛り・お手本・たたむ・閉じる）と ← → の鍵。巻の説明の時だけ出す（実戦・短い入門・助言つき練習は出さない） */
+  function tutHead() {
+    const hd = $("tut-bubble-head"), t = app.tutorial; if (!hd) return;
+    const sc = t ? TUT[t.key] : null, n = sc && Array.isArray(sc.steps) ? sc.steps.length : 0;
+    const on = !!(t && n && !t.free && !qsIsKey(t.key));
+    if (on) hd.removeAttribute("hidden"); else hd.setAttribute("hidden", "");
+    const dm = $("tut-demo");
+    if (dm) { if (on && t.awaiting && t.awaiting.koma) dm.removeAttribute("hidden"); else dm.setAttribute("hidden", ""); }
+    if (!on) return;
+    const pg = $("tut-bubble-prog"); if (!pg) return;
+    pg.textContent = "";
+    const fin = !!(t.quiz || t.finished);
+    for (let i = 0; i < n; i++) { const s = document.createElement("i"); s.className = (fin || i < t.idx) ? "done" : (i === t.idx ? "cur" : ""); pg.appendChild(s); }
+  }
+  function tutFold(v) {
+    const b = $("tut-bubble"), fd = $("tut-fold"); if (!b) return;
+    const f = v === undefined ? !b.classList.contains("folded") : !!v;
+    if (f === b.classList.contains("folded")) return;
+    b.classList.toggle("folded", f);
+    if (fd) { const l = f ? "説明をひらく" : "説明をたたむ"; fd.textContent = f ? "▴" : "▾"; fd.setAttribute("aria-expanded", String(!f)); fd.setAttribute("aria-label", l); fd.setAttribute("title", l); }
+    tutPlaceBubble();
+  }
+  { const cl = $("tut-close"), fd = $("tut-fold"), dm = $("tut-demo");
+    if (cl) cl.addEventListener("click", () => { if (app.tutorial) exitTutorial(false); });
+    if (fd) fd.addEventListener("click", () => tutFold());
+    if (dm) dm.addEventListener("click", () => {
+      const t = app.tutorial, aw = t && t.awaiting; if (!aw || !aw.koma || !app.st || app.st.actor !== app.humanSeat) return;
+      dm.setAttribute("hidden", ""); onHandTap(aw.koma);
+    }); }
+  document.addEventListener("keydown", e => {
+    const t = app.tutorial; if (!t || t.free || qsIsKey(t.key) || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const ov = $("ov-modal"); if (ov && ov.classList.contains("show")) return;
+    const tg = /** @type {HTMLElement|null} */ (e.target); if (tg && tg.closest && tg.closest("input, select, textarea, [contenteditable], #hand, #actionbar")) return;
+    const bs = /** @type {HTMLElement[]} */ ([...document.querySelectorAll("#tut-bubble-btns button")]);
+    const b = e.key === "ArrowLeft" ? bs.find(x => x.classList.contains("tb-back")) : bs.find(x => /^(次へ|▶ 実演を見る|▶ 続きを見る)$/.test(x.textContent.trim()));
+    if (b) { e.preventDefault(); b.click(); }
+  });
   updateTutorialPanel();
 
    
@@ -28978,6 +29091,15 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.19", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "巻の一覧を、何を学ぶかが分かる形にしました", p: [
+      "「全13巻から選ぶ」の一覧を「はじめの5巻」「特別な配り」「1局打ってみる」「一歩先へ」の4つに分け、巻ごとに何を学ぶかを用語を使わずに1行で添えました。",
+      "次に進む巻に「次はここ」の印を付け、上に何巻まで済んだかの棒を出します。",
+      "はじめの画面の「〇〇を学ぶ」の下にも、その巻で学ぶことと時間の目安を出します。"]},
+    {v: "v247.18", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "教材（巻）の説明の窓を使いやすくしました", p: [
+      "説明の窓の上に、いまどこまで進んだかの目盛りを付けました。",
+      "駒を打つ場面では「お手本を見る」で、正しい一手を代わりに打って先へ進めます。",
+      "説明は ▾ でたたんで盤を広く見られ、× でいつでもはじめの画面に戻れます。パソコンでは ← → で戻る・次へができます。",
+      "説明の中の用語は、点線の下線で示すようにして文を読みやすくしました（押すと意味が出ます）。"]},
     {v: "v247.17", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "対局プリセットの強さと助言の目盛りを、細いメーターにしました", p: [
       "はじめの画面の対局プリセットで、強さと助言を「●○」で示していたのを、「強さ」「助言」の札と 3 つの細いメーターにしました。",
       "プリセットの中身と動きは前のままです。"]},
