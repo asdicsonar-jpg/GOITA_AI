@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-igW2nQWxHQiW5GA0CHWARPiW5akClKgLW7MDKAxQZg4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-883Ue/J8pVafaqb0qLlmhiux8m/F/BCoFANb94gMWtg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2700,7 +2700,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.19 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.19</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.20 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.20</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2747,7 +2747,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
     </summary>
     <div class="tutorial-body">
       <div id="quickstart-panel" class="qs-entry"></div>
-      <h3 class="qs-sub serif" id="qs-guide-sub" tabindex="-1">詳しく学ぶ・全13巻</h3>
+      <h3 class="qs-sub serif" id="qs-guide-sub" tabindex="-1">詳しく学ぶ・全14巻</h3>
       <p class="tutorial-desc" id="tut-desc">盤面の情報量をしぼり、一歩ずつ操作しながら基本を学べる体験型ガイドです。ルールを知らなくても大丈夫。</p>
       <div class="tutorial-actions" id="tut-actions"></div>
     </div>
@@ -17517,7 +17517,7 @@ if (typeof document !== "undefined") (() => {
   
   const JK_EXTRA = {
     barabara:  {tut:"barabara", parent:"S", hl:["角","し"], hlNote:"「▶ 試す」の巻（中級「バラバラの合図」）と同じ配りです。光っている駒（角か し）が、この手で合図になる初手。1枚しかない金で攻めると、相方がかかり応えと読み違えます（この手は し が 3 枚なので、巻では角と し の両方を正解にしています）。", deal:{S:["金","銀","角","し","馬","香","し","し"], N:["金","銀","馬","香","飛","し","し","し"], W:["角","飛","銀","銀","馬","香","し","し"], E:["金","金","王","王","馬","香","し","し"]}},   /* v246.3 JK: 例の配りを巻と同じにし、合図になる駒（巻の答え 角・し）を光らせる */
-    kakari:{tut:"kakari"}, kgb_pair:{tut:"kakari"}, kyo2:{tut:"kakari"},
+    kakari:{tut:"kakari"}, kgb_pair:{tut:"kakari"}, kyo2:{tut:"kyo"},
     ou_signal:{tut:"ou"}, ou_pair:{tut:"ou"},
     shi_signal:{tut:"goshi"}, shi_attack:{tut:"goshi"},
     nashi:{tut:"ukenai"}, aikata_uke:{tut:"ukenai"},
@@ -25675,7 +25675,7 @@ if (typeof document !== "undefined") (() => {
   
   
   const TUT_AUTO_MIN_PACE = 550;
-  const TUT_ORDER = ["jo", "uke", "fuse", "ou", "ten", "goshi", "yaku", "jissen", "kakari", "barabara", "ukenai", "ukenai2", "ukenai3"];   
+  const TUT_ORDER = ["jo", "uke", "fuse", "ou", "ten", "goshi", "yaku", "jissen", "kakari", "barabara", "ukenai", "ukenai2", "ukenai3", "kyo"];   /* v247.20 TK: 香の温存を 14 巻目に */   
   const TUT_DEAL = {
     E: ["角", "香", "銀", "馬", "金", "飛", "し", "し"],
     S: ["角", "飛", "金", "銀", "馬", "香", "し", "し"],
@@ -25934,12 +25934,12 @@ if (typeof document !== "undefined") (() => {
       title: "中級「香の温存」", reveal: true, deal: TUT_DEAL_KYO, parent: "N",
       tiers: {N: "naive", W: "naive", E: "naive"},
       steps: [
-        {say: "中級「香の温存」。香は全部で4枚しかなく、しかも王でも受けられない特別な駒です。三の巻「王と切れない駒」の例外を思い出してください。だからこそ、香を1枚しか持っていない時に不用意に出すのはもったいない——まず持っておく（温存）のが基本です。", mode: "next"},
-        {say: "ただし2枚以上ある時は別。あなたの手駒を見てください。香を1枚持っていますね。盤の様子も見てみましょう。", spot: "#handarea", mode: "next"},
-        {say: "相方が、いらない駒を伏せて「香」で攻めます。香を2枚以上持っている時に序盤で香を出すのは『私は香を2枚以上持っている』という合図（合図）です。上家が唯一の香で受け、別の駒で攻め返し、場があなたに回ってきます。よく見てください。", spot: "#board", mode: "auto", auto: [{seat: "N", type: "bury", koma: "し"}, {seat: "N", type: "attack", koma: "香"}, {seat: "W", type: "receive", koma: "香"}, {seat: "W", type: "attack", koma: "銀"}, {seat: "S", type: "receive", koma: "銀"}]},
-        {say: "あなたの番です。相方が見せた「香」の合図に、あなたも香で応えましょう。光った「香」をタップしてください。", spot: "#handarea", mode: "await", await: {type: "attack", koma: "香"}},
-        {say: "だれも受けられません。上家は先ほど唯一の香を使い切り、下家はもともと香を持っていません。相方はまだ香を1枚持っていますが、中級「相方の攻めは受けない・原則」で学んだ通り、味方の攻めは受けないので応えません。4枚のうち3枚を味方で押さえ、相手を締め上げました。", mode: "auto", auto: [{seat: "E", type: "pass"}, {seat: "N", type: "pass"}, {seat: "W", type: "pass"}]},
-        {say: "これが香の温存と合図です。1枚の香はむやみに出さず持っておく。2枚以上ある時だけ序盤に香で攻めて相方に伝え、相方が香を持っていれば応える——かかり応えの香版です。中級「香の温存」は修了です。", mode: "next", finish: true},
+        {say: "中級「香の温存」。香は全部で4枚しかなく、王でも止められない駒です。三の巻「王と切れない駒」の例外を思い出してください。だから香が1枚しか無い時は、急いで出さずに手元に取っておくのが基本です。これを「温存」と言います。", mode: "next"},
+        {say: "ただし、味方が先に香を出した時は別です。あなたの手駒を見てください。香が1枚ありますね。盤の様子も見ておきましょう。", spot: "#handarea", mode: "next"},
+        {say: "相方が1枚を裏向きに置いてから、「香」で攻めます。はじめのうちに香を出すのは、味方に「香を2枚以上持っている」と知らせる出し方（合図）です。上家が1枚だけの香で受けて銀で攻め返し、あなたが銀で受けます。よく見てください。", spot: "#board", mode: "auto", auto: [{seat: "N", type: "bury", koma: "し"}, {seat: "N", type: "attack", koma: "香"}, {seat: "W", type: "receive", koma: "香"}, {seat: "W", type: "attack", koma: "銀"}, {seat: "S", type: "receive", koma: "銀"}]},
+        {say: "あなたの番です。相方の香の知らせに、あなたも香で続けましょう。光った「香」をタップしてください。", spot: "#handarea", mode: "await", await: {type: "attack", koma: "香"}},
+        {say: "だれも受けられません。上家はさっき1枚だけの香を使い、下家ははじめから香を持っていません。相方はまだ香を1枚持っていますが、中級「相方の攻めは受けない・原則」で学んだ通り、味方の攻めは受けないので応えません。4枚の香のうち3枚が味方の手にあり、相手は止められません。", mode: "auto", auto: [{seat: "E", type: "pass"}, {seat: "N", type: "pass"}, {seat: "W", type: "pass"}]},
+        {say: "まとめ：香が1枚だけなら、急いで出さずに取っておく。2枚以上ある時は、はじめのうちに香で攻めて味方に知らせる。味方が香で攻めてきたら、自分の香で続ける。中級「かかり応え」と同じ考え方です。中級「香の温存」はこれで終わりです。", mode: "next", finish: true},
       ],
     },
   };
@@ -25957,7 +25957,8 @@ if (typeof document !== "undefined") (() => {
     goshi: "「し」が5枚配られた時の、続けるか配り直すかの決め方", yaku: "「し」が6枚以上配られた時に、すぐ点が入る決まり",
     jissen: "やさしいAIを相手に、助言を見ながら1局打つ", kakari: "味方が最初に出した駒に、同じ駒で続ける作戦",
     barabara: "同じ駒を2枚持っていない手だと、味方に伝える出し方", ukenai: "味方の攻めは、ふつうは受けずに見送る",
-    ukenai2: "見送らずに受けてよい時その1（自分が上がれる時）", ukenai3: "見送らずに受けてよい時その2（相手の上がりを止める時）"};
+    ukenai2: "見送らずに受けてよい時その1（自分が上がれる時）", ukenai3: "見送らずに受けてよい時その2（相手の上がりを止める時）",
+    kyo: "香が1枚なら取っておく理由と、2枚以上ある時の味方への知らせ方"};
   const TUT_MAP_GROUPS = [{from: "jo", name: "はじめの5巻", sub: "まず遊べるようになる"}, {from: "goshi", name: "特別な配り", sub: "「し」がたくさん来た時"},
     {from: "jissen", name: "1局打ってみる", sub: "助言つきの実戦"}, {from: "kakari", name: "一歩先へ", sub: "味方と息を合わせる"}];
   function tutLoad() {
@@ -26027,7 +26028,7 @@ if (typeof document !== "undefined") (() => {
       b.onclick = () => startTutorial(nk); acts.appendChild(b);
       if (!first) {
         const row = document.createElement("div"); row.className = "tutorial-actions-row";
-        const r = document.createElement("button"); r.className = "btn ghost small"; r.textContent = "全13巻の進捗をリセット";
+        const r = document.createElement("button"); r.className = "btn ghost small"; r.textContent = "全14巻の進捗をリセット";
         r.onclick = () => { setLegacyTutorialCleared([]); updateTutorialPanel(); }; row.appendChild(r); acts.appendChild(row);
       }
     } else {
@@ -26044,7 +26045,7 @@ if (typeof document !== "undefined") (() => {
     
     const mapRow = document.createElement("div"); mapRow.className = "tutorial-actions-row";
     const mapBtn = document.createElement("button"); mapBtn.className = "btn ghost small"; mapBtn.id = "tut-map-btn";
-    mapBtn.textContent = "全13巻から選ぶ";
+    mapBtn.textContent = "全14巻から選ぶ";
     mapBtn.onclick = openTutorialMap; mapRow.appendChild(mapBtn); acts.appendChild(mapRow);
   }
   function tutMinutesLabel(k) {   // v220.41 TMN（P1-8）: 文字数÷300 字/分＋実演の手数×間＋打つ番 1 回 10 秒（Sonar 11-01「300 字/分」）
@@ -26078,7 +26079,7 @@ if (typeof document !== "undefined") (() => {
       <div class="tm-prog"><span class="tm-prog-txt">${TUT_ORDER.length}巻のうち <b>${nDone}</b>巻 済み</span><span class="tm-prog-bar" aria-hidden="true"><span style="width:${pct}%"></span></span></div>
       <p class="note">どの巻からでも始められます。済んだ巻をもう一度やっても、記録は消えません。</p>
       <div class="tut-map-list">${rows}</div>
-      <div class="row"><button class="btn" id="tm-reset">全13巻の進捗をリセット</button><button class="btn primary" id="tm-close">閉じる</button></div>`);
+      <div class="row"><button class="btn" id="tm-reset">全14巻の進捗をリセット</button><button class="btn primary" id="tm-close">閉じる</button></div>`);
     const list = m.querySelector(".tut-map-list");
     if (list) list.addEventListener("click", (ev) => {
       const b = ev.target.closest("button[data-tk]"); if (!b) return;
@@ -29091,6 +29092,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.20", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "巻「香の温存」を巻の一覧に入れました", p: [
+      "これまで稽古からしか開けなかった中級「香の温存」を、巻の一覧の14巻目（「一歩先へ」の最後）に入れました。",
+      "巻の中の説明を、やさしい言葉に直しました。",
+      "定石「香の打ち出し」の「▶ 試す」から、この巻が開きます。"]},
     {v: "v247.19", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "巻の一覧を、何を学ぶかが分かる形にしました", p: [
       "「全13巻から選ぶ」の一覧を「はじめの5巻」「特別な配り」「1局打ってみる」「一歩先へ」の4つに分け、巻ごとに何を学ぶかを用語を使わずに1行で添えました。",
       "次に進む巻に「次はここ」の印を付け、上に何巻まで済んだかの棒を出します。",
