@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-evIm76qY8MB6r3fnLovWZu+XcWDQ9NphYuDPZQm6/Lo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Wtu48j1/1TF9Y5aug9Y7+eKOTtidzeKN8ZMQgXei5hs=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2265,6 +2265,13 @@ body.theme-kinari #setup-screen .ladder-btn.on .btn-sub-txt,body.theme-kinari #s
 #setup-screen .ladder-btns{grid-template-columns:1fr}
 #setup-screen .ladder-btn{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px!important;text-align:left}
 #setup-screen .ladder-btn .btn-sub-txt{text-align:right}
+/* v247.11 HP: 対局プリセットの枠の文字を減らす。文と id は前のまま（読み上げには前の文が残る）。目に見えるのは名前と目盛りと要約だけ */
+#setup-screen #ladder-panel .ladder-btn .btn-sub-txt,#setup-screen #ladder-note,#setup-screen #setup-summary>.ss-tail,#setup-screen #daily-row[data-st=new]+#daily-note,#setup-screen #watchrec-note,#setup-screen #setup-go>p.desc:not([id]){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
+#setup-screen .ladder-btn::after{font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.06em;white-space:normal;overflow-wrap:anywhere;text-align:right;flex:0 1 auto;min-width:0;opacity:.88}
+#setup-screen .ladder-btn[data-ladder=beginner]::after{content:"強さ●○○　助言●●●";content:"強さ●○○　助言●●●"/""}
+#setup-screen .ladder-btn[data-ladder=practice]::after{content:"強さ●●○　助言●●○";content:"強さ●●○　助言●●○"/""}
+#setup-screen .ladder-btn[data-ladder=tournament]::after{content:"強さ●●●　助言○○○";content:"強さ●●●　助言○○○"/""}
+#setup-screen .ladder-btn.on::after,#setup-screen .ladder-btn[aria-pressed=true]::after{opacity:1}
 #setup-screen #btn-start{min-height:48px}
 #setup-go>#daily-row{position:relative}
 @media (min-width:620px){
@@ -2304,6 +2311,11 @@ body.theme-kinari #setup-screen .ladder-btn.on .btn-sub-txt,body.theme-kinari #s
   #setup-screen>#btn-a11y-audit-setup{grid-row:30}#setup-screen>#setup-note{grid-row:31}#setup-screen>.footer-links{grid-row:32}
   #setup-screen .ent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   #setup-screen .ent-grid .btn{min-height:76px}
+}
+/* v247.11 HP: PC の 2 列。プリセットの枠が短くなったので、学ぶ・記録を 2 行に渡し、左の枠を学ぶ・記録の高さに引き延ばさない（空きを作らない） */
+@media (min-width:1024px){
+  #setup-screen>#ent-panel{grid-row:20 / span 2;align-self:start}
+  #setup-screen>#keiko-panel{grid-row:22}#setup-screen>#tutorial-panel{grid-row:23}#setup-screen>#btn-qr-scan{grid-row:24}#setup-screen>#setup-adv{grid-row:25}
 }
 @media (forced-colors:active){
   #setup-screen .ladder-btn[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
@@ -2570,7 +2582,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -25357,7 +25369,7 @@ if (typeof document !== "undefined") (() => {
     mgIdleSync("cfg");   
     const adv = adviceActive(Object.fromEntries([...ADVICE_FLAGS, "hints"].map(k => [k, !!app.cfg[k]]))) ? "助言あり（表示した局は成績対象外）"
       : (HELP.some(k => !!app.cfg[k]) ? "推奨手なし（ヒント・読み筋などの補助あり）" : "補助なし");
-    el.textContent = `${who}／相手 ${ew}・相方 ${n}／先取 ${v("cfg-target")} 点／${adv}。目的を選んだだけでは始まりません。「対局をはじめる」で開始。`;
+    { const a = document.createElement("span"), b = document.createElement("span"); a.textContent = `${who}／相手 ${ew}・相方 ${n}／先取 ${v("cfg-target")} 点／${adv}。`; b.className = "ss-tail"; b.textContent = "目的を選んだだけでは始まりません。「対局をはじめる」で開始。"; el.textContent = ""; el.append(a, b); }   /* v247.11 HP: 末尾の文は読み上げだけ（textContent は前と同じ字） */
     if (app._ladderReady) ladderSync();   /* v223.4 LMJ: 要約を書き直す時に、プリセットの印も今の設定から算出し直す */
   }
   
@@ -28907,6 +28919,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.11", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "はじめの画面の対局プリセットの枠を、文字を減らして見やすくしました", p: [
+      "プリセットの副題（「標準AI相手・コーチ「詳しい」」など）を、強さと助言の目盛り（●○）にしました。",
+      "プリセットの説明・要約の末尾・今日の一局（未挑戦の時）と録画して観戦の説明・下の注は、画面には出さず読み上げにだけ残しました。設定や動きは前のままです。"]},
     {v: "v247.10", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "QR から開く窓・「宇出津へ出るまえに」・調整の窓の細かな見た目を直しました", p: [
       "QR コードから開く窓: 題をほかの窓と同じ形にし、「画像から読み込む」を釦の形にしました。",
       "「宇出津へ出るまえに」: 項目の名が細く折れていたのを直し、長い説明は下の段に出します。調整の窓のコーチ濃度の説明は、周りと同じ大きさの字にしました。"]},
