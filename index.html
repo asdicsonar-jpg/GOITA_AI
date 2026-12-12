@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-HjMaJM1LEveSQfu3nfqj4i37j+bqpaps355gHZC700E=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-evIm76qY8MB6r3fnLovWZu+XcWDQ9NphYuDPZQm6/Lo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2501,6 +2501,61 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 #hand .koma.ts-hl{outline:3px solid var(--kin);outline-offset:2px}
 #modal-body .ts-c-mine{border-color:var(--kin)}   /* v246.7 TY */
 @media (forced-colors:active){#ts-bar{border:2px solid CanvasText}#hand .koma.ts-hl{outline-color:Highlight}}
+/* v247.8 SE: セット対戦の窓と局面エディタの見た目（部品と文は前のまま）。丸い選択はピルの段・入力欄と欄は夜の地・エディタの駒の欄は 4 列の格子で、選んだ欄は駒の色の札 */
+#modal-body :is(.dup-src,[aria-label="作る物"])[role=radiogroup]{gap:8px !important;margin:8px 0 !important}
+#modal-body :is(.dup-src,[aria-label="作る物"]) label{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-height:44px;padding:6px 12px;border:1px solid var(--hair2);border-radius:999px;background:var(--ink2);color:var(--gin);font-size:.9rem;cursor:pointer;text-align:center}
+#modal-body :is(.dup-src,[aria-label="作る物"]) label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#modal-body :is(.dup-src,[aria-label="作る物"]) label:has(input:checked){background:var(--kin);border-color:var(--kin);color:#171717;font-weight:700}
+body.theme-kinari #modal-body :is(.dup-src,[aria-label="作る物"]) label:has(input:checked){background:#a58f52;border-color:#a58f52}
+#modal-body :is(.dup-src,[aria-label="作る物"]) label:has(input:focus-visible){outline:2px solid var(--kin);outline-offset:2px}
+#modal-body .dup-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-top:10px}
+#modal-body .dup-form label{display:flex;flex-direction:column;gap:4px;margin:0;font-size:.74rem;letter-spacing:.08em;color:var(--kin)}
+#modal-body .dup-form label:first-child{grid-column:1/-1}
+#modal-body .dup-form :is(input,select){box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--hair2);border-radius:8px;background:var(--ink2);color:var(--kinari);font-size:.9rem;font-family:inherit;letter-spacing:0}
+#modal-body .dup-form input:focus-visible{outline:2px solid var(--kin);outline-offset:1px}
+#modal-body #ed-body .row:has(>:is(.ed-k,.ed-sh)){display:grid;grid-template-columns:2.4em repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 !important}
+#modal-body #ed-body .row:has(>:is(.ed-k,.ed-sh))>.note{grid-row:span 2;align-self:center}
+#modal-body #ed-body select{min-height:44px}
+#modal-body #ed-body select:is(.ed-k,.ed-sh){-webkit-appearance:none;appearance:none;width:100%;padding:6px 2px;text-align:center;text-align-last:center;font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--gin);border-style:dashed}
+#modal-body #ed-body select:is(.ed-k,.ed-sh) option{background:var(--ink2);color:var(--kinari);font-weight:400}
+@media (forced-colors:none){body:not(.theme-hc) #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k=""]){background:linear-gradient(180deg,var(--koma-face0),var(--koma-face1));color:var(--koma-ink);border:1px solid rgba(0,0,0,.4)}}
+body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k=""]){border-style:solid;color:var(--kinari)}
+/* v247.9 DP: 協調ドリルの窓（札を 1 段に・説明を小さく・PC は 2 列）と過去の局（1 局 1 行） */
+#modal-body:has(.drill-card) .coach-tier-wrap>.desc{font-size:.76rem;line-height:1.6;color:var(--gin)}
+#modal-body .drill-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;border-color:var(--hair2);border-radius:12px;background:var(--ink2)}
+#modal-body .drill-card>.drill-head{grid-column:1;flex-wrap:wrap;row-gap:4px}
+#modal-body .drill-card>.drill-goal{grid-column:1}
+#modal-body .drill-card>.row{grid-column:2;grid-row:1/span 2;margin:0 !important}
+#modal-body .drill-card>.row>.btn{min-height:44px;white-space:nowrap}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){#modal-body:has(.drill-card){max-width:880px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-content:start}#modal-body:has(.drill-card)>:not(.drill-card){grid-column:1/-1}}
+@media (max-width:359px){#modal-body .drill-card{grid-template-columns:minmax(0,1fr)}#modal-body .drill-card>.row{grid-column:1;grid-row:auto;margin-top:6px !important}}
+#pgl-list .pgl-go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--hair2);white-space:normal;position:relative}
+#pgl-list .pgl-go[data-res="win"]{border-left-color:var(--aoi)}
+#pgl-list .pgl-go[data-res="lose"]{border-left-color:var(--foe)}
+#pgl-list .pgl-go .pg-no{font-size:.72rem;color:var(--gin);white-space:nowrap}
+#pgl-list .pgl-go .pg-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pgl-list .pgl-go .pg-what{font-weight:700;color:var(--kinari)}
+#pgl-list .pgl-go .pg-tags{font-size:.68rem;color:var(--gin);white-space:nowrap}
+@media (max-width:359px){#pgl-list .pgl-go{grid-template-columns:minmax(0,1fr)}}
+@media (forced-colors:active){#pgl-list .pgl-go{border-left:4px solid CanvasText}#pgl-list .pgl-go[data-res="win"]{border-left-color:Highlight}}
+#modal-body #ed-body .ed-left{padding:6px 10px;border:1px solid var(--hair2);border-radius:8px}
+/* v247.10 SW: 小さな窓 3 つ（QR から開く・宇出津へ出るまえに・調整の説明の字）。部品と文は前のまま */
+#modal-body>h3.serif:first-child{font-size:1rem;color:var(--kinari);margin:0 0 12px;letter-spacing:.2em;font-weight:500}
+#modal-body>h3.serif:first-child::before{content:"—";color:var(--kin);margin-right:8px}
+#modal-body #qs-filelabel{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:5px 12px;border:1px solid var(--hair2);border-radius:8px;background:var(--ink2);color:var(--kinari);font-size:.74rem;white-space:nowrap}
+#modal-body #qs-filelabel:hover{border-color:var(--gin)}
+#modal-body #qs-filelabel:has(input:focus-visible){outline:2px solid var(--kin);outline-offset:2px}
+#modal-body .row:has(>#qs-filelabel)>:is(#qs-cam,#qs-filelabel){flex:1 1 9em;min-height:44px}
+#modal-body:has(#rc-tour-start) .trow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--hair)}
+#modal-body:has(#rc-tour-start) .trow>.tl{flex:0 1 auto;max-width:100%;color:var(--kinari)}
+#modal-body:has(#rc-tour-start) .trow>.tn{flex:1 1 9em;text-align:right;font-size:.76rem;line-height:1.5;color:var(--gin)}
+#modal-body .coach-tier-wrap>.desc{font-size:.76rem;line-height:1.6;color:var(--gin)}
+@media (forced-colors:active){#modal-body #qs-filelabel{border:1px solid ButtonText}}
+#modal-body :is(#ed-body,#ed-pre) fieldset{margin:8px 0 !important;padding:6px 8px 8px !important;border:1px solid var(--hair2);border-radius:10px}
+#modal-body :is(#ed-body,#ed-pre) legend{padding:0 6px;font-size:.82rem;color:var(--kin)}
+#modal-body #ed-pre input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid var(--hair2);border-radius:8px;background:var(--ink2);color:var(--kinari);font-size:.9rem;font-family:inherit;flex:1 1 10em}
+#modal-body #ed-body .row:has(>.ed-parent){display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px 8px;margin:8px 0 !important}
+@media (forced-colors:active){#modal-body :is(.dup-src,[aria-label="作る物"]) label:has(input:checked){border:2px solid Highlight}#modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k=""]){border-style:solid}}
 </style>
 </head>
 <body>
@@ -2515,7 +2570,7 @@ body:not(.theme-kinari):not(.theme-hc) #rv-worst{background:rgba(28,40,57,.4)}
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.7 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.7</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -15167,7 +15222,7 @@ if (typeof document !== "undefined") (() => {
       };
       for (const s of G.SEATS) {
         const r = row(host); lbl(r, seatDisp(s));
-        H[s].forEach((k, i) => { const x = sel(kindOptsLim("空き", k, okFull(s, k)), k, seatDisp(s) + "の " + (i + 1) + " 枚目", "ed-k"); x.dataset.seat = s; x.dataset.i = String(i); x.onchange = () => { H[s][i] = x.value; paint(); }; r.appendChild(x); });
+        H[s].forEach((k, i) => { const x = sel(kindOptsLim("空き", k, okFull(s, k)), k, seatDisp(s) + "の " + (i + 1) + " 枚目", "ed-k"); x.dataset.seat = s; x.dataset.i = String(i); x.dataset.k = k; x.onchange = () => { H[s][i] = x.value; paint(); }; r.appendChild(x); });
       }
       limNote(host, "選べるのは、まだ置ける駒だけです（使い切った駒と、1 人で 6 枚目になるし・同じ組の 2 人目の五しになるしは出ません）");   /* v244.9 EK */
       common(host, E.full);
@@ -15188,7 +15243,7 @@ if (typeof document !== "undefined") (() => {
       for (const s of G.SEATS) {
         const x = S.seats[s], box = document.createElement("fieldset"); box.style.cssText = "margin:4px 0;padding:4px 6px"; const lg = document.createElement("legend"); lg.textContent = seatDisp(s); box.appendChild(lg); host.appendChild(box);
         const r = row(box); lbl(r, "手駒");
-        for (let i = 0; i < 8; i++) { const v = x.hand[i] || ""; const k = sel(kindOptsLim("―", v, okSn(v)), v, seatDisp(s) + "の手駒 " + (i + 1), "ed-sh"); k.onchange = () => { const h = x.hand.slice(); while (h.length < 8) h.push(""); h[i] = k.value; x.hand = h.filter(Boolean); paint(); }; r.appendChild(k); }
+        for (let i = 0; i < 8; i++) { const v = x.hand[i] || ""; const k = sel(kindOptsLim("―", v, okSn(v)), v, seatDisp(s) + "の手駒 " + (i + 1), "ed-sh"); k.dataset.k = v; k.onchange = () => { const h = x.hand.slice(); while (h.length < 8) h.push(""); h[i] = k.value; x.hand = h.filter(Boolean); paint(); }; r.appendChild(k); }
         x.rows.forEach((rw, i) => {
           const rr = row(box); lbl(rr, (i + 1) + " 列");
           const d = sel(kindOptsLim("伏せ", rw.def, okSn(rw.def), k => "受け " + k), rw.def, seatDisp(s) + "の " + (i + 1) + " 列の下", "ed-def"); d.onchange = () => { rw.def = d.value || null; paint(); }; rr.appendChild(d);
@@ -27188,9 +27243,9 @@ if (typeof document !== "undefined") (() => {
       '<button type="button" data-diff="easy">やさしい</button>' +
       '<button type="button" data-diff="normal">ふつう</button>' +
       '<button type="button" data-diff="hard">つよい</button></div>' +
-      '<div class="desc" style="margin-top:6px">相方は基本手(naive)、連携ヒントでサポートします。相手組（上家・下家）の強さが変わります。型を学ぶドリルは相手の手順が固定のため、この設定は「実戦」表示のドリル（し攻め・終盤・読み）にのみ効きます。</div></div>') : '';
+      '<div class="desc" style="margin-top:6px">相方は基本の手を打ち、連携ヒントでサポートします。相手組（上家・下家）の強さが変わります。型を学ぶドリルは相手の手順が固定のため、この設定は「実戦」表示のドリル（し攻め・終盤・読み）にのみ効きます。</div></div>') : '';
     const m = modal('<h2 class="serif">' + title + '</h2>' +
-      '<p class="note">相方は基本手(naive)、連携ヒントでサポートします。合図を送り合い読み合う練習ができます。得点・成績には影響しません。</p>' +
+      '<p class="note">相方は基本の手を打ち、連携ヒントでサポートします。合図を送り合い読み合う練習ができます。得点・成績には影響しません。</p>' +
       diffCtl + mixCard +
       (rows || '<p class="note">この概念のドリルは準備中です。</p>') +
       '<div class="row"><button class="btn primary" id="dl-close">閉じる</button></div>');
@@ -27611,19 +27666,20 @@ if (typeof document !== "undefined") (() => {
     for (const r of all) { if (!r || seen.has(r) || r.practice || !Array.isArray(r.moves) || !r.moves.length || !r.initialHands) continue; seen.add(r); out.push(r); }
     return out.map((r, i) => ({r, i})).sort((a, b) => ((b.r.matchNo || 0) - (a.r.matchNo || 0)) || ((b.r.gameNo || 0) - (a.r.gameNo || 0)) || (b.i - a.i)).map(x => x.r);
   }
-  function pglLabel(rec) {
+  function pglLabel(rec, parts) {
     let me = null; try { me = kfSeatOf(rec); } catch (e) { me = null; }
     const res = rec.result;
     const what = !res ? "途中まで" : res.draw ? "流局" : !res.winner ? "結果なし" : !me ? seatDisp(res.winner) + "の上がり " + res.pts + " 点"
       : (G.team(res.winner) === G.team(me) ? "あなたの組の上がり " : "相手の組の上がり ") + res.pts + " 点";
     const tags = [rec.imported && rec.origin !== "local" ? "読込" : "", rec.daily ? "今日の一局" : "", rec.undone ? "1 手戻し" : (rec.hinted ? "助言あり" : "")].filter(Boolean);
+    if (parts) return {no: "第" + (rec.matchNo || "?") + "試合・第" + (rec.gameNo || "?") + "局", what: what, tags: tags.length ? "（" + tags.join("・") + "）" : "", res: !res || res.draw || !res.winner || !me ? "" : (G.team(res.winner) === G.team(me) ? "win" : "lose")};   /* v247.9 DP: 過去の局の 1 行を分けて描く（つなぐと下の文と同じ字） */
     return "第" + (rec.matchNo || "?") + "試合・第" + (rec.gameNo || "?") + "局 — " + what + (tags.length ? "（" + tags.join("・") + "）" : "");
   }
   function openPastGames() {
     const recs = pglRecs(), items = recs.slice(0, PGL_MAX);
     const m = modal('<h2 class="serif">過去の局</h2>' +
       (items.length ? '<p class="note">保存してある ' + recs.length + " 局" + (recs.length > items.length ? "のうち、新しい " + items.length + " 局" : "") + "です。選ぶと、その局の振り返りを開きます。</p>"
-        + '<div id="pgl-list">' + items.map((r, n) => '<button type="button" class="btn pgl-go" data-n="' + n + '">' + escapeHtml(pglLabel(r)) + "</button>").join("") + "</div>"
+        + '<div id="pgl-list">' + items.map((r, n) => { const x = /** @type {any} */ (pglLabel(r, true)); return '<button type="button" class="btn pgl-go" data-n="' + n + '" data-res="' + x.res + '"><span class="pg-no">' + escapeHtml(x.no) + '</span><span class="pg-sep"> — </span><span class="pg-what">' + escapeHtml(x.what) + '</span><span class="pg-tags">' + escapeHtml(x.tags) + "</span></button>"; }).join("") + "</div>"
         : '<p class="note">保存してある局が、まだありません。</p>') +
       '<div class="row"><button type="button" class="btn primary" id="pgl-close">閉じる</button></div>');
     m.querySelector("#pgl-close").onclick = closeModal;
@@ -28851,6 +28907,15 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.10", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "QR から開く窓・「宇出津へ出るまえに」・調整の窓の細かな見た目を直しました", p: [
+      "QR コードから開く窓: 題をほかの窓と同じ形にし、「画像から読み込む」を釦の形にしました。",
+      "「宇出津へ出るまえに」: 項目の名が細く折れていたのを直し、長い説明は下の段に出します。調整の窓のコーチ濃度の説明は、周りと同じ大きさの字にしました。"]},
+    {v: "v247.9", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "協調ドリルの窓と過去の局の一覧を見やすくしました", p: [
+      "協調ドリル: 「▶ 挑戦」を題の右に置いて 1 画面に見える数を増やし、PC では 2 列に並べます。説明の字の大きさをそろえました。",
+      "過去の局: 1 局を 1 行にし、あなたの組の上がりか相手の組の上がりかを左の線の色で見分けられます。"]},
+    {v: "v247.8", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "セット対戦の窓と局面エディタを、ほかの窓と同じ見た目にそろえました", p: [
+      "セット対戦の窓: 「ランダムに配る／保存した局面から」を押しやすい段にし、大会名・局数・親・先取点の欄を画面の色に合わせて 1 段に並べました。",
+      "局面エディタ: 駒の欄を 4 列にそろえ、選んだ欄は駒の色の札で見分けられます。使い方と作れる局面は前と同じです。"]},
     {v: "v247.7", d: "2026-12-12", tag: "ui", tagJa: "AI分析", t: "「AIの読み筋」を「手がかり」に改め、PC では札を 2 列に並べます", p: [
       "AI分析の「AIの読み筋」の題を「手がかり」に改めました（設定の名も同じです）。中身は前と同じです。",
       "PC で画面の幅が 1480px 以上の時は、盤の大きさはそのままに右の欄を広げ、札を 2 列に並べます（形勢のグラフと手がかり、手駒の推定と推奨手が横に並びます）。"]},
