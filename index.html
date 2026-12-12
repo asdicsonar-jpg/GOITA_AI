@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-wgvhpnTRQsuraTq7Stpd8Prs6MOihv6oMuA38PEpzC0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-tyo7sL6VkoA30pIti+JXgmnFhWi62IGHUytnhczLTAg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2303,11 +2303,23 @@ body.theme-kinari #setup-screen .ladder-btn.on .btn-sub-txt,body.theme-kinari #s
 #setup-screen .ladder-btn .btn-sub-txt{text-align:right}
 /* v247.11 HP: 対局プリセットの枠の文字を減らす。文と id は前のまま（読み上げには前の文が残る）。目に見えるのは名前と目盛りと要約だけ */
 #setup-screen #ladder-panel .ladder-btn .btn-sub-txt,#setup-screen #ladder-note,#setup-screen #setup-summary>.ss-tail,#setup-screen #daily-row[data-st=new]+#daily-note,#setup-screen #watchrec-note,#setup-screen #setup-go>p.desc:not([id]){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
-#setup-screen .ladder-btn::after{font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.06em;white-space:normal;overflow-wrap:anywhere;text-align:right;flex:0 1 auto;min-width:0;opacity:.88}
-#setup-screen .ladder-btn[data-ladder=beginner]::after{content:"強さ●○○　助言●●●";content:"強さ●○○　助言●●●"/""}
-#setup-screen .ladder-btn[data-ladder=practice]::after{content:"強さ●●○　助言●●○";content:"強さ●●○　助言●●○"/""}
-#setup-screen .ladder-btn[data-ladder=tournament]::after{content:"強さ●●●　助言○○○";content:"強さ●●●　助言○○○"/""}
-#setup-screen .ladder-btn.on::after,#setup-screen .ladder-btn[aria-pressed=true]::after{opacity:1}
+/* v247.17 PM: 目盛りを「強さ／助言」の札と 3 つの細いセグメントのメーターに（●○ をやめる）。メーターは ::after の背景の層（em なので文字の大きさに付く）。満ちた目＝太い棒・空の目＝細い線。読み上げは出さない（content の / ""） */
+#setup-screen .ladder-btn{flex-wrap:wrap;row-gap:4px}
+#setup-screen .ladder-btn::after{--pm-on:var(--kin);--pm-off:rgba(242,234,218,.24);--pm-f1:transparent;--pm-f2:transparent;--pm-f3:transparent;--pm-f4:transparent;--pm-f5:transparent;--pm-f6:transparent;
+  content:"強さ\A助言";content:"強さ\A助言"/"";white-space:pre;text-align:left;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.14em;line-height:1.6;color:var(--gin);
+  flex:0 0 auto;margin-left:auto;min-width:0;padding-right:4.3em;opacity:1;background-repeat:no-repeat;background-origin:border-box;
+  background-image:linear-gradient(var(--pm-f1),var(--pm-f1)),linear-gradient(var(--pm-f2),var(--pm-f2)),linear-gradient(var(--pm-f3),var(--pm-f3)),linear-gradient(var(--pm-f4),var(--pm-f4)),linear-gradient(var(--pm-f5),var(--pm-f5)),linear-gradient(var(--pm-f6),var(--pm-f6)),linear-gradient(var(--pm-off),var(--pm-off)),linear-gradient(var(--pm-off),var(--pm-off)),linear-gradient(var(--pm-off),var(--pm-off)),linear-gradient(var(--pm-off),var(--pm-off)),linear-gradient(var(--pm-off),var(--pm-off)),linear-gradient(var(--pm-off),var(--pm-off));
+  background-size:1.1em .36em,1.1em .36em,1.1em .36em,1.1em .36em,1.1em .36em,1.1em .36em,1.1em .12em,1.1em .12em,1.1em .12em,1.1em .12em,1.1em .12em,1.1em .12em;
+  background-position:right 2.64em top .62em,right 1.32em top .62em,right 0em top .62em,right 2.64em top 2.22em,right 1.32em top 2.22em,right 0em top 2.22em,right 2.64em top .74em,right 1.32em top .74em,right 0em top .74em,right 2.64em top 2.34em,right 1.32em top 2.34em,right 0em top 2.34em}
+#setup-screen .ladder-btn[data-ladder=beginner]::after{--pm-f1:var(--pm-on);--pm-f4:var(--pm-on);--pm-f5:var(--pm-on);--pm-f6:var(--pm-on)}
+#setup-screen .ladder-btn[data-ladder=practice]::after{--pm-f1:var(--pm-on);--pm-f2:var(--pm-on);--pm-f4:var(--pm-on);--pm-f5:var(--pm-on)}
+#setup-screen .ladder-btn[data-ladder=tournament]::after{--pm-f1:var(--pm-on);--pm-f2:var(--pm-on);--pm-f3:var(--pm-on)}
+#setup-screen .ladder-btn.on::after,#setup-screen .ladder-btn[aria-pressed=true]::after{--pm-on:#0d131d;--pm-off:rgba(13,19,29,.32);color:inherit}
+body.theme-kinari #setup-screen .ladder-btn::after{--pm-off:rgba(60,48,24,.3)}
+body.theme-kinari #setup-screen .ladder-btn.on::after,body.theme-kinari #setup-screen .ladder-btn[aria-pressed=true]::after{--pm-on:#fff8ec;--pm-off:rgba(255,248,236,.42)}
+body.theme-hc #setup-screen .ladder-btn::after{--pm-off:rgba(242,234,218,.55);color:var(--kinari)}
+body.theme-hc #setup-screen .ladder-btn.on::after,body.theme-hc #setup-screen .ladder-btn[aria-pressed=true]::after{--pm-on:#0d131d;--pm-off:rgba(13,19,29,.45);color:inherit}
+@media (forced-colors:active){#setup-screen .ladder-btn::after,#setup-screen .ladder-btn.on::after,#setup-screen .ladder-btn[aria-pressed=true]::after{forced-color-adjust:none;--pm-on:CanvasText;--pm-off:GrayText;color:CanvasText}}
 #setup-screen #btn-start{min-height:48px}
 #setup-go>#daily-row{position:relative}
 @media (min-width:620px){
@@ -2628,7 +2640,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.16 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.16</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.17 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.17</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -28966,6 +28978,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.17", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "対局プリセットの強さと助言の目盛りを、細いメーターにしました", p: [
+      "はじめの画面の対局プリセットで、強さと助言を「●○」で示していたのを、「強さ」「助言」の札と 3 つの細いメーターにしました。",
+      "プリセットの中身と動きは前のままです。"]},
     {v: "v247.16", d: "2026-12-12", tag: "ui", tagJa: "画面", t: "推奨手の理由の文を、分かりやすい言い方にしました", p: [
       "「占有率0.70で馬が最有力（…25pt以内に絞り込んだ上で…）」のような文を、「馬が最有力（まだ場に出ていない馬を多く持っているため…）」のような言い方にしました。",
       "AI の打つ手と強さは前のままです。"]},
