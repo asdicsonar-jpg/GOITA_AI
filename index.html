@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-htaCOziKl9B0J8FM54KsJYdYgY3bNsQSEgIxorBP7Zg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-rgMP2Xe8iPW5j+uOouKFzS8IsVjUyu0ThQSVw14z41o=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2362,7 +2362,7 @@ body.theme-kinari #setup-screen .ladder-btn.on .btn-sub-txt,body.theme-kinari #s
 #setup-screen .ladder-btn{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px!important;text-align:left}
 #setup-screen .ladder-btn .btn-sub-txt{text-align:right}
 /* v247.11 HP: 対局プリセットの枠の文字を減らす。文と id は前のまま（読み上げには前の文が残る）。目に見えるのは名前と目盛りと要約だけ */
-#setup-screen #ladder-panel .ladder-btn .btn-sub-txt,#setup-screen #ladder-note,#setup-screen #setup-summary>.ss-tail,#setup-screen #daily-row[data-st=new]+#daily-note,#setup-screen #watchrec-note,#setup-screen #setup-go>p.desc:not([id]){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
+#setup-screen #ladder-panel .ladder-btn .btn-sub-txt,#setup-screen #ladder-note,#setup-screen #setup-summary>.ss-tail,#setup-screen #watchrec-note,#setup-screen #setup-go>p.desc:not([id]){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap;border:0!important}
 /* v247.17 PM: 目盛りを「強さ／助言」の札と 3 つの細いセグメントのメーターに（●○ をやめる）。メーターは ::after の背景の層（em なので文字の大きさに付く）。満ちた目＝太い棒・空の目＝細い線。読み上げは出さない（content の / ""） */
 #setup-screen .ladder-btn{flex-wrap:wrap;row-gap:4px}
 #setup-screen .ladder-btn::after{--pm-on:var(--kin);--pm-off:rgba(242,234,218,.24);--pm-f1:transparent;--pm-f2:transparent;--pm-f3:transparent;--pm-f4:transparent;--pm-f5:transparent;--pm-f6:transparent;
@@ -2701,7 +2701,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.29 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.29</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.34 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.34</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2900,9 +2900,9 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
       <div class="tbm-label" aria-hidden="true">学ぶ</div>
       <button class="btn small ghost" id="btn-help">遊び方</button>
       <button class="btn small ghost" id="btn-ushitsu">宇出津と大会</button>
-      <button class="btn small ghost" id="btn-puzzle">詰め</button>
+      <button class="btn small ghost" id="btn-puzzle">詰めごいた</button>
       <button class="btn small ghost" id="btn-joseki">定石</button>
-      <button class="btn small ghost" id="btn-patterns">型</button>
+      <button class="btn small ghost" id="btn-patterns">定石</button>
       <div class="tbm-sep" role="separator" aria-hidden="true"></div>
       <div class="tbm-label" aria-hidden="true">記録</div>
       <button class="btn small ghost" id="btn-career">成績</button>
@@ -2999,9 +2999,9 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 
   <div class="panel" id="review" role="complementary" aria-labelledby="rv-title">
     <div class="rv-head"><h2 class="ttl serif" id="rv-title">振り返り</h2>
-      <span class="open-tag" id="rv-open-tag">全公開（4 席の手駒を表にしています）</span>
-      <label><input type="checkbox" id="rv-human">人間の手のみ</label>
-      <label><input type="checkbox" id="rv-coach" checked>実戦情報コーチ</label>
+      <span class="open-tag" id="rv-open-tag">全員の手駒を表示中</span>
+      <label><input type="checkbox" id="rv-human">人が打った手だけ</label>
+      <label><input type="checkbox" id="rv-coach" checked>当時わかっていた情報で分析</label>
       <label><input type="checkbox" id="rv-partner">相方の視点</label>
       <label id="rv-seatswitch-wrap" style="display:none">視点を切替<select id="rv-seatswitch"></select></label>
       <button class="btn small" id="rv-clarity">実戦レンズ際どさ</button>
@@ -3027,7 +3027,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
       <button class="btn small" type="button" id="rv-last" aria-label="最後の手へ">⏭</button>
       <span id="rv-seek-lbl" aria-hidden="true"></span>
     </div>
-    <div id="rv-legend"><strong>実戦情報レンズ（主評価）</strong>: その時点で知り得た情報だけで評価。✓ AIと一致　⚠ 読み切りの逃し　☆ 学習対象　⚡ 早打ち<br><strong>全公開レンズ（事後参考）</strong>: 実際の全手駒で答え合わせ。悪手判定や成績には使いません。</div>
+    <div id="rv-legend"><strong>当時わかっていた情報で分析（主の評価）</strong>: その時点で知り得た情報だけで評価。✓ AIと一致　⚠ 読み切りの逃し　☆ 学習対象　⚡ 早打ち<br><strong>全手駒で答え合わせ（事後の参考）</strong>: 実際の全員の手駒で答え合わせ。悪手判定や成績には使いません。</div>
     <div id="rv-worst" role="region" aria-label="悪手ランキング"></div>
     <div id="rv-list"></div>
   </div>
@@ -14324,7 +14324,7 @@ if (typeof document !== "undefined") (() => {
   /* ---- メニュー（作る・続き・順位表） ---- */
   function dupMenuModal(opts) {   /* v244.10 SC: opts.pick＝「保存した局面から」で選んでおく局面の id */
     const st = dupLoad(DUP_STATE_KEY);
-    const mb = modal('<h2 class="serif">セット対戦（仲間内）</h2>' +
+    const mb = modal('<h2 class="serif">同じ配りで競う（セット対戦）</h2>' +
       '<p class="note">同じ配りのセット（ランダムなら 1・4・8 局、保存した局面なら 1〜16 局）を仲間と別々に打ち、同じ配りを AI 4 人で打った卓（AI基準卓）との点の差で比べます。得点・成績・学習には入りません。</p>' +
       '<ol class="note dup-steps" style="margin:4px 0 8px;padding-left:1.4em"><li>「基準を計算して URL を作る」でセットを作る（数十秒〜数分）</li><li>できた URL か QR を仲間に送り、自分も「このセットを打つ」で打つ</li><li>打ち終えたら結果の URL を集め、「順位表」に貼って比べる</li></ol>' +
       (st && st.v === 1 && st.next < st.n ? '<p><button class="btn primary" id="dm-resume"></button></p>' : '') +
@@ -15338,8 +15338,9 @@ if (typeof document !== "undefined") (() => {
       const r = row(host);
       lbl(r, "親"); const ps = sel(G.SEATS.map(s => [s, seatDisp(s)]), o.parent, "親", "ed-parent"); ps.onchange = () => { o.parent = ps.value; paint(); }; r.appendChild(ps);
       lbl(r, "先取"); const ts = sel(DUP_TARGETS.map(v => [String(v), String(v)]), o.target, "先取", "ed-target"); ts.onchange = () => { o.target = +ts.value; paint(); }; r.appendChild(ts);
-      lbl(r, "局の前の点 NS"); const sn = sel(scoreOpts, o.scoresBefore.NS, "局の前の点 NS", "ed-sbns"); sn.onchange = () => { o.scoresBefore.NS = +sn.value; paint(); }; r.appendChild(sn);
-      lbl(r, "EW"); const se = sel(scoreOpts, o.scoresBefore.EW, "局の前の点 EW", "ed-sbew"); se.onchange = () => { o.scoresBefore.EW = +se.value; paint(); }; r.appendChild(se);
+      const tmNS = "あなた組（" + seatDisp("S") + "・" + seatDisp("N") + "）", tmEW = "相手組（" + seatDisp("E") + "・" + seatDisp("W") + "）";   /* v247.30 RA: NS・EW の字を出さない（F23）。保存の形は同じ */
+      lbl(r, "開始時の点 あなた組").title = tmNS; const sn = sel(scoreOpts, o.scoresBefore.NS, "開始時の点 " + tmNS, "ed-sbns"); sn.onchange = () => { o.scoresBefore.NS = +sn.value; paint(); }; r.appendChild(sn);   /* v247.34 ST: v247.30 の長い札が 390・320 で窓の横にはみ出した。見える札は組の名だけ（席の名は読み上げと title に） */
+      lbl(r, "相手組").title = tmEW; const se = sel(scoreOpts, o.scoresBefore.EW, "開始時の点 " + tmEW, "ed-sbew"); se.onchange = () => { o.scoresBefore.EW = +se.value; paint(); }; r.appendChild(se);
     };
     const fullErr = () => { const H = E.full.hands; const empty = G.SEATS.reduce((x, s) => x + H[s].filter(k => !k).length, 0); if (empty) return ["空きの枠が " + empty + " あります（駒を選ぶか、「ランダム補充」で残りを埋めてください）"]; const e = vaRootFull(H, G.SEATS.filter(s => H[s].filter(k => k === "し").length === 5)); return e ? [e] : []; };
     const fullBase = () => { const H = E.full.hands; return {initialHands: {N: H.N.slice(), W: H.W.slice(), S: H.S.slice(), E: H.E.slice()}, parent: E.full.parent, target: E.full.target, scoresBefore: Object.assign({}, E.full.scoresBefore), goshiHolders: G.SEATS.filter(s => H[s].filter(k => k === "し").length === 5)}; };
@@ -16688,7 +16689,7 @@ if (typeof document !== "undefined") (() => {
     const a = document.createElement("span"); a.className = "wi-pts"; a.textContent = line1;
     const b = document.createElement("span"); b.className = "wi-key"; b.textContent = line2;
     el.appendChild(a); el.appendChild(b);
-    if (app._watchReveal) { const c = document.createElement("span"); c.className = "open-tag wi-open"; c.textContent = "全公開（4 席の手駒を表にしています）"; el.appendChild(c); }   /* v223.14 OTG */
+    if (app._watchReveal) { const c = document.createElement("span"); c.className = "open-tag wi-open"; c.textContent = "全員の手駒を表示中"; el.appendChild(c); }   /* v223.14 OTG */
     el.hidden = false;
   }
   /* v247.29 V8: 共有で開いた局の点の見せ方 {kv: 点の記録なし, tg: 先取点}。対局を始め直すと app.scores が新しい物に替わるので効かなくなる */
@@ -17495,7 +17496,7 @@ if (typeof document !== "undefined") (() => {
     const keys = Object.keys(JOSEKI), seen = new Set();
     const row = k => { seen.add(k); const x = JK_EXTRA[k] || {};
       return '<button class="btn jk-row" data-jk="' + k + '"' + (x.tut ? ' data-try="1"' : '') + '><span class="jk2-nm">' + JOSEKI[k].name + '<span class="jk-sum">' + JOSEKI[k].sum + '</span></span>' +
-        (x.tut ? '<span class="jk2-tag">▶ 打てる</span>' : '') + (x.deal ? '<span class="jk2-tag jk2-tag-ex">例</span>' : '') + '</button>'; };
+        (x.tut ? '<span class="jk2-tag">▶ 練習できる</span>' : '') + (x.deal ? '<span class="jk2-tag jk2-tag-ex">例</span>' : '') + '</button>'; };
     const grp = (g, ks) => ks.length ? '<section class="jk2-grp"><h3 class="jk2-gh">' + g + '<small>' + ks.length + '</small></h3>' + ks.map(row).join("") + '</section>' : "";
     let groups = JK_GROUPS.map(([g, ks]) => grp(g, ks.filter(k => JOSEKI[k]))).join("");
     groups += grp("その他", keys.filter(k => !seen.has(k)));
@@ -17504,7 +17505,7 @@ if (typeof document !== "undefined") (() => {
     const m = modal('<h2 class="serif">定石カタログ</h2><p class="note">AI の相方と同じ約束ごとを、いつ使うかで分けました。</p>' +
       '<div class="jk2-tabs" role="group" aria-label="定石の絞り込み">' +
         '<button type="button" class="jk2-tab" id="jk-f-all" aria-pressed="true">全部 ' + keys.length + '</button>' +
-        '<button type="button" class="jk2-tab" id="jk-f-try" aria-pressed="false">▶ 打てる ' + nTry + '</button>' +
+        '<button type="button" class="jk2-tab" id="jk-f-try" aria-pressed="false">▶ 練習できる ' + nTry + '</button>' +
         '<button type="button" class="jk2-tab" id="jk-f-gl" aria-pressed="false">用語</button></div>' +
       '<div class="jk2-md" id="jk-md"><div class="jk2-side">' + groups + '</div><div class="jk2-detail" id="jk-detail" aria-live="polite"></div></div>' +
       '<div class="gl-list" id="jk-gl" hidden>' + terms + '</div>' +
@@ -22806,14 +22807,20 @@ if (typeof document !== "undefined") (() => {
     if (!e) { e = document.createElement("p"); e.id = "rv-kf"; e.className = "note"; list.parentNode.insertBefore(e, list); }
     let t = "";
     try { t = kfSummaryText(rec); } catch (err) { t = ""; }
-    e.textContent = t;
+    const sc = /評価の範囲は[^）]*）。?/.exec(t);   /* v247.32 RQ: 範囲と未評価の内訳は畳みへ（F03）。頭の文は結論だけ */
+    e.textContent = sc ? t.replace(sc[0], "").trim() : t;
     e.style.display = t ? "" : "none";
+    let box = $("rv-kf-more");
+    if (!box) { box = document.createElement("details"); box.id = "rv-kf-more"; box.className = "note rv-kf-more"; const su = document.createElement("summary"); su.textContent = "分析の範囲と未評価の理由"; box.appendChild(su);
+      const sp0 = document.createElement("p"); sp0.id = "rv-kf-scope"; sp0.className = "note"; box.appendChild(sp0); list.parentNode.insertBefore(box, list); }
+    const sp = $("rv-kf-scope"); if (sp) { sp.textContent = sc ? sc[0] : ""; sp.style.display = sc ? "" : "none"; }
     let e2 = $("rv-kfl");
-    if (!e2) { e2 = document.createElement("p"); e2.id = "rv-kfl"; e2.className = "note"; list.parentNode.insertBefore(e2, list); }
+    if (!e2) { e2 = document.createElement("p"); e2.id = "rv-kfl"; e2.className = "note"; box.appendChild(e2); }
     let t2 = "";
     try { kfLinesStart(rec); t2 = kfLineSummaryText(rec); } catch (err) { t2 = ""; }
     e2.textContent = t2;
     e2.style.display = t2 ? "" : "none";
+    box.style.display = sc || t2 ? "" : "none";
     try { kfQuizReviewEntry(rec, list); } catch (err) {}
     try { kfePaint(rec); } catch (err) {}
   }
@@ -25022,8 +25029,8 @@ if (typeof document !== "undefined") (() => {
     app._reviewLesson = lesson;
     if (!lesson) {
       title.textContent = "今回の振り返り";
-      body.innerHTML = '<p><span class="rvlf">事実：</span>実戦情報コーチが確定できる読み切りの逃しはありませんでした。</p>' +
-        '<p><span class="rvlf">次の狙い：</span>必要なら全手一覧や全公開レンズで、別の打ち方も確認できます。</p>';
+      body.innerHTML = '<p><span class="rvlf">事実：</span>当時わかっていた情報で確定できる読み切りの逃しはありませんでした。</p>' +
+        '<p><span class="rvlf">次の狙い：</span>必要なら全手一覧や「全手駒で答え合わせ」で、別の打ち方も確認できます。</p>';
       actions.hidden = true;
       return;
     }
@@ -25134,7 +25141,7 @@ if (typeof document !== "undefined") (() => {
     const best = r.rows[0];
     const fmt = x => (x.koma === null ? "なし" : x.koma) + (x.v >= 0 ? "+" : "") + x.v.toFixed(0);
     const dPar = played ? best.v - played.v : null;
-    mv.parNote = "全公開レンズ（事後参考・悪手判定には不使用）: " +
+    mv.parNote = "全手駒で答え合わせ（事後の参考・悪手の判定には使いません）: " +
       r.rows.map(x => (played && x === played ? "◆" : "") + fmt(x)).join(" ／ ") +
       (dPar != null ? (dPar > 0.5 ? ` → 最善との差 ${dPar.toFixed(0)}点相当` : " → 最善と一致 ✓") : "");
     renderReviewList();
@@ -25228,10 +25235,10 @@ if (typeof document !== "undefined") (() => {
         `${tm}` +
         `<span class="rv-btns">` +
         ((mv.action.type === "receive" || mv.action.type === "pass") && !mv.mcNote && !mv.forced
-          ? `<button class="rv-resume" data-mc="${i}">MC評価</button>` : "") +
+          ? `<button class="rv-resume" data-mc="${i}" title="この手とほかの候補を、AI の推定（モンテカルロ）で比べます">候補を比べる（推定）</button>` : "") +
         (mv.human && mv.cf && !mv.cf.agree && mv.cf.src === "solver" && !mv.lineNote
           ? `<button class="rv-resume" data-line="${i}">手順</button>` : "") +
-          (!mv.parNote ? `<button class="rv-resume" data-par="${i}" title="全手駒を公開した事後の答え合わせ。悪手判定には使いません">全公開</button>` : "") +
+          (!mv.parNote ? `<button class="rv-resume" data-par="${i}" title="全手駒を公開した事後の答え合わせ。悪手判定には使いません">全手駒で答え合わせ</button>` : "") +
         (app.reviewRec.initialHands && seatSwapTarget(mv) ? `<button class="rv-resume" data-swap="${i}">${seatSwapLabel(mv.seat)}</button>` : "") +
         `<button class="rv-resume" data-i="${i}">${canRewindLiveMatch(app.reviewRec, i) ? "▶ ここから再プレイ（対局を巻き戻す）" : "▶ ここから練習"}</button></span></span>`;
       item.addEventListener("click", ev => {
@@ -25870,7 +25877,7 @@ if (typeof document !== "undefined") (() => {
     try { kirikoRelease(true); } catch (e) {}   
     clearTimeout(app._wcT); { const wc = $("wincut"); if (wc) wc.classList.remove("show", "out"); }   
     $("main-screen").classList.remove("show");
-    $("setup-screen").style.display = "flex";
+    $("setup-screen").style.display = "";   /* v247.30 RA: "flex" を書くと PC（1024px 以上）の grid に勝って崩れた（F01）。ほかの戻り口と同じく CSS に任せる */
     syncSetupFormFromCfg();   
     renderKeikoPanel(); keikoEvalWeakAsync(); keikoEvalGradAsync();   
     renderDailyNote();   
@@ -26040,7 +26047,7 @@ if (typeof document !== "undefined") (() => {
     const v = id => { const e = $(id); return e ? e.value : ""; };
     const on = id => { const e = $(id); return !!(e && e.checked); };
     const who = v("cfg-S") === "human" ? "あなたが打つ" : "全席AI";
-    const ew = TIER_LABEL[v("cfg-EW")] || v("cfg-EW"), n = TIER_LABEL[v("cfg-N")] || v("cfg-N");
+    const ew = (TIER_LABEL[v("cfg-EW")] || v("cfg-EW")).replace(/（NN＠[^）]*）/, ""), n = (TIER_LABEL[v("cfg-N")] || v("cfg-N")).replace(/（NN＠[^）]*）/, "");   /* v247.34 ST: 要約にモデル名を出さない（F10） */
     
     const HELP = ["hints", "reading", "cand", "counts", "countsHold", "livebar", "riverseq", "explain", "sighonest", "pvPreview", "undo"];   
     mgIdleSync("cfg");   
@@ -26106,7 +26113,7 @@ if (typeof document !== "undefined") (() => {
       { const c = $("cfg-watchReveal"); if (c) c.addEventListener("change", vidWatchRecNote); } } }
   { const rb = $("btn-rec"); if (rb) { rb.addEventListener("click", () => { if (!vidLive.mr) vidLiveAsk(vidLiveStart); }); vidLivePlace(); window.addEventListener("resize", vidLivePlace); } }   /* v243.5 RB */   
   { const _bd = $("btn-daily"); if (_bd) { _bd.addEventListener("click", () => enterGame(false, true)); _bd.disabled = false; } }
-  { const _dn = $("daily-note") || $("daily-row"); if (_dn && _dn.parentNode && !$("btn-dupset")) { const r = document.createElement("div"); r.className = "actions"; r.id = "dupset-row"; const b = document.createElement("button"); b.className = "btn"; b.id = "btn-dupset"; b.textContent = "セット対戦（仲間内）"; b.addEventListener("click", () => dupMenuModal()); r.appendChild(b); _dn.parentNode.insertBefore(r, _dn.nextSibling); } }   /* v244.2 SL: 今日の一局の説明の下に 1 行（今日の一局の行に並べると 390px で 2 行に折れる＝古い煙 v223.8 MB） */   
+  { const _dn = $("daily-note") || $("daily-row"); if (_dn && _dn.parentNode && !$("btn-dupset")) { const r = document.createElement("div"); r.className = "actions"; r.id = "dupset-row"; const b = document.createElement("button"); b.className = "btn"; b.id = "btn-dupset"; b.textContent = "同じ配りで競う（セット対戦）"; b.addEventListener("click", () => dupMenuModal()); r.appendChild(b); _dn.parentNode.insertBefore(r, _dn.nextSibling); } }   /* v244.2 SL: 今日の一局の説明の下に 1 行（今日の一局の行に並べると 390px で 2 行に折れる＝古い煙 v223.8 MB） */   
   { const hb = $("count-hold"); if (hb) {
       const isKey = ev => ev.key === " " || ev.key === "Enter" || ev.key === "Spacebar";
       let t0 = 0, wasPin = false;
@@ -27969,20 +27976,21 @@ if (typeof document !== "undefined") (() => {
       '<div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost" id="drill-mix-go">▶ 挑戦</button></div>' +
       '</div>';
     const rows = list.map(function(d) {
-      const done = cleared.has(d.tut);
+      const done = cleared.has(d.tut), mates = DRILLS.filter(function(x) { return x.tut === d.tut && x.id !== d.id; }), tutT = (typeof TUT === "object" && TUT[d.tut] && TUT[d.tut].title) || "";   /* v247.33 LN: 同じ教材を開くカード（F07） */
       return '<div class="drill-card">' +
         '<div class="drill-head"><b>' + d.title + '</b>' +
-        (done ? '<span class="badge b-ok">✓ 済</span>' : '') +
-        (LIVE_TUT[d.tut] ? '<span class="badge b-live">実戦</span>' : '') +
+        (done ? '<span class="badge b-ok">' + (mates.length ? "✓ 教材は修了" : "✓ 済") + '</span>' : '') +
+        (LIVE_TUT[d.tut] ? '<span class="badge b-live">実戦</span>' : '<span class="badge b-fix" title="相手の手は決まっています。相手の強さの設定は効きません">手順</span>') +
         '<span class="drill-cc">' + (CONCEPTS[d.concept] || "") + '</span></div>' +
         '<div class="drill-goal">' + d.goal + '</div>' +
-        '<div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost drill-go" data-did="' + d.id + '">▶ 挑戦</button></div>' +
+        (mates.length && tutT ? '<div class="note drill-share">共通の教材：' + escapeHtml(tutT) + '（' + escapeHtml(mates.map(function(x) { return "「" + x.title + "」"; }).join("")) + 'と同じ教材です）</div>' : '') +
+        '<div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost drill-go" data-did="' + d.id + '" aria-label="' + escapeHtml("▶ 挑戦：" + d.title) + '">▶ 挑戦</button></div>' +
         '</div>';
     }).join("");
     const hasLive = list.some(function(d) { return LIVE_TUT[d.tut]; });
     const diffCtl = hasLive ? ('<div class="coach-tier-wrap" style="margin-bottom:12px">' +
-      '<div class="lbl2">相手の強さ</div>' +
-      '<div class="coach-tier" id="dl-diff">' +
+      '<div class="lbl2">相手の強さ（「実戦」のカードだけ）</div>' +
+      '<div class="coach-tier" id="dl-diff" role="group" aria-label="相手の強さ（実戦のドリルだけ）">' +
       '<button type="button" data-diff="easy">やさしい</button>' +
       '<button type="button" data-diff="normal">ふつう</button>' +
       '<button type="button" data-diff="hard">つよい</button></div>' +
@@ -27994,7 +28002,7 @@ if (typeof document !== "undefined") (() => {
       '<div class="row"><button class="btn primary" id="dl-close">閉じる</button></div>');
     const diffBox = m.querySelector("#dl-diff");
     if (diffBox) {
-      const syncDiff = function() { diffBox.querySelectorAll("[data-diff]").forEach(function(b) { b.classList.toggle("on", b.dataset.diff === app.drillDiff); }); };
+      const syncDiff = function() { diffBox.querySelectorAll("[data-diff]").forEach(function(b) { const on = /** @type {HTMLElement} */ (b).dataset.diff === app.drillDiff; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); };   /* v247.30 RA: 選んだ強さを読み上げにも（F28） */
       diffBox.querySelectorAll("[data-diff]").forEach(function(b) { b.onclick = function() { app.drillDiff = b.dataset.diff; syncDiff(); }; });
       syncDiff();
     }
@@ -28361,7 +28369,7 @@ if (typeof document !== "undefined") (() => {
       if (action) { action.textContent = "復習する"; action.onclick = () => srsReviewStart(); }
       if (dismissBtn) { dismissBtn.textContent = "今日はいい"; dismissBtn.onclick = keikoDismissToday; }
     } else if (kind === "weak") {
-      if (desc) desc.textContent = data.label + " が弱点です";
+      if (desc) desc.textContent = data.label + " で AI と違う手が多めです";   /* v247.31 SW（F02） */
       if (diag) {
         diag.style.display = "";
         diag.textContent = "習熟度 " + Math.round(data.m * 100) + "（" + data.s.seen + "手）　" + conceptDiag(data.s, data.m);
@@ -28513,7 +28521,7 @@ if (typeof document !== "undefined") (() => {
             '</div>';
         }).join("");
         const insufTxt = insuf.length ? '<p class="note">データ不足（5手未満）: ' + insuf.map(function(r) { return r.label; }).join("、") + '</p>' : "";
-        body = '<p class="note">習熟度の低い概念（＝弱点）から順に表示。上位ほど優先的に練習を。数値はAI最善との一致・読み切り・合図の的中を総合した目安です。</p>' +
+        body = '<p class="note">目安の低い概念から順に表示。上の概念から練習すると効きやすい所です。数値はAI最善との一致・読み切り・合図の的中を総合した目安です。</p>' +
           bars + insufTxt;
       }
       const m = modal('<h2 class="serif">概念別プロフィール</h2>' + body +
@@ -28911,14 +28919,14 @@ if (typeof document !== "undefined") (() => {
     const agP = K.nt ? K.ntAg / K.nt * 100 : null, cvOk = K.opp >= CT_MIN;
     const cards =
       ctRingCard("判断の一致（暫定）", ctPct(K.ntAg, K.nt), agP, `AI と同じ ${K.ntAg}/${K.nt} 手（${scopeTxt}）`, K.nt < CT_MIN, "ct-r-ag", null,
-        "選択肢が 2 つ以上の手で、AI の推奨と同じ手の割合。微差と大悪手を区別しない暫定の数" + (K.nt < CT_MIN ? `。あと ${CT_MIN - K.nt} 手でたしかな数に` : "")) +
+        "選択肢が 2 つ以上の手で、AI の推奨と同じ手の割合。微差と大悪手を区別しない暫定の数。対局履歴の「全手のAI一致」は一択の手も数えるので、値が違います" + (K.nt < CT_MIN ? `。あと ${CT_MIN - K.nt} 手でたしかな数に` : "")) +
       ctRingCard("確定読み切り", cvOk ? ctPct(K.conv, K.opp) : "—", cvOk ? K.conv / K.opp * 100 : null,
         cvOk ? `${K.conv}/${K.opp} 局・95%の目安 ${Math.round(ci[0] * 100)}〜${Math.round(ci[1] * 100)}%（${scopeTxt}）`
-          : `データ収集中（確定の局面が来た局 ${K.opp}/${CT_MIN}・${scopeTxt}）${K.opp ? `。今は ${K.conv}/${K.opp}` : ""}`, !cvOk, "ct-r-cv", cvOk ? ci : null,
+          : `判定できた局 ${K.opp} 局（${CT_MIN} 局から割合を出します・${scopeTxt}）${K.opp ? `。うち逃さなかった ${K.conv} 局` : ""}`, !cvOk, "ct-r-cv", cvOk ? ci : null,
         cvOk ? "勝ちが確定した局面が来た局のうち、読み切って逃さなかった局の割合。外の薄い弧が 95% の目安" : `あと ${CT_MIN - K.opp} 局で割合が出ます`) +
-      ctTile("未克服の逃し", M.open, "件", M.all ? `逃し庫 ${M.all} 件のうち、まだ克服していない物` : "読み切りを逃した局面はまだありません",
+      ctTile("要復習の見逃し", M.open, "件", M.all ? `保存した見逃し ${M.all} 件のうち、まだ解き直して正解していない物` : "読み切りを逃した局面はまだありません",
         M.open ? `<button type="button" class="btn ct-go" id="ct-miss">解き直す</button>` : "") +
-      ctTile("今日の復習", M.due, "問", M.due ? "間隔をあけて解き直す札（1・3・7・17・40 日）" : "今日の札はありません",
+      ctTile("今日の復習", M.due, "問", M.due ? "間隔をあけて解き直す問題（1・3・7・17・40 日目）" : "今日の復習問題はありません。詰めごいたを解くのも練習になります",
         M.due ? `<button type="button" class="btn ct-go" id="ct-srs">復習する</button>` : "") +
       (M.tried >= CT_MIN
         ? (() => { const w = ctWilson(M.ok, M.tried); return `<div class="ct-card ct-wide"><div class="ct-l">解き直しの克服率</div><div class="ct-v">${ctBig(ctPct(M.ok, M.tried))}</div><div class="ct-s">${M.ok}/${M.tried} 件。95%の目安 ${Math.round(w[0] * 100)}〜${Math.round(w[1] * 100)}%</div></div>`; })()
@@ -28926,7 +28934,7 @@ if (typeof document !== "undefined") (() => {
     const top = CT_AXES.map(a => ({a, s: K.ax[a.k]})).filter(x => x.s.seen >= CT_MIN).sort((x, y) => y.s.dev / y.s.seen - x.s.dev / x.s.seen)[0];
     const topHtml = top
       ? `<div class="ct-top"><span class="ct-tk">いちばん AI と合わない所</span><b>${top.a.l}</b><span class="ct-ts">合わない ${top.s.dev}/${top.s.seen} 手（${Math.round(top.s.dev / top.s.seen * 100)}%）</span>` +
-        `<button type="button" class="btn ct-go" id="ct-to-weak">弱点分析を見る</button></div>` : "";
+        `<button type="button" class="btn ct-go" id="ct-to-weak">傾向と逃しを見る</button></div>` : "";
     return `<div class="ct-cards">${cards}</div>${topHtml}`;
   }
   function ctAxesHtml(scope) {
@@ -28941,7 +28949,7 @@ if (typeof document !== "undefined") (() => {
       .sort((x, y) => (x.s.seen < CT_MIN) - (y.s.seen < CT_MIN) || (y.s.seen ? y.s.dev / y.s.seen : 0) - (x.s.seen ? x.s.dev / x.s.seen : 0))
       .map(x => row(x.a, x.s)).join("");
     const pr = K.ax.pair;
-    return `<div class="ct-h">4 つの軸 <span>AI の推奨と合わなかった手の割合（高いほど弱い・多い順・${scope === "recent" ? "直近" : "全期間"} ${K.games} 局）</span></div>${rows}` +
+    return `<div class="ct-h">4 つの軸 <span>AI と違う手を選んだ割合（多い順・${scope === "recent" ? "直近" : "全期間"} ${K.games} 局）</span></div><p class="note ct-diffnote">AI と違う手が悪い手とは限りません（僅差の手や、相方との取り決めの違いも入ります）。根拠のある失敗は「逃し」（勝ちが確定していたのに逃した局面）だけです。</p>${rows}` +   /* v247.31 SW: 違う＝弱いと読ませない（F02） */
       `<div class="ct-pair" data-ct-axis="pair"><b>相方連携（別枠）</b>　相方・相手の読みと合図の発信: ` +
       (pr.seen < CT_MIN ? `データ収集中（${pr.seen} 手）` : `合わない ${pr.dev}/${pr.seen} 手`) +
       `。AI の癖への一致を測る面があるので、4 つの軸と順位を付けません。</div>` +
@@ -28972,7 +28980,7 @@ if (typeof document !== "undefined") (() => {
   }
   function ctWide() { try { return matchMedia("(min-width:1000px)").matches; } catch (e) { return false; } }
   function careerTabsHtml(P, diag) {
-    const tabs = [["sum", "サマリー"], ["weak", "弱点分析"], ["hist", "対局履歴・傾向"]];
+    const tabs = [["sum", "サマリー"], ["weak", "傾向と逃し"], ["hist", "対局履歴・傾向"]];
     const tl = `<div class="ct-tabs" role="tablist" aria-label="成績の見方">` + tabs.map(([k, l], i) =>
       `<button type="button" role="tab" id="ct-tab-${k}" aria-controls="ct-p-${k}" aria-selected="${i ? "false" : "true"}" tabindex="${i ? -1 : 0}">${l}</button>`).join("") + `</div>`;
     const sc = `<div class="ct-scope" role="group" aria-label="集計の範囲">` +
@@ -28982,7 +28990,7 @@ if (typeof document !== "undefined") (() => {
     const sum = P.empty != null
       ? P.empty + (P.past || "")
       : `${sc}<div id="ct-kpi">${ctKpiHtml(_ctScope)}</div><div class="ct-h">これまでの集計 <span>全期間・ここの AI一致は全部の手で数える</span></div>${P.grid || ""}${P.past || ""}`;
-    const weak = P.empty != null ? `<p class="note">記録がたまると、ここに軸ごとの弱点が出ます。</p>${P.tempo || ""}`
+    const weak = P.empty != null ? `<p class="note">記録がたまると、ここに軸ごとの AI との違いと逃しが出ます。</p>${P.tempo || ""}`
       : `<div id="ct-axes">${ctAxesHtml(_ctScope)}</div>${P.bars || ""}${P.tempo || ""}`;
     const hist = (P.empty != null ? "" : ctTrendHtml() + ctGamesHtml()) + pstyle + (P.kft || "") + (P.grad || "") +
       (P.rankHtml ? `<div class="ct-rank">${P.rankHtml}</div>` : "") +
@@ -29058,9 +29066,9 @@ if (typeof document !== "undefined") (() => {
       const grid = `<div class="sgrid">` +
         cell(eff.length, "局", (() => { const b = cs.filter(c => c.hinted && c.undone).length, a = cs.filter(c => c.hinted && !c.undone).length;   
           return a || b ? [a ? `推奨手表示${a}局` : "", b ? `1手戻し${b}局` : ""].filter(Boolean).join("・") + "は除外" : ""; })()) +
-        cell(tot.h ? Math.round(tot.ag / tot.h * 100) + "%" : "—", "AI一致", `${tot.ag}/${tot.h}手`) +
+        cell(tot.h ? Math.round(tot.ag / tot.h * 100) + "%" : "—", "全手のAI一致", `${tot.ag}/${tot.h}手（一択の手も含む）`) +
         cell(tot.ms, "読み切り逃し", hasty ? `うち⚡早打ち${hasty}` : "") +
-        cell(`${drills}/${allM.length}`, "克服/逃し庫", unsolved ? `未消化${unsolved}件` : "全件消化") +
+        cell(`${drills}/${allM.length}`, "正解/見逃し", unsolved ? `要復習${unsolved}件` : "すべて復習済み") +
         (app.puzzleStats.tried ? cell(`${app.puzzleStats.solved}/${app.puzzleStats.tried}`, "詰めごいた", "") : "") +
         `</div>`;
       const bar = (lbl, t) => {
@@ -29409,7 +29417,7 @@ if (typeof document !== "undefined") (() => {
       moves: r.moves.map(x => ({seat: x.seat, action: {type: x.action.type, koma: x.action.koma || null}, human: false}))};
     const pr = tsumeProg(p.id); pr.attempts = Math.min(1000000, pr.attempts + 1); pr.lastAt = Date.now(); tsumeSave();
     app.tutReveal = p.vis === "full";
-    const label = "詰めごいた " + tsumeStarText(p.stars) + " " + (TS_CAT[p.cat] || "") + "「" + p.title + "」 — " + p.goal.label + (p.vis === "full" ? "（全員の手駒が見えます）" : "（見えるのは自分の手駒と場だけ）");
+    const label = "詰めごいた " + tsumeStarText(p.stars) + " " + (TS_CAT[p.cat] || "") + " 第" + (TSUME_SET.indexOf(p) + 1) + "問 — " + p.goal.label + (p.vis === "full" ? "（全員の手駒が見えます）" : "（見えるのは自分の手駒と場だけ）");
     startPractice(rec, p.pos.idx, {tsume: {id: p.id, t0: Date.now(), first: null, hint: 0, key: null, ok: false, shown: false},
       judged: false, srcMv: null, move: {type: "pass", koma: null}, why: ""}, escapeHtml(label));
     if (app.drill && app.drill.tsume) status("詰めごいた: " + p.goal.label + "。あなたの手番です。");
@@ -29453,8 +29461,8 @@ if (typeof document !== "undefined") (() => {
   function tsumeBar(p) {
     const old = document.getElementById("ts-bar"); if (old) old.remove();
     const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-    const bar = mk("section", "ts-bar"); bar.id = "ts-bar"; bar.setAttribute("aria-label", "詰めごいたの目当て");
-    bar.appendChild(mk("p", "ts-goal", "目当て: " + p.goal.label + (p.vis === "full" ? "（全員の手駒が見えます）" : "（見えるのは自分の手駒と場だけ）")));
+    const bar = mk("section", "ts-bar"); bar.id = "ts-bar"; bar.setAttribute("aria-label", "詰めごいたの目標");   /* v247.30 RA: 目当て → 目標（F20） */
+    bar.appendChild(mk("p", "ts-goal", "目標: " + p.goal.label + (p.vis === "full" ? "（全員の手駒が見えます）" : "（見えるのは自分の手駒と場だけ）")));
     const row = mk("div", "ts-tools");
     const hb = /** @type {HTMLButtonElement} */ (mk("button", "btn small", "ヒント 1/3")); hb.type = "button"; hb.id = "ts-hint-btn";
     const mb = /** @type {HTMLButtonElement} */ (mk("button", "btn small", "残り駒のメモ")); mb.type = "button"; mb.id = "ts-memo-btn"; mb.setAttribute("aria-expanded", "false"); mb.setAttribute("aria-controls", "ts-memo");
@@ -29563,7 +29571,7 @@ if (typeof document !== "undefined") (() => {
     const t = d.tsume, p = tsumeById(t.id); if (!p || t.shown) return; t.shown = true;
     cancelAppTimer(); app.stopped = true;
     const r = !t.ok && p.refute[t.key];
-    const v = t.ok ? "✓ 正解" : "✗ 罠にかかりました";
+    const v = t.ok ? "✓ 正解" : "✗ この手では目標に届きません";   /* v247.30 RA: 評価の強い「罠」をやめる（F20） */
     bannerVerdict(v); log("判定: " + v + "（" + tsumeSay(t.key) + "）", true);
     const back = (app._fromSetup || (app.daily && !(app.preDrill && app.preDrill.live))) ? {label: "はじめの画面へ", fn: stopToSetup} : {label: "対局へ戻る", fn: endPractice};
     const nx = tsumeNext(p.id);
@@ -29577,7 +29585,7 @@ if (typeof document !== "undefined") (() => {
     btns.push({label: "一覧へ", fn: () => openPuzzle()});
     btns.push(back);
     const txt = t.ok ? p.explain : (r ? r.reason : "正解は「" + tsumeSay(p.best[0]) + "」でした。");
-    actionbar("<b>" + escapeHtml(v) + "</b> " + escapeHtml(txt), btns);
+    actionbar("<b>" + escapeHtml(v) + "</b> " + escapeHtml(txt) + ' <span class="ts-theme">（この問題のテーマ：「' + escapeHtml(p.title) + '」）</span>', btns);   /* v247.33 LN: 題は解いた後に（F19） */
     status("詰めごいた: " + v);
   }
   function openPuzzle(band) {
@@ -29650,6 +29658,21 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.34", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "調整の「AIの強さ・挙動」で、ふだん使う項目を先に、AI の方式と較正の値を畳みの中にまとめました", p: [
+      "「AIの間合い（AIが打つまでの待ち時間）」などを先に並べ、受けMC評価・終盤Solver・手駒の推定表示は「AIの詳細設定・検証（方式と較正の値）」を開くと選べます。設定の値と保存は前と同じです。",
+      "はじめの画面の要約にモデル名を出さず、今日の一局の説明（成績に入るのはその日の1回目だけ）を隠さないようにしました。対局の上の釦は「詰めごいた」「定石」、セット対戦は「同じ配りで競う（セット対戦）」、定石の札は「▶ 練習できる」と、ホームと同じ名前にそろえました。"]},
+    {v: "v247.33", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "協調ドリルで、同じ教材を開くカードと、相手の強さが効くカードがわかるようにしました", p: [
+      "同じ教材を開くカードには「共通の教材：…（「…」と同じ教材です）」と書き、修了の印は「✓ 教材は修了」にしました。「実戦」でないカードには「手順」の札を付け、相手の強さの見出しは「相手の強さ（「実戦」のカードだけ）」にしました。",
+      "詰めごいたを解く間の帯は題の代わりに「第 N 問」と出し、題（この問題のテーマ）は答えの後に出します。一覧の題は前のままです。"]},
+    {v: "v247.32", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "振り返りで、手駒を見せる札と、全員の手駒で答え合わせする釦の名前を分けました", p: [
+      "振り返りの見出しの札は「全員の手駒を表示中」、各手の釦は「全手駒で答え合わせ」と呼び分けます。チェックは「当時わかっていた情報で分析」「人が打った手だけ」、各手の「MC評価」は「候補を比べる（推定）」にしました。",
+      "振り返りの頭の文は結論だけにし、評価の範囲と未評価の内訳、途中の手の上がり筋の件数は「分析の範囲と未評価の理由」を開くと読めます。数え方は変えていません。"]},
+    {v: "v247.31", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "成績で、AI と違う手を「弱い」と言わないようにしました", p: [
+      "成績の 4 つの軸は「AI と違う手を選んだ割合」と呼び、違う手が悪い手とは限らないことを書きました。根拠のある失敗は、勝ちが確定していたのに逃した「逃し」だけです。タブと釦の「弱点分析」は「傾向と逃し」にしました。",
+      "「未克服の逃し」は「要復習の見逃し」、「逃し庫」は「保存した見逃し」、「今日の札」は「今日の復習問題」と呼びます。履歴の「AI一致」は一択の手も数える「全手のAI一致」と書き、判断の一致と数が違う訳を添えました。数え方は変えていません。"]},
+    {v: "v247.30", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "PC でホームへ戻った時に、はじめの画面の並びが崩れないようにしました", p: [
+      "広い画面で対局や練習からホームへ戻ると、2 列の並びが 1 列に崩れていたのを直しました。",
+      "局面エディタの点の欄を「NS／EW」から「あなた組／相手組」の名にし、詰めごいたで外れた時の見出しを「この手では目標に届きません」に、「目当て」を「目標」にしました。「文字を大きく」は効く所に合わせて「対局の文字を大きく」と呼び、協調ドリルの相手の強さは選んだ物を読み上げるようにしました。"]},
     {v: "v247.29", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "駒を伏せた動画を共有する時に、棋譜の URL を付けないようにしました", p: [
       "動画で手駒や伏せ駒を 1 つでも伏せた時は、共有・X・LINE に棋譜の URL を付けません。全部の駒が入った棋譜を渡したい時は「全公開の棋譜も渡す…」から URL・QR コード・棋譜のコピーを選べます。",
       "共有の URL で開いた局は、その局の先取点を使い、点の記録が無い局は点を「–」で見せます。3D の横長・縦長の横の欄も、駒が着くまでは 1 手前のままにしました。音を入れられない環境では、形の名前を「動画（この環境では音なし）」にします。"]},
@@ -29836,7 +29859,7 @@ if (typeof document !== "undefined") (() => {
       "AIに1手だけ、または終局まで打たせることができます。終局の手前では、確定読み切り・全公開パー・受けの候補比較で、その局面を確かめられます。",
       "手ごとにコメントを書け（1手140字・全体200字まで）、スタディを共有でURL（短ければQR）にして仲間に渡せます。受け取った人は同じ分岐とコメントを見られます。"]},
     {v: "v244.2", d: "2026-12-08", tag: "ui", tagJa: "セット対戦を追加", t: "同じ配りのセットを仲間と別々に打って比べる「セット対戦」を足しました", p: [
-      "はじめの画面の「セット対戦（仲間内）」で、1局・4局・8局のセットを作り、URLかQRで仲間に送れます。作る時に、4人とも強いAIで打った基準卓をこの端末で計算してURLに入れます。",
+      "はじめの画面の「同じ配りで競う（セット対戦）」で、1局・4局・8局のセットを作り、URLかQRで仲間に送れます。作る時に、4人とも強いAIで打った基準卓をこの端末で計算してURLに入れます。",
       "受け取った人は同じ配り・同じ条件（相手と相方は強いAI・コーチなし）で打ち、局ごとに基準卓との差（対AI基準差）を見ます。途中でやめても続きから打てます。",
       "打ち終わったら結果のURLを送り合い、順位表に貼り付けるかカメラで続けて読むと、3人以上で順位点（MP）と平均との差も出ます。",
       "セット対戦の局は、成績・学習・卒業帳には入りません。結果は各端末で作るので、書き換えを防ぐ仕組みはありません（仲間内の目安です）。"]},
@@ -30434,7 +30457,7 @@ if (typeof document !== "undefined") (() => {
   $("btn-settings").addEventListener("click", () => {
     const m = modal(`
       <h2 class="serif">調整</h2>
-      <div class="aj-bar"><span class="aj-hint">説明は 1 行だけ出しています</span><button type="button" class="btn small ghost" id="aj-big-btn" aria-pressed="${app.cfg.bigText ? "true" : "false"}">文字を大きく</button><button type="button" class="btn small ghost" id="aj-desc-btn" aria-pressed="false">説明を表示</button></div>
+      <div class="aj-bar"><span class="aj-hint">説明は 1 行だけ出しています</span><button type="button" class="btn small ghost" id="aj-big-btn" aria-pressed="${app.cfg.bigText ? "true" : "false"}">対局の文字を大きく</button><button type="button" class="btn small ghost" id="aj-desc-btn" aria-pressed="false">説明を表示</button></div>
       <!-- O3(v70): 約20項目を5群のdetailsに整理。よく触る「コーチ」「操作」は既定open、他は既定closed。 -->
       <details class="settings-group" open>
         <summary>① コーチ</summary>
@@ -30484,24 +30507,7 @@ if (typeof document !== "undefined") (() => {
       <details class="settings-group">
         <summary>② AIの強さ・挙動</summary>
         <div class="sg-body">
-          <label class="toggle"><input type="checkbox" id="s-mc" ${app.cfg.mc ? "checked" : ""}>
-            <span>${toggleLabelHtml("mc")}</span></label>
-          <label class="toggle"><input type="checkbox" id="s-solver" ${app.cfg.solver ? "checked" : ""}>
-            <span>${toggleLabelHtml("solver")}</span></label>
-          <label class="toggle"><input type="checkbox" id="s-ousig" ${app.cfg.ouSignal ? "checked" : ""}>
-            <span>王を持っている合図（広げた合図）<span class="desc">1巡目香→2巡目のし・3巡目のし＝王を持っている合図。王を持つ人はしを早捨てして高得点上がりを狙い、相方はしを温存します。AIはあなたのしもこの合図で読みます。王なしのAIはだましの合図を避けて合図文脈のし攻めを控え、合図前に既にしを2枚以上見せている相方のしは「し余り」と読んで王推定しません。さらにAIはあなたの合図の的中実績を局終了時に遡及検証して信頼度を学習します。だましの合図が続くと合図を読まなくなり、上がりを通すなどの高リスク連携は実績で信頼が確立してから有効になります。</span></span></label>
-          <label class="toggle"><input type="checkbox" id="s-explain" ${app.cfg.explain ? "checked" : ""}>
-            <span>${toggleLabelHtml("explain")}</span></label>
-          <label class="toggle">推定グリッド（ベイズ）
-            <select id="s-belief">
-              <option value="off" ${app.cfg.belief === "off" ? "selected" : ""}>表示しない</option>
-              <option value="C" ${app.cfg.belief === "C" ? "selected" : ""}>MC事前+行動 λ0.2（推奨・最良較正）</option>
-              <option value="D" ${app.cfg.belief === "D" ? "selected" : ""}>MC事前+行動 λ0.2 K=1024（高精度）</option>
-              <option value="B" ${app.cfg.belief === "B" ? "selected" : ""}>MC伏せ事前のみ</option>
-              <option value="A" ${app.cfg.belief === "A" ? "selected" : ""}>数え上げ（一様・厳密）</option>
-            </select>
-            <span class="desc">「Wが香を持つ確率80%」式の保持推定。較正検証済み（Brier: A 0.156 / B 0.153 / C 0.141 — エンジン忠実移植後に4.0万件で再較正）。自分の視点情報のみ使用。</span></label>
-          <label class="toggle">AIの間合い
+          <label class="toggle">AIの間合い（AIが打つまでの待ち時間）
             <select id="s-speed">
               <option value="200" ${app.cfg.speed === 200 ? "selected" : ""}>最速</option>
               <option value="550" ${app.cfg.speed === 550 ? "selected" : ""}>速い</option>
@@ -30510,6 +30516,26 @@ if (typeof document !== "undefined") (() => {
             </select></label>
           <label class="toggle"><input type="checkbox" id="s-tempo" ${app.cfg.tempo ? "checked" : ""}>
             <span>${toggleLabelHtml("tempo")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-ousig" ${app.cfg.ouSignal ? "checked" : ""}>
+            <span>王を持っている合図（広げた合図）<span class="desc">1巡目香→2巡目のし・3巡目のし＝王を持っている合図。王を持つ人はしを早捨てして高得点上がりを狙い、相方はしを温存します。AIはあなたのしもこの合図で読みます。王なしのAIはだましの合図を避けて合図文脈のし攻めを控え、合図前に既にしを2枚以上見せている相方のしは「し余り」と読んで王推定しません。さらにAIはあなたの合図の的中実績を局終了時に遡及検証して信頼度を学習します。だましの合図が続くと合図を読まなくなり、上がりを通すなどの高リスク連携は実績で信頼が確立してから有効になります。</span></span></label>
+          <label class="toggle"><input type="checkbox" id="s-explain" ${app.cfg.explain ? "checked" : ""}>
+            <span>${toggleLabelHtml("explain")}</span></label>
+          <details class="coach-adv ai-adv">
+            <summary>AIの詳細設定・検証（方式と較正の値）</summary>
+            <label class="toggle"><input type="checkbox" id="s-mc" ${app.cfg.mc ? "checked" : ""}>
+              <span>${toggleLabelHtml("mc")}</span></label>
+            <label class="toggle"><input type="checkbox" id="s-solver" ${app.cfg.solver ? "checked" : ""}>
+              <span>${toggleLabelHtml("solver")}</span></label>
+            <label class="toggle">手駒の推定表示（推定グリッド・ベイズ）
+              <select id="s-belief">
+                <option value="off" ${app.cfg.belief === "off" ? "selected" : ""}>表示しない</option>
+                <option value="C" ${app.cfg.belief === "C" ? "selected" : ""}>MC事前+行動 λ0.2（推奨・最良較正）</option>
+                <option value="D" ${app.cfg.belief === "D" ? "selected" : ""}>MC事前+行動 λ0.2 K=1024（高精度）</option>
+                <option value="B" ${app.cfg.belief === "B" ? "selected" : ""}>MC伏せ事前のみ</option>
+                <option value="A" ${app.cfg.belief === "A" ? "selected" : ""}>数え上げ（一様・厳密）</option>
+              </select>
+              <span class="desc">「Wが香を持つ確率80%」式の保持推定。較正検証済み（Brier: A 0.156 / B 0.153 / C 0.141 — エンジン忠実移植後に4.0万件で再較正）。自分の視点情報のみ使用。</span></label>
+          </details>
           <p class="note">変更は次のAIの手番からすぐに反映されます。振り返りの意図表示は設定に関わらず常に記録されています。</p>
         </div>
       </details>
@@ -30578,7 +30604,7 @@ if (typeof document !== "undefined") (() => {
           <label class="toggle"><input type="checkbox" id="s-cud" ${app.cfg.cud ? "checked" : ""}>
             <span>色覚サポート（CUD）<span class="desc">相方（●）と敵（◆）を色だけでなく形でも区別し、明度差を強めます。形勢バーにも斜線パターンを追加します。</span></span></label>
           <label class="toggle"><input type="checkbox" id="s-bigtext" ${app.cfg.bigText ? "checked" : ""}>
-            <span>文字を大きく<span class="desc">対局画面の小さい字（席の名・残り枚数・手番の札・凡例など）を 12〜13px に大きくします（既定OFF）。</span></span></label>
+            <span>対局の文字を大きく<span class="desc">対局画面の小さい字（席の名・残り枚数・手番の札・凡例など）を 12〜13px に大きくします（既定OFF）。</span></span></label>
           <label class="toggle">読み上げ詳細度（スクリーンリーダー）
             <select id="s-srverbosity" style="margin-top:4px">
               <option value="key" ${app.cfg.srVerbosity === "key" ? "selected" : ""}>要所のみ（自分の操作結果・手番・上がり等）</option>
