@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-4K6sqNW9MD2qBWGV6/I0dzn0x9kWzccY4/cypQeoTUY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-htaCOziKl9B0J8FM54KsJYdYgY3bNsQSEgIxorBP7Zg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2701,7 +2701,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.28 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.28</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.29 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.29</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -16131,6 +16131,7 @@ if (typeof document !== "undefined") (() => {
       out.dealSeq = rec.dealSeq;
     if ((opt.preserveLive || opt.keepMeta) && rec.hinted === true) out.hinted = true;
     if (REC_TARGETS.has(rec.target)) out.target = rec.target;
+    if (rec.kvText === true) out.kvText = true;   /* v247.29 V8: 点の記録が無い局（棋譜の文から）は、読み込んだ後も 0 点を今の点として見せない */
     if (IMPORT_SEATS.has(rec.humanSeat)) out.humanSeat = rec.humanSeat;
     if ((opt.preserveLive || opt.trustOrigin) && rec.origin === "local") out.origin = "local";
     if (recIdOk(rec.rid)) out.rid = rec.rid;
@@ -16690,17 +16691,19 @@ if (typeof document !== "undefined") (() => {
     if (app._watchReveal) { const c = document.createElement("span"); c.className = "open-tag wi-open"; c.textContent = "全公開（4 席の手駒を表にしています）"; el.appendChild(c); }   /* v223.14 OTG */
     el.hidden = false;
   }
+  /* v247.29 V8: 共有で開いた局の点の見せ方 {kv: 点の記録なし, tg: 先取点}。対局を始め直すと app.scores が新しい物に替わるので効かなくなる */
+  function scoreView() { const v = app._scoreView; return v && v.sc === app.scores ? v : null; }
   function renderScores() {
     $("round-label").textContent = app.parent ? `親: ${seatDisp(app.parent)}` : "";
     const tb = $("tug-bar");
     if (tb) {
       applyScoreInkShift(tb);   
-      const tgt = app.cfg.target || 150;
-      const nsP = Math.max(0, Math.min(100, app.scores.NS / tgt * 100));
-      const ewP = Math.max(0, Math.min(100, app.scores.EW / tgt * 100));
+      const sv = scoreView(), kv = !!(sv && sv.kv), tgt = (sv && sv.tg) || app.cfg.target || 150;   /* v247.29 V8 */
+      const nsP = kv ? 0 : Math.max(0, Math.min(100, app.scores.NS / tgt * 100));
+      const ewP = kv ? 0 : Math.max(0, Math.min(100, app.scores.EW / tgt * 100));
       { const _n = $("tug-ns-n"), _e = $("tug-ew-n"), _r = $("tug-rd");   
-        if (_n) _n.textContent = app.scores.NS;
-        if (_e) _e.textContent = app.scores.EW;
+        if (_n) _n.textContent = kv ? "–" : String(app.scores.NS);
+        if (_e) _e.textContent = kv ? "–" : String(app.scores.EW);
         if (_r) _r.textContent = "第" + Math.max(1, app.gameNo) + "局"; }
       
       
@@ -16708,9 +16711,9 @@ if (typeof document !== "undefined") (() => {
       const n = tb.querySelector(".tug-ns"), e = tb.querySelector(".tug-ew");
       if (n) { const segN = nsP / 100 * (L / 2); n.style.strokeDasharray = segN + " " + (L - segN); }
       if (e) { const segE = ewP / 100 * (L / 2); e.style.strokeDasharray = segE + " " + (L - segE); }
-      tb.classList.toggle("ns-close", app.scores.NS >= tgt - 20 && app.scores.NS < tgt);
-      tb.classList.toggle("ew-close", app.scores.EW >= tgt - 20 && app.scores.EW < tgt);
-      tb.setAttribute("aria-label", `点差ゲージ ${teamDisp("NS")}${app.scores.NS} 対 ${teamDisp("EW")}${app.scores.EW}（${tgt}先取）`);
+      tb.classList.toggle("ns-close", !kv && app.scores.NS >= tgt - 20 && app.scores.NS < tgt);
+      tb.classList.toggle("ew-close", !kv && app.scores.EW >= tgt - 20 && app.scores.EW < tgt);
+      tb.setAttribute("aria-label", kv ? `点差ゲージ 点の記録なし（${tgt}先取）` : `点差ゲージ ${teamDisp("NS")}${app.scores.NS} 対 ${teamDisp("EW")}${app.scores.EW}（${tgt}先取）`);
     }
   }
    
@@ -17021,7 +17024,8 @@ if (typeof document !== "undefined") (() => {
     if (hs) {
       const my = G.team(hs) === "NS" ? app.scores.NS : app.scores.EW;
       const op = G.team(hs) === "NS" ? app.scores.EW : app.scores.NS;
-      parts.push(`点数 あなた組${my} 対 相手組${op}（${app.cfg.target}先取）`);
+      const sv = scoreView(), tg = (sv && sv.tg) || app.cfg.target;   /* v247.29 V8 */
+      parts.push(sv && sv.kv ? `点数 記録なし（${tg}先取）` : `点数 あなた組${my} 対 相手組${op}（${tg}先取）`);
     } else parts.push(`点数 ${teamDisp("NS")}${app.scores.NS} 対 ${teamDisp("EW")}${app.scores.EW}`);
     parts.push("残り " + G.SEATS.map(s => seatDisp(s) + st.hands[s].length).join("・"));
     if (detail) {
@@ -22955,6 +22959,7 @@ if (typeof document !== "undefined") (() => {
       rs: rec.result ? {w: rec.result.winner, p: rec.result.pts, d: !!rec.result.draw} : null,
       i: idx,
       mv: rec.moves.map(x => [si[x.seat], ti[x.action.type], x.action.koma || 0, x.human ? 1 : 0, x.thinkMs || 0]),
+      ...(rec.kvText ? {kv: 1} : {}), ...(REC_TARGETS.has(rec.target) ? {tg: rec.target} : {}),   /* v247.29 V8: 点の記録が無い（棋譜の文から作った）事と先取点も渡す。前の URL は kv・tg が無い＝前と同じに読む */
       ...shareExtra(rec)   
     };
   }
@@ -22977,7 +22982,9 @@ if (typeof document !== "undefined") (() => {
       imported: true, shared: true
     };
     if (Array.isArray(pl.rj)) for (const i of pl.rj) { const m = Number.isSafeInteger(i) ? rec.moves[i] : null; if (m && m.action.type === "receive") m.action.intent = {rejectShi: true}; }   
-    if (Array.isArray(pl.gh)) rec.goshiHolders = pl.gh;   
+    if (Array.isArray(pl.gh)) rec.goshiHolders = pl.gh;
+    if (pl.kv === 1) rec.kvText = true;   /* v247.29 V8 */
+    if (REC_TARGETS.has(pl.tg)) rec.target = pl.tg;
     try { return sanitizeImportedRec(rec); } catch (e) { return null; }
   }
   function shareUrl(rec, idx) {
@@ -23725,19 +23732,32 @@ if (typeof document !== "undefined") (() => {
       '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:2px">' +
         '<button class="btn small" id="vm-x">X に投稿する（保存して X を開く）</button>' +
         '<button class="btn small" id="vm-line">LINE で URL を送る</button>' +
+      '</div>' +
+      (o.one || o.recs ? '<button class="btn small" id="vm-full" style="display:none;margin-top:6px" aria-expanded="false" aria-controls="vm-fullrow">全公開の棋譜も渡す…</button>' +   /* v247.29 V8: 駒を伏せた動画では、棋譜（全部の配り）を渡す口を畳んで別に置く */
+        '<div id="vm-fullrow"><p class="note" id="vm-fullnote" style="display:none;margin:6px 0 2px">ここから渡す棋譜には、この動画で伏せた手駒・伏せ駒も全部入ります（動画の公開範囲は引き継がれません）。</p>' +
+        '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:2px">' +
         (o.one ? '<button class="btn small" id="vm-url">URLをコピー</button><button class="btn small" id="vm-qr">QRコードで共有</button>' : "") +
         (o.recs ? '<button class="btn small" id="vm-kifu">棋譜をコピー</button>' : "") +
-      '</div>' +
+        '</div></div>' : "") +
       '<p class="note" id="vm-done" role="status" aria-live="polite" style="margin-top:6px;min-height:1.2em"></p>' +
       (o.one ? '<div id="vm-qrwrap" style="display:none;text-align:center;margin-top:8px"></div>' : "") +
       '<p class="note" style="font-size:.62rem;margin-top:6px"><span id="vm-note">「X に投稿する」を押すと、動画を保存してから X の投稿の画面を開きます。そこで保存した動画を添付してください。LINE に渡るのは URL と文だけです（X・LINE はほかのサイトから動画を直接受け取らないため）。</span>' + (o.one ? "URL・QRコードを受け取った人は、このアプリでこの局を 1 手ずつ見られます。" : "") + '</p>';
+  }
+  /* v247.29 V8: 駒を伏せた動画（hd）では、棋譜の URL・QR・棋譜のコピーを「全公開の棋譜も渡す…」の中に畳み、名前に「全公開」を付ける */
+  function vidFullSync(q, hd) {
+    const fb = q("#vm-full"), fr = q("#vm-fullrow"), fn = q("#vm-fullnote"), qw = q("#vm-qrwrap");
+    if (fb) { fb.style.display = hd ? "" : "none"; fb.setAttribute("aria-expanded", "false"); }
+    if (fr) fr.style.display = hd ? "none" : "";
+    if (fn) fn.style.display = hd ? "" : "none";
+    if (qw) qw.style.display = "none";
+    [["#vm-url", "URLをコピー", "全公開の棋譜URLをコピー"], ["#vm-qr", "QRコードで共有", "全公開の棋譜のQRコード"], ["#vm-kifu", "棋譜をコピー", "全公開の棋譜をコピー"]].forEach(([id, a, b]) => { const e = q(id); if (e) e.textContent = hd ? b : a; });
   }
   function vidShareWire(q, o) {
     const fileOf = g => new File([g.blob], g.fname, {type: /\.mp4$/.test(g.fname) ? "video/mp4" : /\.gif$/.test(g.fname) ? "image/gif" : "video/webm"});
     const done = t => { const e = q("#vm-done"); if (e) e.textContent = t; };   /* v243.5 SH: 押した結果を窓の中に残す（toast は消える） */
     q("#vm-save").onclick = () => { const g = o.get(); if (!g.url) return; const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); toast("保存しました"); done("保存しました: " + g.fname + "（ブラウザのダウンロードの置き場）"); };
     q("#vm-os").onclick = async () => { const g = o.get(); if (!g.blob) return;
-      try { await navigator.share({files: [fileOf(g)], text: o.desc + (o.url ? "\n" + o.url : ""), title: "ごいたの対局の動画"}); } catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); } };
+      try { await navigator.share({files: [fileOf(g)], text: o.desc + (o.url && !(o.hid && o.hid()) ? "\n" + o.url : ""), title: "ごいたの対局の動画"}); } catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); } };
     if (o.one) {
       q("#vm-url").onclick = async () => { const r = await copyText(vidPubUrl(o.url)); toast(r ? "URLをコピーしました" : "コピーできませんでした"); };
       q("#vm-qr").onclick = () => { const wrap = q("#vm-qrwrap"); if (wrap.style.display === "none") { if (showQrForRec(o.one, o.one.moves.length - 1, wrap)) wrap.style.display = ""; } else wrap.style.display = "none"; };
@@ -23746,7 +23766,7 @@ if (typeof document !== "undefined") (() => {
     const vidCoarse = () => { try { return !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); } catch (e) { return false; } };
     const vidCanFile = g => { try { return !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { return false; } };
     const vidHand = to => { const g = o.get(); if (!g.blob) return;
-      const pu = o.url ? vidPubUrl(o.url) : "", isX = to === "x";
+      const pu = o.url && !(o.hid && o.hid()) ? vidPubUrl(o.url) : "", isX = to === "x";   /* v247.29 V8: 駒を伏せた動画には棋譜の URL を付けない */
       const txt = o.desc + " #ごいた";   /* v243.5 rev2: X も LINE も同じ文（前は LINE だけ lineShareText＝題の一言） */
       const open = () => { if (isX) tweetIntent(txt, pu); else vidLineShare(txt, pu); };
       if (vidCoarse() && vidCanFile(g)) {
@@ -23756,18 +23776,19 @@ if (typeof document !== "undefined") (() => {
       if (g.url) { const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); }
       open();
       { const t = isX ? "動画を保存しました。開いた X の投稿の画面で、保存した動画（" + g.fname + "）を添付してください"
-                      : "動画を保存しました（" + g.fname + "）。開いた LINE の画面に渡るのは URL と文だけです。動画は、LINE のトークで保存した動画を添付してください";
+                      : "動画を保存しました（" + g.fname + "）。開いた LINE の画面に渡るのは" + (o.hid && o.hid() ? "文とアプリの URL（棋譜は付けません）" : " URL と文") + "だけです。動画は、LINE のトークで保存した動画を添付してください";
         toast(t); done(t); } };
     q("#vm-x").onclick = () => vidHand("x");
     q("#vm-line").onclick = () => vidHand("line");   /* LINE に渡るのは URL と文だけ（動画は載らない）ので、LINE の文は「動画」と言わない */
     if (o.recs) q("#vm-kifu").onclick = async () => { const r = await copyText(o.recs.map(recToKifu).join("\n\n")); toast(r ? "棋譜をコピーしました" : "コピーできませんでした"); };
-    return () => { const g = o.get(), b = q("#vm-os"); let can = false; try { can = !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { can = false; } if (b) b.style.display = can ? "" : "none";
-      { const os = can && vidCoarse(), sv = q("#vm-save"), bx = q("#vm-x"), bl = q("#vm-line"), nt = q("#vm-note");   /* v243.5 SH: 端末の共有で動画ごと渡せる時と、保存してから開く時で、名前と説明を替える（分かれ目は vidHand と同じ） */
+    { const fb = q("#vm-full"); if (fb) fb.onclick = () => { const fr = q("#vm-fullrow"); if (!fr) return; const on = fr.style.display === "none"; fr.style.display = on ? "" : "none"; fb.setAttribute("aria-expanded", on ? "true" : "false"); }; }   /* v247.29 V8 */
+    return () => { vidFullSync(q, !!(o.hid && o.hid())); const g = o.get(), b = q("#vm-os"); let can = false; try { can = !!(g.blob && navigator.canShare && navigator.canShare({files: [fileOf(g)]})); } catch (e) { can = false; } if (b) b.style.display = can ? "" : "none";
+      { const hd = !!(o.hid && o.hid()), os = can && vidCoarse(), sv = q("#vm-save"), bx = q("#vm-x"), bl = q("#vm-line"), nt = q("#vm-note");   /* v243.5 SH: 端末の共有で動画ごと渡せる時と、保存してから開く時で、名前と説明を替える（分かれ目は vidHand と同じ） */
         if (sv) sv.classList.toggle("primary", !can);
         if (bx) bx.textContent = os ? "X に送る" : "X に投稿する（保存して X を開く）";
-        if (bl) bl.textContent = os ? "LINE に送る" : "LINE で URL を送る";
-        if (nt) nt.textContent = os ? "「X に送る」「LINE に送る」を押すと共有の一覧が出るので、X や LINE を選ぶと動画が付いた形で渡せます。"
-          : "「X に投稿する」を押すと、動画を保存してから X の投稿の画面を開きます。そこで保存した動画を添付してください。LINE に渡るのは URL と文だけです（X・LINE はほかのサイトから動画を直接受け取らないため）。"; } };   /* できた後に呼ぶ: 共有のボタンを出すか決める */
+        if (bl) bl.textContent = os ? "LINE に送る" : hd ? "LINE で文を送る" : "LINE で URL を送る";
+        if (nt) nt.textContent = (hd ? "この動画は駒を伏せているので、共有・X・LINE には棋譜の URL を付けません。" : "") + (os ? "「X に送る」「LINE に送る」を押すと共有の一覧が出るので、X や LINE を選ぶと動画が付いた形で渡せます。"
+          : "「X に投稿する」を押すと、動画を保存してから X の投稿の画面を開きます。そこで保存した動画を添付してください。LINE に渡るのは" + (hd ? "文とアプリの URL" : " URL と文") + "だけです（X・LINE はほかのサイトから動画を直接受け取らないため）。"); } };   /* できた後に呼ぶ: 共有のボタンを出すか決める */
   }
   /* 動画を映す所と「閉じる」は、作る窓と録画の窓で同じ id を使う。id の文字列を 1 か所に置く（置換の表の NEWID は id の数で照らされる）。出る HTML は前と同じ。 */
   function vidTagVideo(hidden) { return '<video id="vm-video" controls playsinline' + (hidden ? ' loop style="display:none;' : ' style="') + 'width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0"></video>'; }
@@ -24082,7 +24103,7 @@ if (typeof document !== "undefined") (() => {
     else if (r.note && r.landed && vidVis(o.redact).note) vidCapBand(ctx, C, vidMoveText(rec, s.upto, o.me, o.redact), r.note.t);   /* V4: 王切り・かかり応えの形は駒が着いてから。棋譜の // の字幕が先 */
     if (hi && hi.type === "end" && dt != null) vidAnim(ctx, C, hi, dt, dur);
     ctx.fillStyle = C.hair; ctx.fillRect(16, 746, VID.W - 32, 6); ctx.fillStyle = C.kin; ctx.fillRect(16, 746, (VID.W - 32) * p, 6);
-    if (lay.side) { ctx.setTransform(1, 0, 0, 1, 0, 0); vidSide(ctx, C, lay, recs, s, o); }
+    if (lay.side) { ctx.setTransform(1, 0, 0, 1, 0, 0); vidSide(ctx, C, lay, recs, pre ? {ri: s.ri, upto: s.upto - 1, kind: "move", t0: s.t0, t1: s.t1} : s, o); }   /* v247.29 V8: 横欄も着くまでは 1 手前 */
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
   function vidLayout(asp) {
@@ -24104,6 +24125,7 @@ if (typeof document !== "undefined") (() => {
     return out;
   }
   function vidSide(ctx, C, lay, recs, s, o) {   /* 横・下の欄: 題・局・今の手・字幕・直前の手の並び（文字は canvas に描くだけ） */
+    if (s.kind === "move" && !(s.upto > 0)) s = {ri: s.ri, upto: 0, kind: "intro", t0: s.t0, t1: s.t1};   /* v247.29 V8: 第 1 手の前は配られた所（第 0 手の字幕を出さない） */
     const rec = recs[s.ri], sd = lay.side, SERIF = '"Hiragino Mincho ProN", serif', pad = 28, max = sd.w - pad * 2;
     let y = sd.y + (lay.asp === "yoko" ? 54 : 46);
     ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
@@ -24358,6 +24380,7 @@ if (typeof document !== "undefined") (() => {
     q("#kv-go").onclick = () => { if (!recs.length) return; const rs = recs; closeModal(); showVideoModal(rs); };
     q("#kv-close").onclick = closeModal;
   }
+  let _vidVisMem = null;   /* v247.29 V8: 動画の窓の公開範囲を、ページを開いている間だけ覚える（端末には残さない） */
   function showVideoModal(recs) {
     recs = (recs || []).filter(vidRecOk);
     if (!recs.length) { toast("動画にできる局がありません"); return; }
@@ -24393,7 +24416,7 @@ if (typeof document !== "undefined") (() => {
       '<div class="row"><button class="btn primary" id="vm-start">作る</button><button class="btn" id="vm-stop" style="display:none">やめる</button>' + vidBtnClose(false) + '</div>'
     );
     const q = sel => mb.querySelector(sel), show = (sel, on) => { const e = q(sel); if (e) e.style.display = on ? "" : "none"; };
-    let timer = null, mr = null, stream = null, actx = null, wl = null, blobUrl = "", blob = null, fname = "", dead = false, busy = false, job = 0, mo = null;
+    let timer = null, mr = null, stream = null, actx = null, wl = null, blobUrl = "", blob = null, fname = "", dead = false, busy = false, job = 0, mo = null, hidNow = false;   /* v247.29 V8: hidNow＝できた動画で駒を伏せたか */
     const stat = t => { const e = q("#vm-stat"); if (e) e.textContent = t; };
     const drop = () => { if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} blobUrl = ""; } blob = null; };
     const halt = () => {   /* 作るのを止めて片づける（できた物は残す） */
@@ -24418,18 +24441,22 @@ if (typeof document !== "undefined") (() => {
       const capAuto = () => { const c = inp("vm-cap"); if (c) c.checked = boxes().every(x => x.checked); };
       q("#vm-view").addEventListener("change", () => { const f = PRE[q("#vm-view").value]; if (f) boxes().forEach(x => { x.checked = f(seatOf(x)); }); capAuto(); });
       boxes().forEach(x => x.addEventListener("change", () => { const hit = Object.keys(PRE).find(k => boxes().every(y => y.checked === PRE[k](seatOf(y)))); q("#vm-view").value = hit || "custom"; capAuto(); }));
+      if (_vidVisMem) { const m = _vidVisMem, f = PRE[m.view];   /* v247.29 V8: 前に作った時の公開範囲（決まった形は今の目線の席で作り直す） */
+        q("#vm-view").value = m.view; boxes().forEach(x => { const s = seatOf(x); x.checked = f ? f(s) : x.hasAttribute("data-vh") ? !!m.v.h[s] : !!m.v.b[s]; });
+        const e = inp("vm-endrev"), c = inp("vm-cap"); if (e) e.checked = !!m.v.end; if (c) c.checked = !!m.v.cap; q("#vm-mode").value = m.v.note ? "note" : "game"; }
     }
     const visOf = () => { const v = {h: {}, b: {}, end: !!(inp("vm-endrev") || {}).checked, cap: !!(inp("vm-cap") || {}).checked, note: q("#vm-mode").value !== "game"}, bx = boxes();
       G.SEATS.forEach(s => { const h = bx.find(x => x.getAttribute("data-vh") === s), b = bx.find(x => x.getAttribute("data-vb") === s); v.h[s] = !h || h.checked; v.b[s] = !b || b.checked; }); return v; };
     const isGif = () => q("#vm-kind").value === "gif";
     const est = () => { const sec = Math.round(vidPlan(recs, q("#vm-speed").value).total / 1000); show("#vm-sndrow", !isGif());
-      if (!isGif() && mp4ok && !mp4ok.a) show("#vm-sndrow", false);   /* v243.2 MP4: AAC の音を作れないブラウザ（Linux・Firefox など）は、音なしの MP4 にする */
+      if (!isGif() && mp4ok && !mp4ok.a) show("#vm-sndrow", false);
+      { const ov = q('#vm-kind option[value="video"]'); if (ov) ov.textContent = mp4ok && !mp4ok.a ? "動画（この環境では音なし・作るのに少し待つ）" : "動画（音つき・作るのに少し待つ）"; }   /* v247.29 V8 */   /* v243.2 MP4: AAC の音を作れないブラウザ（Linux・Firefox など）は、音なしの MP4 にする */
       q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : mp4ok ? "作るのに少し待ちます。その間はこの画面のままにしてください" + (mp4ok.a ? "" : "。このブラウザでは駒の音は入りません") : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）" + (sec * 1000 > VID.X_MAX ? " X は Premium でない場合 2:20 までなので、この長さは X に上げられません（速さを「速い」にするか、1 局ずつ作ってください）。" : ""); };   /* v243.5 LN */
     q("#vm-speed").onchange = est; q("#vm-kind").onchange = () => { est(); show("#vm-asprow", !isGif()); show("#vm-fpsrow", !isGif()); show("#vm-stylerow", !isGif()); };   /* v247.23 VB: GIF は今の形・30 コマのまま */
     let mp4ok = null, cfgP = (ok ? vidMp4Cfg(true, Math.round(VID.W * VID.SC), Math.round(VID.H * VID.SC)) : Promise.resolve(null)).catch(() => null);   /* v243.2 MP4: 普通の MP4 を作れるか、先に聞いておく */
     { const o3 = q('#vm-style option[value="3d"]'); if (o3 && !vid3dInit()) { o3.disabled = true; o3.textContent = "立体（3D・この端末では使えません）"; } }   /* v247.24 V3: WebGL2 が無い端末 */
     est(); cfgP.then(c => { mp4ok = c; if (!dead) est(); });
-    const refreshOs = vidShareWire(q, {get: () => ({blob, url: blobUrl, fname}), one, recs, desc, url, lineShareText: "能登・宇出津の伝承遊戯「ごいた」" + (one ? " 第" + (one.gameNo || 1) + "局" + resOf(one) + "（URLから1手ずつ見られます）" : "")});
+    const refreshOs = vidShareWire(q, {get: () => ({blob, url: blobUrl, fname}), hid: () => hidNow, one, recs, desc, url, lineShareText: "能登・宇出津の伝承遊戯「ごいた」" + (one ? " 第" + (one.gameNo || 1) + "局" + resOf(one) + "（URLから1手ずつ見られます）" : "")});
     const done = (bl, type, note) => {
       halt(); if (dead) return;
       if (!bl || bl.size < 1000) { backToOpt("作れませんでした（中身が空でした）。局面の画像・URL・QRコードは「この局を共有」から渡せます。"); return; }
@@ -24444,7 +24471,7 @@ if (typeof document !== "undefined") (() => {
     };
     const start = () => {
       halt(); drop();
-      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value), C = vidColors();   /* v247.28 V7: redact に見せ方を入れて流す */
+      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value), C = vidColors(); hidNow = !vidVisAll(redact); _vidVisMem = {view: q("#vm-view").value, v: redact};   /* v247.29 V8 */   /* v247.28 V7: redact に見せ方を入れて流す */
       show("#vm-opt", false); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); show("#vm-start", false); show("#vm-stop", true); show("#vm-bar", true);
       if (isGif()) {
         busy = true; const my = job; stat("GIF を作っています…");
@@ -24644,6 +24671,7 @@ if (typeof document !== "undefined") (() => {
     if (app._humanSeatBeforeReview === undefined) app._humanSeatBeforeReview = app.humanSeat;
     app.humanSeat = "S";
     app.scores = {NS: (rec.scoresBefore && rec.scoresBefore.NS) || 0, EW: (rec.scoresBefore && rec.scoresBefore.EW) || 0};
+    app._scoreView = {sc: app.scores, kv: !!rec.kvText, tg: REC_TARGETS.has(rec.target) ? rec.target : 0};   /* v247.29 V8: 共有で開いた局の点の見せ方（app.scores が替われば効かない） */
     app.gameNo = rec.gameNo || 1; app.matchNo = rec.matchNo || 1; app.parent = rec.parent;
     app.matchRecs = app.matchRecs || []; app.importedRecs = app.importedRecs || [];
     app.importedRecs.push(rec); app.lastRec = rec;
@@ -29622,6 +29650,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.29", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "駒を伏せた動画を共有する時に、棋譜の URL を付けないようにしました", p: [
+      "動画で手駒や伏せ駒を 1 つでも伏せた時は、共有・X・LINE に棋譜の URL を付けません。全部の駒が入った棋譜を渡したい時は「全公開の棋譜も渡す…」から URL・QR コード・棋譜のコピーを選べます。",
+      "共有の URL で開いた局は、その局の先取点を使い、点の記録が無い局は点を「–」で見せます。3D の横長・縦長の横の欄も、駒が着くまでは 1 手前のままにしました。音を入れられない環境では、形の名前を「動画（この環境では音なし）」にします。"]},
     {v: "v247.28", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "動画で、席ごとに手駒と伏せ駒を見せるか選べるようにしました", p: [
       "動画を作る窓の「駒の公開範囲」で、全員公開・自分のみ・全員隠すと、4 人それぞれの手駒と伏せ駒を選べます。終わりに全員の駒を開けるかも選べます（初めは開けません）。",
       "伏せる所がある時は、棋譜の // の字幕は初めは入れません。「解説」ではかかり応えや王切りの説明を 2D の動画にも出し、「対局」では手と結果だけにします。3D では見せてよい伏せ駒に「伏せ・し」の札を付けます。"]},
