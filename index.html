@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-HVgDCwqcbVCAVOaL4AXqseQXE9H0m2ev/RPLDvUNKfk=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-k8qdqgCyJNRuO7blgJBE7vBLWvcm2sohzEn3oon85e0=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-4K6sqNW9MD2qBWGV6/I0dzn0x9kWzccY4/cypQeoTUY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2701,7 +2701,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v247.26 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.26</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v247.28 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v247.28</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -23411,11 +23411,64 @@ if (typeof document !== "undefined") (() => {
     return {bg: v("--ink1", "#1b211c"), panel: v("--ink2", "#222a23"), line: v("--line", "#3a463b"), hair: v("--hair", "#2a332b"), fg: v("--fg", "#e7e2d4"),
       gin: v("--gin", "#b9b4a3"), gind: v("--gin-d", "#8a8576"), kinari: v("--kinari", "#e8dcc0"), kin: v("--kin", "#c2a35d"), shu: v("--shu", "#c0563a"), aoi: v("--aoi", "#5b7aa8"), ink: "#1b140f"};
   }
+  /* v247.27 V6: 点の帯（2D の上の欄・3D の上の欄・下の帯・数え上げ）を 1 か所で。e＝終わりの数え上げの進み（0〜1・終わり以外は 0）。cur は先取点で切らない */
+  /* v247.28 V7: 見せ方。r は前の形（目線の席の文字・null＝全公開）か {h: {席: 手駒を見せる}, b: {席: 伏せ駒を見せる}, end: 終わりに全部開ける, cap: // の字幕を入れる, note: 解説} */
+  function vidVis(r) {
+    if (r && typeof r === "object") return r;
+    const s = x => !r || x === r, m = {S: s("S"), N: s("N"), E: s("E"), W: s("W")};
+    return {h: m, b: Object.assign({}, m), end: true, cap: true, note: true};
+  }
+  function vidVisKey(r) { const v = vidVis(r); return G.SEATS.map(s => (v.h[s] ? "1" : "0") + (v.b[s] ? "1" : "0")).join("") + (v.end ? "e" : "") + (v.cap ? "c" : "") + (v.note ? "n" : ""); }
+  function vidVisAll(v) { return G.SEATS.every(s => v.h[s] && v.b[s]); }
+  function vidVisText(v, me) {
+    if (vidVisAll(v)) return "全公開";
+    if (G.SEATS.every(s => v.h[s] === (s === me) && v.b[s] === (s === me))) return "自分の目線・ほかの 3 人の手駒と伏せ駒は伏せています";
+    return G.SEATS.every(s => !v.h[s] && !v.b[s]) ? "全員の手駒と伏せ駒を伏せています" : "一部の手駒・伏せ駒を伏せています";
+  }
+  function vidScore(rec, me, kind, e) {
+    const myT = G.team(me), opT = myT === "NS" ? "EW" : "NS", res = rec.result, sb = rec.scoresBefore || {NS: 0, EW: 0};
+    const known = !rec.kvText, b = [sb[myT] || 0, sb[opT] || 0], add = [0, 0];
+    if (kind === "end" && res && res.winner && !res.draw) add[G.team(res.winner) === myT ? 0 : 1] = res.pts || 0;
+    const k = kind === "end" ? (e == null ? 1 : e) : 0, cur = [Math.round(b[0] + add[0] * k), Math.round(b[1] + add[1] * k)];
+    const tg = REC_TARGETS.has(rec.target) ? rec.target : null, win = known && tg && k >= 1 ? (cur[0] >= tg ? "あなた組" : cur[1] >= tg ? "相手組" : null) : null;
+    return {known, b, a: [b[0] + add[0], b[1] + add[1]], cur, tg, win, p: add[0] + add[1]};
+  }
+  /* v247.27 V6: 上の欄。h = {pre（局・親）, kv（通しの点が無い）, tg（先取点）, three（3D）}。3D で先取点が在る時は 2 行（点・あと何点・先取点・勝ち） */
+  function vidHead(ctx, C, h, cur, win) {
+    const W = VID.W; ctx.save(); ctx.textBaseline = "middle"; ctx.textAlign = "right";
+    if (h.three && !h.kv && h.tg) {
+      ctx.fillStyle = C.bg; ctx.fillRect(116, 2, W - 118, 52);
+      ctx.fillStyle = C.gin; ctx.font = "15px sans-serif"; ctx.fillText(h.pre + "　" + h.tg + "点先取" + (win ? "・" + win + "の勝ち" : ""), W - 20, 16);
+      ctx.fillStyle = C.fg; ctx.font = "700 18px sans-serif"; ctx.fillText("あなた組 " + cur[0] + "（あと" + Math.max(0, h.tg - cur[0]) + "）– " + cur[1] + "（あと" + Math.max(0, h.tg - cur[1]) + "）相手組", W - 20, 40);
+    } else {
+      ctx.fillStyle = C.bg; ctx.fillRect(116, 12, W - 118, 36);
+      ctx.fillStyle = C.gin; ctx.font = "18px sans-serif"; ctx.fillText(h.pre + (h.kv ? "　通しの点は記録なし" : "　あなた組 " + cur[0] + " – " + cur[1] + " 相手組" + (win ? "　" + win + "の勝ち" : "")), W - 20, 30);
+    }
+    ctx.restore();
+  }
+  function vidFitFont(ctx, t, px, wt, max) { let s = px; const f = () => { ctx.font = wt + s + 'px "Hiragino Mincho ProN", serif'; }; f(); while (s > 12 && ctx.measureText(t).width > max) { s--; f(); } }
+  /* v247.27 V6: 駒が着く時刻（区切りの始まりからの ms）。絵・音・表示の切り替え・光は全部これに合わせる。なし・動きを減らす時は 0。区切りの 6 割を越えない */
+  function vidLandMs(type, dur, three) {
+    if (!type || type === "pass" || _flipReduced()) return 0;
+    const d = dur || 820;
+    return Math.min(d * 0.6, three ? Math.max(140, Math.min(1, d / 820) * ({bury: 420, receive: 340, attack: 390}[type] || 340)) : Math.min(260, Math.max(120, d * 0.4)));
+  }
+  /* v247.27 V6: 2D の 1 コマ（MP4 と録画で同じ）。k＝覚え。駒が着くまでは 1 手前の下地（手番・手駒・下の帯）を見せ、動く駒は手駒のその駒の所から出る */
+  function vid2dKeep(w, h) { const mk = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }; const base = mk(), base0 = mk(); return {si: -1, hi: null, hi0: null, pre: false, base, base0, bctx: base.getContext("2d"), bctx0: base0.getContext("2d")}; }
+  function vid2dTick(ctx, C, lay, recs, s, o, k, i, t, total) {
+    if (k.si !== i) { k.si = i; k.hi = vidPaint(k.bctx, C, lay, recs, s, o); k.pre = false; k.hi0 = null;
+      if (s.kind === "move" && k.hi && k.hi.anim && k.hi.from) { k.hi0 = vidPaint(k.bctx0, C, lay, recs, {ri: s.ri, upto: s.upto - 1, kind: "move", t0: s.t0, t1: s.t1}, o); k.pre = true; } }
+    const dt = t - s.t0, dur = s.t1 - s.t0, pre = k.pre && dt < vidLandMs(k.hi.type, dur, false);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(pre ? k.base0 : k.base, 0, 0); ctx.setTransform(lay.s, 0, 0, lay.s, lay.bx, lay.by);
+    if (k.hi) k.hi.pre = pre;
+    if (pre && k.hi0 && k.hi0.cap) vidCapBand(ctx, C, k.hi0.capLine, k.hi0.cap);
+    vidOverlay(ctx, C, k.hi, Math.min(1, dt / 360), Math.min(1, t / total), dt, dur);
+  }
   function vidStamp() { const d = new Date(), p2 = n => String(n).padStart(2, "0"); return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()); }
   /* 1 コマ分の盤を描く。o = {me, redact, kind, nRecs, ri}。戻り値は、直前の 1 手の駒（か「なし」の札）の場所（強調の輪に使う）。
      並びは drawBoard と同じ（上＝北・中＝西と東・下＝南、上段＝受け・伏せ／下段＝攻め）で、駒をスマホで読める大きさにしてある。 */
   function vidFrame(ctx, C, rec, upto, o) {
-    const W = VID.W, me = o.me, redact = o.kind === "end" ? null : o.redact;   /* 結果のコマは全公開 */
+    const W = VID.W, me = o.me, vv = vidVis(o.redact), rv = o.kind === "end" && !!rec.result && !!vv.end, hH = s => !rv && !vv.h[s], hB = s => !rv && !vv.b[s];   /* v247.28 V7: 席ごとの手駒・伏せ駒の見せ方。終わりに開けるのは結果の在る局で「終局後に公開」の時だけ */   /* v247.27 V6: 結果の在る局だけ終わりで全公開（途中の記録は開けない） */   /* 結果のコマは全公開 */
     const st = rebuildState(rec, upto);
     const seatLabel = s => seatDispFor(me, s), mine = s => G.team(s) === G.team(me);
     const last = (o.kind === "move" && upto > 0) ? rec.moves[upto - 1] : null;
@@ -23428,7 +23481,8 @@ if (typeof document !== "undefined") (() => {
     ctx.fillStyle = C.kin; ctx.font = "700 26px " + SERIF; ctx.fillText("ごいた", 20, 30);
     const sb = rec.scoresBefore || {NS: 0, EW: 0}, myT = G.team(me), opT = myT === "NS" ? "EW" : "NS";
     ctx.fillStyle = C.gin; ctx.font = "18px sans-serif"; ctx.textAlign = "right";
-    ctx.fillText((o.nRecs > 1 ? (o.ri + 1) + "/" + o.nRecs + "　" : "") + "第" + (rec.gameNo || 1) + "局　親:" + (seatLabel(st.parent) || "-") + (rec.kvText ? "　通しの点は記録なし" : "　あなた組 " + (sb[myT] || 0) + " – " + (sb[opT] || 0) + " 相手組"), W - 20, 30);   /* v247.25 V4: 棋譜の文から作った時は 0 点を通しの点として見せない */
+    const scH = vidScore(rec, me, o.kind, 1), head = {pre: (o.nRecs > 1 ? (o.ri + 1) + "/" + o.nRecs + "　" : "") + "第" + (rec.gameNo || 1) + "局　親:" + (seatLabel(st.parent) || "-"), kv: !scH.known, tg: scH.tg, three: !!o.three};
+    vidHead(ctx, C, head, scH.cur, scH.win);   /* v247.27 V6: 上の欄は vidScore の値（終わりは局の後の点・先取点に届けば勝ち） */   /* v247.25 V4: 棋譜の文から作った時は 0 点を通しの点として見せない */
     const seatBox = (seat, x, y, w, h, wide) => {
       ctx.fillStyle = C.panel; _rr(ctx, x, y, w, h, 10); ctx.fill();
       const border = (st.pendingAttack && seat === st.attacker) ? C.shu : (seat === st.actor && st.phase !== "over") ? C.kin : null;
@@ -23456,7 +23510,7 @@ if (typeof document !== "undefined") (() => {
       rows.forEach((row, ci) => {
         const cx = gx + ci * (kw + gap), tail = ci === rows.length - 1;
         if (row.def) {
-          const hide = (row.def.koma == null) || (redact && seat !== redact && row.def.type === "bury");
+          const hide = (row.def.koma == null) || (hB(seat) && row.def.type === "bury");
           _drawKoma(ctx, cx, defY, kw, kh, hide ? "" : row.def.koma, (hide || row.def.type === "bury") ? "down" : "up", C);
           if (last && last.seat === seat && tail && !row.atk && (last.action.type === "bury" || last.action.type === "receive")) hi = {x: cx, y: defY, w: kw, h: kh};
         }
@@ -23466,11 +23520,15 @@ if (typeof document !== "undefined") (() => {
           if (o.kind === "end" && tail && rec.result && !rec.result.draw && rec.result.winner === seat && st.phase === "over") hi = {x: cx, y: atkY, w: kw, h: kh};   /* 上がりの駒 */
         }
       });
-      const hand = st.hands[seat] || [], hidden = !!(redact && seat !== redact);
+      const hand = st.hands[seat] || [], hidden = hH(seat);
       const hw = wide ? 44 : 34, hh = wide ? 48 : 40, hg = wide ? 4 : 3;
       const hx0 = wide ? gx + 4 * (kw + gap) + 22 : x + 30, hy = wide ? defY + (2 * kh + 4 - hh) / 2 : atkY + kh + 12;
       ctx.fillStyle = C.gind; ctx.font = "15px sans-serif"; ctx.fillText("手", wide ? hx0 - 20 : x + 14, hy + hh / 2 + 5);
-      handAt[seat] = {x: hx0 + Math.max(0, hand.length - 1) * (hw + hg) / 2, y: hy, w: hw, h: hh};   /* v247.22 VA */
+      handAt[seat] = {x: hx0 + Math.max(0, hand.length - 1) * (hw + hg) / 2, y: hy, w: hw, h: hh};
+      if (last && last.seat === seat && last.action.type !== "pass") {   /* v247.27 V6: 動く駒は 1 手前の手駒の並びのその駒の所から（隠した席は端から） */
+        const h0 = (rebuildState(rec, upto - 1).hands[seat] || []), hs0 = hidden ? h0.map(() => "") : h0.slice().sort(byPts), j0 = hidden ? hs0.length - 1 : hs0.indexOf(last.action.koma);
+        if (j0 >= 0) handAt[seat] = {x: hx0 + j0 * (hw + hg), y: hy, w: hw, h: hh};
+      }   /* v247.22 VA */
       (hidden ? hand.map(() => "") : hand.slice().sort(byPts)).forEach((k, j) => _drawKoma(ctx, hx0 + j * (hw + hg), hy, hw, hh, k, hidden ? "down" : "up", C));
     };
     seatBox("N", 16, 60, W - 32, 160, true);
@@ -23479,7 +23537,7 @@ if (typeof document !== "undefined") (() => {
     const res = rec.result;
     if (o.kind === "intro") { ctx.fillStyle = C.kin; ctx.font = "700 26px " + SERIF; ctx.fillText("第" + (rec.gameNo || 1) + "局　　親：" + (seatLabel(st.parent) || "-"), W / 2, 254); }
     else if (o.kind === "end") { ctx.fillStyle = C.kin; ctx.font = "700 26px " + SERIF;
-      ctx.fillText(res && res.draw ? "流局" : (res && res.winner) ? "上がり　" + (seatLabel(res.winner) || "") + (res.koma ? "「" + res.koma + "」" : "") + "　" + (res.pts || 0) + "点" + (res.dbl ? "（同駒二倍）" : "") : "ここまで", W / 2, 254); }
+      ctx.fillText(res && res.draw ? "流局" : (res && res.winner) ? "上がり　" + (seatLabel(res.winner) || "") + (res.koma ? "「" + res.koma + "」" : "") + "　" + (res.pts || 0) + "点" + (res.dbl ? "（同駒二倍）" : "") : "ここまで（全" + upto + "手）", W / 2, 254); }
     else if (st.pendingAttack) { ctx.fillStyle = C.shu; ctx.font = "700 22px " + SERIF;
       ctx.fillText("▶ " + (seatLabel(st.attacker) || "") + " の攻め「" + st.pendingAttack + "」　—　" + (seatLabel(st.actor) || "") + " が受け番", W / 2, 254); }
     else { ctx.fillStyle = C.gin; ctx.font = "20px sans-serif";
@@ -23492,21 +23550,23 @@ if (typeof document !== "undefined") (() => {
     ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = C.fg; ctx.font = "700 24px " + SERIF;
     let cap = "";
     if (o.kind === "intro") cap = "配られた所から、1 手ずつ進みます";
-    else if (o.kind === "end") { const a = {NS: sb.NS || 0, EW: sb.EW || 0}; if (res && res.winner && !res.draw) a[G.team(res.winner)] += (res.pts || 0);
-      cap = (rec.kvText ? (res && res.winner && !res.draw ? (mine(res.winner) ? "あなた組" : "相手組") + "の上がり　＋" + (res.pts || 0) + "点" : "流局（点は動きません）") : "あなた組 " + a[myT] + " – " + a[opT] + " 相手組") + (o.redact ? "　（ここからは全公開）" : ""); }
-    else if (last) { const a = last.action, sec = redact && last.seat !== redact && a.type === "bury";
+    else if (o.kind === "end") {   /* v247.27 V6: 下の帯も vidScore の値・途中の記録は「全N手まで」・開けた時だけ「ここからは全公開」 */
+      cap = !res ? "全" + upto + "手まで（この後は記録にありません）" : (!scH.known ? (res.winner && !res.draw ? (mine(res.winner) ? "あなた組" : "相手組") + "の上がり　＋" + (res.pts || 0) + "点" : "流局（点は動きません）") : "あなた組 " + scH.a[0] + " – " + scH.a[1] + " 相手組" + (scH.win ? "　" + scH.win + "の勝ち" : "")) + (rv && !vidVisAll(vv) ? "　（ここからは全公開）" : ""); vidFitFont(ctx, cap, 24, "700 ", W - 64); }
+    else if (last) { const a = last.action, sec = hB(last.seat) && a.type === "bury";
       cap = "第" + upto + "手　" + (seatLabel(last.seat) || "") + "：" + (ACT_JA[a.type] || a.type) + (a.type === "pass" ? "" : sec ? "（伏せ駒）" : "「" + (a.koma || "") + "」"); }
     ctx.fillText(cap, W / 2, 705);
     ctx.fillStyle = C.gind; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
-    ctx.fillText("能登・宇出津の伝承遊戯「ごいた」　棋譜の動画（" + (o.redact ? "自分の目線・ほかの 3 人の手駒と伏せ駒は伏せています" : "全公開") + "）", 20, 778);
+    ctx.fillText("能登・宇出津の伝承遊戯「ごいた」　棋譜の動画（" + vidVisText(vv, me) + "）", 20, 778);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     if (hi && last) {   /* v247.22 VA: 動きと字幕に使う中身 */
-      const a = last.action, hid = !!(redact && last.seat !== redact && a.type === "bury");
+      const a = last.action, hid = hB(last.seat) && a.type === "bury";
       hi.type = a.type; hi.k = hid ? "" : (a.koma || ""); hi.hid = hid; hi.from = handAt[last.seat] || null; hi.anim = !_flipReduced();
-      if (last.cap) { hi.cap = String(last.cap); hi.capLine = cap; }
+      if (last.cap && vv.cap) { hi.cap = String(last.cap); hi.capLine = cap; }
+      if (vv.note) { const nt = vid3dNote(rec, upto); if (nt) { hi.note = nt.t; hi.noteLine = cap; } }   /* v247.28 V7: 2D にも解説（着いてから・// の字幕が先） */
     } else if (hi && o.kind === "end" && res && res.winner && !res.draw) {
       const b = [sb[myT] || 0, sb[opT] || 0], add1 = res.pts || 0, mineW = G.team(res.winner) === myT;
-      hi.type = "end"; hi.anim = !_flipReduced(); hi.end = {b, a: [b[0] + (mineW ? add1 : 0), b[1] + (mineW ? 0 : add1)], r: !!o.redact, kv: rec.kvText ? (mineW ? "あなた組" : "相手組") : "", p: add1};
+      hi.type = "end"; hi.anim = !_flipReduced(); hi.end = {b: scH.b, a: scH.a, r: rv && !vidVisAll(vv), kv: scH.known ? "" : (mineW ? "あなた組" : "相手組"), p: add1, h: head, win: scH.win};   /* v247.27 V6: 上の欄も同じ値で数え上げる */
+      void b;
     }
     return hi;
   }
@@ -23526,11 +23586,11 @@ if (typeof document !== "undefined") (() => {
      戻り値: null＝駒が動いている（金の輪はまだ出さない）・数＝着いてからの輪の進み（0〜1）・undefined＝前のまま */
   function vidAnim(ctx, C, hi, dt, dur) {
     if (!hi.anim) return undefined;
-    const A = Math.min(260, Math.max(120, (dur || 820) * 0.4));
+    const A = vidLandMs(hi.type === "end" ? "attack" : hi.type, dur, false) || 1;   /* v247.27 V6 */
     if ((hi.type === "bury" || hi.type === "receive" || hi.type === "attack") && hi.from) {
       if (dt < A) {
         const u = Math.max(0, dt / A), e = 1 - Math.pow(1 - u, 3), lift = Math.sin(Math.PI * u), f = hi.from;
-        ctx.fillStyle = C.panel; ctx.fillRect(hi.x - 2, hi.y - 2, hi.w + 4, hi.h + 4);   /* v247.23 VB: 置き場の縁（攻めの太い線）も消す */
+        ctx.fillStyle = C.panel; ctx.fillRect(hi.x - 2, hi.y - 2, hi.w + 4, hi.h + 4); if (hi.pre && f) ctx.fillRect(f.x - 1, f.y - 1, f.w + 2, f.h + 2);   /* v247.23 VB: 置き場の縁（攻めの太い線）も消す */
         const w = f.w + (hi.w - f.w) * e, h = f.h + (hi.h - f.h) * e, x = f.x + (hi.x - f.x) * e, y = f.y + (hi.y - f.y) * e - 22 * lift;
         let face = hi.type === "bury" && hi.hid ? "down" : "up", sx = 1;
         if (hi.type === "bury" && !hi.hid && u > 0.5) { const qv = (u - 0.5) / 0.5; sx = Math.max(0.06, Math.abs(Math.cos(Math.PI * qv))); face = qv < 0.5 ? "up" : "down"; }
@@ -23547,13 +23607,15 @@ if (typeof document !== "undefined") (() => {
       const v = Math.min(1, dt / 700), e = 1 - Math.pow(1 - v, 3), n = i => Math.round(hi.end.b[i] + (hi.end.a[i] - hi.end.b[i]) * e);
       ctx.fillStyle = C.bg; ctx.fillRect(16, 676, VID.W - 32, 58); ctx.fillStyle = C.hair; _rr(ctx, 16, 676, VID.W - 32, 58, 10); ctx.fill();   /* v247.23 VB: 先に地の色 */
       ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = C.fg; ctx.font = '700 24px "Hiragino Mincho ProN", serif';
-      ctx.fillText((hi.end.kv ? hi.end.kv + "の上がり　＋" + Math.round(hi.end.p * e) + "点" : "あなた組 " + n(0) + " – " + n(1) + " 相手組") + (hi.end.r ? "　（ここからは全公開）" : ""), VID.W / 2, 705);
+      const t = (hi.end.kv ? hi.end.kv + "の上がり　＋" + Math.round(hi.end.p * e) + "点" : "あなた組 " + n(0) + " – " + n(1) + " 相手組" + (v >= 1 && hi.end.win ? "　" + hi.end.win + "の勝ち" : "")) + (hi.end.r ? "　（ここからは全公開）" : "");
+      vidFitFont(ctx, t, 24, "700 ", VID.W - 64); ctx.fillText(t, VID.W / 2, 705);
+      if (hi.end.h) vidHead(ctx, C, hi.end.h, [n(0), n(1)], v >= 1 ? hi.end.win : null);   /* v247.27 V6: 上の欄も同じ進みで */
       ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     }
     return undefined;
   }
   function vidOverlay(ctx, C, hi, u, p, dt, dur) {   /* 直前の 1 手の輪（u: 0→1 で広がって消える）と、進み具合の線（p: 0〜1） */
-    if (hi && hi.cap) vidCapBand(ctx, C, hi.capLine, hi.cap);   /* v247.22 VA: 字幕（GIF にも出る） */
+    if (hi && hi.cap && !hi.pre) vidCapBand(ctx, C, hi.capLine, hi.cap); else if (hi && hi.note && !hi.pre) vidCapBand(ctx, C, hi.noteLine, hi.note);   /* v247.22 VA: 字幕（GIF にも出る） */
     if (hi && dt != null) { const r = vidAnim(ctx, C, hi, dt, dur); if (r === null) hi = null; else if (r !== undefined) u = r; }   /* v247.22 VA: 動き（dt＝区切りの始まりからの ms・dur＝区切りの長さ） */
     if (hi) { const g = 3 + 11 * u;
       ctx.strokeStyle = C.kin; ctx.lineWidth = 2; ctx.globalAlpha = .9; _rr(ctx, hi.x - 2, hi.y - 2, hi.w + 4, hi.h + 4, 6); ctx.stroke();
@@ -23580,9 +23642,10 @@ if (typeof document !== "undefined") (() => {
     else if (kind === "win") [587, 659, 784, 988, 1175].forEach((f, i) => tone("sine", f, 0, 0, 0.12, 0.005, 0.18, t + i * 0.088));
     else if (kind === "lose") tone("sawtooth", 190, 0, 0, 0.11, 0.005, 0.16, t);
   }
-  function vidSfxPlan(c, out, recs, plan, me, a0) {   /* 時間割どおりに、全部の手の音を先に並べる */
+  function vidSfxPlan(c, out, recs, plan, me, a0, so) {   /* v247.27 V6: so = {three, redact}。手の音は駒が着いた時（vidLandMs）・隠した伏せ駒は駒によらず同じ音 */   /* 時間割どおりに、全部の手の音を先に並べる */
     for (const s of plan.seg) { const rec = recs[s.ri], t = a0 + s.t0 / 1000 + 0.08;   /* 絵が変わった少し後に鳴らす（音が絵より先に出ると気付かれやすいので、後ろへ寄せてある） */
-      if (s.kind === "move") { const a = rec.moves[s.upto - 1].action; vidSfx(c, out, a.type, a.koma, t); }
+      if (s.kind === "move") { const m = rec.moves[s.upto - 1], a = m.action, hid = !vidVis(so && so.redact).b[m.seat] && a.type === "bury";
+        vidSfx(c, out, a.type, hid ? null : a.koma, a0 + (s.t0 + vidLandMs(a.type, s.t1 - s.t0, !!(so && so.three))) / 1000); }
       else if (s.kind === "end" && rec.result && rec.result.winner && !rec.result.draw) vidSfx(c, out, G.team(rec.result.winner) === G.team(me) ? "win" : "lose", null, t + 0.05); }
   }
   /* GIF（GIF89a・256 色・繰り返し）。1 手 1 コマで、前のコマと同じ所は透明にして小さくする。 */
@@ -23906,7 +23969,9 @@ if (typeof document !== "undefined") (() => {
     const a = m.action, s0 = rebuildState(rec, upto - 1);
     if (a.type === "receive" && a.koma === "王" && s0.pendingAttack && s0.pendingAttack !== "王")
       return {kind: "ou", t: "王切り：「" + s0.pendingAttack + "」の攻めを王で受けました（王は飛・角・金・銀・馬を受けられます）"};
-    if (a.type === "attack" && a.koma && G.kakariGotae({seat: m.seat, hand: s0.hands[m.seat] || [], hist: s0.history || []}) === a.koma)
+    if (a.type === "receive" && a.koma === "王" && s0.pendingAttack === "王") return {kind: "ou2", t: "王の受け：「王」の攻めを王で受けました"};   /* v247.27 V6: 王切りには数えない */
+    if (a.type === "attack" && a.koma && G.kakariGotae({seat: m.seat, hand: s0.hands[m.seat] || [], hist: s0.history || []}) === a.koma
+      && !rec.moves.slice(0, upto - 1).some(x => x.seat === m.seat && x.action.type === "attack" && x.action.koma === a.koma))   /* v247.27 V6: 応えは起点の後の最初の 1 回だけ（同じ駒の攻め直しには出さない） */
       return {kind: "kakari", t: "かかり応え（かかりごたえ）の形：相方の「" + a.koma + "」に同じ「" + a.koma + "」で応えました", ref: G.SEATS.find(x => x !== m.seat && G.team(x) === G.team(m.seat))};
     return null;
   }
@@ -23914,38 +23979,40 @@ if (typeof document !== "undefined") (() => {
     if (!vid3dInit()) return null;
     const gl = V3.gl, u = V3.u, cv = V3.cv;
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    const st = rebuildState(rec, upto), redact = o.kind === "end" ? null : o.redact;
+    const st = rebuildState(rec, upto), vv = vidVis(o.redact), rv = o.kind === "end" && !!rec.result && !!vv.end, hH = s => !rv && !vv.h[s], hB = s => !rv && !vv.b[s];   /* v247.28 V7 */   /* v247.27 V6: 途中の記録は終わりでも開けない */
     const last = (o.kind === "move" && upto > 0) ? rec.moves[upto - 1] : null, a = last ? last.action : null;
     /* v247.25 V4: 動きの長さは 1 倍速で 伏せ 420・受け 340・攻め 390ms（設計書 §3.1）。速い時は区切りの長さに合わせて縮む */
-    const anim = !_flipReduced(), A = Math.max(140, Math.min(1, (dur || 820) / 820) * ((a && {bury: 420, receive: 340, attack: 390}[a.type]) || 340)), mv = last && anim && dt != null && dt < A && a.type !== "pass";
-    const st0 = last ? rebuildState(rec, upto - 1) : null, note = last ? vid3dNote(rec, upto) : null;
+    const anim = !_flipReduced(), A = vidLandMs(a && a.type, dur, true), kk = Math.min(1, (dur || 820) / 820), mv = last && anim && dt != null && dt < A && a.type !== "pass";   /* v247.27 V6 */
+    let from0 = null;
+    const st0 = last ? rebuildState(rec, upto - 1) : null, note = last && vv.note ? vid3dNote(rec, upto) : null;
     const ki = k => { const i = V3K.indexOf(k || ""); return i < 0 ? 8 : i; };
     const items = [];   /* {x, z, yaw, k（字・"" は裏）, down（0〜1 の返し）, lift, tint} */
     G.SEATS.forEach(seat => {
       const rows = st.board[seat] || [], yaw = V3S[seat].a;
       rows.forEach((row, ci) => {
         const side = (ci - 1.5) * 0.8, tail = ci === rows.length - 1;   /* v247.26 V5: 4 列置いても隣の席の駒と重ならない並び（列の間 0.8・受け 2.1・攻め 3.1・駒 0.84） */
-        if (row.def) { const bury = row.def.type === "bury" || row.def.koma == null, hide = row.def.koma == null || (redact && seat !== redact && row.def.type === "bury");
+        if (row.def) { const bury = row.def.type === "bury" || row.def.koma == null, hide = row.def.koma == null || (hB(seat) && row.def.type === "bury");
           const [x, z] = vid3dAt(seat, 2.1, side); let down = bury ? 1 : 0;
-          if (bury && o.kind === "end" && !hide) down = anim && dt != null ? Math.max(0, 1 - Math.max(0, dt - 200) / 500) : 0;   /* 局の終わりは伏せ駒を表に返す */
-          items.push({x, z, yaw, k: hide ? "" : row.def.koma, down, last: !!(last && last.seat === seat && tail && !row.atk && (a.type === "bury" || a.type === "receive")), seat}); }
+          if (bury && o.kind === "end" && rec.result && !hide) down = anim && dt != null ? Math.max(0, 1 - Math.max(0, dt - 200) / 500) : 0;   /* 局の終わりは伏せ駒を表に返す */
+          items.push({x, z, yaw, k: hide ? "" : row.def.koma, lbl: bury && !hide && row.def.koma ? row.def.koma : "", down, last: !!(last && last.seat === seat && tail && !row.atk && (a.type === "bury" || a.type === "receive")), seat}); }
         if (row.atk) { const [x, z] = vid3dAt(seat, 3.1, side);
           items.push({x, z, yaw, k: row.atk, down: 0, isAtk: true, tail, atk: !!(st.pendingAttack && seat === st.attacker && tail), last: !!(last && last.seat === seat && tail && a.type === "attack") || !!(o.kind === "end" && tail && rec.result && rec.result.winner === seat && st.phase === "over"), seat}); }
       });
-      const hand = st.hands[seat] || [], hid = !!(redact && seat !== redact), hs = hid ? hand.map(() => "") : hand.slice().sort(byPts), sp = 0.84;
-      hs.forEach((k, j) => { const [x, z] = vid3dAt(seat, 4.05, (j - (hs.length - 1) / 2) * sp); items.push({x, z, yaw, k, down: hid ? 1 : 0, hand: true, seat}); });
+      const mvS = mv && seat === last.seat, hand = (mvS ? st0.hands[seat] : st.hands[seat]) || [], hid = hH(seat), hs = hid ? hand.map(() => "") : hand.slice().sort(byPts), sp = 0.84;
+      const j0 = mvS ? (hid ? hs.length - 1 : hs.indexOf(a.koma)) : -1;   /* v247.27 V6: 動く間は 1 手前の手駒の並びのまま、その駒の所（隠した席は端）を空ける */
+      hs.forEach((k, j) => { const [x, z] = vid3dAt(seat, 4.05, (j - (hs.length - 1) / 2) * sp); if (j === j0) { from0 = [x, z]; return; } items.push({x, z, yaw, k, down: hid ? 1 : 0, hand: true, seat}); });
     });
     let landed = true;
     if (mv) {   /* 直前の 1 手: 手駒の真ん中から弧を描いて置き場へ（伏せは返る） */
       const it = items.find(x => x.last); if (it) {
-        const nH = (st.hands[last.seat] || []).length, from = vid3dAt(last.seat, 4.05, 0), q = Math.max(0, dt / A), e = a.type === "attack" ? Math.pow(q, 1.4) : q * q * (3 - 2 * q);   /* V4: 攻めは終わりを速める */
+        const nH = (st.hands[last.seat] || []).length, from = from0 || vid3dAt(last.seat, 4.05, 0), q = Math.max(0, dt / A), e = a.type === "attack" ? Math.pow(q, 1.4) : q * q * (3 - 2 * q);   /* V4: 攻めは終わりを速める */
         it.x = from[0] + (it.x - from[0]) * e; it.z = from[1] + (it.z - from[1]) * e; it.lift = 0.3 * Math.sin(Math.PI * q); it.tilt = 0.139 * Math.sin(Math.PI * q);   /* V4: 持ち上げは駒幅の約 0.4・傾きは最大 8 度 */
         if (a.type === "bury") it.down = it.k ? Math.min(1, Math.max(0, (q - 0.35) / 0.5)) : 1;
         it.last = false; landed = false; void nH; }
     }
     if (last && anim && dt != null) {   /* V4: 受けは受けた攻め駒を・かかり応えは相方の最初の攻め駒を、着いた後しばらく光らせる */
-      if (a.type === "receive" && st0 && st0.attacker && dt < A + 400) { const t = items.find(x => x.seat === st0.attacker && x.isAtk && x.tail); if (t) t.glow = 1; }
-      if (note && note.kind === "kakari" && dt < A + 600) { const t = items.find(x => x.seat === note.ref && x.isAtk); if (t) t.glow = 1; }
+      if (a.type === "receive" && st0 && st0.attacker && dt >= A && dt < A + 400 * kk) { const t = items.find(x => x.seat === st0.attacker && x.isAtk && x.tail); if (t) t.glow = 1; }
+      if (note && note.kind === "kakari" && dt >= A && dt < A + 600 * kk) { const t = items.find(x => x.seat === note.ref && x.isAtk); if (t) t.glow = 1; }
     }
     gl.viewport(0, 0, w, h); gl.clearColor(0.043, 0.078, 0.102, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(V3.pg); gl.bindVertexArray(V3.va); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, V3.tex); gl.uniform1i(u.uTex, 0);
@@ -23967,32 +24034,38 @@ if (typeof document !== "undefined") (() => {
       gl.uniform1f(u.uMode, 0); gl.uniform4f(u.uCol, 0.86, 0.78, 0.55, 1); gl.drawArrays(gl.TRIANGLES, 18, 30);   /* 横 */
     });
     gl.uniform3f(u.uTint, 0, 0, 0);
+    const lbls = items.filter(it => it.lbl && (it.down || 0) > 0.5 && !it.lift).map(it => { const q = V3M.xf(VP, [it.x, 0.25, it.z]); return {x: q[0] * 0.5 + 0.5, y: 0.5 - q[1] * 0.5, t: "伏せ・" + it.lbl}; });   /* v247.28 V7: 見せてよい伏せ駒の札 */
     const lab = {}; G.SEATS.forEach(seat => { const p = seat === "W" ? vid3dAt(seat, 4.05, 4.25) : seat === "E" ? vid3dAt(seat, 4.05, -4.25) : vid3dAt(seat, seat === "S" ? 4.9 : 4.9, 0), q = V3M.xf(VP, [p[0], 0.3, p[1]]); lab[seat] = [q[0] * 0.5 + 0.5, 0.5 - q[1] * 0.5]; });
-    return {cv, lab, landed, st, note, items, ps: V3.PS};
+    return {cv, lab, lbls, landed, st, st0, show: landed || !st0 ? st : st0, note, items, ps: V3.PS};
   }
   /* 3D の 1 コマを 2D の絵に重ねる。盤の場所（16, 116, 688×556）に 3D の絵・その上（56〜116）に状態の帯・席の名札・下の帯は 2D のまま */
   function vid3dPaint(ctx, C, lay, recs, s, o, dt, dur, p) {
-    const rec = recs[s.ri], key = s.ri + ":" + s.upto + ":" + s.kind + ":" + (o.redact || "") + ":" + C.bg + ":" + o.me;   /* v247.25 V4: 記録と目線の席も覚えの鍵に入れる */
+    const rec = recs[s.ri], key = s.ri + ":" + s.upto + ":" + s.kind + ":" + vidVisKey(o.redact) + ":" + C.bg + ":" + o.me;   /* v247.25 V4: 記録と目線の席も覚えの鍵に入れる */
     if (V3.key !== key || !V3.sc || V3.rec !== rec) {
       if (!V3.sc) { V3.sc = document.createElement("canvas"); V3.sc.width = VID.W; V3.sc.height = VID.H; V3.sx = V3.sc.getContext("2d"); }
-      V3.sx.setTransform(1, 0, 0, 1, 0, 0); V3.hi = vidFrame(V3.sx, C, rec, s.upto, {me: o.me, redact: o.redact, kind: s.kind, nRecs: recs.length, ri: s.ri}); V3.key = key; V3.rec = rec;
+      V3.sx.setTransform(1, 0, 0, 1, 0, 0); V3.hi = vidFrame(V3.sx, C, rec, s.upto, {me: o.me, redact: o.redact, kind: s.kind, nRecs: recs.length, ri: s.ri, three: true}); V3.key = key; V3.rec = rec;
+      V3.hi0 = null;
+      if (s.kind === "move" && s.upto > 0) {   /* v247.27 V6: 駒が着くまでに見せる 1 手前の 2D の部分 */
+        if (!V3.sc0) { V3.sc0 = document.createElement("canvas"); V3.sc0.width = VID.W; V3.sc0.height = VID.H; V3.sx0 = V3.sc0.getContext("2d"); }
+        V3.sx0.setTransform(1, 0, 0, 1, 0, 0); V3.hi0 = vidFrame(V3.sx0, C, rec, s.upto - 1, {me: o.me, redact: o.redact, kind: "move", nRecs: recs.length, ri: s.ri, three: true}) || {};
+      }
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (lay.side) { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, lay.w, lay.h); }
     ctx.setTransform(lay.s, 0, 0, lay.s, lay.bx, lay.by);
-    ctx.drawImage(V3.sc, 0, 0);
-    if (REC_TARGETS.has(rec.target) && !rec.kvText) {   /* v247.25 V4: 先取点が記録にある時は、上の欄に両方の組の点・あと何点・先取点（設計書 §6.1） */
-      const sb = rec.scoresBefore || {NS: 0, EW: 0}, myT = G.team(o.me), opT = myT === "NS" ? "EW" : "NS", n = t => (sb[t] || 0), rest = t => Math.max(0, rec.target - n(t));
-      ctx.fillStyle = C.bg; ctx.fillRect(116, 2, VID.W - 118, 52); ctx.textBaseline = "middle"; ctx.textAlign = "right";
-      ctx.fillStyle = C.gin; ctx.font = "15px sans-serif"; ctx.fillText((recs.length > 1 ? (s.ri + 1) + "/" + recs.length + "　" : "") + "第" + (rec.gameNo || 1) + "局　親:" + (seatDispFor(o.me, rec.parent) || "-") + "　" + rec.target + "点先取", VID.W - 20, 16);
-      ctx.fillStyle = C.fg; ctx.font = "700 18px sans-serif"; ctx.fillText("あなた組 " + n(myT) + "（あと" + rest(myT) + "）– " + n(opT) + "（あと" + rest(opT) + "）相手組", VID.W - 20, 40);
-      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    }
     const r = vid3dScene(rec, s.upto, {me: o.me, redact: o.redact, kind: s.kind}, dt, dur, Math.round(688 * lay.s), Math.round(556 * lay.s));
     if (!r) throw new Error("webgl2");
+    const pre = !r.landed && !!V3.hi0, sc2 = pre ? V3.sc0 : V3.sc;   /* v247.27 V6: 着くまでは 1 手前の状態の帯・名札・下の帯 */
+    ctx.drawImage(sc2, 0, 0);
+    { /* v247.27 V6: 3D の上の欄は vidFrame（three）の vidHead が描く（この塊は空。前の注↓） */   /* v247.25 V4: 先取点が記録にある時は、上の欄に両方の組の点・あと何点・先取点（設計書 §6.1） */
+    }
     ctx.fillStyle = C.bg; ctx.fillRect(0, 56, VID.W, 616); ctx.drawImage(r.cv, 16, 116, 688, 556);
-    ctx.drawImage(V3.sc, 16, 228, 688, 52, 16, 60, 688, 52);   /* 状態の帯（攻め・受け番など）を上に */
-    const st = r.st, passed = new Set(); { const h = st.history || []; for (let i = h.length - 1; i >= 0 && h[i].act === "pass"; i--) passed.add(h[i].seat); }
+    ctx.drawImage(sc2, 16, 228, 688, 52, 16, 60, 688, 52);
+    if (r.lbls && r.lbls.length) { ctx.save(); ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.font = "700 13px sans-serif";   /* v247.28 V7: 「伏せ・し」の札（駒の下） */
+      r.lbls.forEach(b => { const x = 16 + b.x * 688, y = 116 + b.y * 556 + 24, tw = ctx.measureText(b.t).width + 12;
+        ctx.fillStyle = "rgba(10,14,12,.78)"; _rr(ctx, x - tw / 2, y - 9, tw, 18, 9); ctx.fill(); ctx.fillStyle = C.kinari; ctx.fillText(b.t, x, y + 1); });
+      ctx.restore(); }   /* 状態の帯（攻め・受け番など）を上に */
+    const st = r.show || r.st, passed = new Set(); { const h = st.history || []; for (let i = h.length - 1; i >= 0 && h[i].act === "pass"; i--) passed.add(h[i].seat); }
     ctx.textBaseline = "middle"; ctx.textAlign = "center";
     G.SEATS.forEach(seat => {
       const [ux, uy] = r.lab[seat], x = Math.max(80, Math.min(640, 16 + ux * 688)), y = Math.max(132, Math.min(654, 116 + uy * 556));
@@ -24004,8 +24077,9 @@ if (typeof document !== "undefined") (() => {
     });
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     const hi = V3.hi;
-    if (hi && hi.cap) vidCapBand(ctx, C, hi.capLine, hi.cap);
-    else if (r.note && r.landed) vidCapBand(ctx, C, vidMoveText(rec, s.upto, o.me, o.redact), r.note.t);   /* V4: 王切り・かかり応えの形は駒が着いてから。棋譜の // の字幕が先 */
+    if (pre) { if (V3.hi0 && V3.hi0.cap) vidCapBand(ctx, C, V3.hi0.capLine, V3.hi0.cap); }
+    else if (hi && hi.cap) vidCapBand(ctx, C, hi.capLine, hi.cap);
+    else if (r.note && r.landed && vidVis(o.redact).note) vidCapBand(ctx, C, vidMoveText(rec, s.upto, o.me, o.redact), r.note.t);   /* V4: 王切り・かかり応えの形は駒が着いてから。棋譜の // の字幕が先 */
     if (hi && hi.type === "end" && dt != null) vidAnim(ctx, C, hi, dt, dur);
     ctx.fillStyle = C.hair; ctx.fillRect(16, 746, VID.W - 32, 6); ctx.fillStyle = C.kin; ctx.fillRect(16, 746, (VID.W - 32) * p, 6);
     if (lay.side) { ctx.setTransform(1, 0, 0, 1, 0, 0); vidSide(ctx, C, lay, recs, s, o); }
@@ -24019,7 +24093,7 @@ if (typeof document !== "undefined") (() => {
   }
   function vidMoveText(rec, upto, me, redact) {
     const m = rec.moves[upto - 1]; if (!m) return "";
-    const a = m.action, sec = redact && m.seat !== redact && a.type === "bury";
+    const a = m.action, sec = !vidVis(redact).b[m.seat] && a.type === "bury";   /* v247.28 V7: redact は前の形（席）か見せ方 */
     return "第" + upto + "手　" + (seatDispFor(me, m.seat) || "") + "：" + (ACT_JA[a.type] || a.type) + (a.type === "pass" ? "" : sec ? "（伏せ駒）" : "「" + (a.koma || "") + "」");
   }
   function vidWrap(ctx, text, max, lines) {   /* 字の幅で折り返す（行の数まで・余りは …） */
@@ -24040,10 +24114,10 @@ if (typeof document !== "undefined") (() => {
     const gl = (recs.length > 1 ? (s.ri + 1) + "/" + recs.length + "　" : "") + "第" + (rec.gameNo || 1) + "局　親:" + (seatDispFor(o.me, rec.parent) || "-");
     ctx.fillText(gl, sd.x + pad, y); y += 46;
     ctx.fillStyle = C.hair; _rr(ctx, sd.x + pad - 8, y - 30, sd.w - pad * 2 + 16, lay.asp === "yoko" ? 132 : 118, 12); ctx.fill();
-    const now = s.kind === "intro" ? "配られた所から始めます" : s.kind === "end" ? (res && res.draw ? "流局" : res && res.winner ? "上がり　" + (seatDispFor(o.me, res.winner) || "") + "「" + (res.koma || "") + "」 " + (res.pts || 0) + "点" : "ここまで") : vidMoveText(rec, s.upto, o.me, o.redact);
+    const now = s.kind === "intro" ? "配られた所から始めます" : s.kind === "end" ? (res && res.draw ? "流局" : res && res.winner ? "上がり　" + (seatDispFor(o.me, res.winner) || "") + "「" + (res.koma || "") + "」 " + (res.pts || 0) + "点" : "ここまで（全" + s.upto + "手）") : vidMoveText(rec, s.upto, o.me, o.redact);
     ctx.fillStyle = C.fg; ctx.font = "700 30px " + SERIF; vidWrap(ctx, now, max, 1).forEach(l => ctx.fillText(l, sd.x + pad, y + 4));
     const mv = s.kind === "move" ? rec.moves[s.upto - 1] : null;
-    if (mv && mv.cap) { ctx.fillStyle = C.kin; ctx.font = "26px " + SERIF; vidWrap(ctx, String(mv.cap), max, 2).forEach((l, i) => ctx.fillText(l, sd.x + pad, y + 46 + i * 34)); }
+    if (mv && mv.cap && vidVis(o.redact).cap) { ctx.fillStyle = C.kin; ctx.font = "26px " + SERIF; vidWrap(ctx, String(mv.cap), max, 2).forEach((l, i) => ctx.fillText(l, sd.x + pad, y + 46 + i * 34)); }
     y += lay.asp === "yoko" ? 140 : 124;
     const n = s.kind === "intro" ? 0 : s.upto, k0 = Math.max(1, n - (lay.asp === "yoko" ? 9 : 6) + (s.kind === "move" ? 1 : 0));
     ctx.font = "20px sans-serif";
@@ -24071,7 +24145,7 @@ if (typeof document !== "undefined") (() => {
   /* 時間割どおりに 1 コマずつ描いて符号にし、普通の MP4 にする。o: {me, redact, snd, cv, cfg, dead} → {blob, snd}（止めた時は null） */
   async function vidMp4(recs, plan, o, onProg) {
     const C = vidColors(), cv = o.cv, w = cv.width, h = cv.height, ctx = cv.getContext("2d"), cfg = o.cfg;
-    const base = document.createElement("canvas"); base.width = w; base.height = h; const bctx = base.getContext("2d");
+    const k2 = vid2dKeep(w, h);   /* v247.27 V6 */
     const rest = () => new Promise(r => setTimeout(r, 0));
     const vs = []; let avcC = null, err = null;
     const ve = new VideoEncoder({output: (ch, md) => { if (!avcC && md && md.decoderConfig && md.decoderConfig.description) { const d = md.decoderConfig.description; avcC = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }
@@ -24080,7 +24154,7 @@ if (typeof document !== "undefined") (() => {
     try { ve.configure(cfg.v); } catch (e) { stopAll(); throw e; }
     const FPS = o.fps || VID.FPS, lay = o.lay || vidLayout("x"), GOP = FPS * 2;   /* v247.23 VB: コマの数・画面の形・GOP は 2 秒 */
     const N = Math.max(1, Math.ceil(plan.total * FPS / 1000)), fus = 1e6 / FPS;
-    let si = -1, hi = null;
+    let si = -1;
     for (let f = 0; f < N; f++) {
       if (err) { stopAll(); throw err; }
       if (o.dead && o.dead()) { stopAll(); return null; }
@@ -24088,9 +24162,7 @@ if (typeof document !== "undefined") (() => {
       let i = Math.max(si, 0); while (i < plan.seg.length - 1 && t >= plan.seg[i].t1) i++;
       const s = plan.seg[i];
       if (o.style === "3d") { si = i; vid3dPaint(ctx, C, lay, recs, s, o, t - s.t0, s.t1 - s.t0, Math.min(1, t / plan.total)); } else {   /* v247.24 V3: 3D は 1 コマずつ描く */
-      if (i !== si) { si = i; hi = vidPaint(bctx, C, lay, recs, s, o); }
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(base, 0, 0); ctx.setTransform(lay.s, 0, 0, lay.s, lay.bx, lay.by);
-      vidOverlay(ctx, C, hi, Math.min(1, (t - s.t0) / 360), Math.min(1, t / plan.total), t - s.t0, s.t1 - s.t0);   /* v247.22 VA */
+      si = i; vid2dTick(ctx, C, lay, recs, s, o, k2, i, t, plan.total);   /* v247.27 V6 */   /* v247.22 VA */
       }   /* v247.24 V3 */
       const fr = new VideoFrame(cv, {timestamp: Math.round(f * fus), duration: Math.round(fus)});
       try { ve.encode(fr, {keyFrame: f % GOP === 0}); } finally { fr.close(); }
@@ -24105,7 +24177,7 @@ if (typeof document !== "undefined") (() => {
     const tracks = [vtrack];
     if (cfg.a) {
       const len = Math.ceil(plan.total / 1000 * VMP4.SR), oc = new OfflineAudioContext(2, len, VMP4.SR);
-      vidSfxPlan(oc, oc.destination, recs, plan, o.me, 0);
+      vidSfxPlan(oc, oc.destination, recs, plan, o.me, 0, {three: o.style === "3d", redact: o.redact});
       const buf = await oc.startRendering(); if (o.dead && o.dead()) return null;
       const as = []; let asc = null, aerr = null;
       const ae = new AudioEncoder({output: (ch, md) => { if (!asc && md && md.decoderConfig && md.decoderConfig.description) { const d = md.decoderConfig.description; asc = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }
@@ -24176,9 +24248,15 @@ if (typeof document !== "undefined") (() => {
       const r = g.res, ok = r.draw ? !!(res && res.draw) : !!(res && !res.draw && res.winner === r.winner && res.koma === r.koma && res.pts === r.pts);
       if (!ok) { err(r.ln, "結果の行が手順と合いません（手順どおりなら " + (!res ? "まだ終わっていません" : res.draw ? "流局" : seatDispFor(me, res.winner) + "の上がり「" + res.koma + "」" + res.pts + "点") + "）"); return; }
     }
-    const rec = {gameNo: g.no, parent: g.parent, initialHands: g.hands, scoresBefore: {NS: 0, EW: 0}, imported: true, kvText: true,
+    let sb0 = null, warn = "";   /* v247.27 V6: 結果の行の [あなた組N 相手組M]（局の後の点）から勝った組の点を引いて、局の始めの点に戻す。負・先取点を越える時は戻さない */
+    if (g.res && g.res.sc && res) { const myT = G.team(me), opT = myT === "NS" ? "EW" : "NS", af = {[myT]: g.res.sc[0], [opT]: g.res.sc[1]}, b0 = {NS: af.NS, EW: af.EW};
+      if (!res.draw && res.winner) b0[G.team(res.winner)] -= (res.pts || 0);
+      const okN = x => Number.isSafeInteger(x) && x >= 0;
+      if (okN(b0.NS) && okN(b0.EW) && (!g.tgt || (b0.NS < g.tgt && b0.EW < g.tgt))) sb0 = b0; else warn = "点の記録が手順と合わないので、通しの点は出しません"; }
+    const rec = {gameNo: g.no, parent: g.parent, initialHands: g.hands, scoresBefore: sb0 || {NS: 0, EW: 0}, imported: true, kvText: !sb0,
       moves: g.moves.map(m => { const o = {seat: m.seat, action: {type: m.action.type, koma: m.action.koma || null}, human: true}; if (m.cap) o.cap = m.cap; return o; })};
     if (gh.length) rec.goshiHolders = gh;
+    if (g.tgt) rec.target = g.tgt; if (sb0) rec.scoreSrc = "text"; if (warn) rec.scoreWarn = warn;
     if (res) rec.result = {winner: res.winner || null, pts: res.pts || 0, dbl: !!res.dbl, draw: !!res.draw, koma: res.koma || null};
     out.recs.push(rec);
   }
@@ -24193,17 +24271,20 @@ if (typeof document !== "undefined") (() => {
     const reHand = new RegExp("^配り\\s*" + SL + "\\s*[:：]\\s*(\\S*)$");
     const reMove = new RegExp("^(?:第(\\d+)局\\s+)?#(\\d+)\\s+" + SL + "\\s+(伏せ|攻め|受け|なし)(?:「([^」]*)」|([王飛角金銀馬香し]))?(.*)$");
     const reRes = new RegExp("^(?:受け)?上がり\\s+" + SL + "\\s*「" + KC + "」(?:×2)?\\s+(\\d+)点"), reDraw = /^流局/;
-    const reSkip = /^(能登・宇出津の伝承遊戯|ごいた棋譜|※|（？|コーチ集計|【5し続行】)/;
+    const reSkip = /^(能登・宇出津の伝承遊戯|ごいた棋譜|※|（？|コーチ集計|【5し続行】)/, reTgt = /^ごいた棋譜\s+先取(\d+)点/, reSc = /\[(あなた組|相手組)(\d+)\s+(あなた組|相手組)(\d+)\]/;   /* v247.27 V6 */
+    let tgt = null;
+    const scOf = s => { const x = reSc.exec(s); if (!x || x[1] === x[3]) return null; return x[1] === "あなた組" ? [+x[2], +x[4]] : [+x[4], +x[2]]; };
     const lines = text.replace(/\r\n?/g, "\n").split("\n");
     let g = null;
     const close = () => { if (g) { kvFinish(g, me, out, err); g = null; } };
     for (let i = 0; i < lines.length; i++) {
       const ln = i + 1, s = lines[i].trim();
       let m;
+      if ((m = reTgt.exec(s))) { const v = +m[1]; tgt = REC_TARGETS.has(v) ? v : null; continue; }
       if (!s || reSkip.test(s)) continue;
       if (reView.test(s)) { err(ln, "対局中の自分の目線の棋譜は、ほかの人の伏せ駒が分からないので動画にできません"); g = null; return out; }
       if ((m = reYaku.exec(s))) { close(); out.skipped.push(+m[1]); continue; }
-      if ((m = reHead.exec(s))) { close(); g = {no: +m[1], parent: kvSeatOf(me, m[2]), ln: ln, hands: {}, moves: [], res: null}; continue; }
+      if ((m = reHead.exec(s))) { close(); g = {no: +m[1], parent: kvSeatOf(me, m[2]), ln: ln, hands: {}, moves: [], res: null, tgt: tgt}; continue; }
       if (!g) { err(ln, "局の頭（―― 第1局 親:自分 ―― の形）より前に読めない行があります"); continue; }
       if ((m = reHand.exec(s))) {
         const ks = [...m[2]];
@@ -24221,8 +24302,8 @@ if (typeof document !== "undefined") (() => {
         if (c) { const t = [...c[1]].filter(ch => ch.charCodeAt(0) >= 32 && ch.charCodeAt(0) !== 127).join("").trim().slice(0, 60); if (t) mv.cap = t; }
         g.moves.push(mv); continue;
       }
-      if ((m = reRes.exec(s))) { g.res = {ln: ln, winner: kvSeatOf(me, m[1]), koma: m[2], pts: +m[3]}; continue; }
-      if (reDraw.test(s)) { g.res = {ln: ln, draw: true}; continue; }
+      if ((m = reRes.exec(s))) { g.res = {ln: ln, winner: kvSeatOf(me, m[1]), koma: m[2], pts: +m[3], sc: scOf(s)}; continue; }
+      if (reDraw.test(s)) { g.res = {ln: ln, draw: true, sc: scOf(s)}; continue; }
       err(ln, "読めない行です（「" + s.slice(0, 24) + (s.length > 24 ? "…" : "") + "」）");
     }
     close();
@@ -24232,6 +24313,11 @@ if (typeof document !== "undefined") (() => {
   function kvSummary(r, me) {
     const res = r.result, n = r.moves.length;
     return "第" + (r.gameNo || 1) + "局（全" + n + "手・" + (!res ? "途中まで" : res.draw ? "流局" : seatDispFor(me, res.winner) + "の上がり " + res.pts + "点") + "）";
+  }
+  function kvScoreNote(recs, me) {   /* v247.27 V6: 書き出した棋譜から戻した始めの点（と先取点）・戻せなかった訳 */
+    const myT = G.team(me), opT = myT === "NS" ? "EW" : "NS";
+    const a = recs.map(r => r.scoreSrc === "text" ? "第" + (r.gameNo || 1) + "局の始めの点 あなた組 " + r.scoresBefore[myT] + " – " + r.scoresBefore[opT] + " 相手組" + (r.target ? "（" + r.target + "点先取）" : "") : r.scoreWarn ? "第" + (r.gameNo || 1) + "局は" + r.scoreWarn : "").filter(Boolean);
+    return a.length ? a.join("・") + "。" : "";
   }
   function openKifuVideo() {
     const me = app.humanSeat || "S", canPaste = !!(navigator.clipboard && typeof navigator.clipboard.readText === "function");
@@ -24254,7 +24340,7 @@ if (typeof document !== "undefined") (() => {
       r.errors.forEach(e => { const li = document.createElement("li"); li.textContent = (e.line ? e.line + " 行目: " : "") + e.msg; ul.appendChild(li); });
       if (r.errors.length) { st.textContent = "棋譜に直す所があります。"; go.disabled = true; return; }
       recs = r.recs;
-      st.textContent = (recs.length === 1 ? kvSummary(recs[0], me) + "を読みました。" : recs.length + " 局を読みました（" + recs.map(x => kvSummary(x, me)).join("・") + "）。") + (r.skipped.length ? "手役の局は動画にしません。" : "");
+      st.textContent = (recs.length === 1 ? kvSummary(recs[0], me) + "を読みました。" : recs.length + " 局を読みました（" + recs.map(x => kvSummary(x, me)).join("・") + "）。") + (r.skipped.length ? "手役の局は動画にしません。" : "") + kvScoreNote(recs, me);
       go.disabled = false;
     };
     const later = () => { if (tm) clearTimeout(tm); tm = setTimeout(run, 250); };
@@ -24288,7 +24374,12 @@ if (typeof document !== "undefined") (() => {
       '<div id="vm-opt">' +
         '<p class="note">' + (one ? "この局" : "この試合の " + recs.length + " 局") + 'を、配られた所から 1 手ずつ進む動画か GIF にします。できた物はこの端末の中だけに在り、「共有」か「保存」を押すまで外へは出ません。' + (ok ? "" : "このブラウザには録画の機能が無いため、GIF だけ作れます。") + '</p>' +
         '<label class="note" style="display:block;margin:6px 0">形<select id="vm-kind" style="display:block;width:100%;max-width:100%;margin-top:4px">' + (ok ? '<option value="video">動画（音つき・作るのに少し待つ）</option>' : "") + '<option value="gif">GIF（音なし・すぐできる）</option></select></label>' +
-        '<label class="note" style="display:block;margin:6px 0">見せ方<select id="vm-view" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="open">全公開（4 人の手駒が見える）</option><option value="me">自分の目線（ほかの 3 人の手駒と伏せ駒は伏せる）</option></select></label>' +
+        '<label class="note" style="display:block;margin:6px 0">駒の公開範囲<select id="vm-view" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="open">全員公開（4 人の手駒と伏せ駒が見える）</option><option value="me">自分のみ（ほかの 3 人の手駒と伏せ駒は伏せる）</option><option value="none">全員隠す（誰の手駒と伏せ駒も見せない）</option><option value="custom">個別設定</option></select></label>' +
+        '<div id="vm-vis" class="note" role="group" aria-label="席ごとの手駒と伏せ駒の公開" style="display:grid;grid-template-columns:auto auto auto;gap:2px 14px;margin:0 0 6px;align-items:center;justify-content:start;accent-color:var(--kin)"><span></span><span>手駒</span><span>伏せ駒</span>' +
+          ["S", "E", "N", "W"].map(s => { const nm = seatDispFor(me, s); return '<span>' + nm + '</span><label><input type="checkbox" data-vh="' + s + '" aria-label="' + nm + 'の手駒を公開" checked> 公開</label><label><input type="checkbox" data-vb="' + s + '" aria-label="' + nm + 'の伏せ駒を公開" checked> 公開</label>'; }).join("") + '</div>' +
+        '<label class="toggle"><input type="checkbox" id="vm-endrev"><span>上がり・流局のあとに全員の駒を公開する</span></label>' +
+        '<label class="toggle" id="vm-caprow"><input type="checkbox" id="vm-cap" checked><span>棋譜の // の字幕を入れる（手駒や先の展開が書かれている事があります）</span></label>' +
+        '<label class="note" style="display:block;margin:6px 0">説明<select id="vm-mode" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="note" selected>解説（かかり応え・王切りの説明も出す）</option><option value="game">対局（手と結果だけ）</option></select></label>' +
         '<label class="note" style="display:block;margin:6px 0">速さ<select id="vm-speed" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="slow">ゆっくり</option><option value="normal" selected>ふつう</option><option value="fast">速い</option></select></label>' +
         '<label class="note" id="vm-asprow" style="display:block;margin:6px 0">画面の形<select id="vm-asp" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="x" selected>X 向け（縦 9:10・900×1000）</option><option value="yoko">横長（16:9・1280×720）</option><option value="tate">縦長（9:16・720×1280・ショート動画）</option></select></label>' +
         '<label class="note" id="vm-stylerow" style="display:block;margin:6px 0">描き方<select id="vm-style" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="2d" selected>平面（2D）</option><option value="3d">立体（3D・作るのに数倍掛かります）</option></select></label>' +
@@ -24321,6 +24412,15 @@ if (typeof document !== "undefined") (() => {
     { const anchor = q("#vm-close");   /* 「閉じる」を通らずに別の窓へ置き替わった時（modal() は前の窓の _modalOnClose を呼ばない）も片づける */
       try { mo = new MutationObserver(() => { if (!anchor.isConnected) cleanup(); }); mo.observe(mb, {childList: true}); } catch (e) { mo = null; } }
     q("#vm-close").onclick = closeModal;
+    const inp = id => mb.getElementsByTagName("input").namedItem(id), boxes = () => [...q("#vm-vis").getElementsByTagName("input")], seatOf = x => x.getAttribute("data-vh") || x.getAttribute("data-vb");
+    {   /* v247.28 V7: 公開範囲の決まった形と 8 つのチェック。伏せる所が在る時は // の字幕を既定で外す */
+      const PRE = {open: () => true, me: s => s === me, none: () => false};
+      const capAuto = () => { const c = inp("vm-cap"); if (c) c.checked = boxes().every(x => x.checked); };
+      q("#vm-view").addEventListener("change", () => { const f = PRE[q("#vm-view").value]; if (f) boxes().forEach(x => { x.checked = f(seatOf(x)); }); capAuto(); });
+      boxes().forEach(x => x.addEventListener("change", () => { const hit = Object.keys(PRE).find(k => boxes().every(y => y.checked === PRE[k](seatOf(y)))); q("#vm-view").value = hit || "custom"; capAuto(); }));
+    }
+    const visOf = () => { const v = {h: {}, b: {}, end: !!(inp("vm-endrev") || {}).checked, cap: !!(inp("vm-cap") || {}).checked, note: q("#vm-mode").value !== "game"}, bx = boxes();
+      G.SEATS.forEach(s => { const h = bx.find(x => x.getAttribute("data-vh") === s), b = bx.find(x => x.getAttribute("data-vb") === s); v.h[s] = !h || h.checked; v.b[s] = !b || b.checked; }); return v; };
     const isGif = () => q("#vm-kind").value === "gif";
     const est = () => { const sec = Math.round(vidPlan(recs, q("#vm-speed").value).total / 1000); show("#vm-sndrow", !isGif());
       if (!isGif() && mp4ok && !mp4ok.a) show("#vm-sndrow", false);   /* v243.2 MP4: AAC の音を作れないブラウザ（Linux・Firefox など）は、音なしの MP4 にする */
@@ -24344,7 +24444,7 @@ if (typeof document !== "undefined") (() => {
     };
     const start = () => {
       halt(); drop();
-      const redact = q("#vm-view").value === "me" ? me : null, plan = vidPlan(recs, q("#vm-speed").value), C = vidColors();
+      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value), C = vidColors();   /* v247.28 V7: redact に見せ方を入れて流す */
       show("#vm-opt", false); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); show("#vm-start", false); show("#vm-stop", true); show("#vm-bar", true);
       if (isGif()) {
         busy = true; const my = job; stat("GIF を作っています…");
@@ -24372,7 +24472,7 @@ if (typeof document !== "undefined") (() => {
       lay = lay || vidLayout("x");   /* v247.23 VB: 形は選べる・コマは 30 */
       const cv = q("#vm-cv"), pw = lay.w, phh = lay.h;
       cv.width = pw; cv.height = phh; const ctx = cv.getContext("2d");
-      const base = document.createElement("canvas"); base.width = pw; base.height = phh; const bctx = base.getContext("2d");
+      const k2 = vid2dKeep(pw, phh);   /* v247.27 V6 */
       let adest = null;
       if (wantSnd) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") actx.resume(); } catch (e) { actx = null; adest = null; } }
       const mime = vidMime(!!adest), chunks = [];
@@ -24387,7 +24487,7 @@ if (typeof document !== "undefined") (() => {
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (mr === mr0) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       show("#vm-cv", true);
       stat("作っています…（約 " + Math.round(plan.total / 1000) + " 秒）");
-      let si = -1, hi = null; const T0 = performance.now();
+      let si = -1; const T0 = performance.now();
       const tick = () => {
         if (!cv.isConnected) { cleanup(); return; }   /* 窓がほかの窓に替わった時 */
         const t = performance.now() - T0;
@@ -24397,15 +24497,13 @@ if (typeof document !== "undefined") (() => {
         if (style === "3d") { si = i; const p3 = Math.min(1, t / plan.total);   /* v247.24 V3 */
           try { vid3dPaint(ctx, C, lay, recs, s, {me, redact}, t - s.t0, s.t1 - s.t0, p3); } catch { backToOpt("この端末では 3D の動画を作れませんでした。描き方を「平面」にすると作れます。"); return; }
           const bar3 = q("#vm-bar"); if (bar3) bar3.value = p3; return; }
-        if (i !== si) { si = i;
-          try { hi = vidPaint(bctx, C, lay, recs, s, {me, redact}); } catch (e) { backToOpt("この記録からは動画を作れませんでした。"); return; } }
-        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(base, 0, 0); ctx.setTransform(lay.s, 0, 0, lay.s, lay.bx, lay.by);
-        const p = Math.min(1, t / plan.total); vidOverlay(ctx, C, hi, Math.min(1, (t - s.t0) / 360), p, t - s.t0, s.t1 - s.t0);   /* v247.22 VA */
+        si = i; const p = Math.min(1, t / plan.total);
+        try { vid2dTick(ctx, C, lay, recs, s, {me, redact}, k2, i, t, plan.total); } catch (e) { backToOpt("この記録からは動画を作れませんでした。"); return; }   /* v247.27 V6 */   /* v247.22 VA */
         const bar = q("#vm-bar"); if (bar) bar.value = p;
       };
       tick(); if (!mr) return;   /* 最初の 1 コマが描けなかった時は、tick の中で止めてある */
       try { mr.start(); } catch (e) { backToOpt("このブラウザでは動画を作れませんでした。形を GIF にすると作れます。"); return; }
-      if (adest) { try { vidSfxPlan(actx, adest, recs, plan, me, actx.currentTime); } catch (e) {} }
+      if (adest) { try { vidSfxPlan(actx, adest, recs, plan, me, actx.currentTime, {three: style === "3d", redact}); } catch (e) {} }
       timer = setInterval(tick, Math.round(1000 / VID.FPS));
     };
     q("#vm-start").onclick = start;
@@ -29524,6 +29622,12 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v247.28", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "動画で、席ごとに手駒と伏せ駒を見せるか選べるようにしました", p: [
+      "動画を作る窓の「駒の公開範囲」で、全員公開・自分のみ・全員隠すと、4 人それぞれの手駒と伏せ駒を選べます。終わりに全員の駒を開けるかも選べます（初めは開けません）。",
+      "伏せる所がある時は、棋譜の // の字幕は初めは入れません。「解説」ではかかり応えや王切りの説明を 2D の動画にも出し、「対局」では手と結果だけにします。3D では見せてよい伏せ駒に「伏せ・し」の札を付けます。"]},
+    {v: "v247.27", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "動画の点の帯をそろえ、駒が着いた時に音と表示が変わるようにしました", p: [
+      "動画の終わりで上の欄と下の帯の点が違っていたのを直し、先取点に届いた時は「あなた組の勝ち」を出すようにしました。書き出した棋譜（.txt）の先取点と通しの点も読みます。",
+      "途中までの棋譜は「ここまで」で終わり、伏せ駒を開けません。駒の音・手番・字幕・光は駒が着いた時に変わります。かかり応えの解説は 1 回だけ出します。"]},
     {v: "v247.26", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "3D の動画で、駒を出し切った時に隣の席の駒と重ならないようにしました", p: [
       "3D の動画で 8 枚を出し切って 4 列並ぶと、卓の角で隣の席の駒と重なっていました。駒を少し小さくし、列の間を詰め、置く場所を卓の外寄りにしました。"]},
     {v: "v247.25", d: "2026-12-13", tag: "ui", tagJa: "画面", t: "3D の動画の卓と駒と動きを見直し、王切り・かかり応えの解説を出すようにしました", p: [
