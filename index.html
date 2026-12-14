@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Ect2WJjzHYsZyuex7kkkC2lYY0by1TZlZ4llEhDolXY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-UNxfqaEfenuq3Q2qeZm+h+dFnvd/Mpo1gocGjIL1UgQ=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -23691,7 +23691,7 @@ if (typeof document !== "undefined") (() => {
   }
   /* v249.7 VO: 実況の読み上げ（設計書 v1.1 §9 の段 A）。作った動画をこの画面で再生する時だけ、端末の声（Web Speech）で 2 行を読む。
      SpeechSynthesis には声を音のデータとして取り出す口が無いので、動画ファイルには入らない。声の有無・質は端末による（通信はしない）。 */
-  const VSAY = {RATE: 1.15, GAP: 250, PAUSE_MS: 800, RD: [["上家", "かみちゃ"], ["下家", "しもちゃ"], ["「王」", "おう"], ["「飛」", "ひ"], ["「角」", "かく"], ["「金」", "きん"], ["「銀」", "ぎん"], ["「馬」", "うま"], ["「香」", "きょう"], ["「し」", "し"],
+  const VSAY = {RATE: 1.15, GAP: 250, PAUSE_MS: 800, RD: [["上家", "かみちゃ"], ["下家", "しもちゃ"], ["「王」", "おう"], ["「飛」", "ひ"], ["「角」", "かく"], ["「金」", "きん"], ["「銀」", "ぎん"], ["「馬」", "ばっこ"], ["「香」", "ごん"], ["「し」", "し"],
     ["王切り", "おうぎり"], ["かかり応え", "かかりごたえ"], ["相方", "あいかた"], ["先取", "せんしゅ"], ["手駒", "てごま"]]};
   function vidSayVoices() { try { if (typeof speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance !== "function") return []; return speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang || "")); } catch { return []; } }
   function vidSayText(t) { let s = String(t || ""); VSAY.RD.forEach(([a, b]) => { s = s.split(a).join(b); }); return s; }
@@ -23731,7 +23731,7 @@ if (typeof document !== "undefined") (() => {
       if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
   /* v249.10 VV: 段 B の声（VOICEVOX:ずんだもん・四国めたん）。字幕の文の部品を前もって作った MP3 のパック（vo.<sha12>.bin）を読み、時間割と MP4 の音に使う */
-  const VVO = {URL: "vo.01fd544523f4.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
+  const VVO = {URL: "vo.018e02510710.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
     NOTE: "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。動画を上げる時は、説明にも「VOICEVOX:ずんだもん・四国めたん」と書いてください。"};
   function vidVoLoad() {   /* パックを 1 度だけ読む。頭は "GVO1"・u32（頭の JSON の長さ）・JSON {credit, a: {文: [位置, 長さ, ms]}, b: {…}}・MP3 を並べた物 */
     if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(b => {
@@ -30254,6 +30254,8 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.11", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の声で、香を「ごん」、馬を「ばっこ」と読むようにしました", p: [
+      "動画に入れる声（ずんだもん・四国めたん）と、この画面で再生する時の端末の声の両方で、駒の香を「ごん」、馬を「ばっこ」と読みます。声のデータを作り直したので、初めの 1 回だけ約 4 MB を読み直します。"]},
     {v: "v249.10", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の声（ずんだもん・四国めたん）を動画に入れられるようにしました", p: [
       "動画の説明で「実況と解説」を選ぶと、実況をずんだもん、解説を四国めたんの声で読んだ動画を作ります（VOICEVOX の声・初めの 1 回だけ約 4 MB を読み込みます）。",
       "声の長さに合わせて、1 手ごとの間を決めます。駒の音を切っても声だけ入れられます。動画の右下に「VOICEVOX:ずんだもん・四国めたん」と出ます。"]},
