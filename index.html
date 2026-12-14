@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-CS8RW62+C0fgCBNVR6/NeprMFFHFkSOJmpe6cVso1n0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-cwuBIpoLsGQkiKp/zahKdXXzWgOK3x1wZIAPUh6Ds3w=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -1163,6 +1163,23 @@ body:not(.nashi-left) #actionbar.ab-undo-solo .btn.undo-btn{order:-3}
 #rv-graph{margin:4px 0 2px;border:1px solid var(--line);border-radius:8px;background:rgba(20,28,30,.5);padding:5px 6px 2px;overflow:hidden}
  
 #rv-seek-row{display:flex;align-items:center;gap:8px;margin:2px 0 6px;padding:0 2px}
+#rv-cmp{margin:4px 0 6px;padding:6px 8px;border:1px solid var(--line,#999);border-radius:8px}
+#rv-cmp .rc-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#rv-cmp .rc-head{margin:0;font-size:.9rem;flex:1 1 auto;min-width:0}
+#rv-cmp .rc-line{font-size:.72rem;padding:1px 7px;border:1px solid var(--line,#999);border-radius:999px;white-space:nowrap}
+#rv-cmp .rc-line.alt{border-color:var(--kin,#c9a227);color:var(--kin,#c9a227)}
+#rv-cmp .rc-seg{display:inline-flex;gap:4px}
+#rv-cmp .rc-seg .btn[aria-pressed="true"]{outline:2px solid var(--kin,#c9a227);outline-offset:-2px}
+#rv-cmp .rc-sub,#rv-cmp .rc-info{margin:3px 0;overflow-wrap:anywhere}
+#rv-cmp .rc-act{gap:6px;flex-wrap:wrap;margin:4px 0 0}
+#rv-cmp .rc-cmp{margin-top:6px;padding-top:4px;border-top:1px dashed var(--hair,#666)}
+#rv-cmp .rc-cmp-row{gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0}
+#rv-cmp .rc-alt{min-height:32px;max-width:100%}
+#rv-cmp .rc-cmp-head{font-weight:600;margin:3px 0 2px}
+#rv-cmp .rc-cmp-line{margin:2px 0;overflow-wrap:anywhere}
+#rv-cmp .rc-save{gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 0;padding-top:4px;border-top:1px dashed var(--hair,#666)}
+#rv-cmp .rc-save input[type="text"]{width:9em;max-width:100%;background:var(--ink2);color:var(--kinari);border:1px solid var(--hair2);border-radius:8px;padding:7px 10px;font:inherit;font-size:.85rem;min-height:32px}
+#rv-cmp .rc-save-msg{margin:2px 0;overflow-wrap:anywhere}
 #rv-seek-row #rv-seek{flex:1;min-width:0;height:24px;cursor:pointer;accent-color:var(--kin)}
 #rv-seek-row .btn.small{flex:0 0 auto;padding:2px 9px;font-size:.82rem;line-height:1.2}
 #rv-seek-lbl{flex:0 0 auto;font-size:.62rem;color:var(--kin);font-variant-numeric:tabular-nums;min-width:5.6em;text-align:right;letter-spacing:.02em}
@@ -2051,6 +2068,9 @@ body.reviewing #turn-focus{display:none!important}
   [role="button"]:not(.koma):not(.gx-pin){min-width:44px;min-height:44px}
   #actionbar{min-height:44px}
   #rv-seek-row #rv-seek{height:44px}
+  #rv-cmp .btn.small{min-height:44px}
+  #rv-cmp .rc-alt{min-height:44px}
+  #rv-cmp #rc-name{min-height:44px}
   .rv-item,#rv-worst .rw-item{min-height:44px}
    
   #rv-graph .gx-pin{pointer-events:none}
@@ -2781,7 +2801,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.17 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.17</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.20 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.20</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -14914,7 +14934,7 @@ if (typeof document !== "undefined") (() => {
   }
   /* ---- ST: 木（StudyDoc） ---- */
   function stBaseOf(rec) {
-    return {initialHands: rec.initialHands, parent: rec.parent, scoresBefore: {NS: (rec.scoresBefore && rec.scoresBefore.NS) || 0, EW: (rec.scoresBefore && rec.scoresBefore.EW) || 0},
+    return {initialHands: {N: rec.initialHands.N.slice(), W: rec.initialHands.W.slice(), S: rec.initialHands.S.slice(), E: rec.initialHands.E.slice()}, parent: rec.parent, scoresBefore: {NS: (rec.scoresBefore && rec.scoresBefore.NS) || 0, EW: (rec.scoresBefore && rec.scoresBefore.EW) || 0},
             target: REC_TARGETS.has(rec.target) ? rec.target : app.cfg.target, goshiHolders: Array.isArray(rec.goshiHolders) ? rec.goshiHolders.filter(s => G.SEATS.includes(s)) : [],
             matchSeed: rec.matchSeed, dealSeq: rec.dealSeq};
   }
@@ -14947,10 +14967,10 @@ if (typeof document !== "undefined") (() => {
   function stAdd(pid, mv) {   /* 子を足す（同じ手の子があればそれ） → id か null */
     const doc = app.study, P = doc.nodes[pid];
     const hit = P.kids.find(k => stSame(doc.nodes[k].mv, mv)); if (hit != null) return hit;
-    if (doc.nodes.length >= ST_MAX_NODES) { toast("仮説は全部で " + (ST_MAX_NODES - 1) + " 手までです"); return null; }
+    if (doc.nodes.length >= ST_MAX_NODES) { toast("別案は全部で " + (ST_MAX_NODES - 1) + " 手までです"); return null; }
     if (stPath(doc, pid).length >= ST_MAX_DEPTH) { toast("1 本の筋は " + ST_MAX_DEPTH + " 手までです"); return null; }
     const st = stState(doc, pid), e = vaMove(st, mv); if (e) { toast(e); return null; }
-    const id = doc.nodes.length; doc.nodes.push({p: pid, mv: {seat: mv.seat, action: {type: mv.action.type, koma: mv.action.koma || null}, hyp: true}, kids: [], cm: ""}); P.kids.push(id);
+    const id = doc.nodes.length; doc.nodes.push({p: pid, mv: {seat: mv.seat, action: {type: mv.action.type, koma: mv.action.koma || null}, hyp: true}, kids: [], cm: "", u: rsUid()}); P.kids.push(id);
     return id;
   }
   function stRenumber(doc, drop) {   /* drop の下を消し、DFS の順に番号を振り直す → 古い番号から新しい番号への表 */
@@ -14964,7 +14984,7 @@ if (typeof document !== "undefined") (() => {
   /* ---- ST: 画面 ---- */
   function stPanel() {
     let p = $("st-panel");
-    if (!p) { const row = $("rv-seek-row"); if (!row) return null; p = document.createElement("section"); p.id = "st-panel"; p.setAttribute("role", "region"); p.setAttribute("aria-label", "仮説を試す（検討）"); p.style.cssText = "margin:4px 0 8px;padding:6px 8px;border:1px solid var(--line,#999);border-radius:8px"; row.parentNode.insertBefore(p, row.nextSibling); }
+    if (!p) { const row = $("rv-seek-row"); if (!row) return null; p = document.createElement("section"); p.id = "st-panel"; p.setAttribute("role", "region"); p.setAttribute("aria-label", "別案を試す（検討）"); p.style.cssText = "margin:4px 0 8px;padding:6px 8px;border:1px solid var(--line,#999);border-radius:8px"; row.parentNode.insertBefore(p, row.nextSibling); }
     return p;
   }
   function stBtn(host, label, fn, opt) { const b = document.createElement("button"); b.type = "button"; b.className = "btn small" + (opt && opt.cls ? " " + opt.cls : ""); b.textContent = label; if (opt && opt.pressed != null) b.setAttribute("aria-pressed", opt.pressed ? "true" : "false"); if (opt && opt.disabled) b.disabled = true; if (opt && opt.title) b.title = opt.title; b.addEventListener("click", fn); host.appendChild(b); return b; }
@@ -14973,18 +14993,19 @@ if (typeof document !== "undefined") (() => {
   function stMoveLabel(mv) { const a = mv.action; return a.type === "pass" ? "なし" : (ACT_JA[a.type] || a.type) + " " + a.koma; }
   function studyStart() {
     const rec = app.reviewRec; if (!rec || !app.review) return;
-    const r = stNew(rec);
-    if (r.err) { toast("この棋譜では仮説を試せません（" + r.err + "）"); return; }
+    const sv = rsFind(rec), r = sv ? rsBuild(rec, sv) : stNew(rec);
+    if (r.err) { toast("この棋譜では別案を試せません（" + r.err + "）"); return; }
     app.study = r.doc;
-    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "仮説を閉じる"; } }
+    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "別案を閉じる"; } }
     studyRender();
     if (r.doc.cut) toast("本譜は先頭の " + ST_MAX_DEPTH + " 手まで木にしました");
   }
   function studyEnd(silent) {
     const doc = app.study; if (!doc) return;
+    try { rsSave(doc, false); } catch { /* 続ける */ }
     try { if (doc.aiBusy) GW.cancel(); } catch { /* 続ける */ }
     app.study = null;
-    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "仮説を試す"; } }
+    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "別案を試す"; } }
     { const p = $("st-panel"); if (p) { p.textContent = ""; p.hidden = true; } }
     if (silent || !app.review) return;
     if (app.reviewRec === doc.lineRec && doc.lineRec !== doc.rec) {   /* 仮説の筋を見ていた: 本譜の分かれた所へ戻す */
@@ -14999,29 +15020,29 @@ if (typeof document !== "undefined") (() => {
     const ids = stLine(doc, id), rec = stLineRec(doc, ids);
     doc.lineIds = ids; doc.lineRec = rec;
     const d = depth != null ? depth : stPath(doc, id).length;
-    app.reviewRec = rec; app.review.idx = Math.max(0, Math.min(ids.length - 1, d - 1));
+    app.reviewRec = rec; app.review.idx = Math.max(0, Math.min(ids.length - 1, d - 1)); app.review.pre = false;
     renderReviewList(); computeEquityCurve(rec); renderAll();
   }
   function studyRender() {
     const doc = app.study, host = stPanel(); if (!doc || !host || !app.review) return;
     host.hidden = false; host.textContent = "";
-    const ids = doc.lineIds, idx = app.review.idx, cur = ids.length ? (ids[Math.min(idx, ids.length - 1)] || 0) : 0; doc.cur = cur;
+    const ids = doc.lineIds, idx = app.review.idx, cur = !ids.length ? 0 : app.review.pre ? (idx > 0 ? (ids[Math.min(idx, ids.length) - 1] || 0) : 0) : (ids[Math.min(idx, ids.length - 1)] || 0); doc.cur = cur;
     const st = stState(doc, cur);
     const h = document.createElement("p"); h.className = "note"; h.style.margin = "0 0 4px";
-    h.textContent = "仮説を試す: 下の手のボタンを押すと、その局面から本譜と違う手を試せます。本譜の棋譜は変わりません（覚えている手 " + (doc.nodes.length - 1) + " / " + (ST_MAX_NODES - 1) + "）";
+    h.textContent = "別案を試す: 下の手のボタンを押すと、その局面から本譜と違う手を試せます。本譜の棋譜・成績・学習は変わりません。実際の配りで試すので、1 回の結果だけで手の良し悪しは決まりません。AI で進める時は、どの席も強いAI（今回の指定）で打ちます（当時の AI の再現ではありません）。覚えている手 " + (doc.nodes.length - 1) + " / " + (ST_MAX_NODES - 1);
     host.appendChild(h);
     /* 分岐の札 */
     const chips = stRow(host, "st-chips"); let hn = 0;
     const curLeaf = ids[ids.length - 1];
     for (const lf of stLeaves(doc)) {
       const line = stLine(doc, lf), main = line.every(i => doc.nodes[i].main);
-      const lab = main ? "本譜" : "仮説" + (++hn);
+      const lab = main ? "本譜" : rsLineName(doc, line, ++hn);
       stBtn(chips, lab, () => stShow(lf, Math.min(stPath(doc, cur).length, line.length)), {pressed: lf === curLeaf, cls: "st-chip"});
     }
     /* この局面 */
     const info = document.createElement("p"); info.className = "note st-info"; info.style.margin = "4px 0";
     const ph = {bury: "伏せの番", attack: "攻めの番", respond: "受けるか「なし」かの番"};
-    info.textContent = st.phase === "over" ? "第" + stPath(doc, cur).length + "手の後: 終局" : "第" + stPath(doc, cur).length + "手の後: " + seatDisp(st.actor) + "の" + (ph[st.phase] || st.phase);
+    info.textContent = st.phase === "over" ? "第" + stPath(doc, cur).length + "手の後: 終局" : (cur > 0 ? "第" + stPath(doc, cur).length + "手の後: " : "局の初め: ") + seatDisp(st.actor) + "の" + (ph[st.phase] || st.phase);
     host.appendChild(info);
     if (st.phase === "over") { const rs = document.createElement("p"); rs.className = "note st-result"; rs.style.margin = "2px 0"; rs.textContent = stResultText(doc, cur); host.appendChild(rs); }   /* v244.8 ST: 筋の結果（本譜と比べる）と、終局では試せない事の案内 */
     const mvRow = stRow(host, "st-moves");
@@ -15034,7 +15055,7 @@ if (typeof document !== "undefined") (() => {
       const kids = doc.nodes[cur].kids;
       for (const mv of opts) {
         const k = kids.find(x => stSame(doc.nodes[x].mv, mv)), main = k != null && doc.nodes[k].main;
-        stBtn(mvRow, stMoveLabel(mv) + (main ? "（本譜）" : k != null ? "（仮説あり）" : ""), () => { const id = stAdd(cur, mv); if (id != null) stShow(id); }, {cls: "st-mv", disabled: doc.aiBusy});
+        stBtn(mvRow, stMoveLabel(mv) + (main ? "（本譜）" : k != null ? "（別案あり）" : ""), () => { const id = stAdd(cur, mv); if (id != null) stShow(id); }, {cls: "st-mv", disabled: doc.aiBusy});
       }
     }
     const aiRow = stRow(host, "st-ai");
@@ -15048,10 +15069,10 @@ if (typeof document !== "undefined") (() => {
     const evRow = stRow(host, "st-eval");
     const tot = G.SEATS.reduce((a, s) => a + (st.hands[s] || []).length, 0), hn2 = st.phase === "over" ? 99 : (st.hands[st.actor] || []).length;
     stBtn(evRow, "確定読み切り", () => stEval("solve"), {disabled: st.phase === "over" || st.phase === "bury" || hn2 > 6, title: "手駒 6 枚以下の攻め・受けの番で使えます", cls: "st-ev-solve"});
-    stBtn(evRow, "全公開の最善", () => stEval("par"), {disabled: st.phase === "over" || tot > 20, title: "全員の手駒の合計が 20 枚以下で使えます", cls: "st-ev-par"});
+    stBtn(evRow, "全手駒で答え合わせ", () => stEval("par"), {disabled: st.phase === "over" || tot > 20, title: "全員の手駒の合計が 20 枚以下で使えます", cls: "st-ev-par"});
     stBtn(evRow, "受けの候補比較", () => stEval("cand"), {disabled: st.phase !== "respond", title: "受けの番で使えます", cls: "st-ev-cand"});
     stBtn(evRow, "この局面をエディタで開く", () => stToEditor(st), {disabled: st.phase === "over", title: "伏せの中身を隠した途中局面として、局面エディタで開きます", cls: "st-toed"});   /* v244.8 ST */
-    { const why = document.createElement("p"); why.className = "note st-evwhy"; why.style.margin = "2px 0"; why.textContent = "確定読み切り: 手番の人の手駒 6 枚以下（伏せの番は除く）／全公開の最善: 全員の手駒の合計 20 枚以下／受けの候補比較: 受けの番"; host.appendChild(why); }   /* v244.8 ST: 灰色の訳（スマホでは title が見えない） */
+    { const why = document.createElement("p"); why.className = "note st-evwhy"; why.style.margin = "2px 0"; why.textContent = "確定読み切り: 手番の人の手駒 6 枚以下（伏せの番は除く）／全手駒で答え合わせ: 全員の手駒の合計 20 枚以下／受けの候補比較: 受けの番"; host.appendChild(why); }   /* v244.8 ST: 灰色の訳（スマホでは title が見えない） */
     const out = document.createElement("div"); out.className = "note st-evout"; out.setAttribute("role", "status");
     out.textContent = ["solve", "par", "cand"].map(k => doc.ev[cur + ":" + k]).filter(Boolean).join("\n"); out.style.whiteSpace = "pre-wrap";
     host.appendChild(out);
@@ -15072,13 +15093,13 @@ if (typeof document !== "undefined") (() => {
     }
     /* 共有 */
     const shRow = stRow(host, "st-share");
-    stBtn(shRow, "スタディを共有", () => stShare(), {cls: "st-sharebtn"});
+    stBtn(shRow, "検討データを共有", () => stShare(), {cls: "st-sharebtn"});
     const box = document.createElement("div"); box.id = "st-out"; host.appendChild(box);
   }
   /* v244.8 ST: 全公開パーの文（数は手番の人の組から見た点・手の種類つき） */
   function stParText(pr) {
     const ty = {bury: "伏せ ", attack: "攻め ", receive: "受け "};
-    return "全公開の最善（全員の手駒が見えたとした時の最善の点・" + seatDisp(pr.seat) + "の組から見た点。大きいほど良い）: " + pr.rows.map(x => (x.koma === null ? "なし" : (ty[x.type] || "") + x.koma) + " " + (x.v >= 0 ? "+" : "") + x.v.toFixed(0)).join(" ／ ");
+    return "全手駒で答え合わせ（事後の参考。全員の手駒が見えたとした時の最善の点・" + seatDisp(pr.seat) + "の組から見た点。大きいほど良い）: " + pr.rows.map(x => (x.koma === null ? "なし" : (ty[x.type] || "") + x.koma) + " " + (x.v >= 0 ? "+" : "") + x.v.toFixed(0)).join(" ／ ");
   }
   /* v244.8 ST: 終局の局面の文（この筋の結果・本譜の結果） */
   function stResText(res) { return !res ? "（結果なし）" : res.draw ? "流局" : seatDisp(res.winner) + "が「" + res.koma + "」で上がり " + res.pts + "点"; }
@@ -15087,7 +15108,7 @@ if (typeof document !== "undefined") (() => {
     const main = stPath(doc, cur).every(i => doc.nodes[i].main);
     const mr = doc.rec && doc.rec.result;
     if (main) return "本譜の結果: " + stResText(res || mr) + "。終局からは試せません。◀ で手を戻すか、棋譜の一覧で手を選ぶと、その局面から別の手を試せます";
-    return "この仮説の結果: " + stResText(res) + (mr ? "（本譜: " + stResText(mr) + "）" : "");
+    return "この別案の結果: " + stResText(res) + (mr ? "（本譜: " + stResText(mr) + "）" : "");
   }
   /* v244.8 ST: 今の局面を途中局面にして局面エディタで開く（伏せの中身は隠す・王を伏せた席に印） */
   function stSnapOf(st) {
@@ -15141,10 +15162,10 @@ if (typeof document !== "undefined") (() => {
       if (kind === "solve") {
         const r = G.freshSolverProbe(st, seat);
         t = r && r.move ? "確定読み切り（" + seatDisp(seat) + "の見え方・見えない駒は最悪の置き方）: " + stMoveLabel({action: r.move}) + "で " + r.score + " 点の確実な上がり手順があります"
-                        : "確定読み切り: " + seatDisp(seat) + "から見て、確実に上がる手順はありません";
+                        : "確定読み切り: 今回の探索では、" + seatDisp(seat) + "から見て確実に上がる手順は確かめられませんでした（無いとは限りません）";
       } else if (kind === "par") {
         const r = G.ddParAnalyze(st);
-        t = !r.ok ? "全公開の最善: 出せません（" + r.msg + "）" : stParText(r);
+        t = !r.ok ? "全手駒で答え合わせ: 出せません（" + r.msg + "）" : stParText(r);
       } else if (kind === "cand") {
         const r = G.mcEvalReceive(st, seat, Object.assign({}, adviceOpts(), {mc: true, mcSeed: 1}));
         t = !(r && r.ok && Array.isArray(r.means) && r.means.length) ? "受けの候補比較: 出せません" : "受けの候補比較（" + seatDisp(seat) + "の見え方・MC）: " + r.means.slice().sort((a, b) => b.m - a.m).slice(0, 3).map(x => (x.c === null ? "なし" : "受" + x.c) + " " + (x.m >= 0 ? "+" : "") + x.m.toFixed(1)).join(" ／ ");
@@ -15153,6 +15174,387 @@ if (typeof document !== "undefined") (() => {
     doc.ev[key] = t; studyRender();
   }
   /* ---- SS: #study= の符号 ---- */
+  /* v249.18 RC: 対局後レビュー＋分岐検討 段階 A（設計書 v1.1 §3.2〜§3.5・§4・§5.1・§8.4）。選んだ手の「着手前／着手後」、比べる時に使う情報、「別の手を試す」「本譜に戻る」を 1 つの欄にまとめる。
+     本譜の rec・成績・学習・進行中の対局（app.st）は書き換えない。別案は今までの木（app.study）をそのまま使う。 */
+  const RC_PHASE = {bury: "伏せ", attack: "攻め", respond: "受けるか「なし」か"};
+  function rcAltName(doc, leaf) {   /* 葉 leaf の筋の名前（本譜／別案 n）。番号は木の DFS の順で studyRender の札と同じ */
+    let n = 0;
+    for (const lf of stLeaves(doc)) { const main = stLine(doc, lf).every(i => doc.nodes[i].main); if (!main) n++; if (lf === leaf) return main ? "本譜" : rsLineName(doc, stLine(doc, lf), n); }
+    return "別案";
+  }
+  function rcMainLeaf(doc) { return stLeaves(doc).find(lf => stLine(doc, lf).every(i => doc.nodes[i].main)); }
+  /* v249.19 RB: 選んだ 1 手と実戦（基準）の手を、同じ条件で比べる（設計書 v1.1 §5〜§7・§10）。今までの「この手を比べる（推定）」（KFE）とは別の口。
+     入力: 手番の席の観測だけ（kfObserve の許可リスト）。両方の手に同じ配り方の集まり（観測の鍵と版と明示の種から作る）と同じ続きの打ち方を使い、配り方ごとの差 D を集める。
+     数: 局の点（点）を主に、先取点と局の前の点が記録にある時だけ試合の評価（matchEquity・モデルの推定）を別の列に。配り方は 256 個で決め打ち（途中で止めて判定しない）。
+     区間: 両側 t 区間 mean(D) ± t(1−α/2K, n−1)·SE（α 0.05・K 1）。下限が 5 点を越えれば「比べた手が有力（推定）」・上限が −5 点より下なら「基準の手が有力（推定）」・ほかは「差を判定できません」。
+     1 つでも打ち進められない配り方があれば「途中まで（参考）」にして判定しない。本譜・成績・学習・進行中の対局には触れない。 */
+  const RB = Object.freeze({ver: "RB1", n: 256, alpha: 0.05, K: 1, dPts: 5, seed: 1, sliceMs: 8, capMs: 30000, maxIter: 150});
+  const RB_ST = {idle: "未分析", run: "計算中", ok: "推定結果あり", small: "差を判定できません", out: "対象外", time: "時間切れ", fail: "計算失敗", incomplete: "途中まで（参考）", cancel: "止めました（参考）"};
+  const _rbDone = new WeakMap();
+  let _rb = null, _rbJobN = 0;
+  function rbNormInv(p) {   /* 標準正規の分位点（Acklam の近似・相対誤差 1.2e-9） */
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+      c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    if (p < 0.02425) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - 0.02425) return -rbNormInv(1 - p);
+    const q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  function rbTInv(p, df) {   /* t 分布の分位点（Cornish-Fisher の 4 次まで・df 10 以上で 1e-4 ほど） */
+    const z = rbNormInv(p), z2 = z * z, z3 = z2 * z, z5 = z3 * z2, z7 = z5 * z2, z9 = z7 * z2;
+    return z + (z3 + z) / (4 * df) + (5 * z5 + 16 * z3 + 3 * z) / (96 * df * df) + (3 * z7 + 19 * z5 + 17 * z3 - 15 * z) / (384 * df ** 3) + (79 * z9 + 776 * z7 + 1482 * z5 - 1920 * z3 - 945 * z) / (92160 * df ** 4);
+  }
+  function rbStats(sum, sum2, n, K) {   /* 配り方ごとの差の平均・標準誤差・区間 */
+    const m = n ? sum / n : 0, v = n > 1 ? Math.max(0, (sum2 - n * m * m) / (n - 1)) : 0, se = n ? Math.sqrt(v / n) : 0, t = n > 1 ? rbTInv(1 - RB.alpha / (2 * (K || 1)), n - 1) : Infinity;
+    return {m, se, t, lo: m - t * se, hi: m + t * se, sd: Math.sqrt(v)};
+  }
+  const rbKey = a => a.type + ":" + (a.koma || "-"), rbAct = a => stMoveLabel({action: a});
+  function rbSeed(obs, i) { let h = 2166136261 >>> 0; const s = RB.ver + "|" + RB.seed + "|" + i + "|" + JSON.stringify([obs.seat, obs.phase, obs.hand, obs.hist, obs.sizes, obs.parent, obs.pending, obs.attacker, obs.goshi, obs.scores, obs.target]);
+    for (let j = 0; j < s.length; j++) { h ^= s.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; } return (h >>> 0) + 1; }
+  function rbFacts(rec) { const d = app.study; return kfFacts(d && rec === d.lineRec && d.rec ? d.rec : rec); }   /* 別案の筋は、元の棋譜の記録（先取点・局の前の点）を使う */
+  function rbCands(rec, i) {   /* → {obs, list（合法な最初の手）, base} か {why} */
+    const mv = rec && rec.moves[i]; if (!mv || !mv.action) return {why: "手がありません"};
+    const obs = kfObserve(rec, i, mv.seat, rbFacts(rec)); if (!obs) return {why: "この手の前の局面を組み直せません"};
+    const list = kfLegalFirst(obs), base = {type: mv.action.type, koma: mv.action.koma || null};
+    if (!list.some(c => kfeSame(c, base))) return {why: "この手は観測から作った合法手に入っていません"};
+    if (list.length < 2) return {why: "ほかに選べる手がありません"};
+    return {obs, list, base};
+  }
+  function rbPrep(rec, i, alt) {
+    const c = rbCands(rec, i); if (c.why) return {why: c.why};
+    if (!c.list.some(x => kfeSame(x, alt))) return {why: "比べる手が合法ではありません"};
+    if (kfeSame(alt, c.base)) return {why: "同じ手です"};
+    const real = rebuildOk(rec, i); if (!real) return {why: "この手の前の局面を組み直せません"};
+    const me = c.obs.seat, st = Object.assign({}, real, {hands: {}, solverCache: {}, board: {}});
+    for (const s of G.SEATS) {   /* ほかの席の手駒と伏せの中身は渡さない（配り方の推定で埋める） */
+      st.hands[s] = s === me ? real.hands[s].slice() : new Array(real.hands[s].length).fill("?");
+      st.board[s] = (real.board[s] || []).map(r => ({def: r.def ? (r.def.type === "bury" && s !== me ? {koma: null, type: "bury"} : {koma: r.def.koma, type: r.def.type}) : null, atk: r.atk}));
+    }
+    st.history = real.history.map(h => (h.act === "bury" && h.seat !== me) ? {seat: h.seat, koma: null, act: "bury"} : {seat: h.seat, koma: h.koma, act: h.act});
+    const o = c.obs, known = o.scores.source === "recorded" && o.target.source === "recorded" && REC_TARGETS.has(o.target.value);
+    const myT = G.team(me), opT = myT === "NS" ? "EW" : "NS";
+    const view = G.makeView(st, me);
+    return {rec, i, me, obs: o, st, view, base: c.base, alt, key: rbKey(alt), obsKey: rbSeed(o, i), id: ++_rbJobN, myT,
+      eq: known ? {T: o.target.value, a: o.scores.value[myT], b: o.scores.value[opT]} : null,
+      rng: G.mulberry32(rbSeed(o, i)), w: 0, valid: 0, missing: 0, sp: 0, sp2: 0, se: 0, se2: 0, row: [], world: null, c: 0, spent: 0, state: "run", res: null};
+  }
+  function rbRoll(job, first) {
+    try {
+      const sim = G.diagnosticCloneStateForRollout(job.st, job.me, job.world);
+      let ev = G.advance(sim, {type: first.type, koma: first.koma});
+      if (ev.gameOver) return ev.gameOver;
+      for (let it = 0; it < RB.maxIter && sim.phase !== "over"; it++) {
+        let a = G.policyAction(sim, sim.actor, {noMC: true});
+        if (a.type === "receive" && !G.validReceive(a.koma, sim.pendingAttack)) a = {type: "pass"};
+        if ((a.type === "bury" || a.type === "attack") && !sim.hands[sim.actor].includes(a.koma)) a = {type: a.type, koma: sim.hands[sim.actor][0]};
+        ev = G.advance(sim, a);
+        if (ev.gameOver) return ev.gameOver;
+      }
+    } catch { /* 続ける（打ち進められない配り方として数える） */ }
+    return null;
+  }
+  function rbVal(job, res) {   /* 局の点（自分の組から見て・流局 0）と、記録がある時だけ試合の評価（0〜100） */
+    const pts = res.draw ? 0 : (Number.isFinite(res.pts) ? res.pts : 0) * (G.team(res.winner) === job.myT ? 1 : -1);
+    let e = null;
+    if (job.eq) { const q = job.eq, p = Math.abs(pts); e = 100 * (res.draw ? G.matchEquity(q.a, q.b, res.nextParent ? G.team(res.nextParent) === job.myT : true, q.T) : pts > 0 ? G.matchEquity(q.a + p, q.b, true, q.T) : G.matchEquity(q.a, q.b + p, false, q.T)); }
+    return {p: pts, e};
+  }
+  function rbFinish(job, state) {
+    const n = job.valid, P = rbStats(job.sp, job.sp2, n, RB.K), E = job.eq ? rbStats(job.se, job.se2, n, RB.K) : null;
+    let st = state;
+    if (st === "done") st = job.missing > 0 ? "incomplete" : (P.lo > RB.dPts || P.hi < -RB.dPts) ? "ok" : "small";
+    job.state = "done";
+    job.res = {ver: RB.ver, i: job.i, seat: job.me, base: job.base, alt: job.alt, n, tried: job.w, missing: job.missing, status: st, verdict: st === "ok" ? (P.lo > RB.dPts ? "alt" : "base") : null,
+      pts: P, eq: E, alpha: RB.alpha, K: RB.K, dPts: RB.dPts, seed: RB.seed, obsKey: job.obsKey, ms: Math.round(job.spent), line: !!(app.study && job.rec === app.study.lineRec && job.rec !== app.study.rec)};
+    let m = _rbDone.get(job.rec); if (!m) { m = new Map(); _rbDone.set(job.rec, m); }
+    m.set(job.i + "|" + job.key, job.res);
+    return job.res;
+  }
+  function rbStep(job, budget) {   /* budget ms まで進める（null なら終わりまで）。終わったら true */
+    const t = kfNow();
+    while (job.state === "run") {
+      if (job.c === 0) { job.world = G.sampleWorld(job.view, job.rng); job.row = []; job.w++; }
+      job.row.push(job.world ? rbRoll(job, job.c === 0 ? job.base : job.alt) : null);
+      job.c++;
+      if (job.c >= 2) {
+        job.c = 0;
+        if (job.row[0] && job.row[1]) { const v0 = rbVal(job, job.row[0]), v1 = rbVal(job, job.row[1]), dp = v1.p - v0.p; job.sp += dp; job.sp2 += dp * dp; if (job.eq) { const de = v1.e - v0.e; job.se += de; job.se2 += de * de; } job.valid++; }
+        else job.missing++;
+        if (job.w >= RB.n) { rbFinish(job, "done"); break; }
+      }
+      if (budget != null && kfNow() - t >= budget) break;
+    }
+    job.spent += kfNow() - t;
+    if (job.state === "run" && budget != null && job.spent >= RB.capMs) rbFinish(job, "time");
+    return job.state !== "run";
+  }
+  function rbCompute(rec, i, alt) { const job = rbPrep(rec, i, alt); if (job.why) return {status: "out", why: job.why}; try { rbStep(job, null); } catch (e) { return {status: "fail", why: String(e && e.message || e)}; } return job.res; }
+  function rbCancel(keep) { const j = _rb; _rb = null; if (j && j.timer) clearTimeout(j.timer); if (j && keep && j.state === "run") rbFinish(j, "cancel"); }
+  function rbTick(job) {
+    if (_rb !== job) return;
+    if (!app.review || app.reviewRec !== job.rec || app.review.idx !== job.i) { rbCancel(false); return; }   /* 別の棋譜・別の手へ移ったら結果を出さない */
+    let done;
+    try { done = rbStep(job, RB.sliceMs); } catch (e) { job.state = "done"; job.res = {status: "fail", why: String(e && e.message || e), i: job.i, base: job.base, alt: job.alt}; done = true; }
+    if (done) _rb = null;
+    try { rcPaint(); } catch { /* 続ける */ }
+    if (!done) job.timer = setTimeout(() => rbTick(job), 0);
+  }
+  function rbStart(rec, i, alt) {
+    rbCancel(false);
+    const job = rbPrep(rec, i, alt);
+    if (job.why) { toast("比べられません（" + job.why + "）"); return false; }
+    _rb = job; job.timer = setTimeout(() => rbTick(job), 0);
+    try { rcPaint(); } catch { /* 続ける */ }
+    return true;
+  }
+  function rbResult(rec, i, alt) { const m = _rbDone.get(rec); return m ? (m.get(i + "|" + rbKey(alt)) || null) : null; }
+  function rbText(r) {   /* 結果の文（根拠つきの決まった形・設計書 §6・§12） */
+    const sg = x => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(1), iv = s => sg(s.lo) + "〜" + sg(s.hi);
+    const bn = r.line ? "基準の手" : "実戦の手", L = [];
+    L.push("第" + (r.i + 1) + "手（" + seatDisp(r.seat) + "）: " + bn + "「" + rbAct(r.base) + "」と「" + rbAct(r.alt) + "」を、当時の情報で比べた結果（推定）");
+    if (r.status === "fail" || r.status === "out") { L.push(RB_ST[r.status] + "（" + (r.why || "") + "）"); return L; }
+    const vtxt = r.status === "ok" ? (r.verdict === "alt" ? "比べた手「" + rbAct(r.alt) + "」が有力（推定）" : bn + "「" + rbAct(r.base) + "」が有力（推定）") : RB_ST[r.status];
+    L.push("判定: " + vtxt + (r.status === "incomplete" ? "。打ち進められない配り方が " + r.missing + " 個あったので、判定はしません" : r.status === "time" || r.status === "cancel" ? "。配り方 " + r.tried + "／" + RB.n + " 個までの値なので、判定はしません" : ""));
+    if (r.n > 1) L.push("局の点の差（比べた手 − " + bn + "）: " + sg(r.pts.m) + " 点（95% の区間 " + iv(r.pts) + " 点・配り方 " + r.n + " 個）");
+    if (r.eq && r.n > 1) L.push("試合の評価の差（モデルによる推定・参考。勝率ではありません）: " + sg(r.eq.m) + " ポイント（区間 " + iv(r.eq) + "）");
+    else if (!r.eq) L.push("先取点か局の前の点が記録に無いので、局の点だけを比べました");
+    L.push("4 席とも速い打ち方（強いAI ではありません）で局の終わりまで打ち進めた推定です。見えていない駒の配り方は推定で、続きの打ち方と配り方の推定によって結果は変わります。区間は配り方の揺れの目安で、推定の誤りは含みません。"
+      + "「差を判定できません」は同じ強さという意味ではありません。悪手・正解の判定ではなく、成績や見直しの件数には入りません。（分析の版 " + r.ver + "・両側 t 区間。95% の区間の全体が ±" + r.dPts + " 点より外にある時だけ「有力」と出します・種 " + r.seed + "）");
+    return L;
+  }
+  function rbPaint(p, rec, i) {   /* #rv-cmp の中の「この手と比較」 */
+    const box = document.createElement("div"); box.className = "rc-cmp"; p.appendChild(box);
+    const c = rbCands(rec, i);
+    if (c.why) { const q = document.createElement("p"); q.className = "note rc-cmp-out"; q.textContent = "手を比べる: " + RB_ST.out + "（" + c.why + "）"; box.appendChild(q); return; }
+    const row = document.createElement("div"); row.className = "row rc-cmp-row";
+    const lab = document.createElement("label"); lab.className = "note"; lab.textContent = "比べる手 ";
+    const sel = document.createElement("select"); sel.id = "rc-alt"; sel.className = "rc-alt";
+    const alts = c.list.filter(x => !kfeSame(x, c.base));
+    const keep = app.review && app.review.rcAlt;
+    for (const a of alts) { const o = document.createElement("option"); o.value = rbKey(a); o.textContent = rbAct(a); if (keep === o.value) o.selected = true; sel.appendChild(o); }
+    sel.addEventListener("change", () => { if (app.review) app.review.rcAlt = sel.value; rcPaint(); });
+    lab.appendChild(sel); row.appendChild(lab);
+    const altOf = () => alts.find(a => rbKey(a) === sel.value) || alts[0];
+    const run = _rb && _rb.rec === rec && _rb.i === i ? _rb : null;
+    const go = document.createElement("button"); go.type = "button"; go.className = "btn small rc-cmp-go"; go.textContent = "この手と比較"; go.disabled = !!run;
+    go.addEventListener("click", () => { const a = altOf(); if (app.review) { app.review.rcAlt = rbKey(a); app.review.pre = true; } rbStart(rec, i, a); renderAll(); });
+    row.appendChild(go); box.appendChild(row);
+    const out = document.createElement("div"); out.className = "note rc-cmp-out"; out.setAttribute("role", "status"); box.appendChild(out);
+    if (run) {
+      const q = document.createElement("span"); q.className = "rc-cmp-run"; q.textContent = RB_ST.run + "… 配り方 " + run.w + "／" + RB.n + " 個 "; out.appendChild(q);
+      const stop = document.createElement("button"); stop.type = "button"; stop.className = "btn small rc-cmp-stop"; stop.textContent = "止める"; stop.addEventListener("click", () => { rbCancel(true); rcPaint(); }); out.appendChild(stop);
+      return;
+    }
+    const r = rbResult(rec, i, altOf());
+    if (!r) { out.textContent = "手を比べる: " + RB_ST.idle + "（「この手と比較」で、" + (app.study && rec === app.study.lineRec && rec !== app.study.rec ? "基準の手" : "実戦の手") + "と同じ条件で比べます）"; return; }
+    rbText(r).forEach((t, n) => { const q = document.createElement("p"); q.className = n === 0 ? "rc-cmp-head" : "rc-cmp-line"; q.textContent = t; out.appendChild(q); });
+  }
+  /* v249.20 RS: 別案の保存（設計書 v1.1 §8.4・§9・§13）。この端末の中だけ（DATA_STORAGE・鍵 goita_review_alts_v1・棋譜 20 局まで）。
+     棋譜は中身の鍵（手駒・親・局の前の点・手の並び）で見分け、別案の節は消しても番号が替わらない印 u で覚える。保存の版 rev を持ち、ほかのタブが先に保存していたら上書きせず写しとして残す。
+     書き出す JSON は全員の手駒と伏せを含む（版つき）。読み込む時は大きさ・版・節の数・深さ・親のつながり・手の合法・手駒の総数・コメントの長さを確かめ、コメントは文字として出す。 */
+  const RS_KEY = "goita_review_alts_v1", RS_MAX = 20, RS_SCHEMA = "goita-review-alts", RS_FILE_MAX = 262144, RS_NAME_MAX = 20;
+  let _rsSeq = 0;
+  const rsUid = () => Date.now().toString(36) + "-" + (++_rsSeq).toString(36) + "-" + (crypto.getRandomValues(new Uint32Array(1))[0]).toString(36);   /* 開き直しても重ならない乱数（Math.random は使わない） */
+  function rsRecKey(rec) {   /* 元の棋譜の中身の鍵（id だけで同じ版と見なさない） */
+    let h = 2166136261 >>> 0; const add = s => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } };
+    const sb = rec.scoresBefore || {};
+    add(RS_SCHEMA + "|" + (rec.parent || "") + "|" + (sb.NS || 0) + "," + (sb.EW || 0) + "|" + (rec.target || "") + "|" + (Array.isArray(rec.goshiHolders) ? rec.goshiHolders.join("") : ""));
+    for (const s of G.SEATS) add(((rec.initialHands && rec.initialHands[s]) || []).join("") + "/");
+    for (const m of rec.moves) add(m && m.action ? m.seat + m.action.type.charAt(0) + (m.action.koma || "-") : "?");
+    return "r" + rec.moves.length + "-" + h.toString(36);
+  }
+  function rsReadAll() { try { const r = DATA_STORAGE.getItem(RS_KEY); const o = r ? GoitaSec.safeJsonParse(r) : null; return o && o.v === 1 && o.docs && typeof o.docs === "object" ? o : {v: 1, docs: {}}; } catch { return {v: 1, docs: {}}; } }
+  function rsRecCopy(rec) {   /* 元の棋譜が消えても開けるように、要る所だけの写し（非公開・この端末の中だけ） */
+    const H = rec.initialHands;
+    return {gameNo: rec.gameNo || 1, matchNo: rec.matchNo || null, parent: rec.parent, initialHands: {N: H.N.slice(), W: H.W.slice(), S: H.S.slice(), E: H.E.slice()},
+      scoresBefore: {NS: (rec.scoresBefore && rec.scoresBefore.NS) || 0, EW: (rec.scoresBefore && rec.scoresBefore.EW) || 0}, target: rec.target, humanSeat: rec.humanSeat || null,
+      ...(Array.isArray(rec.goshiHolders) && rec.goshiHolders.length ? {goshiHolders: rec.goshiHolders.slice()} : {}), ...(rec.meta ? {meta: {mode: rec.meta.mode, target: rec.meta.target, hs: rec.meta.hs}} : {}),
+      moves: rec.moves.map(m => ({seat: m.seat, action: {type: m.action.type, koma: m.action.koma || null}})), result: rec.result ? {winner: rec.result.winner || null, pts: rec.result.pts || 0, dbl: !!rec.result.dbl, draw: !!rec.result.draw, koma: rec.result.koma || null} : null};
+  }
+  function rsPack(doc) {   /* 木 → 保存の形（節は u・親は u・本譜の印・名前・コメント） */
+    for (const n of doc.nodes) if (!n.u) n.u = rsUid();
+    const nodes = stDfs(doc).filter(id => id > 0).map(id => { const n = doc.nodes[id]; return {u: n.u, p: n.p > 0 ? doc.nodes[n.p].u : null, mv: {seat: n.mv.seat, action: {type: n.mv.action.type, koma: n.mv.action.koma || null}}, main: !!n.main, cm: n.cm || "", ...(n.name ? {name: n.name} : {})}; });
+    const lf = doc.lineIds.length ? doc.lineIds[doc.lineIds.length - 1] : 0;
+    return {nodes, curU: doc.cur > 0 ? doc.nodes[doc.cur].u : null, leafU: lf > 0 ? doc.nodes[lf].u : null, idx: app.review ? app.review.idx : 0, pre: !!(app.review && app.review.pre)};
+  }
+  function rsAlts(doc) { return doc.nodes.filter(n => n.p >= 0 && !n.main).length; }
+  function rsSave(doc, force) {   /* → {ok, msg}。別案が無ければ保存の印を消す */
+    if (!doc || !doc.rec) return {ok: false, msg: ""};
+    const key = rsRecKey(doc.rec), all = rsReadAll(), cur = all.docs[key];
+    if (!rsAlts(doc)) { if (cur && (force || doc._rsSig)) { delete all.docs[key]; DATA_STORAGE.setItem(RS_KEY, JSON.stringify(all)); } doc._rsMsg = ""; return {ok: true, msg: ""}; }
+    const body = rsPack(doc), sig = JSON.stringify(body.nodes);
+    if (!force && doc._rsSig === sig) return {ok: true, msg: doc._rsMsg || ""};
+    let k = key, note = "";
+    if (cur && (cur.rev || 0) > (doc._rsRev || 0) && cur.sid !== doc._rsSid) { k = key + "~" + rsUid(); note = "（ほかの画面で先に保存されていたので、上書きせず写しとして保存しました）"; }
+    const rev = ((all.docs[k] && all.docs[k].rev) || 0) + 1;
+    all.docs[k] = {rev, sid: doc._rsSid || (doc._rsSid = rsUid()), t: Date.now(), rec: rsRecCopy(doc.rec), ...body};
+    const keys = Object.keys(all.docs).sort((a, b) => (all.docs[b].t || 0) - (all.docs[a].t || 0)); for (const x of keys.slice(RS_MAX)) delete all.docs[x];
+    let wrote; try { wrote = DATA_STORAGE.setItem(RS_KEY, JSON.stringify(all)); } catch { wrote = false; }
+    if (!wrote) { doc._rsSig = null; doc._rsMsg = "保存できませんでした（端末の保存の空きなど）。「検討データを書き出す」でファイルに残せます"; doc._rsOk = false; return {ok: false, msg: doc._rsMsg}; }
+    if (k !== key) { doc._rsKeyCopy = k; }
+    doc._rsRev = rev; doc._rsSig = sig; doc._rsOk = true; doc._rsMsg = "この端末に保存済み（別案 " + rsAlts(doc) + " 手）" + note;
+    return {ok: true, msg: doc._rsMsg};
+  }
+  function rsFind(rec) { const all = rsReadAll(), d = all.docs[rsRecKey(rec)]; return d && Array.isArray(d.nodes) ? d : null; }
+  function rsBuild(rec, saved) {   /* 保存の形 → 木（本譜は棋譜から作り直し、別案は 1 手ずつ合法を確かめて足す）→ {doc, bad} */
+    const r = stNew(rec); if (r.err) return {err: r.err};
+    const doc = r.doc, prev = app.study; app.study = doc;
+    const byU = new Map(); let bad = 0, x = 0;
+    for (const n of saved.nodes) if (n && n.main) { x = doc.nodes[x] && doc.nodes[x].kids.find(k => doc.nodes[k].main); if (x == null) break; doc.nodes[x].u = n.u; if (n.cm) doc.nodes[x].cm = String(n.cm).slice(0, ST_CM_NODE); if (n.name) doc.nodes[x].name = String(n.name).slice(0, RS_NAME_MAX); byU.set(n.u, x); }
+    for (const n of saved.nodes) {
+      if (!n || n.main) continue;
+      const pid = n.p == null ? 0 : byU.get(n.p);
+      if (pid == null || !n.mv || !n.mv.action) { bad++; continue; }
+      const id = stAdd(pid, {seat: n.mv.seat, action: {type: n.mv.action.type, koma: n.mv.action.koma || null}});
+      if (id == null) { bad++; continue; }
+      doc.nodes[id].u = n.u; doc.nodes[id].cm = String(n.cm || "").slice(0, ST_CM_NODE); if (n.name) doc.nodes[id].name = String(n.name).slice(0, RS_NAME_MAX); byU.set(n.u, id);
+    }
+    app.study = prev;
+    doc._rsRev = saved.rev || 0; doc._rsSid = saved.sid || rsUid(); doc._rsSig = JSON.stringify(rsPack(doc).nodes);
+    return {doc, bad, cur: byU.get(saved.curU), leaf: byU.get(saved.leafU)};
+  }
+  function rsOpen(rec, saved) {   /* 保存した別案を開き、前の位置（筋と手と着手前／後）へ戻す */
+    const b = rsBuild(rec, saved);
+    if (b.err) { toast("保存した別案を開けません（" + b.err + "）"); return false; }
+    if (app.study) studyEnd(true);
+    app.study = b.doc;
+    { const bt = $("rv-study"); if (bt) { bt.setAttribute("aria-pressed", "true"); bt.textContent = "別案を閉じる"; } }
+    const leaf = b.leaf != null ? b.leaf : stLine(b.doc, 0).slice(-1)[0];
+    stShow(leaf, Math.max(1, (saved.idx | 0) + 1));
+    if (app.review) { app.review.pre = !!saved.pre; renderReviewList(); renderAll(); }
+    b.doc._rsMsg = "保存した別案を開きました" + (b.bad ? "（合わない手 " + b.bad + " 手は読みませんでした）" : "");
+    try { rcPaint(); } catch { /* 続ける */ }
+    return true;
+  }
+  function rsExport(doc) {   /* 版つき JSON を書き出す（全員の手駒と伏せを含む） */
+    if (!doc) return;
+    for (const n of doc.nodes) if (!n.u) n.u = rsUid();
+    const o = {schema: RS_SCHEMA, schemaVersion: 1, app: (typeof APP_CHANGELOG !== "undefined" && APP_CHANGELOG[0] && APP_CHANGELOG[0].v) || "", rules: KF_RULES, exported: new Date().toISOString(), note: "全員の手駒と伏せを含む検討データです", rec: rsRecCopy(doc.rec), ...rsPack(doc)};
+    const blob = new Blob([JSON.stringify(o, null, 1)], {type: "application/json"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "goita_study_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json"; a.click(); URL.revokeObjectURL(a.href);
+    return o;
+  }
+  function rsCheck(o) {   /* 読み込む JSON の確かめ → 理由の文か null */
+    if (!o || typeof o !== "object") return "JSON の形ではありません";
+    if (o.schema !== RS_SCHEMA) return "ごいたの検討データではありません";
+    if (o.schemaVersion !== 1) return "知らない版です（" + String(o.schemaVersion).slice(0, 8) + "）";
+    if (o.rules != null && o.rules !== KF_RULES) return "ルールの版が違います（" + String(o.rules).slice(0, 20) + "）";
+    const r = o.rec; if (!r || typeof r !== "object" || !Array.isArray(r.moves) || !r.initialHands) return "棋譜がありません";
+    if (!G.SEATS.includes(r.parent)) return "親の席が不正です";
+    const e0 = vaRootFull(r.initialHands, Array.isArray(r.goshiHolders) ? r.goshiHolders : []); if (e0) return "配り: " + e0;
+    if (!Array.isArray(o.nodes) || o.nodes.length > ST_MAX_NODES - 1) return "節の数が不正です";
+    const seen = new Set(), depth = new Map(); let cm = 0;
+    for (const n of o.nodes) {
+      if (!n || typeof n.u !== "string" || n.u.length > 40 || seen.has(n.u)) return "節の印が不正です";
+      if (n.p != null && !seen.has(n.p)) return "親の節が前にありません（つながりが不正）";
+      const d = n.p == null ? 1 : depth.get(n.p) + 1; if (d > ST_MAX_DEPTH) return "筋が " + ST_MAX_DEPTH + " 手を越えます";
+      if (typeof n.cm !== "string" && n.cm != null) return "コメントが文字ではありません";
+      cm += stLen(n.cm || ""); if (stLen(n.cm || "") > ST_CM_NODE || cm > ST_CM_TOTAL) return "コメントが長すぎます";
+      if (n.name != null && (typeof n.name !== "string" || stLen(n.name) > RS_NAME_MAX)) return "名前が長すぎます";
+      if (!n.mv || !n.mv.action || !G.SEATS.includes(n.mv.seat) || !["bury", "attack", "receive", "pass"].includes(n.mv.action.type)) return "手の形が不正です";
+      seen.add(n.u); depth.set(n.u, d);
+    }
+    const base = {initialHands: r.initialHands, parent: r.parent, scoresBefore: {NS: 0, EW: 0}, target: 150, goshiHolders: Array.isArray(r.goshiHolders) ? r.goshiHolders : []};
+    const vr = vaReplay(base, r.moves.map(m => ({seat: m.seat, action: {type: m.action && m.action.type, koma: (m.action && m.action.koma) || null}})));
+    if (vr.err) return "本譜の第" + (vr.at + 1) + "手: " + vr.err;
+    return null;
+  }
+  function rsImport(text) {   /* 文字列 → 振り返りと別案を開く。断る時は理由を toast */
+    if (typeof text !== "string" || text.length > RS_FILE_MAX) { toast("検討データが大きすぎます"); return false; }
+    if (kifuLocked()) { toast("局の途中は検討データを読み込めません（局が終わると読み込めます）"); return false; }
+    let o; try { o = GoitaSec.safeJsonParse(text); } catch { o = null; }
+    const why = rsCheck(o); if (why) { toast("検討データを読めません（" + why + "）"); return false; }
+    const r = o.rec, rec = {gameNo: r.gameNo || 1, matchNo: r.matchNo || null, parent: r.parent, initialHands: {N: r.initialHands.N.slice(), W: r.initialHands.W.slice(), S: r.initialHands.S.slice(), E: r.initialHands.E.slice()},
+      scoresBefore: {NS: (r.scoresBefore && r.scoresBefore.NS) | 0, EW: (r.scoresBefore && r.scoresBefore.EW) | 0}, target: REC_TARGETS.has(r.target) ? r.target : undefined,
+      ...(Array.isArray(r.goshiHolders) && r.goshiHolders.length ? {goshiHolders: r.goshiHolders.slice()} : {}), moves: r.moves.map(m => ({seat: m.seat, action: {type: m.action.type, koma: m.action.koma || null}})),
+      humanSeat: G.SEATS.includes(r.humanSeat) ? r.humanSeat : null, imported: true, origin: "file", result: null};
+    { const v = vaReplay(stBaseOf(rec), rec.moves), go = v.ev && v.ev.gameOver; if (go) rec.result = {winner: go.winner || null, pts: go.pts || 0, dbl: !!go.dbl, draw: !!go.draw, koma: go.koma || null}; }
+    { const b = rsBuild(rec, o); if (b.err || b.bad) { toast("検討データを読めません（" + (b.err || "合法でない手が " + b.bad + " 手あります") + "）"); return false; } }
+    enterReviewFromShare(rec, Math.max(0, Math.min(rec.moves.length - 1, o.idx | 0)));
+    return rsOpen(rec, o);
+  }
+  function rsPick() {   /* ファイルを選ぶ（読み込み） */
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+    inp.addEventListener("change", () => { const f = inp.files && inp.files[0]; if (!f) return; if (f.size > RS_FILE_MAX) { toast("検討データが大きすぎます"); return; } f.text().then(rsImport, () => toast("ファイルを読めませんでした")); });
+    inp.click();
+  }
+  function rsPaint(p, rec, onAlt) {   /* #rv-cmp の中の保存の行 */
+    const doc = app.study, row = document.createElement("div"); row.className = "row rc-save";
+    const b = (cls, lab, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "btn small " + cls; x.textContent = lab; x.addEventListener("click", fn); row.appendChild(x); return x; };
+    const msg = document.createElement("p"); msg.className = "note rc-save-msg"; msg.setAttribute("role", "status");
+    if (doc && (rec === doc.rec || rec === doc.lineRec)) {
+      if (onAlt) {
+        const ids = doc.lineIds; let first = 0; for (const id of ids) if (!doc.nodes[id].main) { first = id; break; }
+        if (first) {
+          const lab = document.createElement("label"); lab.className = "note rc-name-l"; lab.textContent = "別案の名前 ";
+          const inp = document.createElement("input"); inp.type = "text"; inp.id = "rc-name"; inp.maxLength = RS_NAME_MAX; inp.value = doc.nodes[first].name || ""; inp.placeholder = rcAltName(doc, ids[ids.length - 1]);
+          inp.addEventListener("change", () => { const v = Array.from(inp.value.trim()).slice(0, RS_NAME_MAX).join(""); doc.nodes[first].name = v || undefined; rsSave(doc, true); studyRender(); rcPaint(); });
+          lab.appendChild(inp); row.appendChild(lab);
+        }
+      }
+      b("rc-export", "検討データを書き出す（全員の手駒と伏せを含む）", () => rsExport(doc));
+      const r = rsSave(doc, false); msg.textContent = r.msg || doc._rsMsg || "";
+    } else {
+      const saved = rsFind(rec);
+      if (saved) { b("rc-restore", "保存した別案を開く（" + saved.nodes.filter(n => n && !n.main).length + " 手）", () => rsOpen(rec, saved)); msg.textContent = "この棋譜の別案が、この端末に保存されています"; }
+    }
+    b("rc-import", "検討データを読み込む", () => rsPick());
+    p.appendChild(row); if (msg.textContent) p.appendChild(msg);
+  }
+  function rsLineName(doc, line, n) { const f = line.find(i => !doc.nodes[i].main); return (f && doc.nodes[f].name) || "別案" + n; }
+  function rcPaint() {
+    const row = $("rv-seek-row"); let p = $("rv-cmp");
+    if (!row) return;
+    if (!p) { p = document.createElement("section"); p.id = "rv-cmp"; p.setAttribute("role", "region"); p.setAttribute("aria-label", "選んだ手を比べる・別の手を試す"); }
+    if (p.previousElementSibling !== row) row.parentNode.insertBefore(p, row.nextSibling);
+    p.textContent = "";
+    const rec = app.reviewRec, rv = app.review, mv = rec && rv ? rec.moves[rv.idx] : null;
+    if (!mv || !mv.action) { p.hidden = true; return; }
+    p.hidden = false;
+    const i = rv.idx, pre = !!rv.pre, doc = app.study, onAlt = !!doc && rec === doc.lineRec && rec !== doc.rec;
+    const st = rebuildOk(rec, i);
+    const head = document.createElement("div"); head.className = "rc-top";
+    const h = document.createElement("h3"); h.className = "rc-head"; h.textContent = "第" + (i + 1) + "手" + (pre ? "を選ぶ前の局面" : "の後の局面");
+    const tag = document.createElement("span"); tag.className = "rc-line" + (onAlt ? " alt" : ""); tag.textContent = onAlt ? rcAltName(doc, doc.lineIds[doc.lineIds.length - 1]) : "本譜";
+    head.appendChild(tag); head.appendChild(h);
+    const seg = document.createElement("span"); seg.className = "rc-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "盤に出す局面");
+    for (const o of [{cls: "rc-pre", lab: "着手前", v: true}, {cls: "rc-post", lab: "着手後", v: false}]) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn small " + o.cls; b.textContent = o.lab; b.setAttribute("aria-pressed", pre === o.v ? "true" : "false");
+      b.addEventListener("click", () => { if (!app.review) return; app.review.pre = o.v; renderReviewList(); renderAll(); });
+      seg.appendChild(b);
+    }
+    head.appendChild(seg); p.appendChild(head);
+    const sub = document.createElement("p"); sub.className = "note rc-sub";
+    sub.textContent = (st ? seatDisp(mv.seat) + "の" + (RC_PHASE[st.phase] || st.phase) + "の番。" : "") + (onAlt ? "この別案の手: " : "実戦の手: ") + stMoveLabel(mv) + (st ? "" : "（この手の前の局面を組み直せません）");
+    p.appendChild(sub);
+    const info = document.createElement("p"); info.className = "note rc-info";
+    info.textContent = "AI で比べる時に使うのは、" + seatDisp(mv.seat) + "の手駒と、この手の前までに見えた手だけです（ほかの席の手駒・伏せの中身・この先の手は使いません）。盤に全員の手駒が出ていても同じです。";
+    p.appendChild(info);
+    const act = document.createElement("div"); act.className = "row rc-act";
+    const bt = (cls, lab, fn, dis) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn small " + cls; b.textContent = lab; if (dis) b.disabled = true; b.addEventListener("click", fn); act.appendChild(b); return b; };
+    bt("rc-try", "別の手を試す", () => rcTry(i), !st);
+    if (onAlt) bt("rc-main", "本譜に戻る", () => rcMain());
+    p.appendChild(act);
+    if (st) rbPaint(p, rec, i);
+    rsPaint(p, rec, onAlt);
+  }
+  function rcTry(i) {   /* 第 i+1 手の直前から別案を作る口（本譜を見ている時は本譜の同じ手・別案を見ている時はその筋の同じ手） */
+    const rv = app.review; if (!rv || !app.reviewRec) return;
+    if (!app.study) { studyStart(); if (!app.study) return; }
+    const doc = app.study, ids = doc.lineIds;
+    if (i >= ids.length) { toast("この手は別案の木に入っていません（" + ST_MAX_DEPTH + " 手まで）"); return; }
+    stShow(ids[ids.length - 1], i + 1);
+    if (app.review) { app.review.pre = true; renderReviewList(); renderAll(); }
+  }
+  function rcMain() {   /* 本譜の、分かれた手の直前へ戻す（別案は消さない） */
+    const doc = app.study; if (!doc || !app.review) return;
+    const path = stPath(doc, doc.cur), lf = rcMainLeaf(doc);
+    if (lf == null) return;
+    let d = 0; while (d < path.length && doc.nodes[path[d]].main) d++;
+    doc.lastAlt = doc.cur;
+    stShow(lf, d + 1);
+    if (app.review) { app.review.pre = true; renderReviewList(); renderAll(); }
+  }
+  app._rc = {rcPaint, rcTry, rcMain, rcAltName, displayState: () => displayState(), RB, rbNormInv, rbTInv, rbStats, rbCands, rbPrep, rbStep, rbFinish, rbCompute, rbStart, rbCancel, rbResult, rbText, rbState: () => _rb ? {i: _rb.i, w: _rb.w, id: _rb.id, state: _rb.state} : null, RS_KEY, rsRecKey, rsReadAll, rsPack, rsSave, rsFind, rsBuild, rsOpen, rsExport, rsCheck, rsImport};   /* 試験の口 */
   function stMoveByte(mv) {
     const a = mv.action, s = QR_SEAT_ORDER.indexOf(mv.seat), t = QR_TYPE_ORDER.indexOf(a.type);
     if (s < 0 || t < 0) throw new Error("手の符号を作れません");
@@ -15263,7 +15665,7 @@ if (typeof document !== "undefined") (() => {
     const doc = {rec, base: stBaseOf(rec), nodes: d.nodes, cur: d.cur, ev: {}, mainN: main.length, cut: false, view: d.view, lineIds: [], lineRec: rec, aiBusy: false, aiStop: false};
     for (let x = 0, i = 0; doc.nodes[x].kids.length; i++) { x = doc.nodes[x].kids[0]; doc.nodes[x].mv = rec.moves[i]; }   /* 本譜の手は rec の手そのもの */
     app.study = doc;
-    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "仮説を閉じる"; } }
+    { const b = $("rv-study"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "別案を閉じる"; } }
     stShow(doc.cur > 0 ? doc.cur : stLine(doc, 0)[0]);
     return true;
   }
@@ -15271,9 +15673,9 @@ if (typeof document !== "undefined") (() => {
     const doc = app.study, box = $("st-out"); if (!doc || !box) return;
     let url; try { url = dupPubUrl("study", stEncode(doc)); } catch (e) { box.textContent = "共有できません（" + e.message + "）"; return; }
     dupShareBox(box, url);
-    if (url.length <= ST_URL_MAX) { const cb = document.createElement("button"); cb.type = "button"; cb.className = "btn small"; cb.textContent = "URLをコピー"; cb.onclick = () => dupCopy(url, "スタディの URL をコピーしました"); box.appendChild(cb); }
+    if (url.length <= ST_URL_MAX) { const cb = document.createElement("button"); cb.type = "button"; cb.className = "btn small"; cb.textContent = "URLをコピー"; cb.onclick = () => dupCopy(url, "検討データの URL をコピーしました"); box.appendChild(cb); }
   }
-  { const rs = $("rv-share"); if (rs && rs.parentNode && !$("rv-study")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.id = "rv-study"; b.textContent = "仮説を試す"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => (app.study ? studyEnd() : studyStart())); rs.parentNode.insertBefore(b, rs); } }
+  { const rs = $("rv-share"); if (rs && rs.parentNode && !$("rv-study")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.id = "rv-study"; b.textContent = "別案を試す"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => (app.study ? studyEnd() : studyStart())); rs.parentNode.insertBefore(b, rs); } }
   app._study = {vaRootFull, vaMove, vaReplay, stNew, stLine, stPath, stDfs, stLeaves, stAdd, stShow, stDel, stAi, stEval, stMoveByte, stMoveOf, stSeedOk, stEncodeBytes, stEncode, stDecode, studyStart, studyEnd, studyLoadShared, stShare, stOrder32};   /* 試験の口 */
   /* v244.4 ED・SN・EV: 局面エディタ（配牌・途中局面）・途中局面の符号と評価（設計書 Rev.4 第3部 B-2・B-3・B-5・第4部 便4）。エンジンは変えない。 */
   const SN_BADGE = "手順なしの途中局面：過去のパスや合図は考慮せず、確定読み切りと全公開の最善のみ分析します";
@@ -16434,7 +16836,7 @@ if (typeof document !== "undefined") (() => {
   }
   const REBUILD_NG_MSG = "この棋譜は途中で記録が合わなくなるため、この局面からは始められません";
   function displayState() {
-    if (app.review && app.reviewRec) return rebuildState(app.reviewRec, app.review.idx + 1);
+    if (app.review && app.reviewRec) return rebuildState(app.reviewRec, app.review.idx + (app.review.pre ? 0 : 1));
     return app.st;
   }
   function passHistOf(st, s, n) {
@@ -25919,6 +26321,7 @@ if (typeof document !== "undefined") (() => {
   function openReview() { openReviewOn(app.lastRec); }
   function closeReview(restoreFocus) {
     try { kfeCancel(); } catch (e) {}
+    rbCancel(false);
     if (app.study) studyEnd(true);   /* v244.3 ST */
     const back = app._reviewPrevFocus;
     app._reviewPrevFocus = null;
@@ -25995,6 +26398,7 @@ if (typeof document !== "undefined") (() => {
   }
   function renderReviewList() {
     if (app.study) { if (app.reviewRec !== app.study.lineRec) studyEnd(true); else studyRender(); }   /* v244.3 ST: 仮説の筋を見ている間は検討の欄も描き直す（ほかの棋譜に替わったら仮説を閉じる） */
+    try { rcPaint(); } catch { /* 続ける */ }
     const list = $("rv-list");
     { const sk = $("rv-seek"); if (sk && app.reviewRec && app.review) {
         const N = app.reviewRec.moves.length, pos = app.review.idx;
@@ -30480,6 +30884,15 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.20", d: "2026-12-15", tag: "", tagJa: "振り返り", t: "振り返りの別案を残せるようにしました", p: [
+      "振り返りで作った別案は、閉じた時にこの端末に残り（20 局まで）、同じ棋譜を開くと「保存した別案を開く」で戻せます。別案に名前を付けられます。",
+      "「検討データを書き出す」でファイルにでき、読み込む時は形と手を確かめてから開きます。本譜の棋譜・成績・学習は変わりません。"]},
+    {v: "v249.19", d: "2026-12-15", tag: "", tagJa: "振り返り", t: "振り返りで、別の手と実戦の手を同じ条件で比べられるようにしました", p: [
+      "振り返りで選んだ手の欄に「比べる手」と「この手と比較」を足しました。その手番の人に見えていた事だけを使い、同じ配りの想定・同じ乱数で実戦の手と比べる手を終局まで打ち、点差の平均と 95% の幅を出します。差がはっきりしない時は「差を判定できません」と出します。",
+      "計算は途中で止められます。結果は推定で、勝率ではありません。本譜の棋譜・成績・学習は変わりません。"]},
+    {v: "v249.18", d: "2026-12-15", tag: "", tagJa: "振り返り", t: "振り返りで、選んだ手の前の局面から別の手を試せるようにしました", p: [
+      "振り返りの手順の下に、選んだ手の欄を足しました。「着手前」「着手後」で盤を切り替え、「別の手を試す」でその手の前の局面から別案を作れます。別案から「本譜に戻る」と、分かれた手の前に戻ります（別案は消えません）。",
+      "「仮説」を「別案」、「全公開の最善」を「全手駒で答え合わせ」と呼ぶようにしました。本譜の棋譜・成績・学習は今までどおり変わりません。"]},
     {v: "v249.17", d: "2026-12-15", tag: "", tagJa: "動画", t: "連携型・堅実型・勝負型と打った局の立体（3D）の動画が、ふつうの強いAIのロボットで出ていたのを直しました", p: [
       "これからの局は、記録に強いAIの型（連携型・堅実型・勝負型）も残し、動画ではその型の人物やクマで出ます。",
       "この版より前に打った局の記録には型が残っていないため、その動画はふつうの強いAIのロボットのままです。"]},
