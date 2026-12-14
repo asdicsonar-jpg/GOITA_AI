@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-UNxfqaEfenuq3Q2qeZm+h+dFnvd/Mpo1gocGjIL1UgQ=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-QE9bw3LouCiYnm1IJT+0+ckJ58gzRJ+m2GMVbDZAhd4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.13 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.13</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -24382,13 +24382,14 @@ if (typeof document !== "undefined") (() => {
       const ns = v.length / 8, sp = (i, j) => { const th = Math.PI * j / 6, ph = 2 * Math.PI * i / 10; return [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]; };
       for (let j = 0; j < 6; j++) for (let i = 0; i < 10; i++) for (const [di, dj] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { const p = sp(i + di, j + dj); put(p[0] / 2, p[1] / 2, p[2] / 2, p[0], p[1], p[2], 0, 0); }
       const nsN = v.length / 8 - ns;
+      const atm = vid3dAtMeshes(put, () => v.length / 8);   /* v249.12 AT: 装甲の形 */
       const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
       const va = gl.createVertexArray(); gl.bindVertexArray(va);
       const at = (n, k, off) => { const l = gl.getAttribLocation(pg, n); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 32, off); } }; at("aP", 3, 0); at("aN", 3, 12); at("aT", 2, 24);
       const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       V3.sty = komaSty(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid3dAtlas(V3.sty)); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      Object.assign(V3, {cv, gl, pg, u, buf, va, tex, nTop: 9, nBot: 9, nSide: 30, n0, nb, nc, ns, nsN, ok: true});   /* v249.4 FG: nc・ns・nsN */
+      Object.assign(V3, {cv, gl, pg, u, buf, va, tex, nTop: 9, nBot: 9, nSide: 30, n0, nb, nc, ns, nsN, atm, ok: true});   /* v249.4 FG: nc・ns・nsN */
     } catch { V3.ok = false; }
     return V3.ok;
   }
@@ -24413,6 +24414,57 @@ if (typeof document !== "undefined") (() => {
   /* v249.4 FG: 卓を囲むキャラクター（3D の動画だけ・設計案「3D棋譜再生のリッチ化」v1.1 §3〜§5）。外の部品・モデルのファイルは使わず、箱と球を組んだ低ポリゴンの人形を自前の WebGL2 で描く。
      顔は AI のアイコン（AI_ICON）の顔の所を切り出して頭の前の面に貼る。人の席と、記録に AI の段が無い席は顔の無い木の人形。
      動きは区切りの始まりからの時刻（dt）だけで決まる（同じ記録・設定・時刻なら同じ姿勢）。駒の着く時刻（vidLandMs）は変えない。 */
+  /* v249.12 AT: 強いAI 系のロボットの体を装甲の体に（設計書「AT風ボディ・腕の改修」v1.0 を今のコードに合わせた物）。V3C（顔・頭の飾り・所作）はそのまま使い、胴と腕だけを差し替える。
+     装甲は最後の寸法で作った形（init で 1 度だけ）を回して動かすだけ（同じでない拡大で斜めの面の光が狂わないように）。人物・クマ・人の席（木の人形）と初心者・定石のみは今のまま。
+     p: w/h/d＝胴の幅・高さ・奥行き・sw＝肩の装甲の幅・fw＝前腕の装甲の幅・bv＝面取り・c＝色（装甲・補助・縁・関節・金物・差し色） */
+  const V3AT = {
+    solver: {w: 2.5, h: 2.4, d: 1.6, sw: 1.02, fw: 0.88, bv: 0.17, c: {armor: "#D5C9C2", sec: "#9A83A8", edge: "#ECE1D6", joint: "#3D3942", metal: "#696670", acc: "#AA655E"}},
+    strong: {w: 2.3, h: 2.4, d: 1.5, sw: 0.84, fw: 0.78, bv: 0.12, c: {armor: "#BD9A62", sec: "#91754D", edge: "#E1C58F", joint: "#333532", metal: "#676B63", acc: "#685B43"}},
+    t1: {w: 2.4, h: 2.5, d: 1.6, sw: 0.96, fw: 0.86, bv: 0.14, c: {armor: "#444C8B", sec: "#303654", edge: "#6572AB", joint: "#292C36", metal: "#697083", acc: "#B7984E"}}
+  };
+  const V3ATG = 0.61;   /* 手首の真ん中 → つかむ所（爪の真ん中）の長さ（人形の座標） */
+  function vid3dAtMeshes(put, cnt) {   /* 装甲の形を作る。戻り値 {名: [始め, 数]}。外向きの法線・上下の蓋つき。角を落とした 8 角の輪を y の向きに積む */
+    const out = {}, oct = (w, d, c) => { c = Math.min(c, w / 2 - 0.01, d / 2 - 0.01); return [[w / 2 - c, -d / 2], [w / 2, -d / 2 + c], [w / 2, d / 2 - c], [w / 2 - c, d / 2], [-w / 2 + c, d / 2], [-w / 2, d / 2 - c], [-w / 2, -d / 2 + c], [-w / 2 + c, -d / 2]]; };
+    const pr = (name, rings) => { const f = cnt(), R = rings.map(([w, d, c, y]) => oct(w, d, c).map(p => [p[0], y, p[1]]));
+      for (let r = 0; r + 1 < R.length; r++) for (let i = 0; i < 8; i++) { const a = R[r][i], b = R[r][(i + 1) % 8], c = R[r + 1][(i + 1) % 8], e = R[r + 1][i];
+        const p = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], q = [e[0] - a[0], e[1] - a[1], e[2] - a[2]]; let n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+        const l = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / l, n[1] / l, n[2] / l]; if (n[0] * (a[0] + b[0]) + n[2] * (a[2] + b[2]) < 0) n = [-n[0], -n[1], -n[2]];
+        for (const v of [a, b, c, a, c, e]) put(v[0], v[1], v[2], n[0], n[1], n[2], 0, 0); }
+      for (const [ri, ny] of [[0, -1], [R.length - 1, 1]]) { const g = R[ri], y = g[0][1]; for (let i = 0; i < 8; i++) for (const v of [[0, y, 0], g[i], g[(i + 1) % 8]]) put(v[0], v[1], v[2], 0, ny, 0, 0, 0); }
+      out[name] = [f, cnt() - f]; };
+    { const f = cnt();   /* 円柱（関節の軸受け）: 12 角・半径 0.5・y −0.5〜0.5。軸と横の拡大は別でもよい（横の法線は軸に直角） */
+      for (let i = 0; i < 12; i++) { const a0 = 2 * Math.PI * i / 12, a1 = 2 * Math.PI * (i + 1) / 12, P = a => [0.5 * Math.cos(a), 0.5 * Math.sin(a)], p = P(a0), q = P(a1);
+        for (const [x, y, z, a] of [[p[0], -0.5, p[1], a0], [q[0], -0.5, q[1], a1], [q[0], 0.5, q[1], a1], [p[0], -0.5, p[1], a0], [q[0], 0.5, q[1], a1], [p[0], 0.5, p[1], a0]]) put(x, y, z, Math.cos(a), 0, Math.sin(a), 0, 0);
+        for (const [y, ny] of [[-0.5, -1], [0.5, 1]]) for (const v of [[0, 0], p, q]) put(v[0], y, v[1], 0, ny, 0, 0, 0); }
+      out.cyl = [f, cnt() - f]; }
+    Object.keys(V3AT).forEach(k => { const p = V3AT[k], w = p.w, d = p.d, b = p.bv, y = p.h / 2.4, sw = p.sw, fw = p.fw;
+      pr(k + ".waist", [[0.72 * w, 0.68 * d, b, -0.2], [0.76 * w, 0.72 * d, b, 0.40 * y], [0.66 * w, 0.62 * d, b, 0.60 * y]]);
+      pr(k + ".abd", [[0.57 * w, 0.61 * d, 0.1, 0.55 * y], [0.57 * w, 0.61 * d, 0.1, 0.98 * y]]);
+      pr(k + ".lchest", [[0.80 * w, 0.86 * d, b, 0.94 * y], [0.93 * w, 0.95 * d, b, 1.40 * y]]);
+      pr(k + ".chest", [[w, d, b, 1.38 * y], [w, d, b * 1.3, 2.02 * y], [0.84 * w, 0.86 * d, b, 2.38 * y]]);
+      pr(k + ".sho", [[sw * 0.9, 0.66 * d, b * 0.8, -0.34], [sw, 0.72 * d, b, 0.12], [sw * 0.76, 0.6 * d, b, 0.34]]);
+      pr(k + ".upper", [[0.56, 0.60, 0.1, 0.14 * 2.3], [0.50, 0.54, 0.09, 0.82 * 2.3]]);
+      pr(k + ".fore", [[fw * 0.82, 0.60, 0.12, 0.12 * 2.6], [fw, 0.70, 0.14, 0.42 * 2.6], [fw * 0.78, 0.56, 0.1, 0.86 * 2.6]]); });
+    return out;
+  }
+  function vid3dIk(S, T, a, b, hint) {   /* v249.12 AT: 2 つの骨の腕（肩 S・手首 T・上腕 a・前腕 b・肘は hint の向き）。近すぎ・遠すぎは届く範囲に詰め、向きが決まらない時は決まった軸から作る（同じ入力なら同じ答え）。
+       戻り値 {el（肘）, hd（手首）, v（肘が出る向き）, u（肩→手首の向き）} */
+    const d = [T[0] - S[0], T[1] - S[1], T[2] - S[2]], L = Math.hypot(d[0], d[1], d[2]), eps = 1e-3;
+    const uu = L > 1e-6 ? [d[0] / L, d[1] / L, d[2] / L] : [0, -1, 0], Lm = Math.max(Math.abs(a - b) + eps, Math.min(L, a + b - eps));
+    const e = (a * a - b * b + Lm * Lm) / (2 * Lm), h = Math.sqrt(Math.max(0, a * a - e * e));
+    const pole = hn => { const k = hn[0] * uu[0] + hn[1] * uu[1] + hn[2] * uu[2]; return [hn[0] - k * uu[0], hn[1] - k * uu[1], hn[2] - k * uu[2]]; };
+    let v = pole(hint), vl = Math.hypot(v[0], v[1], v[2]);
+    if (vl < 1e-4) { const ax = Math.abs(uu[0]) <= Math.abs(uu[1]) && Math.abs(uu[0]) <= Math.abs(uu[2]) ? [1, 0, 0] : Math.abs(uu[1]) <= Math.abs(uu[2]) ? [0, 1, 0] : [0, 0, 1]; v = pole(ax); vl = Math.hypot(v[0], v[1], v[2]) || 1; }
+    v = [v[0] / vl, v[1] / vl, v[2] / vl];
+    return {el: [S[0] + uu[0] * e + v[0] * h, S[1] + uu[1] * e + v[1] * h, S[2] + uu[2] * e + v[2] * h], hd: [S[0] + uu[0] * Lm, S[1] + uu[1] * Lm, S[2] + uu[2] * Lm], v, u: uu};
+  }
+  function vid3dFr(o, y, v) {   /* 骨の向き y と肘の向き v から向きの定まった座標（列: x＝曲げの軸・y＝骨・z＝外側）。o＝始まり */
+    const yl = Math.hypot(y[0], y[1], y[2]) || 1, Y = [y[0] / yl, y[1] / yl, y[2] / yl], k = v[0] * Y[0] + v[1] * Y[1] + v[2] * Y[2];
+    let Z = [v[0] - k * Y[0], v[1] - k * Y[1], v[2] - k * Y[2]], zl = Math.hypot(Z[0], Z[1], Z[2]);
+    if (zl < 1e-4) { Z = Math.abs(Y[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]; const k2 = Z[0] * Y[0] + Z[1] * Y[1] + Z[2] * Y[2]; Z = [Z[0] - k2 * Y[0], Z[1] - k2 * Y[1], Z[2] - k2 * Y[2]]; zl = Math.hypot(Z[0], Z[1], Z[2]); }
+    Z = [Z[0] / zl, Z[1] / zl, Z[2] / zl]; const X = [Y[1] * Z[2] - Y[2] * Z[1], Y[2] * Z[0] - Y[0] * Z[2], Y[0] * Z[1] - Y[1] * Z[0]];
+    return new Float32Array([X[0], X[1], X[2], 0, Y[0], Y[1], Y[2], 0, Z[0], Z[1], Z[2], 0, o[0], o[1], o[2], 1]);
+  }
   const V3C = {   /* 段 → 形。b＝胴の色・w/h/d＝胴の幅・高さ・奥行き・hd＝頭の幅・高さ・奥行き・hc＝頭の横と後ろの色・ht＝頭の上の色・ac＝腕の色・hn＝手の色と形・f＝顔の切り出し [x, y, w, h]（96px の絵の中）・x＝飾り・m＝所作 */
     naive: {b: "#3f9a8f", w: 2.1, h: 2.3, d: 1.3, hd: [2.0, 1.35, 1.4], hc: "#e9dcc0", ht: "#e9dcc0", ac: "#cf5f48", hn: ["#8b8f94", "claw"], f: [20, 27, 60, 38],
       x: [["s", "h", -1.12, 0, 0, 0.42, 0.5, 0.5, "#cf5f48"], ["s", "h", 1.12, 0, 0, 0.42, 0.5, 0.5, "#cf5f48"], ["b", "h", 0, 0.95, 0, 0.08, 0.6, 0.08, "#7a6a55"], ["s", "h", 0, 1.32, 0, 0.36, 0.36, 0.36, "#cf5f48"], ["b", "t", 0, 1.45, 0.66, 1.1, 0.6, 0.06, "#e8c64a"]],
@@ -24500,22 +24552,36 @@ if (typeof document !== "undefined") (() => {
       const B = new Float32Array([x[0] * t, x[1] * t, x[2] * t, 0, y[0] * l, y[1] * l, y[2] * l, 0, z[0] * t, z[1] * t, z[2] * t, 0, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2, 1]);
       box(M.mul(W, B), c);
     };
-    const ik = (S, T, a, b, hint) => {   /* 2 つの骨の腕: 肩 S・手の先 T・上腕 a・前腕 b。肘は hint の向きに曲げる */
+    const ik = (S, T, a, b, hint) => vid3dIk(S, T, a, b, hint);   /* v249.12 AT: 届く範囲の詰めと向きの決め方を足した物（vid3dIk）に替えた。下の ik0 は前の物（使わない） */
+    const ik0 = (S, T, a, b, hint) => {   /* 2 つの骨の腕: 肩 S・手の先 T・上腕 a・前腕 b。肘は hint の向きに曲げる */
       let d = [T[0] - S[0], T[1] - S[1], T[2] - S[2]], L = Math.hypot(d[0], d[1], d[2]) || 1e-6; const Lm = Math.min(L, a + b - 1e-3), uu = [d[0] / L, d[1] / L, d[2] / L];
       const e = (a * a - b * b + Lm * Lm) / (2 * Lm), h = Math.sqrt(Math.max(0, a * a - e * e)), k = hint[0] * uu[0] + hint[1] * uu[1] + hint[2] * uu[2];
       let v = [hint[0] - k * uu[0], hint[1] - k * uu[1], hint[2] - k * uu[2]]; const vl = Math.hypot(v[0], v[1], v[2]) || 1; v = [v[0] / vl, v[1] / vl, v[2] / vl];
       return {el: [S[0] + uu[0] * e + v[0] * h, S[1] + uu[1] * e + v[1] * h, S[2] + uu[2] * e + v[2] * h], hd: [S[0] + uu[0] * Lm, S[1] + uu[1] * Lm, S[2] + uu[2] * Lm]};
     };
-    V3.pose = {};   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
+    V3.pose = {}; V3.at = {}; V3.atN = {}; void ik0;   /* v249.12 AT: 装甲の腕の届き（err）とつかみ（hold）・描いた回数と三角の数（試験が読む） */   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
     G.SEATS.forEach(seat => {
       const tier = vid3dTier(rec, seat), C = V3C[tier], m = C.m, P = vid3dPose(seat, tier, m, ctx), base = vid3dChAt(seat); V3.pose[seat] = P;
       const W = M.mul(M.tr(base.x, 0, base.z), M.mul(M.ry(base.a), M.sc(V3.CK, V3.CK, V3.CK)));   /* 人形の座標 → 卓（大きさ V3.CK） */
-      const K = V3.CK, hl0 = P.hand ? vid3dLoc(seat, P.hand.to) : null, hl = hl0 ? [hl0[0] / K, hl0[1] / K] : null, ch = P.cheer || 0, rest = [-C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch];
-      const tgt = hl ? [rest[0] + (hl[0] - rest[0]) * P.hand.w, rest[1] + (P.hand.y / K - rest[1]) * P.hand.w, rest[2] + (hl[1] - rest[2]) * P.hand.w] : rest;
+      const K = V3.CK, at = V3AT[tier] || null, hl0 = P.hand ? vid3dLoc(seat, P.hand.to) : null, hl1 = hl0 ? [hl0[0] / K, hl0[1] / K] : null, ch = P.cheer || 0;
+      /* v249.12 AT: 装甲の手は駒の手前の縁を爪ではさむ（つかむ所＝駒の真ん中から肩の側へ 0.30・高さは駒の厚みの真ん中）。置く所が左（+x）の遠くなら左手で運ぶ（右手では骨の長さで届かない所が出るため・1 手の間は替えない）。駒の動きと着く時刻は変えない */
+      const hs = at && hl1 && ctx.mv && ctx.mv.to && vid3dLoc(seat, ctx.mv.to)[0] / K > 0.5 ? 1 : -1, rest = [hs * C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch];
+      const hl = hl1 && at ? (() => { const dx = hs * (C.w / 2 + 0.12) - hl1[0], dz = 0.1 - hl1[1], l = Math.hypot(dx, dz) || 1; return [hl1[0] + dx / l * 0.30 / K, hl1[1] + dz / l * 0.30 / K]; })() : hl1, hy0 = P.hand ? (at ? P.hand.y - 0.2 : P.hand.y) / K : 0;
+      const tgt = hl ? [rest[0] + (hl[0] - rest[0]) * P.hand.w, rest[1] + (hy0 - rest[1]) * P.hand.w, rest[2] + (hl[1] - rest[2]) * P.hand.w] : rest;
+      const nA = V3.atN[seat] = {calls: 0, tris: 0}, msh = (mm, key, c) => { const g = V3.atm[key]; gl.uniformMatrix4fv(u.uM, false, mm); col(c); gl.drawArrays(gl.TRIANGLES, g[0], g[1]); nA.calls++; nA.tris += g[1] / 3; },
+        bx = (mm, c) => { box(mm, c); nA.calls++; nA.tris += 12; };
       const lean = Math.min(1, Math.max(0, (tgt[2] - 2.4) / 2.6)) * 0.5 * m.lean;   /* 遠い所へ手を伸ばす時は前へ傾く */
       const T = M.mul(W, M.rx(lean)), sh = (C.h - 0.45), sx = C.w / 2 + 0.12, near = seat === "S";   /* 手前（カメラの側）の席は腕だけ（頭と胴が手駒を隠さないように） */
-      if (!near) box(M.mul(T, M.mul(M.tr(0, C.h / 2 - 0.1, 0), M.sc(C.w, C.h + 0.2, C.d))), C.b);   /* 胴 */
-      if (!near) C.x.filter(x => x[1] === "t").forEach(x => { const mm = M.mul(T, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); });
+      if (!near && !at) box(M.mul(T, M.mul(M.tr(0, C.h / 2 - 0.1, 0), M.sc(C.w, C.h + 0.2, C.d))), C.b);   /* 胴 */
+      if (!near && at) { const c = at.c, yy = at.h / 2.4;   /* v249.12 AT: 腰・腹（暗い）・下の胸・胸（上は内へ傾く）・胸のハッチ（縁と板）・首の座・肩の装甲（胴に留める）。前の胴と胴の飾りは描かない */
+        msh(T, tier + ".waist", c.sec); msh(T, tier + ".abd", c.joint); msh(T, tier + ".lchest", c.armor); msh(T, tier + ".chest", c.armor);
+        bx(M.mul(T, M.mul(M.tr(0, 1.79 * yy, at.d / 2 + 0.045), M.sc(0.56 * at.w, 0.48 * yy, 0.09))), c.edge);
+        bx(M.mul(T, M.mul(M.tr(0, 1.79 * yy, at.d / 2 + 0.085), M.sc(0.56 * at.w - 0.14, 0.48 * yy - 0.14, 0.05))), c.sec);
+        bx(M.mul(T, M.mul(M.tr(0, 1.79 * yy - 0.12, at.d / 2 + 0.115), M.sc(0.16, 0.07, 0.03))), c.acc);
+        msh(M.mul(T, M.mul(M.tr(0, C.h + 0.02, 0), M.sc(0.74, 0.25, 0.78))), "cyl", c.joint);
+        [-1, 1].forEach(s => { const xo = s * (at.w / 2 + at.sw / 2 - 0.2); msh(M.mul(T, M.tr(xo, sh + 0.16, 0)), tier + ".sho", c.armor);
+          bx(M.mul(T, M.mul(M.tr(xo, sh + 0.2, 0.36 * at.d + 0.01), M.sc(at.sw * 0.5, 0.1, 0.04))), c.acc); }); }
+      if (!near && !at) C.x.filter(x => x[1] === "t").forEach(x => { const mm = M.mul(T, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); });
       /* 頭（向き・傾き） */
       let hy = P.hy, hp = P.hp;
       if (P.look && m.head) { const lk = vid3dLoc(seat, P.look.to); hy += Math.max(-0.45, Math.min(0.45, Math.atan2(lk[0], Math.max(0.5, lk[1])))) * P.look.w * m.head; hp += 0.22 * P.look.w * m.head; }
@@ -24531,8 +24597,26 @@ if (typeof document !== "undefined") (() => {
       else { gl.uniformMatrix4fv(u.uM, false, hm); col(C.hc); gl.drawArrays(gl.TRIANGLES, V3.nc, 6); }
       C.x.filter(x => x[1] === "h").forEach(x => { const mm = M.mul(Hh, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); }); }
       /* 腕: 右手（−x）が駒を運ぶ。左手は卓の縁に置いたまま */
-      [{sd: -1, tg: tgt}, {sd: 1, tg: [C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch]}].forEach(({sd, tg}) => {
+      [{sd: -1, tg: hs < 0 ? tgt : [-C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch]}, {sd: 1, tg: hs > 0 ? tgt : [C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch]}].forEach(({sd, tg}) => {
         const S = [sd * sx, sh * Math.cos(lean) - 0.1 * Math.sin(lean), sh * Math.sin(lean) + 0.1 * Math.cos(lean)];
+        if (at) {   /* v249.12 AT: 肩の軸受け → 上腕（骨・装甲）→ 肘の軸受け → 前腕（骨・太い装甲・外の板）→ 手首 → 手のひら・2 本の爪。装甲の向きは骨と肘の向きで決める（途中で回らない） */
+          const c = at.c, dl = Math.hypot(tg[0] - S[0], tg[2] - S[2]), dh = dl > 1e-4 ? [(tg[0] - S[0]) / dl, (tg[2] - S[2]) / dl] : [0, 1], cf = Math.cos(0.32), sf = Math.sin(0.32);
+          const ax = [dh[0] * cf, -sf, dh[1] * cf], up = [dh[0] * sf, cf, dh[1] * sf], hx = [ax[1] * up[2] - ax[2] * up[1], ax[2] * up[0] - ax[0] * up[2], ax[0] * up[1] - ax[1] * up[0]];
+          const wt = [tg[0] - ax[0] * V3ATG, tg[1] - ax[1] * V3ATG, tg[2] - ax[2] * V3ATG], r = vid3dIk(S, wt, 2.3, 2.6, [sd * 0.9, -0.6, -0.2]);
+          const F1 = vid3dFr(S, [r.el[0] - S[0], r.el[1] - S[1], r.el[2] - S[2]], r.v), F2 = vid3dFr(r.el, [r.hd[0] - r.el[0], r.hd[1] - r.el[1], r.hd[2] - r.el[2]], r.v);
+          const Hm = new Float32Array([hx[0], hx[1], hx[2], 0, ax[0], ax[1], ax[2], 0, up[0], up[1], up[2], 0, r.hd[0], r.hd[1], r.hd[2], 1]);
+          const hold = sd === hs && !!P.hand && P.hand.w >= 1 && ctx.dt != null && ctx.dt < ctx.A, gap = hold ? 0.34 : 0.52;
+          seg(W, S, r.el, 0.26, c.joint); seg(W, r.el, r.hd, 0.26, c.joint); nA.calls += 2; nA.tris += 24;
+          msh(M.mul(W, M.mul(M.tr(S[0], S[1], S[2]), M.mul(M.rz(Math.PI / 2), M.sc(0.45, 0.5, 0.45)))), "cyl", c.joint);
+          msh(M.mul(W, F1), tier + ".upper", c.sec);
+          msh(M.mul(W, M.mul(F1, M.mul(M.tr(0, 2.3, 0), M.mul(M.rz(Math.PI / 2), M.sc(0.42, 0.62, 0.42))))), "cyl", c.joint);
+          msh(M.mul(W, F2), tier + ".fore", c.armor);
+          bx(M.mul(W, M.mul(F2, M.mul(M.tr(0, 1.3, 0.37), M.sc(at.fw * 0.5, 1.25, 0.07)))), c.edge);
+          msh(M.mul(W, M.mul(F2, M.mul(M.tr(0, 2.6, 0), M.sc(0.28, 0.24, 0.28)))), "cyl", c.metal);
+          bx(M.mul(W, M.mul(Hm, M.mul(M.tr(0, 0.27, 0), M.sc(0.40, 0.38, 0.24)))), c.metal);
+          [-1, 1].forEach(s => bx(M.mul(W, M.mul(Hm, M.mul(M.tr(0, V3ATG, s * (gap / 2 + 0.03)), M.sc(0.30, 0.30, 0.06)))), c.joint));
+          if (sd === hs) V3.at[seat] = {tier, hold, hs, err: Math.hypot(r.hd[0] + ax[0] * V3ATG - tg[0], r.hd[1] + ax[1] * V3ATG - tg[1], r.hd[2] + ax[2] * V3ATG - tg[2]), grip: tg, wrist: r.hd, el: r.el, v: r.v, S};
+          return; }
         const r = ik(S, tg, 2.3, 2.6, [sd * 0.9, -0.6, -0.2]), Sw = S;
         seg(W, Sw, r.el, 0.46, C.ac); seg(W, r.el, r.hd, 0.4, C.ac);
         sph(M.mul(W, M.mul(M.tr(Sw[0], Sw[1], Sw[2]), M.sc(0.58, 0.58, 0.58))), C.ac);
@@ -30254,6 +30338,13 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.13", d: "2026-12-14", tag: "", tagJa: "動画", t: "立体（3D）の動画で、標準と最強のロボットも装甲の体にしました", p: [
+      "標準は幅の広い重い装甲、最強は紺の重い装甲に金の差し色です。強い・通常より肩と前腕の装甲が大きくなっています。",
+      "顔（アイコン）と頭の飾りはそのままです（最強は 3 つの目）。初心者・定石のみ・人物・クマ・人の席は今までどおりです。"]},
+    {v: "v249.12", d: "2026-12-14", tag: "", tagJa: "動画", t: "立体（3D）の動画で、強いAI のロボットを装甲の体にしました", p: [
+      "胴を胸・腹・腰に分け、胸のハッチと肩の装甲を付けました。腕は肩・肘・手首の関節と、上腕より太い前腕の装甲に分かれます。",
+      "手は小さな手のひらと2本の爪になり、駒の手前の縁をはさんで運びます。駒の動きと着く時刻は今までと同じです。",
+      "顔（アイコン）・頭の形・所作は変えていません。人物・クマ・人の席の木の人形も今のままです。"]},
     {v: "v249.11", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の声で、香を「ごん」、馬を「ばっこ」と読むようにしました", p: [
       "動画に入れる声（ずんだもん・四国めたん）と、この画面で再生する時の端末の声の両方で、駒の香を「ごん」、馬を「ばっこ」と読みます。声のデータを作り直したので、初めの 1 回だけ約 4 MB を読み直します。"]},
     {v: "v249.10", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の声（ずんだもん・四国めたん）を動画に入れられるようにしました", p: [
