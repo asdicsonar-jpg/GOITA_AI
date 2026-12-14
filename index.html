@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-N4f+BeSdLl8hkOFo7HLqHnahgQyRbIfecCVc+p2FxV4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-bSZWuMII+uobKO+Dsh4lj7w6a3snwule5Kcf5ZksfdY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.14 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.14</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.16 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.16</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -24408,7 +24408,7 @@ if (typeof document !== "undefined") (() => {
       const ns = v.length / 8, sp = (i, j) => { const th = Math.PI * j / 6, ph = 2 * Math.PI * i / 10; return [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]; };
       for (let j = 0; j < 6; j++) for (let i = 0; i < 10; i++) for (const [di, dj] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { const p = sp(i + di, j + dj); put(p[0] / 2, p[1] / 2, p[2] / 2, p[0], p[1], p[2], 0, 0); }
       const nsN = v.length / 8 - ns;
-      const atm = vid3dAtMeshes(put, () => v.length / 8);   /* v249.12 AT: 装甲の形 */
+      const atm = Object.assign(vid3dAtMeshes(put, () => v.length / 8), vid3dHbMeshes(put, () => v.length / 8));   /* v249.12 AT: 装甲の形 */
       const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
       const va = gl.createVertexArray(); gl.bindVertexArray(va);
       const at = (n, k, off) => { const l = gl.getAttribLocation(pg, n); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 32, off); } }; at("aP", 3, 0); at("aN", 3, 12); at("aT", 2, 24);
@@ -24444,33 +24444,34 @@ if (typeof document !== "undefined") (() => {
      装甲は最後の寸法で作った形（init で 1 度だけ）を回して動かすだけ（同じでない拡大で斜めの面の光が狂わないように）。人物・クマ・人の席（木の人形）と初心者・定石のみは今のまま。
      p: w/h/d＝胴の幅・高さ・奥行き・sw＝肩の装甲の幅・fw＝前腕の装甲の幅・bv＝面取り・c＝色（装甲・補助・縁・関節・金物・差し色） */
   const V3AT = {
-    solver: {w: 2.5, h: 2.4, d: 1.6, sw: 1.02, fw: 0.88, bv: 0.17, c: {armor: "#D5C9C2", sec: "#9A83A8", edge: "#ECE1D6", joint: "#3D3942", metal: "#696670", acc: "#AA655E"}},
-    strong: {w: 2.3, h: 2.4, d: 1.5, sw: 0.84, fw: 0.78, bv: 0.12, c: {armor: "#BD9A62", sec: "#91754D", edge: "#E1C58F", joint: "#333532", metal: "#676B63", acc: "#685B43"}},
-    t1: {w: 2.4, h: 2.5, d: 1.6, sw: 0.96, fw: 0.86, bv: 0.14, c: {armor: "#444C8B", sec: "#303654", edge: "#6572AB", joint: "#292C36", metal: "#697083", acc: "#B7984E"}}
+    solver: {w: 2.5, h: 2.4, d: 1.6, cw: 2.65, cd: 1.85, top: 2.40, sx: 1.32, sy: 1.96, sw: 1.00, L1: 1.70, L2: 2.07, uw: 0.64, fw: 0.94, fd: 0.78, hs: 0.16, hw: 0.40, fz: 0.45, bv: 0.17, n12: 1, c: {armor: "#D5C9C2", sec: "#9A83A8", edge: "#ECE1D6", joint: "#3D3942", metal: "#696670", acc: "#AA655E"}},
+    strong: {w: 2.3, h: 2.4, d: 1.5, cw: 2.45, cd: 1.70, top: 2.40, sx: 1.23, sy: 1.96, sw: 0.82, L1: 1.68, L2: 2.07, uw: 0.58, fw: 0.84, fd: 0.72, hs: 0.12, hw: 0.36, fz: 0.45, bv: 0.12, c: {armor: "#BD9A62", sec: "#91754D", edge: "#E1C58F", joint: "#333532", metal: "#676B63", acc: "#685B43"}},
+    t1: {w: 2.4, h: 2.5, d: 1.6, cw: 2.60, cd: 1.80, top: 2.50, sx: 1.30, sy: 2.05, sw: 0.96, L1: 1.70, L2: 2.09, uw: 0.64, fw: 0.92, fd: 0.80, hs: 0.14, hw: 0.42, fz: 0.45, bv: 0.14, c: {armor: "#444C8B", sec: "#303654", edge: "#6572AB", joint: "#292C36", metal: "#697083", acc: "#B7984E"}}
   };
   const V3ATG = 0.61;   /* 手首の真ん中 → つかむ所（爪の真ん中）の長さ（人形の座標） */
   function vid3dAtMeshes(put, cnt) {   /* 装甲の形を作る。戻り値 {名: [始め, 数]}。外向きの法線・上下の蓋つき。角を落とした 8 角の輪を y の向きに積む */
     const out = {}, oct = (w, d, c) => { c = Math.min(c, w / 2 - 0.01, d / 2 - 0.01); return [[w / 2 - c, -d / 2], [w / 2, -d / 2 + c], [w / 2, d / 2 - c], [w / 2 - c, d / 2], [-w / 2 + c, d / 2], [-w / 2, d / 2 - c], [-w / 2, -d / 2 + c], [-w / 2 + c, -d / 2]]; };
-    const pr = (name, rings) => { const f = cnt(), R = rings.map(([w, d, c, y]) => oct(w, d, c).map(p => [p[0], y, p[1]]));
-      for (let r = 0; r + 1 < R.length; r++) for (let i = 0; i < 8; i++) { const a = R[r][i], b = R[r][(i + 1) % 8], c = R[r + 1][(i + 1) % 8], e = R[r + 1][i];
+    const ell = (w, d) => Array.from({length: 12}, (_, i) => [w / 2 * Math.sin(2 * Math.PI * (i + 0.5) / 12), -d / 2 * Math.cos(2 * Math.PI * (i + 0.5) / 12)]);   /* v249.15 RP: 12 角の楕円の輪（樽の胸） */
+    const pr = (name, rings, e12) => { const f = cnt(), R = rings.map(([w, d, c, y]) => (e12 ? ell(w, d) : oct(w, d, c)).map(p => [p[0], y, p[1]])), N = R[0].length;
+      for (let r = 0; r + 1 < R.length; r++) for (let i = 0; i < N; i++) { const a = R[r][i], b = R[r][(i + 1) % N], c = R[r + 1][(i + 1) % N], e = R[r + 1][i];
         const p = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], q = [e[0] - a[0], e[1] - a[1], e[2] - a[2]]; let n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
         const l = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / l, n[1] / l, n[2] / l]; if (n[0] * (a[0] + b[0]) + n[2] * (a[2] + b[2]) < 0) n = [-n[0], -n[1], -n[2]];
         for (const v of [a, b, c, a, c, e]) put(v[0], v[1], v[2], n[0], n[1], n[2], 0, 0); }
-      for (const [ri, ny] of [[0, -1], [R.length - 1, 1]]) { const g = R[ri], y = g[0][1]; for (let i = 0; i < 8; i++) for (const v of [[0, y, 0], g[i], g[(i + 1) % 8]]) put(v[0], v[1], v[2], 0, ny, 0, 0, 0); }
+      for (const [ri, ny] of [[0, -1], [R.length - 1, 1]]) { const g = R[ri], y = g[0][1]; for (let i = 0; i < N; i++) for (const v of [[0, y, 0], g[i], g[(i + 1) % N]]) put(v[0], v[1], v[2], 0, ny, 0, 0, 0); }
       out[name] = [f, cnt() - f]; };
     { const f = cnt();   /* 円柱（関節の軸受け）: 12 角・半径 0.5・y −0.5〜0.5。軸と横の拡大は別でもよい（横の法線は軸に直角） */
       for (let i = 0; i < 12; i++) { const a0 = 2 * Math.PI * i / 12, a1 = 2 * Math.PI * (i + 1) / 12, P = a => [0.5 * Math.cos(a), 0.5 * Math.sin(a)], p = P(a0), q = P(a1);
         for (const [x, y, z, a] of [[p[0], -0.5, p[1], a0], [q[0], -0.5, q[1], a1], [q[0], 0.5, q[1], a1], [p[0], -0.5, p[1], a0], [q[0], 0.5, q[1], a1], [p[0], 0.5, p[1], a0]]) put(x, y, z, Math.cos(a), 0, Math.sin(a), 0, 0);
         for (const [y, ny] of [[-0.5, -1], [0.5, 1]]) for (const v of [[0, 0], p, q]) put(v[0], y, v[1], 0, ny, 0, 0, 0); }
       out.cyl = [f, cnt() - f]; }
-    Object.keys(V3AT).forEach(k => { const p = V3AT[k], w = p.w, d = p.d, b = p.bv, y = p.h / 2.4, sw = p.sw, fw = p.fw;
-      pr(k + ".waist", [[0.72 * w, 0.68 * d, b, -0.2], [0.76 * w, 0.72 * d, b, 0.40 * y], [0.66 * w, 0.62 * d, b, 0.60 * y]]);
-      pr(k + ".abd", [[0.57 * w, 0.61 * d, 0.1, 0.55 * y], [0.57 * w, 0.61 * d, 0.1, 0.98 * y]]);
-      pr(k + ".lchest", [[0.80 * w, 0.86 * d, b, 0.94 * y], [0.93 * w, 0.95 * d, b, 1.40 * y]]);
-      pr(k + ".chest", [[w, d, b, 1.38 * y], [w, d, b * 1.3, 2.02 * y], [0.84 * w, 0.86 * d, b, 2.38 * y]]);
-      pr(k + ".sho", [[sw * 0.9, 0.66 * d, b * 0.8, -0.34], [sw, 0.72 * d, b, 0.12], [sw * 0.76, 0.6 * d, b, 0.34]]);
-      pr(k + ".upper", [[0.56, 0.60, 0.1, 0.14 * 2.3], [0.50, 0.54, 0.09, 0.82 * 2.3]]);
-      pr(k + ".fore", [[fw * 0.82, 0.60, 0.12, 0.12 * 2.6], [fw, 0.70, 0.14, 0.42 * 2.6], [fw * 0.78, 0.56, 0.1, 0.86 * 2.6]]); });
+    Object.keys(V3AT).forEach(k => { const p = V3AT[k], w = p.cw, d = p.cd, b = p.bv, sw = p.sw, fw = p.fw, fd = p.fd, uw = p.uw, A = p.L1, B = p.L2, t = p.top;   /* v249.15 RP: AT らしい体型（設計書 v2 §9）: 短い腰・細い腹の帯・厚い胸・低い首・短い腕 */
+      pr(k + ".waist", [[0.70 * w, 0.62 * d, b, -0.2], [0.74 * w, 0.66 * d, b, 0.30], [0.62 * w, 0.56 * d, b, 0.42]]);
+      pr(k + ".abd", [[0.52 * w, 0.52 * d, 0.08, 0.38], [0.52 * w, 0.52 * d, 0.08, 0.68]]);
+      pr(k + ".lchest", [[0.78 * w, 0.82 * d, b, 0.62], [0.92 * w, 0.94 * d, b, 1.08]]);
+      pr(k + ".chest", p.n12 ? [[0.90 * w, 0.90 * d, b, 1.02], [w, d, b, 1.56], [0.97 * w, 0.95 * d, b, 1.98], [0.78 * w, 0.78 * d, b, t]] : [[0.96 * w, 0.97 * d, b, 1.02], [w, d, b * 1.3, 1.60], [0.97 * w, 0.95 * d, b, 2.0], [0.80 * w, 0.80 * d, b, t]], p.n12);
+      pr(k + ".sho", [[sw * 0.86, 0.56 * d, b * 0.8, -0.36], [sw, 0.62 * d, b, 0.10], [sw * 0.74, 0.52 * d, b, 0.34]]);
+      pr(k + ".upper", [[uw * 0.9, uw, 0.09, 0.14 * A], [uw, uw * 1.05, 0.1, 0.5 * A], [uw * 0.88, uw * 0.95, 0.09, 0.82 * A]]);
+      pr(k + ".fore", [[fw * 0.78, fd * 0.82, 0.12, 0.12 * B], [fw, fd, 0.14, 0.45 * B], [fw * 0.74, fd * 0.78, 0.1, 0.86 * B]]); });
     return out;
   }
   function vid3dIk(S, T, a, b, hint) {   /* v249.12 AT: 2 つの骨の腕（肩 S・手首 T・上腕 a・前腕 b・肘は hint の向き）。近すぎ・遠すぎは届く範囲に詰め、向きが決まらない時は決まった軸から作る（同じ入力なら同じ答え）。
@@ -24490,6 +24491,86 @@ if (typeof document !== "undefined") (() => {
     if (zl < 1e-4) { Z = Math.abs(Y[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]; const k2 = Z[0] * Y[0] + Z[1] * Y[1] + Z[2] * Y[2]; Z = [Z[0] - k2 * Y[0], Z[1] - k2 * Y[1], Z[2] - k2 * Y[2]]; zl = Math.hypot(Z[0], Z[1], Z[2]); }
     Z = [Z[0] / zl, Z[1] / zl, Z[2] / zl]; const X = [Y[1] * Z[2] - Y[2] * Z[1], Y[2] * Z[0] - Y[0] * Z[2], Y[0] * Z[1] - Y[1] * Z[0]];
     return new Float32Array([X[0], X[1], X[2], 0, Y[0], Y[1], Y[2], 0, Z[0], Z[1], Z[2], 0, o[0], o[1], o[2], 1]);
+  }
+  function vid3dXf(M, p) { return [M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13], M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14]]; }   /* v249.15 RP: 4×4 の行列で点を動かす */
+  /* v249.15 RP: 短い腕で駒に届くように、腰を中心に手を伸ばす所の向きへ体を傾けて寄せる（設計書 v2 §10.2・傾きは 25 度まで・寄せは 0.35 まで・要る分だけ）。
+     p＝体の形（sx・sy＝肩・L1・L2＝骨・fz＝席から卓へ寄せた所）・hs＝運ぶ手（−1 右・1 左）・tg＝つかむ所・nat＝前からの軽い前傾・g＝手首 → つかむ所。
+     同じ入力なら同じ答え（前のコマに依らない）。戻り値 {M（人形の座標の中の体の動き）, t（0〜1・要った割合）, th（傾き）} */
+  function vid3dLean(p, hs, tg, nat, g) {
+    const TH = 0.436, SH = 0.35, fz = p.fz || 0, L = p.L1 + p.L2 - 2e-3, cf = Math.cos(0.32), sf = Math.sin(0.32);
+    let dx = tg[0], dz = tg[2] - fz; const l0 = Math.hypot(dx, dz);
+    if (l0 < 1e-6) { dx = 0; dz = 1; } else { dx /= l0; dz /= l0; }
+    if (dz < 0.3) { dz = 0.3; const l = Math.hypot(dx, dz); dx /= l; dz /= l; }
+    const ax = [dz, 0, -dx], sk = [[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]];
+    const mk = t => { const th = Math.min(TH, Math.max(nat, TH * t)), s = SH * t, c = Math.cos(th), sn = Math.sin(th), R = (i, j) => (i === j ? c : 0) + (1 - c) * ax[i] * ax[j] + sn * sk[i][j];
+      return new Float32Array([R(0, 0), R(1, 0), R(2, 0), 0, R(0, 1), R(1, 1), R(2, 1), 0, R(0, 2), R(1, 2), R(2, 2), 0, dx * s, 0, fz + dz * s, 1]); };
+    const far = t => { const S = vid3dXf(mk(t), [hs * p.sx, p.sy, 0.1]), h = Math.hypot(tg[0] - S[0], tg[2] - S[2]) || 1,
+      w = [tg[0] - (tg[0] - S[0]) / h * g * cf, tg[1] + g * sf, tg[2] - (tg[2] - S[2]) / h * g * cf]; return Math.hypot(w[0] - S[0], w[1] - S[1], w[2] - S[2]) - L; };
+    let t = 0;
+    if (far(0) > 0) { if (far(1) >= 0) t = 1; else { let a = 0, b = 1; for (let i = 0; i < 18; i++) { const q = (a + b) / 2; if (far(q) > 0) a = q; else b = q; } t = b; } }
+    return {M: mk(t), t, th: Math.min(TH, Math.max(nat, TH * t))};
+  }
+  function vid3dHand(p, pts, g) {   /* v249.15 RP: 運ぶ手を選ぶ（取る所・置く所の両方で、傾けて寄せても足りない長さの大きい方が小さい手。同じなら右手）。pts＝人形の座標の点 */
+    const lack = hs => Math.max(...pts.map(q => { const r = vid3dLean(p, hs, q, 0, g); const S = vid3dXf(r.M, [hs * p.sx, p.sy, 0.1]); return Math.hypot(q[0] - S[0], q[1] - S[1], q[2] - S[2]) - (p.L1 + p.L2 + g); }));
+    return lack(1) < lack(-1) - 1e-6 ? 1 : -1;
+  }
+  /* v249.16 HB: 連携型・堅実型・勝負型の体を人物とクマの体に（設計書 v2 §5〜§8・§11）。箱の胴・棒の腕・球の手を、楕円の輪をつないだ胴・先細りの袖と腕・掌（クマは平たい前足）・髪の殻に替える。
+     形は init で 1 度だけ最後の寸法で作る（毎コマ作らない・髪の房は 1 つの形にまとめる）。顔（アイコンの切り出し）・頭の箱・所作・耳・耳飾りは今のまま。装甲の体と同じく vid3dLean で傾けて寄せる。
+     p: fam＝human／bear・top＝胴の上端・sx/sy＝肩・L1/L2＝上腕・前腕（設計書の 1.55／1.65 では卓の真ん中に届かないので測って延ばした）・ut/ft＝太さ・fz＝席から寄せる量・cd＝奥行き・G＝手首 → つかむ所・gy＝つかむ高さの差・
+        pr＝胴の輪郭 [y, 横の半径, 奥行きの半径]・sl＝袖（short＝肘まで・long＝手首まで）・drop＝描かない頭の飾り（前の髪）・c＝色 */
+  const V3HB = {
+    strong_cooperative: {fam: "human", top: 2.30, sx: 0.88, sy: 1.95, L1: 1.78, L2: 2.00, ut: 0.48, ft: 0.40, fz: 0.45, cd: 1.10, G: 0.36, gy: 0.0, sl: "short", drop: [0, 1, 2, 3, 4, 5, 6, 7],
+      pr: [[-0.2, 0.78, 0.50], [0.3, 0.80, 0.52], [0.9, 0.82, 0.53], [1.4, 0.90, 0.55], [1.75, 0.95, 0.55], [2.0, 0.88, 0.50], [2.2, 0.60, 0.42], [2.3, 0.30, 0.28]],
+      c: {body: "#3f8f87", trim: "#7cbcb2", skin: "#e3a76a", hair: "#3a3a40", hair2: "#8c8c94"}},
+    strong_solid: {fam: "human", top: 2.30, sx: 1.14, sy: 1.90, L1: 1.78, L2: 2.00, ut: 0.64, ft: 0.52, fz: 0.45, cd: 1.60, G: 0.36, gy: 0.0, sl: "long", drop: [0, 1, 2, 3],
+      pr: [[-0.2, 1.18, 0.76], [0.4, 1.28, 0.80], [0.9, 1.30, 0.80], [1.4, 1.25, 0.76], [1.8, 1.16, 0.68], [2.05, 0.96, 0.58], [2.22, 0.60, 0.44], [2.3, 0.32, 0.30]],
+      c: {body: "#5658ad", trim: "#f2ead6", skin: "#f2c49b", hair: "#d8b458", hair2: "#b48e3e"}},
+    strong_bold: {fam: "bear", top: 2.40, sx: 1.04, sy: 1.93, L1: 1.72, L2: 1.92, ut: 0.70, ft: 0.62, fz: 0.45, cd: 1.70, G: 0.26, gy: -0.03, sl: "fur", drop: [],
+      pr: [[-0.2, 1.05, 0.76], [0.3, 1.18, 0.85], [0.9, 1.20, 0.85], [1.5, 1.15, 0.80], [1.95, 1.00, 0.70], [2.25, 0.72, 0.56], [2.4, 0.46, 0.40]],
+      c: {body: "#3b353d", trim: "#f0dfa3", skin: "#332d35", hair: "#3b353d", hair2: "#3b353d"}}
+  };
+  function vid3dHbMeshes(put, cnt) {   /* v249.16 HB: 人物・クマの形。戻り値 {名: [始め, 数]}。grid＝点の格子（行 × 列）から三角を作り、法線は隣の点の差から（丸みが読める）・外向き */
+    const out = {}, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const grid = (Pt, R, Cn, wrap, ctr) => { const P = []; for (let i = 0; i < R; i++) { P.push([]); for (let j = 0; j < Cn; j++) P[i].push(Pt(i, j)); }
+      const nm = (i, j) => { const jp = wrap ? (j + 1) % Cn : Math.min(Cn - 1, j + 1), jm = wrap ? (j - 1 + Cn) % Cn : Math.max(0, j - 1), ip = Math.min(R - 1, i + 1), im = Math.max(0, i - 1);
+        let n = crs(sub(P[ip][j], P[im][j]), sub(P[i][jp], P[i][jm])); const c = ctr(P[i][j]), o = sub(P[i][j], c); if (n[0] * o[0] + n[1] * o[1] + n[2] * o[2] < 0) n = [-n[0], -n[1], -n[2]];
+        const l = Math.hypot(n[0], n[1], n[2]) || 1; return [n[0] / l, n[1] / l, n[2] / l]; };
+      const N = P.map((r, i) => r.map((_, j) => nm(i, j)));
+      for (let i = 0; i + 1 < R; i++) for (let j = 0; j < (wrap ? Cn : Cn - 1); j++) { const j1 = (j + 1) % Cn;
+        for (const [a, b] of [[i, j], [i, j1], [i + 1, j1], [i, j], [i + 1, j1], [i + 1, j]]) put(P[a][b][0], P[a][b][1], P[a][b][2], N[a][b][0], N[a][b][1], N[a][b][2], 0, 0); } };
+    const cap = (y, rx, rz, ny) => { for (let j = 0; j < 12; j++) { const a0 = 2 * Math.PI * j / 12, a1 = 2 * Math.PI * (j + 1) / 12; for (const a of [null, a0, a1]) put(a === null ? 0 : rx * Math.sin(a), y, a === null ? 0 : rz * Math.cos(a), 0, ny, 0, 0, 0); } };
+    const mk = (name, f) => { const s = cnt(); f(); out[name] = [s, cnt() - s]; };
+    const ell = (cx, cy, cz, rx, ry, rz, t0, t1, R, Cn) => grid((i, j) => { const th = t0 + (t1 - t0) * i / (R - 1), ph = 2 * Math.PI * j / Cn; return [cx + rx * Math.sin(th) * Math.sin(ph), cy + ry * Math.cos(th), cz + rz * Math.sin(th) * Math.cos(ph)]; }, R, Cn, true, () => [cx, cy, cz]);
+    const tube = (rs, L) => { grid((i, j) => { const [t, rx, rz] = rs[i], a = 2 * Math.PI * j / 12; return [rx * Math.sin(a), t * L, rz * Math.cos(a)]; }, rs.length, 12, true, p => [0, p[1], 0]);
+      cap(rs[0][0] * L, rs[0][1], rs[0][2], -1); cap(rs[rs.length - 1][0] * L, rs[rs.length - 1][1], rs[rs.length - 1][2], 1); };
+    Object.keys(V3HB).forEach(k => { const p = V3HB[k], pr = p.pr, u = p.ut / 2, f = p.ft / 2;
+      mk(k + ".torso", () => { grid((i, j) => { const a = 2 * Math.PI * j / 12; return [pr[i][1] * Math.sin(a), pr[i][0], pr[i][2] * Math.cos(a)]; }, pr.length, 12, true, q => [0, q[1], 0]);
+        cap(pr[0][0], pr[0][1], pr[0][2], -1); cap(pr[pr.length - 1][0], pr[pr.length - 1][1], pr[pr.length - 1][2], 1); });
+      mk(k + ".up", () => tube([[-0.06, u * 0.92, u * 0.92], [0.3, u, u], [0.7, u * 0.92, u * 0.9], [p.sl === "short" ? 1.04 : 1.0, u * 0.86, u * 0.84]], p.L1));
+      mk(k + ".fore", () => tube([[0, f, f], [0.45, f * 0.95, f * 0.9], [0.92, f * 0.78, f * 0.74], [1.0, f * 0.74, f * 0.7]], p.L2));
+      if (p.fam === "human") mk(k + ".palm", () => { grid((i, j) => { const ys = [0.0, 0.06, 0.24, 0.40, 0.44][i], w = [0.30, 0.38, 0.38, 0.32, 0.18][i], d = [0.16, 0.20, 0.19, 0.15, 0.08][i], a = 2 * Math.PI * j / 10;
+        return [w / 2 * Math.sin(a), ys, d / 2 * Math.cos(a)]; }, 5, 10, true, q => [0, q[1], 0]); });   /* 掌（手首から先・面取りした平たい塊・指は 1 本ずつ作らない） */
+      else mk(k + ".palm", () => ell(0, 0.24, 0, 0.29, 0.27, 0.14, 0, Math.PI, 6, 10));   /* 平たい前足（爪・指なし） */
+    });
+    /* 連携型の天然パーマ: 頭に沿う帽子の殻＋大きさ・向き・間を揃えない浅い房 16（決まった並び・左右は対称にしない）。こめかみに少しの灰色（別の形） */
+    mk("strong_cooperative.hair", () => { ell(0, 0.30, -0.08, 0.86, 0.70, 0.88, 0, 1.95, 8, 14);
+      [[0.0, 0.98, 0.1, 0.30], [0.32, 0.94, 0.28, 0.27], [-0.30, 0.96, 0.22, 0.29], [0.52, 0.80, 0.42, 0.22], [-0.55, 0.84, 0.46, 0.24], [0.18, 0.86, 0.58, 0.21], [-0.16, 0.90, 0.60, 0.23],
+       [0.66, 0.62, -0.10, 0.26], [-0.70, 0.58, -0.04, 0.27], [0.40, 0.74, -0.52, 0.30], [-0.36, 0.80, -0.50, 0.28], [0.0, 0.66, -0.74, 0.30], [0.62, 0.30, -0.48, 0.25], [-0.64, 0.24, -0.44, 0.26], [0.12, 1.02, -0.22, 0.26], [-0.02, 0.36, -0.86, 0.24]]
+        .forEach(([x, y, z, r], i) => ell(x, y, z, r * (1 + 0.12 * (i % 3)), r * 0.72, r * (1.08 - 0.1 * (i % 2)), 0, Math.PI, 5, 8)); });
+    mk("strong_cooperative.hair2", () => { ell(0.80, 0.16, 0.18, 0.13, 0.16, 0.18, 0, Math.PI, 4, 8); ell(-0.79, 0.10, 0.12, 0.12, 0.13, 0.16, 0, Math.PI, 4, 8); });
+    /* 堅実型のストレートのセミロング: 頭の上の殻（前髪まで）と、顔の前をあけた続いた幕（肩の近くまで・先は少し内へ・下の端は浅い段）。束は 2 つの色の帯で見せる（一本ずつの毛は作らない） */
+    const se = (a, ax, az) => { const s = Math.sin(a), co = Math.cos(a), q = 4; return [ax * Math.sign(s) * Math.pow(Math.abs(s), 2 / q), az * Math.sign(co) * Math.pow(Math.abs(co), 2 / q)]; };
+    const curtain = () => grid((i, j) => { const Ny = 9, y = 0.58 - (1.86 + 0.06 * ((j % 4) === 1 ? 1 : 0) - 0.05 * ((j % 5) === 3 ? 1 : 0)) * i / (Ny - 1), a = 0.95 + (2 * Math.PI - 1.9) * j / 17,
+      tip = i >= Ny - 2 ? 0.93 : 1, sw = 1 + 0.03 * Math.sin(i * 0.9), e = se(a, 0.99 * tip * sw, 0.98 * tip); return [e[0], y, -0.05 + e[1]]; }, 9, 18, false, q => [0, q[1], -0.05]);
+    mk("strong_solid.hair", () => { grid((i, j) => { const th = 1.25 * i / 6, a = 2 * Math.PI * j / 16, e = se(a, 0.99 * Math.sin(th) + 0.001, 0.98 * Math.sin(th) + 0.001); return [e[0], 0.58 + 0.44 * Math.cos(th), -0.05 + e[1]]; }, 7, 16, true, () => [0, 0.3, -0.05]);
+      curtain(); });
+    mk("strong_solid.hair2", () => { [3, 7, 11, 14].forEach(j0 => { const a = 0.95 + (2 * Math.PI - 1.9) * (j0 + 0.5) / 17, e = se(a, 1.005, 0.995);
+      grid((i, j) => { const y = 0.5 - 1.6 * i / 6, w = (j - 0.5) * 0.10, tx = -Math.cos(a), tz = Math.sin(a); return [e[0] + tx * w, y, -0.05 + e[1] + tz * w]; }, 7, 2, false, q => [0, q[1], -0.05]); }); });
+    /* 勝負型の胸の月輪: 胴の前の面に沿う薄い三日月の帯（1 つの形） */
+    const b = V3HB.strong_bold, rAt = y => { const pr = b.pr; for (let i = 0; i + 1 < pr.length; i++) if (y <= pr[i + 1][0]) { const t = (y - pr[i][0]) / (pr[i + 1][0] - pr[i][0]); return [pr[i][1] + (pr[i + 1][1] - pr[i][1]) * t, pr[i][2] + (pr[i + 1][2] - pr[i][2]) * t]; } return [pr[pr.length - 1][1], pr[pr.length - 1][2]]; };
+    mk("strong_bold.moon", () => grid((i, j) => { const u = -1 + 2 * j / 12, ph = 0.95 * u, yc = 1.62 + 0.24 * u * u, h = 0.09 * (1 - 0.55 * u * u), y = yc + (i ? h : -h), r = rAt(y);
+      return [(r[0] + 0.025) * Math.sin(ph), y, (r[1] + 0.025) * Math.cos(ph)]; }, 2, 13, false, q => [0, q[1], 0]));
+    return out;
   }
   const V3C = {   /* 段 → 形。b＝胴の色・w/h/d＝胴の幅・高さ・奥行き・hd＝頭の幅・高さ・奥行き・hc＝頭の横と後ろの色・ht＝頭の上の色・ac＝腕の色・hn＝手の色と形・f＝顔の切り出し [x, y, w, h]（96px の絵の中）・x＝飾り・m＝所作 */
     naive: {b: "#3f9a8f", w: 2.1, h: 2.3, d: 1.3, hd: [2.0, 1.35, 1.4], hc: "#e9dcc0", ht: "#e9dcc0", ac: "#cf5f48", hn: ["#8b8f94", "claw"], f: [20, 27, 60, 38],
@@ -24585,63 +24666,88 @@ if (typeof document !== "undefined") (() => {
       let v = [hint[0] - k * uu[0], hint[1] - k * uu[1], hint[2] - k * uu[2]]; const vl = Math.hypot(v[0], v[1], v[2]) || 1; v = [v[0] / vl, v[1] / vl, v[2] / vl];
       return {el: [S[0] + uu[0] * e + v[0] * h, S[1] + uu[1] * e + v[1] * h, S[2] + uu[2] * e + v[2] * h], hd: [S[0] + uu[0] * Lm, S[1] + uu[1] * Lm, S[2] + uu[2] * Lm]};
     };
-    V3.pose = {}; V3.at = {}; V3.atN = {}; void ik0;   /* v249.12 AT: 装甲の腕の届き（err）とつかみ（hold）・描いた回数と三角の数（試験が読む） */   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
+    V3.pose = {}; V3.at = {}; V3.atN = {}; V3.hb = {}; V3.hbN = {}; void ik0;   /* v249.12 AT: 装甲の腕の届き（err）とつかみ（hold）・描いた回数と三角の数（試験が読む） */   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
     G.SEATS.forEach(seat => {
       const tier = vid3dTier(rec, seat), C = V3C[tier], m = C.m, P = vid3dPose(seat, tier, m, ctx), base = vid3dChAt(seat); V3.pose[seat] = P;
       const W = M.mul(M.tr(base.x, 0, base.z), M.mul(M.ry(base.a), M.sc(V3.CK, V3.CK, V3.CK)));   /* 人形の座標 → 卓（大きさ V3.CK） */
       const K = V3.CK, at = V3AT[tier] || null, hl0 = P.hand ? vid3dLoc(seat, P.hand.to) : null, hl1 = hl0 ? [hl0[0] / K, hl0[1] / K] : null, ch = P.cheer || 0;
       /* v249.12 AT: 装甲の手は駒の手前の縁を爪ではさむ（つかむ所＝駒の真ん中から肩の側へ 0.30・高さは駒の厚みの真ん中）。置く所が左（+x）の遠くなら左手で運ぶ（右手では骨の長さで届かない所が出るため・1 手の間は替えない）。駒の動きと着く時刻は変えない */
-      const hs = at && hl1 && ctx.mv && ctx.mv.to && vid3dLoc(seat, ctx.mv.to)[0] / K > 0.5 ? 1 : -1, rest = [hs * C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch];
-      const hl = hl1 && at ? (() => { const dx = hs * (C.w / 2 + 0.12) - hl1[0], dz = 0.1 - hl1[1], l = Math.hypot(dx, dz) || 1; return [hl1[0] + dx / l * 0.30 / K, hl1[1] + dz / l * 0.30 / K]; })() : hl1, hy0 = P.hand ? (at ? P.hand.y - 0.2 : P.hand.y) / K : 0;
+      const hb = V3HB[tier] || null, bd = at || hb, gG = at ? V3ATG : hb ? hb.G : 0;   /* v249.16 HB: 人物・クマの体（hb）も装甲の体（at）と同じ傾けと手の選び（bd＝どちらかの体） */
+      const hs = bd && hl1 && ctx.mv && ctx.mv.to ? vid3dHand(bd, [ctx.mv.from, ctx.mv.to].filter(Boolean).map(q => { const l = vid3dLoc(seat, q); return [l[0] / K, 0.16 / K, l[1] / K]; }), gG) : -1, rx0 = bd ? bd.sx * 0.78 : C.w * 0.32, rz = bd ? bd.fz + bd.cd / 2 + 0.35 : 1.25, rest = [hs * rx0, 0.32 + 1.5 * ch, rz - 0.5 * ch];   /* v249.15 RP: 短い腕では、取る所と置く所の両方に届きやすい側の手で運ぶ（vid3dHand・1 手の間は替えない）。休みの手は胸の前の卓の縁 */
+      const hl = hl1 && bd ? (() => { const dx = hs * bd.sx - hl1[0], dz = bd.fz + 0.1 - hl1[1], l = Math.hypot(dx, dz) || 1; return [hl1[0] + dx / l * 0.30 / K, hl1[1] + dz / l * 0.30 / K]; })() : hl1, hy0 = P.hand ? (at ? P.hand.y - 0.2 : hb ? P.hand.y - hb.gy : P.hand.y) / K : 0;
       const tgt = hl ? [rest[0] + (hl[0] - rest[0]) * P.hand.w, rest[1] + (hy0 - rest[1]) * P.hand.w, rest[2] + (hl[1] - rest[2]) * P.hand.w] : rest;
       const nA = V3.atN[seat] = {calls: 0, tris: 0}, msh = (mm, key, c) => { const g = V3.atm[key]; gl.uniformMatrix4fv(u.uM, false, mm); col(c); gl.drawArrays(gl.TRIANGLES, g[0], g[1]); nA.calls++; nA.tris += g[1] / 3; },
         bx = (mm, c) => { box(mm, c); nA.calls++; nA.tris += 12; };
-      const lean = Math.min(1, Math.max(0, (tgt[2] - 2.4) / 2.6)) * 0.5 * m.lean;   /* 遠い所へ手を伸ばす時は前へ傾く */
-      const T = M.mul(W, M.rx(lean)), sh = (C.h - 0.45), sx = C.w / 2 + 0.12, near = seat === "S";   /* 手前（カメラの側）の席は腕だけ（頭と胴が手駒を隠さないように） */
-      if (!near && !at) box(M.mul(T, M.mul(M.tr(0, C.h / 2 - 0.1, 0), M.sc(C.w, C.h + 0.2, C.d))), C.b);   /* 胴 */
-      if (!near && at) { const c = at.c, yy = at.h / 2.4;   /* v249.12 AT: 腰・腹（暗い）・下の胸・胸（上は内へ傾く）・胸のハッチ（縁と板）・首の座・肩の装甲（胴に留める）。前の胴と胴の飾りは描かない */
+      const lean = Math.min(1, Math.max(0, (tgt[2] - 2.4) / 2.6)) * 0.5 * m.lean, rl = bd ? vid3dLean(bd, hs, tgt, lean, gG) : null;   /* v249.15 RP: 装甲の体は vid3dLean で傾けて寄せる */   /* 遠い所へ手を伸ばす時は前へ傾く */
+      const T = M.mul(W, rl ? rl.M : M.rx(lean)), sh = (C.h - 0.45), sx = C.w / 2 + 0.12, near = seat === "S";   /* 手前（カメラの側）の席は腕だけ（頭と胴が手駒を隠さないように） */
+      if (!near && !at && !hb) box(M.mul(T, M.mul(M.tr(0, C.h / 2 - 0.1, 0), M.sc(C.w, C.h + 0.2, C.d))), C.b);
+      const hN = V3.hbN[seat] = {calls: 0, tris: 0}, hmd = (mm, key, c) => { const g = V3.atm[key]; gl.uniformMatrix4fv(u.uM, false, mm); col(c); gl.drawArrays(gl.TRIANGLES, g[0], g[1]); hN.calls++; hN.tris += g[1] / 3; };
+      if (!near && hb) { const c = hb.c;   /* v249.16 HB: 楕円の輪をつないだ胴・襟（連携型は 2 枚の薄い布・堅実型はクリームの縁）・クマの月輪 */
+        hmd(T, tier + ".torso", c.body);
+        if (tier === "strong_cooperative") [-1, 1].forEach(s => { hN.calls++; hN.tris += 12; box(M.mul(T, M.mul(M.tr(s * 0.15, 2.21, 0.30), M.mul(M.ry(s * 0.55), M.mul(M.rx(0.5), M.sc(0.28, 0.05, 0.24))))), c.trim); });
+        if (tier === "strong_solid") { hN.calls++; hN.tris += 12; box(M.mul(T, M.mul(M.tr(0, 2.2, 0.27), M.mul(M.rx(0.35), M.sc(0.62, 0.07, 0.16)))), c.trim); }
+        if (tier === "strong_bold") hmd(T, tier + ".moon", c.trim); }   /* 胴 */
+      if (!near && at) { const c = at.c;   /* v249.12 AT: 腰・腹（暗い）・下の胸・胸（上は内へ傾く）・胸のハッチ（縁と板）・首の座・肩の装甲（胴に留める）。前の胴と胴の飾りは描かない */
         msh(T, tier + ".waist", c.sec); msh(T, tier + ".abd", c.joint); msh(T, tier + ".lchest", c.armor); msh(T, tier + ".chest", c.armor);
-        bx(M.mul(T, M.mul(M.tr(0, 1.79 * yy, at.d / 2 + 0.045), M.sc(0.56 * at.w, 0.48 * yy, 0.09))), c.edge);
-        bx(M.mul(T, M.mul(M.tr(0, 1.79 * yy, at.d / 2 + 0.085), M.sc(0.56 * at.w - 0.14, 0.48 * yy - 0.14, 0.05))), c.sec);
-        bx(M.mul(T, M.mul(M.tr(0, 1.79 * yy - 0.12, at.d / 2 + 0.115), M.sc(0.16, 0.07, 0.03))), c.acc);
-        msh(M.mul(T, M.mul(M.tr(0, C.h + 0.02, 0), M.sc(0.74, 0.25, 0.78))), "cyl", c.joint);
-        [-1, 1].forEach(s => { const xo = s * (at.w / 2 + at.sw / 2 - 0.2); msh(M.mul(T, M.tr(xo, sh + 0.16, 0)), tier + ".sho", c.armor);
-          bx(M.mul(T, M.mul(M.tr(xo, sh + 0.2, 0.36 * at.d + 0.01), M.sc(at.sw * 0.5, 0.1, 0.04))), c.acc); }); }
-      if (!near && !at) C.x.filter(x => x[1] === "t").forEach(x => { const mm = M.mul(T, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); });
+        [-1, 1].forEach(s => bx(M.mul(T, M.mul(M.tr(s * 0.40 * at.cw, 0.14, 0.04), M.sc(0.22, 0.34, 0.5 * at.cd))), c.armor));   /* v249.15 RP: 腰の左右の小さな装甲（短い腰） */
+        bx(M.mul(T, M.mul(M.tr(0, 1.52, at.cd / 2 + 0.03), M.sc(at.hw * at.cw, 0.5, 0.09))), c.edge);
+        bx(M.mul(T, M.mul(M.tr(0, 1.52, at.cd / 2 + 0.07), M.sc(at.hw * at.cw - 0.14, 0.36, 0.05))), c.sec);
+        bx(M.mul(T, M.mul(M.tr(0, 1.40, at.cd / 2 + 0.10), M.sc(0.16, 0.07, 0.03))), c.acc);
+        msh(M.mul(T, M.mul(M.tr(0, at.top + 0.03, 0), M.sc(0.86, 0.12, 0.82))), "cyl", c.joint);   /* 首の座は低く胸に埋める */
+        [-1, 1].forEach(s => { const xo = s * (at.sx + 0.06); msh(M.mul(T, M.tr(xo, at.sy + 0.12, 0)), tier + ".sho", c.armor);
+          bx(M.mul(T, M.mul(M.tr(xo, at.sy + 0.18, 0.31 * at.cd + 0.01), M.sc(at.sw * 0.5, 0.1, 0.04))), c.acc); }); }
+      if (!near && !at && !hb) C.x.filter(x => x[1] === "t").forEach(x => { const mm = M.mul(T, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); });
       /* 頭（向き・傾き） */
       let hy = P.hy, hp = P.hp;
       if (P.look && m.head) { const lk = vid3dLoc(seat, P.look.to); hy += Math.max(-0.45, Math.min(0.45, Math.atan2(lk[0], Math.max(0.5, lk[1])))) * P.look.w * m.head; hp += 0.22 * P.look.w * m.head; }
       if (P.gl) { const g = P.gl, gb = vid3dChAt(g.to), lk = vid3dLoc(seat, [gb.x, gb.z]); hy += Math.max(-0.7, Math.min(0.7, Math.atan2(lk[0], Math.max(0.3, lk[1])))) * g.w; }
-      if (!near) { const Hh = M.mul(T, M.mul(M.tr(0, C.h + C.hd[1] / 2 + 0.05 + P.up, 0.05), M.mul(M.ry(hy), M.mul(M.rx(hp), M.rz(P.hr)))));
+      if (!near) { const Hh = M.mul(T, M.mul(M.tr(0, (at ? at.top - at.hs : C.h) + C.hd[1] / 2 + 0.05 + P.up, 0.05), M.mul(M.ry(hy), M.mul(M.rx(hp), M.rz(P.hr)))));
       const hm = M.mul(Hh, M.sc(C.hd[0], C.hd[1], C.hd[2]));
-      gl.uniformMatrix4fv(u.uM, false, hm); col(C.hc); gl.drawArrays(gl.TRIANGLES, V3.nc + 6, 30);   /* 頭の横・上・後ろ */
-      if (C.ht !== C.hc) { box(M.mul(Hh, M.mul(M.tr(0, C.hd[1] / 2 - 0.04, -0.02), M.sc(C.hd[0] + 0.04, 0.1, C.hd[2] + 0.02))), C.ht); }
+      if (hb && hb.fam === "human") { hN.calls++; hN.tris += V3.nsN / 3; sph(hm, C.hc); }   /* v249.16 HB: 人物は顔の浅い平面を残し、横と後ろを丸い頭にする（髪の殻がその上にかぶる） */
+      else { gl.uniformMatrix4fv(u.uM, false, hm); col(C.hc); gl.drawArrays(gl.TRIANGLES, V3.nc + 6, 30); }   /* 頭の横・上・後ろ */
+      if (C.ht !== C.hc && !(hb && hb.fam === "human")) { box(M.mul(Hh, M.mul(M.tr(0, C.hd[1] / 2 - 0.04, -0.02), M.sc(C.hd[0] + 0.04, 0.1, C.hd[2] + 0.02))), C.ht); }
       const fi = V3CK.indexOf(tier);
       if (fi >= 0 && V3.chTx) { gl.bindTexture(gl.TEXTURE_2D, V3.chTx); gl.uniform1f(u.uMode, 1); gl.uniform4f(u.uUV, (fi % 4) / 4, Math.floor(fi / 4) / 2, 1 / 4, 1 / 2);
         if (P.eye) gl.uniform3f(u.uTint, 0.10, 0.06, 0.16);
         gl.uniformMatrix4fv(u.uM, false, hm); gl.drawArrays(gl.TRIANGLES, V3.nc, 6); gl.uniform3f(u.uTint, 0, 0, 0); gl.uniform1f(u.uMode, 0); gl.bindTexture(gl.TEXTURE_2D, V3.tex); }
       else { gl.uniformMatrix4fv(u.uM, false, hm); col(C.hc); gl.drawArrays(gl.TRIANGLES, V3.nc, 6); }
-      C.x.filter(x => x[1] === "h").forEach(x => { const mm = M.mul(Hh, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); }); }
+      if (hb && V3.atm[tier + ".hair"]) { hmd(Hh, tier + ".hair", hb.c.hair); hmd(Hh, tier + ".hair2", hb.c.hair2); }   /* v249.16 HB: 前の球と箱の髪は描かず、髪の殻を頭と一緒に動かす */
+      C.x.filter((x, i) => x[1] === "h" && !(hb && hb.drop.includes(i))).forEach(x => { const mm = M.mul(Hh, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); }); }
       /* 腕: 右手（−x）が駒を運ぶ。左手は卓の縁に置いたまま */
-      [{sd: -1, tg: hs < 0 ? tgt : [-C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch]}, {sd: 1, tg: hs > 0 ? tgt : [C.w * 0.32, 0.32 + 1.5 * ch, 1.25 - 0.5 * ch]}].forEach(({sd, tg}) => {
-        const S = [sd * sx, sh * Math.cos(lean) - 0.1 * Math.sin(lean), sh * Math.sin(lean) + 0.1 * Math.cos(lean)];
+      [{sd: -1, tg: hs < 0 ? tgt : [-rx0, 0.32 + 1.5 * ch, rz - 0.5 * ch]}, {sd: 1, tg: hs > 0 ? tgt : [rx0, 0.32 + 1.5 * ch, rz - 0.5 * ch]}].forEach(({sd, tg}) => {
+        const S = rl ? vid3dXf(rl.M, [sd * bd.sx, bd.sy, 0.1]) : [sd * sx, sh * Math.cos(lean) - 0.1 * Math.sin(lean), sh * Math.sin(lean) + 0.1 * Math.cos(lean)];
         if (at) {   /* v249.12 AT: 肩の軸受け → 上腕（骨・装甲）→ 肘の軸受け → 前腕（骨・太い装甲・外の板）→ 手首 → 手のひら・2 本の爪。装甲の向きは骨と肘の向きで決める（途中で回らない） */
           const c = at.c, dl = Math.hypot(tg[0] - S[0], tg[2] - S[2]), dh = dl > 1e-4 ? [(tg[0] - S[0]) / dl, (tg[2] - S[2]) / dl] : [0, 1], cf = Math.cos(0.32), sf = Math.sin(0.32);
           const ax = [dh[0] * cf, -sf, dh[1] * cf], up = [dh[0] * sf, cf, dh[1] * sf], hx = [ax[1] * up[2] - ax[2] * up[1], ax[2] * up[0] - ax[0] * up[2], ax[0] * up[1] - ax[1] * up[0]];
-          const wt = [tg[0] - ax[0] * V3ATG, tg[1] - ax[1] * V3ATG, tg[2] - ax[2] * V3ATG], r = vid3dIk(S, wt, 2.3, 2.6, [sd * 0.9, -0.6, -0.2]);
+          const wt = [tg[0] - ax[0] * V3ATG, tg[1] - ax[1] * V3ATG, tg[2] - ax[2] * V3ATG], r = vid3dIk(S, wt, at.L1, at.L2, [sd * 0.9, -0.6, -0.2]);
           const F1 = vid3dFr(S, [r.el[0] - S[0], r.el[1] - S[1], r.el[2] - S[2]], r.v), F2 = vid3dFr(r.el, [r.hd[0] - r.el[0], r.hd[1] - r.el[1], r.hd[2] - r.el[2]], r.v);
           const Hm = new Float32Array([hx[0], hx[1], hx[2], 0, ax[0], ax[1], ax[2], 0, up[0], up[1], up[2], 0, r.hd[0], r.hd[1], r.hd[2], 1]);
           const hold = sd === hs && !!P.hand && P.hand.w >= 1 && ctx.dt != null && ctx.dt < ctx.A, gap = hold ? 0.34 : 0.52;
           seg(W, S, r.el, 0.26, c.joint); seg(W, r.el, r.hd, 0.26, c.joint); nA.calls += 2; nA.tris += 24;
           msh(M.mul(W, M.mul(M.tr(S[0], S[1], S[2]), M.mul(M.rz(Math.PI / 2), M.sc(0.45, 0.5, 0.45)))), "cyl", c.joint);
           msh(M.mul(W, F1), tier + ".upper", c.sec);
-          msh(M.mul(W, M.mul(F1, M.mul(M.tr(0, 2.3, 0), M.mul(M.rz(Math.PI / 2), M.sc(0.42, 0.62, 0.42))))), "cyl", c.joint);
+          msh(M.mul(W, M.mul(F1, M.mul(M.tr(0, at.L1, 0), M.mul(M.rz(Math.PI / 2), M.sc(0.42, 0.62, 0.42))))), "cyl", c.joint);
           msh(M.mul(W, F2), tier + ".fore", c.armor);
-          bx(M.mul(W, M.mul(F2, M.mul(M.tr(0, 1.3, 0.37), M.sc(at.fw * 0.5, 1.25, 0.07)))), c.edge);
-          msh(M.mul(W, M.mul(F2, M.mul(M.tr(0, 2.6, 0), M.sc(0.28, 0.24, 0.28)))), "cyl", c.metal);
+          bx(M.mul(W, M.mul(F2, M.mul(M.tr(0, 0.48 * at.L2, at.fd / 2 + 0.03), M.sc(at.fw * 0.5, 0.6 * at.L2, 0.07)))), c.edge);
+          msh(M.mul(W, M.mul(F2, M.mul(M.tr(0, at.L2, 0), M.sc(0.24, 0.22, 0.24)))), "cyl", c.metal);
           bx(M.mul(W, M.mul(Hm, M.mul(M.tr(0, 0.27, 0), M.sc(0.40, 0.38, 0.24)))), c.metal);
           [-1, 1].forEach(s => bx(M.mul(W, M.mul(Hm, M.mul(M.tr(0, V3ATG, s * (gap / 2 + 0.03)), M.sc(0.30, 0.30, 0.06)))), c.joint));
-          if (sd === hs) V3.at[seat] = {tier, hold, hs, err: Math.hypot(r.hd[0] + ax[0] * V3ATG - tg[0], r.hd[1] + ax[1] * V3ATG - tg[1], r.hd[2] + ax[2] * V3ATG - tg[2]), grip: tg, wrist: r.hd, el: r.el, v: r.v, S};
+          if (sd === hs) V3.at[seat] = {tier, hold, hs, err: Math.hypot(r.hd[0] + ax[0] * V3ATG - tg[0], r.hd[1] + ax[1] * V3ATG - tg[1], r.hd[2] + ax[2] * V3ATG - tg[2]), grip: tg, wrist: r.hd, el: r.el, v: r.v, S, L: [at.L1, at.L2], lean: rl ? rl.t : 0, th: rl ? rl.th : 0};
+          return; }
+        if (hb) {   /* v249.16 HB: 先細りの袖と腕（肩・肘に金物や球を出さない）→ 掌（人物）／平たい前足（クマ）。向きは装甲の腕と同じ決め方。連携型は肘までの袖・堅実型は手首までの袖 */
+          const c = hb.c, dl = Math.hypot(tg[0] - S[0], tg[2] - S[2]), dh = dl > 1e-4 ? [(tg[0] - S[0]) / dl, (tg[2] - S[2]) / dl] : [0, 1], cf = Math.cos(0.32), sf = Math.sin(0.32);
+          const ax = [dh[0] * cf, -sf, dh[1] * cf], up = [dh[0] * sf, cf, dh[1] * sf], hx = [ax[1] * up[2] - ax[2] * up[1], ax[2] * up[0] - ax[0] * up[2], ax[0] * up[1] - ax[1] * up[0]], G = hb.G;
+          const wt = [tg[0] - ax[0] * G, tg[1] - ax[1] * G, tg[2] - ax[2] * G], r = vid3dIk(S, wt, hb.L1, hb.L2, [sd * 0.9, -0.6, -0.2]);
+          const F1 = vid3dFr(S, [r.el[0] - S[0], r.el[1] - S[1], r.el[2] - S[2]], r.v), F2 = vid3dFr(r.el, [r.hd[0] - r.el[0], r.hd[1] - r.el[1], r.hd[2] - r.el[2]], r.v);
+          const Hm = new Float32Array([hx[0], hx[1], hx[2], 0, ax[0], ax[1], ax[2], 0, up[0], up[1], up[2], 0, r.hd[0], r.hd[1], r.hd[2], 1]), arm = hb.sl === "short" ? c.skin : c.body, fur = hb.fam === "bear";
+          hmd(M.mul(W, F1), tier + ".up", c.body);
+          const ew = hb.ft * 0.5; hN.calls++; hN.tris += V3.nsN / 3; sph(M.mul(W, M.mul(M.tr(r.el[0], r.el[1], r.el[2]), M.sc(ew * 2, ew * 2, ew * 2))), arm);   /* 肘の隙間を同じ色の小さな面でふさぐ */
+          hmd(M.mul(W, F2), tier + ".fore", arm);
+          if (hb.sl === "short") hmd(M.mul(W, M.mul(F1, M.mul(M.tr(0, hb.L1 * 1.0, 0), M.sc(1.02, 0.06, 1.02)))), tier + ".up", c.trim);   /* 袖口の明るい縁 */
+          hmd(M.mul(W, Hm), tier + ".palm", fur ? c.body : c.skin);
+          if (!fur) { hN.calls++; hN.tris += 12; box(M.mul(W, M.mul(Hm, M.mul(M.tr(-sd * 0.19, 0.16, 0.05), M.mul(M.rz(-sd * 0.5), M.sc(0.08, 0.20, 0.09))))), c.skin); }   /* 小さな親指 */
+          const hold = sd === hs && !!P.hand && P.hand.w >= 1 && ctx.dt != null && ctx.dt < ctx.A;
+          if (sd === hs) V3.hb[seat] = {tier, hold, hs, err: Math.hypot(r.hd[0] + ax[0] * G - tg[0], r.hd[1] + ax[1] * G - tg[1], r.hd[2] + ax[2] * G - tg[2]), grip: tg, wrist: r.hd, el: r.el, v: r.v, S, L: [hb.L1, hb.L2], lean: rl ? rl.t : 0, th: rl ? rl.th : 0};
           return; }
         const r = ik(S, tg, 2.3, 2.6, [sd * 0.9, -0.6, -0.2]), Sw = S;
         seg(W, Sw, r.el, 0.46, C.ac); seg(W, r.el, r.hd, 0.4, C.ac);
@@ -30364,6 +30470,12 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.16", d: "2026-12-14", tag: "", tagJa: "動画", t: "立体（3D）の動画で、連携型・堅実型・勝負型の体と髪を作り直しました", p: [
+      "連携型は細身のシャツ姿にくせ毛、堅実型はふくよかな体に肩までの金髪、勝負型は丸い胴に月の輪と平たい前足です。",
+      "箱の胴と棒の腕をやめ、袖から手のひら（クマは前足）へつながる腕で駒を運びます。顔と所作は今までどおりです。"]},
+    {v: "v249.15", d: "2026-12-14", tag: "", tagJa: "動画", t: "立体（3D）の動画のロボットを、重心の低いずんぐりした体型にしました", p: [
+      "標準・強い・最強のロボットの腕を短く太く、胸を厚くし、頭を肩の間に低く収めました。",
+      "腕が短くなった分、遠くの駒へ手を伸ばす時は体を前へ傾けて寄せます。顔と頭の飾り、駒の動きと着く時刻は今までどおりです。"]},
     {v: "v249.14", d: "2026-12-14", tag: "", tagJa: "動画", t: "動画の実況と解説の言い回しを増やし、リーチと上がり確定を伝えるようにしました", p: [
       "攻めの後に手駒が 2 枚になると「リーチです」と言い、解説は「この攻めが通れば上がりです」などと伝えます。誰にも受けられない攻めでリーチの時（4 枚目の香・王玉の王など）は「上がりが決まりました」と伝えます。",
       "王で受けた所は「王で切りました」と言い、打ち出し・かかり応え・し攻めなどの言い回しを足しました。同じ場面でも局ごとに言い方が変わります。声のデータを作り直したので、初めの 1 回だけ約 4 MB を読み直します。"]},
