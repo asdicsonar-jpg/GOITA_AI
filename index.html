@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-wn4eCWUV1iRWtrt3+OiNawnUNihSPklMgzQfsf6CoIY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-FBSppGNE0hYjIAMH9ctqoTeZDg85PXqSCkNoOW9n+A4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.7 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.7</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.8 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.8</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -23691,7 +23691,7 @@ if (typeof document !== "undefined") (() => {
   }
   /* v249.7 VO: 実況の読み上げ（設計書 v1.1 §9 の段 A）。作った動画をこの画面で再生する時だけ、端末の声（Web Speech）で 2 行を読む。
      SpeechSynthesis には声を音のデータとして取り出す口が無いので、動画ファイルには入らない。声の有無・質は端末による（通信はしない）。 */
-  const VSAY = {RATE: 1.15, GAP: 250, RD: [["上家", "かみちゃ"], ["下家", "しもちゃ"], ["「王」", "おう"], ["「飛」", "ひ"], ["「角」", "かく"], ["「金」", "きん"], ["「銀」", "ぎん"], ["「馬」", "うま"], ["「香」", "きょう"], ["「し」", "し"],
+  const VSAY = {RATE: 1.15, GAP: 250, PAUSE_MS: 800, RD: [["上家", "かみちゃ"], ["下家", "しもちゃ"], ["「王」", "おう"], ["「飛」", "ひ"], ["「角」", "かく"], ["「金」", "きん"], ["「銀」", "ぎん"], ["「馬」", "うま"], ["「香」", "きょう"], ["「し」", "し"],
     ["王切り", "おうぎり"], ["かかり応え", "かかりごたえ"], ["相方", "あいかた"], ["先取", "せんしゅ"], ["手駒", "てごま"]]};
   function vidSayVoices() { try { if (typeof speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance !== "function") return []; return speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang || "")); } catch { return []; } }
   function vidSayText(t) { let s = String(t || ""); VSAY.RD.forEach(([a, b]) => { s = s.split(a).join(b); }); return s; }
@@ -23703,15 +23703,22 @@ if (typeof document !== "undefined") (() => {
     return out;
   }
   function vidSayWire(video, cues, on) {   /* 再生の時刻で順に読む。シーク・止める・終わりで切る。戻り値は止める関数 */
-    let last = -1;
+    let last = -1, spokeAt = -1e9;   /* v249.8 VP: spokeAt＝最後に読み始めた時（performance.now）。iOS は読み始めで動画を止めるので、その直後の一時停止では切らない */
     const stop = () => { try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch { /* 声の口が無い端末 */ } };
     const say = c => { const vs = vidSayVoices(); if (!vs.length) return; const u = new SpeechSynthesisUtterance(vidSayText(c.x)), v = vs.length > 1 && c.w === 1 ? vs[1] : vs[0];
-      u.lang = "ja-JP"; u.voice = v; u.rate = VSAY.RATE; u.pitch = c.w === 1 && vs.length < 2 ? 0.8 : 1; try { speechSynthesis.speak(u); } catch { /* 声の口が無い端末 */ } };   /* 解説は 2 つ目の声（無ければ低めの声） */
+      u.lang = "ja-JP"; u.voice = v; u.rate = VSAY.RATE; u.pitch = c.w === 1 && vs.length < 2 ? 0.8 : 1; try { if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); spokeAt = performance.now(); } catch { /* 声の口が無い端末 */ } };   /* 解説は 2 つ目の声（無ければ低めの声） */
     video.addEventListener("timeupdate", () => { if (!on() || video.paused) return; const t = video.currentTime * 1000; cues().forEach(c => { if (c.t > last && c.t <= t) say(c); }); last = t; });
     video.addEventListener("seeking", () => { stop(); last = video.currentTime * 1000; });
     video.addEventListener("play", () => { last = video.currentTime * 1000 - 1; });
-    video.addEventListener("pause", stop); video.addEventListener("ended", stop);
+    video.addEventListener("pause", () => { if (on() && !video.ended && performance.now() - spokeAt < VSAY.PAUSE_MS) { try { const p = video.play(); if (p && p.catch) p.catch(() => {}); } catch { /* 続けられない時は止まったまま（読みは続く） */ } return; } stop(); });
+    video.addEventListener("ended", stop);
     return stop;
+  }
+  function vidSayHello(note) {   /* v249.8 VP: 入り切りを入れた時（指で触った時）に一度読む。止められたら理由を note に */
+    const vs = vidSayVoices(); if (!vs.length) return;
+    try { const u = new SpeechSynthesisUtterance("読み上げを入れました"); u.lang = "ja-JP"; u.voice = vs[0]; u.rate = VSAY.RATE;
+      u.onerror = e => { const r = e && e.error ? String(e.error) : ""; if (r && r !== "interrupted" && r !== "canceled") note("この端末では読み上げが止められました（" + r + "）。端末の設定で読み上げを使えるか確かめてください。"); };
+      if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
   function vidPlan(recs, speed, cm) {   /* 時間割（ms）: 局ごとに 始め → 1 手ずつ → 結果 */
     /* v249.6 CM: cm＝{me, vv}（実況と解説の時）。区切りに base（動きの長さ・駒の着く時刻と音はこれで出す）と cm（2 行）を持たせ、読む間だけ t1 を伸ばす */
@@ -24897,6 +24904,7 @@ if (typeof document !== "undefined") (() => {
       '<canvas id="vm-cv" role="img" aria-label="作っている動画の画面" style="display:none;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0"></canvas>' +
       vidTagVideo(true) +
       '<label class="toggle" id="vm-sayrow" style="display:none"><input type="checkbox" id="vm-say"><span>この画面で再生する時に、実況を端末の声で読む（声は動画ファイルには入りません）</span></label>' +   /* v249.7 VO */
+      '<p class="note" id="vm-saynote" role="status" aria-live="polite" style="display:none"></p>' +   /* v249.8 VP: 読み上げの手がかり */
       '<img id="vm-img" alt="できた GIF" style="display:none;width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0">' +
       '<div id="vm-opt">' +
         '<p class="note">' + (one ? "この局" : "この試合の " + recs.length + " 局") + 'を、配られた所から 1 手ずつ進む動画か GIF にします。できた物はこの端末の中だけに在り、「共有」か「保存」を押すまで外へは出ません。' + (ok ? "" : "このブラウザには録画の機能が無いため、GIF だけ作れます。") + '</p>' +
@@ -24939,7 +24947,9 @@ if (typeof document !== "undefined") (() => {
     _modalOnClose = cleanup;
     let sayCues = [];   /* v249.7 VO: できた動画の読み上げの時刻（実況と解説で作った動画だけ） */
     const sayStop = vidSayWire(mb.querySelector("#vm-video"), () => sayCues, () => { const b = /** @type {any} */ (mb.querySelector("#vm-say")); return !!(b && b.checked); });
-    const sayRow = () => show("#vm-sayrow", sayCues.length > 0 && vidSayVoices().length > 0 && !!blobUrl && !/\.gif$/.test(fname));
+    const sayNote = t => { const e = q("#vm-saynote"); if (e) e.textContent = t; show("#vm-saynote", !!t); };   /* v249.8 VP */
+    const sayRow = () => { const ok = sayCues.length > 0 && vidSayVoices().length > 0 && !!blobUrl && !/\.gif$/.test(fname); show("#vm-sayrow", ok); if (!ok) sayNote(""); };
+    { const sb = /** @type {any} */ (mb.querySelector("#vm-say")); if (sb) sb.addEventListener("change", () => { if (sb.checked) { sayNote("声が聞こえない時は、端末の消音（マナーモード）と音量を確かめてください。"); vidSayHello(sayNote); } else { sayStop(); sayNote(""); } }); }
     try { if (typeof speechSynthesis !== "undefined" && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", () => { if (!dead) sayRow(); }); } catch { /* 声の口が無い端末 */ }   /* 声の一覧は後から届く事がある */
     { const anchor = q("#vm-close");   /* 「閉じる」を通らずに別の窓へ置き替わった時（modal() は前の窓の _modalOnClose を呼ばない）も片づける */
       try { mo = new MutationObserver(() => { if (!anchor.isConnected) cleanup(); }); mo.observe(mb, {childList: true}); } catch (e) { mo = null; } }
@@ -24984,7 +24994,7 @@ if (typeof document !== "undefined") (() => {
     };
     const start = () => {
       halt(); drop();
-      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value, cmOf(redact)), C = vidColors(); sayStop(); show("#vm-sayrow", false); sayCues = !isGif() && redact.note === "cm" ? vidSayCues(recs, plan) : []; hidNow = !vidVisAll(redact); _vidVisMem = {view: q("#vm-view").value, v: redact};   /* v247.29 V8 */   /* v247.28 V7: redact に見せ方を入れて流す */
+      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value, cmOf(redact)), C = vidColors(); sayStop(); show("#vm-sayrow", false); sayNote(""); sayCues = !isGif() && redact.note === "cm" ? vidSayCues(recs, plan) : []; hidNow = !vidVisAll(redact); _vidVisMem = {view: q("#vm-view").value, v: redact};   /* v247.29 V8 */   /* v247.28 V7: redact に見せ方を入れて流す */
       show("#vm-opt", false); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); show("#vm-start", false); show("#vm-stop", true); show("#vm-bar", true);
       if (isGif()) {
         busy = true; const my = job; stat("GIF を作っています…");
@@ -25048,7 +25058,7 @@ if (typeof document !== "undefined") (() => {
     };
     q("#vm-start").onclick = start;
     q("#vm-stop").onclick = () => backToOpt("止めました。");
-    q("#vm-redo").onclick = () => { const v = q("#vm-video"); sayStop(); show("#vm-sayrow", false); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
+    q("#vm-redo").onclick = () => { const v = q("#vm-video"); sayStop(); show("#vm-sayrow", false); sayNote(""); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
   }
   /* 打っている画面をそのまま録る（PC のブラウザだけ。スマホのブラウザには画面を録る口が無い）。録った物は「捨てる」か次の録画まで、端末のメモリの中に置く。 */
   const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0, want: "", long: false};   /* v243.5: auto＝「録画して観戦」で始めた録画（勝負がついたら止める・rev1）・dur＝できた録画の長さ ms・long＝長く録る形（上限 AUTO_MAX・ビット数 BPS_LONG。want は次に始める録画への頼み） */
@@ -30174,6 +30184,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.8", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況の読み上げで声が出ない端末がある件を直しました", p: [
+      "iPhone などで、読み上げが始まると動画が止まり、声も止まってしまう事がありました。読み上げで止まった時は、動画を続けて再生するようにしました。",
+      "読み上げを入れた時に「読み上げを入れました」と一度読みます。その場で声が出るか分かります。聞こえない時は、端末の消音（マナーモード）と音量を確かめてください。"]},
     {v: "v249.7", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の動画を、この画面で再生する時に端末の声で読み上げられるようにしました", p: [
       "「実況と解説」で作った動画の下に、読み上げの入り切りが出ます。入れて再生すると、字幕の2行を端末の声で順に読みます（解説は別の声か、低めの声）。",
       "読み上げはこの画面で再生している間だけです。保存・共有する動画ファイルに声は入りません。端末に日本語の声が無い時は、入り切りは出ません。",
