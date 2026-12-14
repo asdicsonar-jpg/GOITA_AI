@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-h8Fi+RqClnmigYF4jEVeti9xKxL1cYnI6/AwhZaBw04=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Ect2WJjzHYsZyuex7kkkC2lYY0by1TZlZ4llEhDolXY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.9 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.9</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -23730,12 +23730,54 @@ if (typeof document !== "undefined") (() => {
       u.onerror = e => { const r = e && e.error ? String(e.error) : ""; if (r && r !== "interrupted" && r !== "canceled") note("この端末では読み上げが止められました（" + r + "）。端末の設定で読み上げを使えるか確かめてください。"); };
       if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
+  /* v249.10 VV: 段 B の声（VOICEVOX:ずんだもん・四国めたん）。字幕の文の部品を前もって作った MP3 のパック（vo.<sha12>.bin）を読み、時間割と MP4 の音に使う */
+  const VVO = {URL: "vo.01fd544523f4.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
+    NOTE: "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。動画を上げる時は、説明にも「VOICEVOX:ずんだもん・四国めたん」と書いてください。"};
+  function vidVoLoad() {   /* パックを 1 度だけ読む。頭は "GVO1"・u32（頭の JSON の長さ）・JSON {credit, a: {文: [位置, 長さ, ms]}, b: {…}}・MP3 を並べた物 */
+    if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(b => {
+      const u = new Uint8Array(b), dv = new DataView(b); if (b.byteLength < 8 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== "GVO1") throw new Error("vo magic");
+      const n = dv.getUint32(4, true), hd = JSON.parse(new TextDecoder().decode(u.subarray(8, 8 + n))); if (!hd || !hd.a || !hd.b) throw new Error("vo head");
+      VVO.buf = b; VVO.off = 8 + n; VVO.hd = hd; return hd; }).catch(e => { VVO.p = null; VVO.bad = true; throw e; });
+    return VVO.p;
+  }
+  function vidVoKeys(t, w) {   /* 1 行を「、」「。」で切り、長い順に部品を当てる。全部当たらなければ null（その行は字幕だけ） */
+    const d = VVO.hd && VVO.hd[w ? "b" : "a"], s = String(t || ""); if (!d || !s) return null;
+    const ps = s.match(/[^、。]*[、。]/g) || []; if (ps.join("") !== s) return null;
+    const out = []; for (let i = 0; i < ps.length;) { let j = ps.length; while (j > i && !d[ps.slice(i, j).join("")]) j--; if (j === i) return null; out.push(ps.slice(i, j).join("")); i = j; }
+    return out;
+  }
+  function vidVoMs(ks, w) { const d = VVO.hd[w ? "b" : "a"]; return ks.reduce((s, k) => s + d[k][2], 0) + VVO.GAP * (ks.length - 1); }
+  function vidVoSeg(c, a0) {   /* 区切りの声: a＝実況の部品・b＝解説の部品・a0＝読み始め・tb＝解説の始め（a0 から）・ms＝読む間 */
+    if (!VVO.hd || !c) return null;
+    const ka = c.a ? vidVoKeys(c.a, 0) : null, kb = c.b ? vidVoKeys(c.b, 1) : null; if (!ka && !kb) return null;
+    const ma = c.a ? (ka ? vidVoMs(ka, 0) : c.a.length * 1000 / VCM.CPS) : 0, mb = c.b ? (kb ? vidVoMs(kb, 1) : c.b.length * 1000 / VCM.CPS) : 0, tb = c.a ? ma + VVO.GAPB : 0;
+    return {a: ka, b: kb, a0, tb, ms: Math.max(VCM.MIN, tb + mb) + VCM.GAP};
+  }
+  function vidVoJobs(plan) { const out = []; plan.seg.forEach(s => { const v = s.vo; if (!v) return; [[v.a, 0, 0], [v.b, 1, v.tb]].forEach(([ks, w, off]) => { if (!ks) return; let t = s.t0 + v.a0 + off; ks.forEach(k => { out.push({k, w, t}); t += VVO.hd[w ? "b" : "a"][k][2] + VVO.GAP; }); }); }); return out; }
+  async function vidVoPrep(plan) {   /* 使う部品だけ MP3 を解いておく（48 kHz・混ぜる先の速さは AudioBufferSourceNode が合わせる） */
+    if (!VVO.hd) return 0; let oc = null, n = 0;
+    for (const j of vidVoJobs(plan)) { const key = (j.w ? "b" : "a") + j.k; if (VVO.dec.has(key)) continue;
+      if (!oc) oc = new OfflineAudioContext(1, 1, VMP4.SR);
+      const e = VVO.hd[j.w ? "b" : "a"][j.k]; const ab = await oc.decodeAudioData(VVO.buf.slice(VVO.off + e[0], VVO.off + e[0] + e[1])).catch(() => null); if (ab) n++;
+      VVO.dec.set(key, ab); }
+    return n;
+  }
+  function vidVoMix(ac, dest, plan, a0) {   /* 声を ac に並べる。a0＝動画の 0 秒の ac の時刻（秒）。戻り値は並べた数 */
+    let n = 0; vidVoJobs(plan).forEach(j => { const ab = VVO.dec.get((j.w ? "b" : "a") + j.k); if (!ab) return; const src = ac.createBufferSource(), g = ac.createGain(); g.gain.value = VVO.GAIN; src.buffer = ab; src.connect(g); g.connect(dest); src.start(a0 + j.t / 1000); n++; });
+    return n;
+  }
+  function vidVoCredit(ctx, w, h) {   /* 画面の右下に声のクレジット（VOICEVOX の規約） */
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const fs = Math.max(12, Math.round(Math.min(w, h) * 0.022)), tx = VVO.CREDIT;
+    ctx.font = fs + "px sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle"; const tw = ctx.measureText(tx).width, x = w - Math.round(fs * 0.6), y = h - Math.round(fs * 0.9);
+    ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(x - tw - Math.round(fs * 0.4), y - Math.round(fs * 0.7), tw + Math.round(fs * 0.8), Math.round(fs * 1.4)); ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.fillText(tx, x, y); ctx.restore();
+  }
+  function vidMp4AscOk(a) { return !!a && a.length >= 2 && (a[0] >> 3) === 2 && (((a[0] & 7) << 1) | (a[1] >> 7)) === 3 && ((a[1] >> 3) & 15) === 2; }   /* AAC-LC・48 kHz・2 ch の AudioSpecificConfig か（WebKit bug 302253: esds の形で返す版がある） */
   function vidPlan(recs, speed, cm) {   /* 時間割（ms）: 局ごとに 始め → 1 手ずつ → 結果 */
     /* v249.6 CM: cm＝{me, vv}（実況と解説の時）。区切りに base（動きの長さ・駒の着く時刻と音はこれで出す）と cm（2 行）を持たせ、読む間だけ t1 を伸ばす */
     const k = VID.SPEED[speed] || 1, seg = []; let t = 0;
     recs.forEach((rec, ri) => {
       const n = vidMoveCount(rec), sc = cm ? vidCmScript(rec, cm.me, vidVis(cm.vv)) : null;
-      const put = (kind, upto, base, c, a0) => { seg.push({kind, ri, upto, t0: t, t1: (t += c ? Math.max(base, a0 + vidCmMs(c)) : base), base, cm: c || null}); };
+      const put = (kind, upto, base, c, a0) => { const vo = c && cm && cm.vo ? vidVoSeg(c, a0) : null, g = {kind, ri, upto, t0: t, t1: (t += c ? Math.max(base, a0 + (vo ? vo.ms : vidCmMs(c))) : base), base, cm: c || null}; if (vo) g.vo = vo; seg.push(g); };   /* v249.10 VV: 声の時は読む間を声の実の長さに */
       put("intro", 0, VID.T_INTRO, sc && sc.intro, VCM.INTRO0);
       for (let i = 1; i <= n; i++) { const ty = rec.moves[i - 1].action.type, b = (ty === "pass" ? VID.T_PASS : VID.T_MOVE) * k; put("move", i, b, sc && sc.mv[i - 1], vidLandMs(ty, b, true) + VCM.PRE); }
       put("end", n, VID.T_END, sc && sc.end, VCM.END0);
@@ -24706,6 +24748,7 @@ if (typeof document !== "undefined") (() => {
       if (o.style === "3d") { si = i; vid3dPaint(ctx, C, lay, recs, s, o, t - s.t0, s.base || s.t1 - s.t0, Math.min(1, t / plan.total)); } else {   /* v247.24 V3: 3D は 1 コマずつ描く */
       si = i; vid2dTick(ctx, C, lay, recs, s, o, k2, i, t, plan.total);   /* v247.27 V6 */   /* v247.22 VA */
       }   /* v247.24 V3 */
+      if (o.vo) vidVoCredit(ctx, w, h);   /* v249.10 VV */
       const fr = new VideoFrame(cv, {timestamp: Math.round(f * fus), duration: Math.round(fus)});
       try { ve.encode(fr, {keyFrame: f % GOP === 0}); } finally { fr.close(); }
       while (ve.encodeQueueSize > 4 && !err) await new Promise(r => setTimeout(r, 4));
@@ -24719,7 +24762,8 @@ if (typeof document !== "undefined") (() => {
     const tracks = [vtrack];
     if (cfg.a) {
       const len = Math.ceil(plan.total / 1000 * VMP4.SR), oc = new OfflineAudioContext(2, len, VMP4.SR);
-      vidSfxPlan(oc, oc.destination, recs, plan, o.me, 0, {three: o.style === "3d", redact: o.redact});
+      if (o.sfx !== false) vidSfxPlan(oc, oc.destination, recs, plan, o.me, 0, {three: o.style === "3d", redact: o.redact});
+      if (o.vo) vidVoMix(oc, oc.destination, plan, 0);   /* v249.10 VV: 声を混ぜる（駒の音を切っても声だけ入る） */
       const buf = await oc.startRendering(); if (o.dead && o.dead()) return null;
       const as = []; let asc = null, aerr = null;
       const ae = new AudioEncoder({output: (ch, md) => { if (!asc && md && md.decoderConfig && md.decoderConfig.description) { const d = md.decoderConfig.description; asc = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }
@@ -24734,7 +24778,7 @@ if (typeof document !== "undefined") (() => {
       }
       await ae.flush(); try { ae.close(); } catch (e) {}
       if (aerr) throw aerr;
-      if (as.length) tracks.push({hd: "soun", ts: VMP4.SR, entry: vidMp4EntryAac(VMP4.SR, 2, asc || vidMp4Asc(VMP4.SR, 2), VMP4.ABPS), s: as.map(d => ({d, dur: F, key: true, cto: 0}))});
+      if (as.length) tracks.push({hd: "soun", ts: VMP4.SR, entry: vidMp4EntryAac(VMP4.SR, 2, vidMp4AscOk(asc) ? asc : vidMp4Asc(VMP4.SR, 2), VMP4.ABPS), s: as.map(d => ({d, dur: F, key: true, cto: 0}))});
     }
     if (onProg) onProg(1);
     return {blob: vidMp4Mux(tracks), snd: tracks.length > 1};
@@ -24926,6 +24970,7 @@ if (typeof document !== "undefined") (() => {
         '<label class="toggle"><input type="checkbox" id="vm-endrev"><span>上がり・流局のあとに全員の駒を公開する</span></label>' +
         '<label class="toggle" id="vm-caprow"><input type="checkbox" id="vm-cap" checked><span>棋譜の // の字幕を入れる（手駒や先の展開が書かれている事があります）</span></label>' +
         '<label class="note" style="display:block;margin:6px 0">説明<select id="vm-mode" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="note" selected>解説（かかり応え・王切りの説明も出す）</option><option value="cm">実況と解説（2 人の掛け合いを字幕で・読む間だけ長くなります）</option><option value="game">対局（手と結果だけ）</option></select></label>' +
+        '<label class="toggle" id="vm-vorow" style="display:none"><input type="checkbox" id="vm-vo" checked><span>声を動画に入れる（実況はずんだもん・解説は四国めたん／VOICEVOX）</span></label>' +   /* v249.10 VV */
         '<label class="note" style="display:block;margin:6px 0">速さ<select id="vm-speed" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="slow">ゆっくり</option><option value="normal" selected>ふつう</option><option value="fast">速い</option></select></label>' +
         '<label class="note" id="vm-asprow" style="display:block;margin:6px 0">画面の形<select id="vm-asp" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="x" selected>X 向け（縦 9:10・900×1000）</option><option value="yoko">横長（16:9・1280×720）</option><option value="tate">縦長（9:16・720×1280・ショート動画）</option></select></label>' +
         '<label class="note" id="vm-stylerow" style="display:block;margin:6px 0">描き方<select id="vm-style" style="display:block;width:100%;max-width:100%;margin-top:4px"><option value="2d" selected>平面（2D）</option><option value="3d">立体（3D・作るのに数倍掛かります）</option></select></label>' +
@@ -24985,11 +25030,16 @@ if (typeof document !== "undefined") (() => {
       G.SEATS.forEach(s => { const h = bx.find(x => x.getAttribute("data-vh") === s), b = bx.find(x => x.getAttribute("data-vb") === s); v.h[s] = !h || h.checked; v.b[s] = !b || b.checked; }); return v; };
     const isGif = () => q("#vm-kind").value === "gif";
     const chOn = () => !!(q("#vm-ch") && q("#vm-ch").value === "1"), chRow = () => show("#vm-chrow", !isGif() && !!q("#vm-style") && q("#vm-style").value === "3d");   /* v249.4 FG: 人形の入切は立体の動画だけ */
-    const cmOf = v => (v.note === "cm" ? {me, vv: v} : null);   /* v249.6 CM: 実況の時は読む間を入れた長さ */
+    const voOk = () => !isGif() && q("#vm-mode").value === "cm" && !!VVO.hd && !(mp4ok && !mp4ok.a);   /* v249.10 VV: 声を入れられる時（AAC を作れない MP4 は段 A のまま） */
+    const voOn = () => voOk() && !!(inp("vm-vo") || {}).checked;
+    const cmOf = v => (v.note === "cm" ? {me, vv: v, vo: voOn()} : null);   /* v249.6 CM: 実況の時は読む間を入れた長さ */
     const est = () => { const sec = Math.round(vidPlan(recs, q("#vm-speed").value, cmOf(visOf())).total / 1000); show("#vm-sndrow", !isGif());
       if (!isGif() && mp4ok && !mp4ok.a) show("#vm-sndrow", false);
       { const ov = q('#vm-kind option[value="video"]'); if (ov) ov.textContent = mp4ok && !mp4ok.a ? "動画（この環境では音なし・作るのに少し待つ）" : "動画（音つき・作るのに少し待つ）"; }   /* v247.29 V8 */   /* v243.2 MP4: AAC の音を作れないブラウザ（Linux・Firefox など）は、音なしの MP4 にする */
-      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : mp4ok ? "作るのに少し待ちます。その間はこの画面のままにしてください" + (mp4ok.a ? "" : "。このブラウザでは駒の音は入りません") : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）" + (sec * 1000 > VID.X_MAX ? " X は Premium でない場合 2:20 までなので、この長さは X に上げられません（速さを「速い」にするか、1 局ずつ作ってください）。" : ""); };   /* v243.5 LN */
+      q("#vm-est").textContent = "長さの目安: 約 " + sec + " 秒（" + (isGif() ? "すぐできます" : mp4ok ? "作るのに少し待ちます。その間はこの画面のままにしてください" + (mp4ok.a ? "" : "。このブラウザでは駒の音は入りません") : "作るのにも同じだけ掛かります。その間はこの画面のままにしてください") + "）" + (sec * 1000 > VID.X_MAX ? " X は Premium でない場合 2:20 までなので、この長さは X に上げられません（速さを「速い」にするか、1 局ずつ作ってください）。" : "") + (q("#vm-mode").value === "cm" && !isGif() ? (VVO.hd ? "" : VVO.bad ? " 声のデータを読み込めなかったので、声は入りません（字幕だけです）。" : " 声のデータを読み込んでいます（約 4 MB・初めの 1 回だけ）…") : "");
+      show("#vm-vorow", voOk());   /* v249.10 VV: 実況と解説を選んだら声のパックを読む */
+      if (q("#vm-mode").value === "cm" && !isGif() && !VVO.hd && !VVO.p && !VVO.bad) { if (/^https?:$/.test(location.protocol)) vidVoLoad().then(() => { if (!dead) est(); }, () => { if (!dead) est(); }); else { VVO.bad = true; est(); } } };   /* v243.5 LN */
+    { const vb = inp("vm-vo"); if (vb) vb.addEventListener("change", est); }   /* v249.10 VV */
     q("#vm-speed").onchange = est; q("#vm-mode").addEventListener("change", est); q("#vm-vis").addEventListener("change", est); q("#vm-view").addEventListener("change", est); q("#vm-kind").onchange = () => { est(); show("#vm-asprow", !isGif()); show("#vm-fpsrow", !isGif()); show("#vm-stylerow", !isGif()); chRow(); };   /* v247.23 VB: GIF は今の形・30 コマのまま */
     let mp4ok = null, cfgP = (ok ? vidMp4Cfg(true, Math.round(VID.W * VID.SC), Math.round(VID.H * VID.SC)) : Promise.resolve(null)).catch(() => null);   /* v243.2 MP4: 普通の MP4 を作れるか、先に聞いておく */
     { const o3 = q('#vm-style option[value="3d"]'); if (o3 && !vid3dInit()) { o3.disabled = true; o3.textContent = "立体（3D・この端末では使えません）"; } }
@@ -25011,7 +25061,7 @@ if (typeof document !== "undefined") (() => {
     };
     const start = () => {
       halt(); drop();
-      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value, cmOf(redact)), C = vidColors(); sayStop(); show("#vm-sayrow", false); show("#vm-sayvrow", false); sayNote(""); sayCues = !isGif() && redact.note === "cm" ? vidSayCues(recs, plan) : []; hidNow = !vidVisAll(redact); _vidVisMem = {view: q("#vm-view").value, v: redact};   /* v247.29 V8 */   /* v247.28 V7: redact に見せ方を入れて流す */
+      const redact = visOf(), plan = vidPlan(recs, q("#vm-speed").value, cmOf(redact)), C = vidColors(), vo = !isGif() && plan.seg.some(s => !!s.vo);   /* v249.10 VV */ sayStop(); show("#vm-sayrow", false); show("#vm-sayvrow", false); sayNote(""); sayCues = !isGif() && redact.note === "cm" && !vo ? vidSayCues(recs, plan) : []; hidNow = !vidVisAll(redact); _vidVisMem = {view: q("#vm-view").value, v: redact};   /* v247.29 V8 */   /* v247.28 V7: redact に見せ方を入れて流す */
       show("#vm-opt", false); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); show("#vm-start", false); show("#vm-stop", true); show("#vm-bar", true);
       if (isGif()) {
         busy = true; const my = job; stat("GIF を作っています…");
@@ -25022,26 +25072,27 @@ if (typeof document !== "undefined") (() => {
       const wantSnd = !!(q("#vm-snd") && q("#vm-snd").checked), my0 = job;
       busy = true; stat("動画を作る用意をしています…");
       const lay = vidLayout(q("#vm-asp") ? q("#vm-asp").value : "x"), fps = q("#vm-fps") && q("#vm-fps").value === "60" ? 60 : VID.FPS, style = q("#vm-style") && q("#vm-style").value === "3d" && vid3dInit() ? "3d" : "2d";   /* v247.23 VB */
-      Promise.all([cfgP, style === "3d" ? vid3dChLoad() : null]).then(r => r[0]).then(c => (c && (lay.asp !== "x" || fps !== VID.FPS) ? vidMp4Cfg(true, lay.w, lay.h, fps).catch(() => null) : c)).then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan, lay, fps, style); else rtGo(wantSnd, redact, plan, C, lay, style); });   /* v243.2 MP4 */
+      Promise.all([cfgP, style === "3d" ? vid3dChLoad() : null, vo ? vidVoPrep(plan).catch(() => 0) : null]).then(r => r[0]).then(c => (c && (lay.asp !== "x" || fps !== VID.FPS) ? vidMp4Cfg(true, lay.w, lay.h, fps).catch(() => null) : c)).then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan, lay, fps, style, vo); else rtGo(wantSnd, redact, plan, C, lay, style, vo); });   /* v243.2 MP4 */
     };
     /* v243.2 MP4: WebCodecs で 1 コマずつ作り、普通の MP4（H.264・AAC）に詰める。再生より短く済む */
-    const mp4Go = (c, wantSnd, redact, plan, lay, fps, style) => {
-      const cv = q("#vm-cv"), my = job, cfg = {v: c.v, a: wantSnd ? c.a : null};
+    const mp4Go = (c, wantSnd, redact, plan, lay, fps, style, vo) => {
+      const cv = q("#vm-cv"), my = job, cfg = {v: c.v, a: wantSnd || vo ? c.a : null};
       cv.width = c.v.width; cv.height = c.v.height; show("#vm-cv", true); busy = true;
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (my === job && busy) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       stat("動画を作っています…");
-      vidMp4(recs, plan, {me, redact, cv, cfg, lay, fps, style, ch: style === "3d" && chOn(), dead: () => dead || my !== job}, p => { const bar = q("#vm-bar"); if (bar && my === job) bar.value = p; })
-        .then(r => { if (r && my === job) done(r.blob, "video/mp4", cfg.a ? "X などにそのまま上げられる形（H.264・AAC）です。" : wantSnd ? "このブラウザでは駒の音を入れられないので、音なしの MP4（H.264）です。" : "X などにそのまま上げられる形（H.264）です。"); },
+      vidMp4(recs, plan, {me, redact, cv, cfg, lay, fps, style, ch: style === "3d" && chOn(), sfx: wantSnd, vo: !!(vo && cfg.a), dead: () => dead || my !== job}, p => { const bar = q("#vm-bar"); if (bar && my === job) bar.value = p; })
+        .then(r => { if (r && my === job && vo && !r.snd) sayCues = vidSayCues(recs, plan); if (r && my === job) done(r.blob, "video/mp4", (vo && r.snd ? VVO.NOTE : "") + (cfg.a ? "X などにそのまま上げられる形（H.264・AAC）です。" : wantSnd ? "このブラウザでは駒の音を入れられないので、音なしの MP4（H.264）です。" : "X などにそのまま上げられる形（H.264）です。")); },
           () => { if (my !== job) return; mp4ok = null; cfgP = Promise.resolve(null); backToOpt("この端末では MP4 を作れませんでした。もう一度「作る」を押すと、別の作り方（再生と同じだけ時間が掛かります）で作ります。"); });
     };
     /* v243.1 の作り方: 録画の機能（MediaRecorder）で、再生と同じ時間を掛けて録る。WebCodecs が無いブラウザで使う */
-    const rtGo = (wantSnd, redact, plan, C, lay, style) => {
+    const rtGo = (wantSnd, redact, plan, C, lay, style, vo) => {
       lay = lay || vidLayout("x");   /* v247.23 VB: 形は選べる・コマは 30 */
       const cv = q("#vm-cv"), pw = lay.w, phh = lay.h;
       cv.width = pw; cv.height = phh; const ctx = cv.getContext("2d");
       const k2 = vid2dKeep(pw, phh);   /* v247.27 V6 */
       let adest = null;
-      if (wantSnd) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") actx.resume(); } catch (e) { actx = null; adest = null; } }
+      if (wantSnd || vo) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") actx.resume(); } catch { actx = null; adest = null; } }
+      if (vo && !adest) sayCues = vidSayCues(recs, plan);   /* v249.10 VV: 声を録れない時は段 A に戻す */
       const mime = vidMime(!!adest), chunks = [];
       try { stream = cv.captureStream(VID.FPS); if (adest) adest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
         mr = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
@@ -25050,7 +25101,7 @@ if (typeof document !== "undefined") (() => {
       mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onerror = () => backToOpt("動画を作る途中で止まりました。もう一度試すか、形を GIF にしてください。");
       mr.onstop = () => { const type = mr0.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm", bl = new Blob(chunks, {type: type.split(";")[0]}), my = job;
-        (/mp4/.test(type) ? vidMp4Remux(bl).catch(() => null) : Promise.resolve(null)).then(r => { if (my === job) done(r || bl, type); }); };   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す */   /* 形は、録り終えた時にブラウザが言う物を使う */
+        (/mp4/.test(type) ? vidMp4Remux(bl).catch(() => null) : Promise.resolve(null)).then(r => { if (my === job) done(r || bl, type, vo && adest ? VVO.NOTE : ""); }); };   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す */   /* 形は、録り終えた時にブラウザが言う物を使う */
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (mr === mr0) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       show("#vm-cv", true);
       stat("作っています…（約 " + Math.round(plan.total / 1000) + " 秒）");
@@ -25063,14 +25114,16 @@ if (typeof document !== "undefined") (() => {
         const s = plan.seg[i];
         if (style === "3d") { si = i; const p3 = Math.min(1, t / plan.total);   /* v247.24 V3 */
           try { vid3dPaint(ctx, C, lay, recs, s, {me, redact, ch: chOn()}, t - s.t0, s.base || s.t1 - s.t0, p3); } catch { backToOpt("この端末では 3D の動画を作れませんでした。描き方を「平面」にすると作れます。"); return; }
+          if (vo && adest) vidVoCredit(ctx, pw, phh);   /* v249.10 VV */
           const bar3 = q("#vm-bar"); if (bar3) bar3.value = p3; return; }
         si = i; const p = Math.min(1, t / plan.total);
-        try { vid2dTick(ctx, C, lay, recs, s, {me, redact}, k2, i, t, plan.total); } catch (e) { backToOpt("この記録からは動画を作れませんでした。"); return; }   /* v247.27 V6 */   /* v247.22 VA */
+        try { vid2dTick(ctx, C, lay, recs, s, {me, redact}, k2, i, t, plan.total); } catch (e) { backToOpt("この記録からは動画を作れませんでした。"); return; }
+        if (vo && adest) vidVoCredit(ctx, pw, phh);   /* v249.10 VV */   /* v247.27 V6 */   /* v247.22 VA */
         const bar = q("#vm-bar"); if (bar) bar.value = p;
       };
       tick(); if (!mr) return;   /* 最初の 1 コマが描けなかった時は、tick の中で止めてある */
       try { mr.start(); } catch (e) { backToOpt("このブラウザでは動画を作れませんでした。形を GIF にすると作れます。"); return; }
-      if (adest) { try { vidSfxPlan(actx, adest, recs, plan, me, actx.currentTime, {three: style === "3d", redact}); } catch (e) {} }
+      if (adest) { try { if (wantSnd) vidSfxPlan(actx, adest, recs, plan, me, actx.currentTime, {three: style === "3d", redact}); if (vo) vidVoMix(actx, adest, plan, actx.currentTime); } catch { /* 音を出せない端末は音なしで録る */ } }
       timer = setInterval(tick, Math.round(1000 / VID.FPS));
     };
     q("#vm-start").onclick = start;
@@ -30201,6 +30254,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.10", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の声（ずんだもん・四国めたん）を動画に入れられるようにしました", p: [
+      "動画の説明で「実況と解説」を選ぶと、実況をずんだもん、解説を四国めたんの声で読んだ動画を作ります（VOICEVOX の声・初めの 1 回だけ約 4 MB を読み込みます）。",
+      "声の長さに合わせて、1 手ごとの間を決めます。駒の音を切っても声だけ入れられます。動画の右下に「VOICEVOX:ずんだもん・四国めたん」と出ます。"]},
     {v: "v249.9", d: "2026-12-14", tag: "", tagJa: "動画", t: "iPhone で実況の読み上げが聞こえない件を直し、読む声を選べるようにしました", p: [
       "読み上げを入れた時に、端末が消音（マナーモード）でも読み上げが鳴るように、音の種類を「再生」に切り替えます。切ると元に戻ります。",
       "読み上げを入れると「読む声」の欄が出ます。聞こえない時は別の声を選ぶと、その声で一度読みます。使っている声の名も下に出ます。"]},
