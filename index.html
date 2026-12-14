@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-bSZWuMII+uobKO+Dsh4lj7w6a3snwule5Kcf5ZksfdY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-CS8RW62+C0fgCBNVR6/NeprMFFHFkSOJmpe6cVso1n0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.16 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.16</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.17 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.17</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -13538,6 +13538,10 @@ if (typeof document !== "undefined") (() => {
       out.tiers = {};
       for (const x of ["N", "W", "S", "E"]) out.tiers[x] = (typeof m.tiers[x] === "string" && /^[a-z0-9]{1,12}$/.test(m.tiers[x])) ? m.tiers[x] : null;
     }
+    if (m.sty && typeof m.sty === "object") {   /* v249.17 SV: 強いAI の派生型（席ごと）。段が strong の席だけ・知っている型だけを残す */
+      const y = {}; for (const x of ["N", "W", "S", "E"]) if (out.tiers && out.tiers[x] === "strong" && STY_ON[m.sty[x]] === 1) y[x] = m.sty[x];
+      if (Object.keys(y).length) out.sty = y;
+    }
     if (m.sc && typeof m.sc === "object") {
       out.sc = {};
       for (const k of REC_META_SC) out.sc[k] = typeof m.sc[k] === "boolean" ? m.sc[k] : null;
@@ -13545,18 +13549,23 @@ if (typeof document !== "undefined") (() => {
     if (Number.isSafeInteger(m.at) && m.at >= 0 && m.at <= 300) out.at = m.at;
     return out;
   }
+  function recStyNow(dc) {   /* v249.17 SV: 記録に派生型を残す（前は段の strong だけが残り、動画で派生型の体にならなかった）。固定の卓では残さない */
+    if (dc) return {};
+    const y = {}; for (const x of ["N", "W", "S", "E"]) { const s = tierStyleOf(x); if (s) y[x] = s; }
+    return Object.keys(y).length ? {sty: Object.freeze(y)} : {};
+  }
   function recMetaNow() {
     const c = app.cfg, dc = dupOn() ? app.dupCtx : null;   /* v244.1 DP: 固定の卓の間はいつも固定の値（recCondCheck が途中で比べ直す） */
     const t = dc ? {N: dc.seatTier, W: dc.seatTier, S: dc.seatTier, E: dc.seatTier} : (app.tiers || {});
     const hs = app._humanSeatBeforeReview !== undefined ? app._humanSeatBeforeReview : app.humanSeat;
     return Object.freeze({v: 1, hs: hs || null, target: dc ? dc.target : (REC_TARGETS.has(c.target) ? c.target : null),
       mode: app.daily ? "daily" : (hs ? "match" : "watch"),
-      tiers: Object.freeze({N: t.N || null, W: t.W || null, S: t.S || null, E: t.E || null}),
+      tiers: Object.freeze({N: t.N || null, W: t.W || null, S: t.S || null, E: t.E || null}), ...recStyNow(dc),
       sc: Object.freeze({ah: !!c.assistHi, ad: !!c.advice, mg: !!c.missGuard, ct: !!(c.counts || c.countsHold), rq: !!c.riverseq,
         lb: !!c.livebar, tp: !!c.tempo, ex: !!c.explain, rd: !!c.reading, ht: !!c.hints})});
   }
   function recMetaSame(a, b) {
-    const k = m => JSON.stringify([m.hs, m.target, m.tiers && ["N", "W", "S", "E"].map(x => m.tiers[x]), m.sc && REC_META_SC.map(x => m.sc[x])]);
+    const k = m => JSON.stringify([m.hs, m.target, m.tiers && ["N", "W", "S", "E"].map(x => m.tiers[x]), m.sty ? ["N", "W", "S", "E"].map(x => m.sty[x] || null) : null, m.sc && REC_META_SC.map(x => m.sc[x])]);
     return !!a && !!b && k(a) === k(b);
   }
   function recCondCheck() {
@@ -24602,7 +24611,8 @@ if (typeof document !== "undefined") (() => {
   const V3CK = ["naive", "basic", "solver", "strong", "strong_cooperative", "strong_solid", "strong_bold", "t1"];   /* 顔の絵の並び（4×2 の升） */
   function vid3dTier(rec, seat) {   /* その席の形: 記録の AI の段。人の席・段の無い記録は木の人形 */
     const m = rec && rec.meta, hs = (m && m.hs) || rec.humanSeat || null, t = m && m.tiers ? m.tiers[seat] : null;
-    return seat === hs || !t || !V3C[t] ? "hito" : t;
+    const y = t === "strong" && m.sty ? m.sty[seat] : null, t2 = y && STY_ON[y] === 1 ? "strong_" + y : t;   /* v249.17 SV: 派生型の席は派生型の体 */
+    return seat === hs || !t2 || !V3C[t2] ? "hito" : t2;
   }
   function vid3dChLoad() {   /* 顔の絵（アイコンの切り出し 8 つ）を 1 度だけ作る。できるまでは顔の面を頭の色で描く */
     if (V3.chP) return V3.chP;
@@ -30470,6 +30480,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.17", d: "2026-12-15", tag: "", tagJa: "動画", t: "連携型・堅実型・勝負型と打った局の立体（3D）の動画が、ふつうの強いAIのロボットで出ていたのを直しました", p: [
+      "これからの局は、記録に強いAIの型（連携型・堅実型・勝負型）も残し、動画ではその型の人物やクマで出ます。",
+      "この版より前に打った局の記録には型が残っていないため、その動画はふつうの強いAIのロボットのままです。"]},
     {v: "v249.16", d: "2026-12-14", tag: "", tagJa: "動画", t: "立体（3D）の動画で、連携型・堅実型・勝負型の体と髪を作り直しました", p: [
       "連携型は細身のシャツ姿にくせ毛、堅実型はふくよかな体に肩までの金髪、勝負型は丸い胴に月の輪と平たい前足です。",
       "箱の胴と棒の腕をやめ、袖から手のひら（クマは前足）へつながる腕で駒を運びます。顔と所作は今までどおりです。"]},
