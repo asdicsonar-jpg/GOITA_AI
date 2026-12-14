@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-QE9bw3LouCiYnm1IJT+0+ckJ58gzRJ+m2GMVbDZAhd4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-N4f+BeSdLl8hkOFo7HLqHnahgQyRbIfecCVc+p2FxV4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2781,7 +2781,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.13 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.13</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.14 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.14</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -23635,47 +23635,72 @@ if (typeof document !== "undefined") (() => {
     const key = (me || "S") + ":" + G.SEATS.map(s => (vv.b[s] ? 1 : 0)).join("");
     let mm = VCM.memo.get(rec); if (!mm) { mm = {}; VCM.memo.set(rec, mm); }
     if (mm[key]) return mm[key];
-    const n = vidMoveCount(rec), nm = s => seatDispFor(me, s) || "", q = k => "「" + k + "」", tm = s => (G.team(s) === G.team(me) ? "あなた組" : "相手組");
+    const n = vidMoveCount(rec), nm = s => seatDispFor(me, s) || "", nc = s => nm(s) + "、", q = k => "「" + k + "」", tm = s => (G.team(s) === G.team(me) ? "あなた組" : "相手組");
     const pick = (i, ty, arr) => { let h = ((rec.gameNo || 1) * 131 + i * 7) | 0; for (const ch of ty) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0; return arr[(h >>> 0) % arr.length]; };
     const ptOf = s => G.SEATS.find(x => x !== s && G.team(x) === G.team(s));
-    const kakari = (s, k, hist) => {   /* かかり応えの形（vid3dNote・G.kakariGotae と同じ条件を、公開の攻めの並びだけで見る。その駒で攻めているので手駒は見なくてよい） */
+    const kakari = (s, k, hist) => {   /* v249.14 CV: かかり応えの形（vid3dNote・G.kakariGotae と同じ条件を、公開の攻めの並びだけで見る）。言い回しは pick で局と手ごとに替える。リーチ＝攻めの後の手駒 2 枚（Sonar の言葉）。上がり確定＝リーチで、公開の事実だけで誰も受けられないと分かる攻め */
       const pt = ptOf(s), myLed = new Set(); let ac = 0;
       for (const h of hist) { ac++; if (ac > 8) break; if (h.seat === s) { myLed.add(h.koma); continue; } if (h.seat !== pt) continue;
         if (!["金", "銀", "馬", "香"].includes(h.koma) || myLed.has(h.koma)) return false;
         return h.koma === k && (k === "香" ? ac <= 8 : ac <= 4); }
       return false; };
     const sc0 = vidScore(rec, me, "intro", 0), pts = !!(sc0.known && sc0.tg && rec.scoresBefore);   /* 点は記録に在る時だけ話す（補った 0 点を事実にしない） */
-    const out = {intro: {ty: "ROUND_START", a: "第" + (rec.gameNo || 1) + "局、親は" + nm(rec.parent) + "です。",
-      b: pts ? sc0.tg + "点先取まで、あなた組あと" + Math.max(0, sc0.tg - sc0.b[0]) + "点、相手組あと" + Math.max(0, sc0.tg - sc0.b[1]) + "点。" : "配られた所から始めます。"}, mv: [], end: null};
+    const out = {intro: {ty: "ROUND_START", a: "第" + (rec.gameNo || 1) + "局、" + pick(0, "in", ["親は" + nm(rec.parent) + "です。", nm(rec.parent) + "の親で始まります。"]),
+      b: pts ? sc0.tg + "点先取まで、あなた組あと" + Math.max(0, sc0.tg - sc0.b[0]) + "点、相手組あと" + Math.max(0, sc0.tg - sc0.b[1]) + "点。" : pick(0, "ib", ["配られた所から始めます。", "配りが終わりました。親の打ち出しからです。"])}, mv: [], end: null};
     const size = {}, seen = {}, atk = [], last = {}; let pend = null, passes = 0, through = null, lastCue = -9;
     G.SEATS.forEach(s => { size[s] = ((rec.initialHands || {})[s] || []).length; });
+    const cut = k => k !== "王" && !G.UNCUTTABLE.has(k) && (seen["王"] || 0) < 2;
+    const opn = (i, s, k) => k === "王" ? "王の攻めは、誰にも受けられません。" : k === "し" ? pick(i, "ob", ["初手のしは、し攻めの誘いとされます。", q(k) + "は王では切れません。"])
+      : k === "香" ? pick(i, "ob", [q("香") + "の打ち出しは、" + q("香") + "2枚の見込みとされます。", q(k) + "は王では切れません。"])
+      : k === "飛" || k === "角" ? pick(i, "ob", ["大駒からの打ち出しです。", "同じ" + q(k) + "か王で受けられるかが見どころです。"])
+      : pick(i, "ob", [q(k) + "の打ち出しは、2枚持ちの合図とされます。", "同じ" + q(k) + "か王で受けられるかが見どころです。"]);
     for (let i = 0; i < n; i++) {
       const m = rec.moves[i], a = m.action || {}, s = m.seat, k = a.koma, ev = [];
       if (a.type !== "pass") size[s] = Math.max(0, size[s] - 1);
       const pub = !!k && (a.type === "attack" || a.type === "receive" || (a.type === "bury" && !!vv.b[s]));   /* 伏せ駒は見せる設定の席だけ */
+      const k0 = pub && k === "王" ? (seen["王"] || 0) : 0;
       if (pub) seen[k] = (seen[k] || 0) + 1;
       const king = pub && k === "王" ? seen[k] : 0;
       if (a.type === "receive") {
         const p = pend; pend = null; passes = 0; through = null;
-        if (p && k === "王" && p.koma !== "王") ev.push({ty: "KING_CUT", pr: king === 2 ? 85 : 70, a: king === 2 ? "ここで二枚目の王を使いました。" : pick(i, "kc", ["ここで王を使いました。", nm(s) + "、王で受けました。"]),
-          b: king === 2 ? "これで王は二枚とも出ました。もう王では受けられません。" : q(p.koma) + "の攻めを王で受けて、攻めの番を取りました。"});
-        else if (p && k === "王") ev.push({ty: "KING_RECV", pr: king === 2 ? 85 : 70, a: "王の攻めを、王で受けました。", b: king === 2 ? "これで王は二枚とも出ました。" : "王の攻めは王でしか受けられません。"});
-        if (p && G.team(p.seat) !== G.team(s) && size[p.seat] > 0 && size[p.seat] <= 2) ev.push({ty: "THREAT_CUT", pr: 80, a: "残り" + size[p.seat] + "枚の" + nm(p.seat) + "の攻めを止めました。", b: "上がりの前に、攻めの番を取りました。"});
-        else if (p && G.team(p.seat) === G.team(s)) ev.push({ty: "PARTNER_RECV", pr: 50, a: nm(s) + "が" + nm(p.seat) + "の攻めを受けました。", b: "組で攻めの番をつないでいます。"});
+        if (p && k === "王" && p.koma !== "王") ev.push({ty: "KING_CUT", pr: king === 2 ? 85 : 70,
+          a: king === 2 ? pick(i, "kc2", ["ここで二枚目の王を使いました。", nc(s) + "二枚目の王で切りました。"]) : pick(i, "kc", ["ここで王を使いました。", nc(s) + "王で切りました。", nc(s) + "王切りです。"]),
+          b: king === 2 ? pick(i, "kb2", ["これで王は二枚とも出ました。もう王では切れません。", "王は二枚とも出ました。ここからは同じ駒でしか受けられません。"])
+            : pick(i, "kb", [q(p.koma) + "の攻めを王で切って、攻めの番を取りました。", "王切りで、攻めの番を取り返しました。", "王は、" + q("香") + "と" + q("し") + "の他なら切れます。"])});
+        if (p && G.team(p.seat) !== G.team(s) && size[p.seat] === 2) ev.push({ty: "REACH_CUT", pr: 80, a: pick(i, "rc", [nm(p.seat) + "のリーチを止めました。", nc(s) + "リーチの攻めを受けました。"]),
+          b: pick(i, "rcb", ["上がりの前に、攻めの番を取りました。", "ここは止めました。リーチはまだ残ります。"])});
+        else if (p && G.team(p.seat) === G.team(s)) ev.push({ty: "PARTNER_RECV", pr: 50, a: pick(i, "pr", [nm(s) + "が" + nm(p.seat) + "の攻めを受けました。", nc(s) + "味方の攻めを受けます。"]),
+          b: pick(i, "prb", ["組で攻めの番をつないでいます。", "相方から攻めの番を受け取りました。"])});
+        else if (p && k === p.koma) ev.push({ty: "RECV_SAME", pr: 45, a: pick(i, "rs", [nc(s) + q(k) + "で受けました。", "同じ" + q(k) + "で受けます。"]), b: pick(i, "rsb", ["攻めの番が" + nm(s) + "に移ります。", "受けたので、" + nm(s) + "が攻めます。"])});
       } else if (a.type === "attack" && k) {
         const run = through && through.seat === s && through.koma === k && (k === "香" || k === "し");
-        if (kakari(s, k, atk) && !atk.some(h => h.seat === s && h.koma === k)) ev.push({ty: "KAKARI", pr: 75, a: pick(i, "kk", [nm(ptOf(s)) + "の" + q(k) + "に、" + nm(s) + "も" + q(k) + "で応えます。", nm(s) + "も" + q(k) + "で攻めます。"]), b: "かかり応えの形です。" + q(k) + "が場に増えていきます。"});
-        if (!atk.length) ev.push({ty: "OPENING", pr: 50, a: (s === rec.parent ? "親は" : nm(s) + "は") + q(k) + "から攻めます。",
-          b: k === "王" ? "王の攻めは、王でしか受けられません。" : G.UNCUTTABLE.has(k) ? q(k) + "は王では受けられません。" : "同じ" + q(k) + "か王で受けられるかが見どころです。"});
-        if (run) ev.push({ty: "RUN", pr: 55, a: nm(s) + "、また" + q(k) + "です。", b: q(k) + "は王でも受けられません。"});
-        if (size[s] === 2) ev.push({ty: "HAND_TWO", pr: 65, a: nm(s) + "、残り2枚です。", b: "次に攻めの番が来れば、上がりが見えます。"});
+        const kk = kakari(s, k, atk) && !atk.some(h => h.seat === s && h.koma === k), myFirst = !atk.some(h => h.seat === s);
+        const why = k === "王" ? "王の攻めは、誰にも受けられません。" : (seen[k] || 0) >= G.KOMA_COUNT[k] && !cut(k) ? "もう" + q(k) + "は残っていません。" : G.SEATS.every(x => x === s || size[x] < 2) ? "手駒が1枚では受けられません。" : "";
+        if (why) { const four = k !== "王" && seen[k] === G.KOMA_COUNT[k] && k !== "し";
+          const sa = k === "王" ? (k0 === 0 ? pick(i, "sa", [nc(s) + "王玉です。", nc(s) + "王で攻めます。"]) : nc(s) + "王で攻めます。")
+            : four ? pick(i, "sa", [VCM.NUM[G.KOMA_COUNT[k]] + "枚目の" + q(k) + "です。", nc(s) + "最後の" + q(k) + "で攻めます。"]) : nc(s) + q(k) + "で攻めます。";
+          if (size[s] === 2) ev.push({ty: "UP_SURE", pr: 95, a: sa + "リーチです。", b: why + pick(i, "sb", ["上がりが決まりました。", "これで上がり確定です。", nm(s) + "の上がりが決まりました。"])});
+          else ev.push({ty: "SURE", pr: 62, a: sa, b: why + pick(i, "sb", ["もう一度攻められます。", "攻めの番は" + nm(s) + "のままです。"])}); }
+        else if (size[s] === 2) ev.push({ty: "REACH", pr: 80, a: pick(i, "ra", [nc(s) + "リーチです。", nc(s) + "これでリーチです。", nc(s) + "手駒は残り2枚、リーチです。"]),
+          b: (G.UNCUTTABLE.has(k) ? q(k) + "は王では切れません。" : "") + pick(i, "rb", ["この攻めが通れば上がりです。", "誰も受けなければ、そのまま上がりです。", "この攻めが通れば上がりです。受けられるかが勝負です。"])});
+        if (kk) ev.push({ty: "KAKARI", pr: 75, a: pick(i, "kk", [nm(ptOf(s)) + "の" + q(k) + "に、" + nm(s) + "も" + q(k) + "で応えます。", nm(s) + "も" + q(k) + "で攻めます。"]),
+          b: pick(i, "kkb", ["かかり応えの形です。" + q(k) + "が場に増えていきます。", "相方のかかりに応えました。かかり応えです。"])});
+        else if (k === "し" && myFirst && atk.some(h => h.seat === ptOf(s) && h.koma === "し")) ev.push({ty: "SHI_JOIN", pr: 58, a: pick(i, "sj", [nm(s) + "も" + q(k) + "で続きます。", nc(s) + q(k) + "で攻めます。"]), b: pick(i, "sjb", ["し攻めに乗りました。", "組で" + q("し") + "の攻めを続けています。"])});
+        if (!atk.length) ev.push({ty: "OPENING", pr: 50, a: pick(i, "oa", [(s === rec.parent ? "親は" : nm(s) + "は") + q(k) + "から攻めます。", "打ち出しは" + q(k) + "です。", nc(s) + q(k) + "の打ち出しです。"]), b: opn(i, s, k)});
+        else if (myFirst && atk.length < 4 && !kk && ["金", "銀", "馬", "香"].includes(k)) ev.push({ty: "OPEN_SIG", pr: 48, a: nc(s) + q(k) + "で攻めます。", b: opn(i, s, k)});
+        if (run) ev.push({ty: "RUN", pr: 55, a: pick(i, "ru", [nc(s) + "また" + q(k) + "です。", nc(s) + "続けて" + q(k) + "です。"]),
+          b: k === "香" ? pick(i, "rub", [q(k) + "は王でも切れません。", "切れない" + q("香") + "で、攻めの番を握っています。"]) : pick(i, "rub", [q(k) + "は王でも切れません。", "し攻めが続きます。"])});
         atk.push({seat: s, koma: k}); pend = {seat: s, koma: k}; passes = 0; through = null;
       } else if (a.type === "pass") {
-        passes++; if (passes === 3 && pend) { ev.push({ty: "PASS_ALL", pr: 45, a: "誰も受けません。", b: nm(pend.seat) + "がもう一度攻めます。"}); through = pend; pend = null; }
+        passes++; if (passes === 3 && pend) { const ps = pend.seat;
+          ev.push(size[ps] === 2 ? {ty: "REACH_THRU", pr: 82, a: pick(i, "ta", ["誰も受けません。", "リーチの攻めが通りました。"]), b: pick(i, "tb", [nm(ps) + "の上がりです。", "通りました。" + nm(ps) + "の上がりです。"])}
+            : {ty: "PASS_ALL", pr: 45, a: pick(i, "pa", ["誰も受けません。", "全員なしです。", "攻めが通りました。"]), b: pick(i, "pb", [nm(ps) + "がもう一度攻めます。", nm(ps) + "が伏せて、もう一度攻めます。"])});
+          through = pend; pend = null; }
       }
-      if (king && !ev.some(e => e.ty === "KING_CUT" || e.ty === "KING_RECV")) ev.push(king === 2 ? {ty: "LAST_KING", pr: 85, a: "二枚目の王が出ました。", b: "これで王は二枚とも出ました。もう王では受けられません。"}
-        : {ty: "FIRST_KING", pr: 60, a: a.type === "attack" ? nm(s) + "、王で攻めます。" : "王が出ました。", b: a.type === "attack" ? "王の攻めは、王でしか受けられません。" : "見えている王は、これで一枚です。"});
-      if (pub && k !== "王" && k !== "し" && seen[k] === G.KOMA_COUNT[k]) ev.push({ty: "EXHAUST", pr: 60, a: q(k) + "は" + VCM.NUM[G.KOMA_COUNT[k]] + "枚とも出ました。", b: "もう" + q(k) + "は誰の手にも残っていません。"});
+      if (king && !ev.some(e => /KING|SURE/.test(e.ty))) ev.push(king === 2 ? {ty: "LAST_KING", pr: 85, a: "二枚目の王が出ました。", b: "これで王は二枚とも出ました。もう王では切れません。"}
+        : {ty: "FIRST_KING", pr: 60, a: "王が出ました。", b: "見えている王は、これで一枚です。"});
+      if (pub && k !== "王" && k !== "し" && seen[k] === G.KOMA_COUNT[k] && !ev.some(e => /SURE/.test(e.ty))) ev.push({ty: "EXHAUST", pr: 60, a: pick(i, "xa", [q(k) + "は" + VCM.NUM[G.KOMA_COUNT[k]] + "枚とも出ました。", "これで" + q(k) + "は出切りました。"]),
+        b: pick(i, "xb", ["もう" + q(k) + "は誰の手にも残っていません。", "もう" + q(k) + "では受けられません。"])});
       ev.sort((x, y) => y.pr - x.pr);
       const c = ev.find(e => e.pr >= 55 ? (e.pr >= 80 || !(i - (last[e.ty] == null ? -9 : last[e.ty]) < 4)) : i - lastCue >= 4);   /* 優先 55 以上・同じ種は 3 手の間を空ける（80 以上は除く）・低い物は前 3 手に実況が無い時だけ */
       out.mv[i] = c ? {ty: c.ty, a: c.a, b: c.b} : null;
@@ -23683,10 +23708,11 @@ if (typeof document !== "undefined") (() => {
     }
     const res = rec.result;
     if (!res || n < rec.moves.length) out.end = {ty: "PARTIAL", a: "記録はここまでです。", b: "この後の手は記録にありません。"};
-    else if (res.draw || !res.winner) out.end = {ty: "DRAW", a: "流局です。", b: "点は動きません。"};
-    else { const sc = vidScore(rec, me, "end", 1);
-      out.end = {ty: "ROUND_WIN", a: nm(res.winner) + "が" + (res.koma ? q(res.koma) + "で" : "") + "上がり、" + (res.pts || 0) + "点です。",
-        b: sc.win ? "これで" + sc.win + "の勝ちです。" : res.dbl ? "同じ駒の組での上がりで、点は倍です。" : pts ? "あなた組あと" + Math.max(0, sc.tg - sc.a[0]) + "点、相手組あと" + Math.max(0, sc.tg - sc.a[1]) + "点。" : tm(res.winner) + "の上がりです。"}; }
+    else if (res.draw || !res.winner) out.end = {ty: "DRAW", a: pick(n, "da", ["流局です。", "ここで流局です。"]), b: pick(n, "db", ["点は動きません。", "この局は点が入りません。"])};
+    else { const sc = vidScore(rec, me, "end", 1), w = res.winner, wk = res.koma ? q(res.koma) + "で" : "";
+      out.end = {ty: "ROUND_WIN", a: pick(n, "wa", [nm(w) + "が" + wk + "上がり、", wk ? nc(w) + wk + "上がり、" : nm(w) + "が上がり、"]) + (res.pts || 0) + "点です。",
+        b: sc.win ? pick(n, "wb", ["これで" + sc.win + "の勝ちです。", sc.win + "が試合に勝ちました。"]) : res.dbl ? pick(n, "wb", ["同じ駒の組での上がりで、点は倍です。", "伏せた駒と同じ駒で上がったので、点は倍です。"])
+          : pts ? "あなた組あと" + Math.max(0, sc.tg - sc.a[0]) + "点、相手組あと" + Math.max(0, sc.tg - sc.a[1]) + "点。" : tm(w) + "の上がりです。"}; }
     mm[key] = out; return out;
   }
   /* v249.7 VO: 実況の読み上げ（設計書 v1.1 §9 の段 A）。作った動画をこの画面で再生する時だけ、端末の声（Web Speech）で 2 行を読む。
@@ -23731,7 +23757,7 @@ if (typeof document !== "undefined") (() => {
       if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
   /* v249.10 VV: 段 B の声（VOICEVOX:ずんだもん・四国めたん）。字幕の文の部品を前もって作った MP3 のパック（vo.<sha12>.bin）を読み、時間割と MP4 の音に使う */
-  const VVO = {URL: "vo.018e02510710.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
+  const VVO = {URL: "vo.bf9303410c7f.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
     NOTE: "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。動画を上げる時は、説明にも「VOICEVOX:ずんだもん・四国めたん」と書いてください。"};
   function vidVoLoad() {   /* パックを 1 度だけ読む。頭は "GVO1"・u32（頭の JSON の長さ）・JSON {credit, a: {文: [位置, 長さ, ms]}, b: {…}}・MP3 を並べた物 */
     if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(b => {
@@ -30338,6 +30364,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.14", d: "2026-12-14", tag: "", tagJa: "動画", t: "動画の実況と解説の言い回しを増やし、リーチと上がり確定を伝えるようにしました", p: [
+      "攻めの後に手駒が 2 枚になると「リーチです」と言い、解説は「この攻めが通れば上がりです」などと伝えます。誰にも受けられない攻めでリーチの時（4 枚目の香・王玉の王など）は「上がりが決まりました」と伝えます。",
+      "王で受けた所は「王で切りました」と言い、打ち出し・かかり応え・し攻めなどの言い回しを足しました。同じ場面でも局ごとに言い方が変わります。声のデータを作り直したので、初めの 1 回だけ約 4 MB を読み直します。"]},
     {v: "v249.13", d: "2026-12-14", tag: "", tagJa: "動画", t: "立体（3D）の動画で、標準と最強のロボットも装甲の体にしました", p: [
       "標準は幅の広い重い装甲、最強は紺の重い装甲に金の差し色です。強い・通常より肩と前腕の装甲が大きくなっています。",
       "顔（アイコン）と頭の飾りはそのままです（最強は 3 つの目）。初心者・定石のみ・人物・クマ・人の席は今までどおりです。"]},
