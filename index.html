@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-cwuBIpoLsGQkiKp/zahKdXXzWgOK3x1wZIAPUh6Ds3w=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-/tkXNx6lRUsnkzGHlSn8JAC0QhMptOUKn9216ctXI8Q=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2801,7 +2801,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.20 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.20</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.21 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.21</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -24087,7 +24087,8 @@ if (typeof document !== "undefined") (() => {
         const run = through && through.seat === s && through.koma === k && (k === "香" || k === "し");
         const kk = kakari(s, k, atk) && !atk.some(h => h.seat === s && h.koma === k), myFirst = !atk.some(h => h.seat === s);
         const why = k === "王" ? "王の攻めは、誰にも受けられません。" : (seen[k] || 0) >= G.KOMA_COUNT[k] && !cut(k) ? "もう" + q(k) + "は残っていません。" : G.SEATS.every(x => x === s || size[x] < 2) ? "手駒が1枚では受けられません。" : "";
-        if (why) { const four = k !== "王" && seen[k] === G.KOMA_COUNT[k] && k !== "し";
+        if (size[s] === 0) ev.push({ty: "FINISH", pr: 90, a: pick(i, "fa", [nc(s) + q(k) + "で上がりです。", nc(s) + "最後の一枚は" + q(k) + "です。"]), b: pick(i, "fb", ["手駒がなくなりました。", "これで手駒は0枚です。"])});
+        else if (why) { const four = k !== "王" && seen[k] === G.KOMA_COUNT[k] && k !== "し";
           const sa = k === "王" ? (k0 === 0 ? pick(i, "sa", [nc(s) + "王玉です。", nc(s) + "王で攻めます。"]) : nc(s) + "王で攻めます。")
             : four ? pick(i, "sa", [VCM.NUM[G.KOMA_COUNT[k]] + "枚目の" + q(k) + "です。", nc(s) + "最後の" + q(k) + "で攻めます。"]) : nc(s) + q(k) + "で攻めます。";
           if (size[s] === 2) ev.push({ty: "UP_SURE", pr: 95, a: sa + "リーチです。", b: why + pick(i, "sb", ["上がりが決まりました。", "これで上がり確定です。", nm(s) + "の上がりが決まりました。"])});
@@ -24108,9 +24109,9 @@ if (typeof document !== "undefined") (() => {
             : {ty: "PASS_ALL", pr: 45, a: pick(i, "pa", ["誰も受けません。", "全員なしです。", "攻めが通りました。"]), b: pick(i, "pb", [nm(ps) + "がもう一度攻めます。", nm(ps) + "が伏せて、もう一度攻めます。"])});
           through = pend; pend = null; }
       }
-      if (king && !ev.some(e => /KING|SURE/.test(e.ty))) ev.push(king === 2 ? {ty: "LAST_KING", pr: 85, a: "二枚目の王が出ました。", b: "これで王は二枚とも出ました。もう王では切れません。"}
+      if (king && !ev.some(e => /KING|SURE|FINISH/.test(e.ty))) ev.push(king === 2 ? {ty: "LAST_KING", pr: 85, a: "二枚目の王が出ました。", b: "これで王は二枚とも出ました。もう王では切れません。"}
         : {ty: "FIRST_KING", pr: 60, a: "王が出ました。", b: "見えている王は、これで一枚です。"});
-      if (pub && k !== "王" && k !== "し" && seen[k] === G.KOMA_COUNT[k] && !ev.some(e => /SURE/.test(e.ty))) ev.push({ty: "EXHAUST", pr: 60, a: pick(i, "xa", [q(k) + "は" + VCM.NUM[G.KOMA_COUNT[k]] + "枚とも出ました。", "これで" + q(k) + "は出切りました。"]),
+      if (pub && k !== "王" && k !== "し" && seen[k] === G.KOMA_COUNT[k] && !ev.some(e => /SURE|FINISH/.test(e.ty))) ev.push({ty: "EXHAUST", pr: 60, a: pick(i, "xa", [q(k) + "は" + VCM.NUM[G.KOMA_COUNT[k]] + "枚とも出ました。", "これで" + q(k) + "は出切りました。"]),
         b: pick(i, "xb", ["もう" + q(k) + "は誰の手にも残っていません。", "もう" + q(k) + "では受けられません。"])});
       ev.sort((x, y) => y.pr - x.pr);
       const c = ev.find(e => e.pr >= 55 ? (e.pr >= 80 || !(i - (last[e.ty] == null ? -9 : last[e.ty]) < 4)) : i - lastCue >= 4);   /* 優先 55 以上・同じ種は 3 手の間を空ける（80 以上は除く）・低い物は前 3 手に実況が無い時だけ */
@@ -24168,7 +24169,7 @@ if (typeof document !== "undefined") (() => {
       if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
   /* v249.10 VV: 段 B の声（VOICEVOX:ずんだもん・四国めたん）。字幕の文の部品を前もって作った MP3 のパック（vo.<sha12>.bin）を読み、時間割と MP4 の音に使う */
-  const VVO = {URL: "vo.bf9303410c7f.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
+  const VVO = {URL: "vo.3b8a8956415e.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
     NOTE: "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。動画を上げる時は、説明にも「VOICEVOX:ずんだもん・四国めたん」と書いてください。"};
   function vidVoLoad() {   /* パックを 1 度だけ読む。頭は "GVO1"・u32（頭の JSON の長さ）・JSON {credit, a: {文: [位置, 長さ, ms]}, b: {…}}・MP3 を並べた物 */
     if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(b => {
@@ -30884,6 +30885,8 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.21", d: "2026-12-15", tag: "", tagJa: "動画", t: "動画の実況で、上がりの攻めを「王玉です」などと言い誤る事があったのを直しました", p: [
+      "最後の 1 枚で攻めて上がる時に、王しか残っていないと王で攻めるしかないのに「王玉です」「王の攻めは誰にも受けられません」「もう一度攻められます」と言う事がありました。上がりの攻めは「〜で上がりです」と伝えるようにしました。声のデータを作り直したので、初めの 1 回だけ約 4 MB を読み直します。"]},
     {v: "v249.20", d: "2026-12-15", tag: "", tagJa: "振り返り", t: "振り返りの別案を残せるようにしました", p: [
       "振り返りで作った別案は、閉じた時にこの端末に残り（20 局まで）、同じ棋譜を開くと「保存した別案を開く」で戻せます。別案に名前を付けられます。",
       "「検討データを書き出す」でファイルにでき、読み込む時は形と手を確かめてから開きます。本譜の棋譜・成績・学習は変わりません。"]},
