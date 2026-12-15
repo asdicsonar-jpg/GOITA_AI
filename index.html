@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-T7FxTnO4r7cKkrhwofMEbBbq4LuQ2SgX4uHYrkonLfI=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-l5FzIcFMcdn162fb4vZS75lfby8ZAsyRhnbKJBg9Z3I=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -150,6 +150,12 @@ button.btn.small::before{content:"";position:absolute;inset:-3px}
 .toggle .desc{display:block;font-size:.7rem;color:var(--gin);margin-top:4px;line-height:1.55;flex-basis:100%;width:100%}
 /* v247.14 AJ: 調整の窓。項目の説明は 1 行だけ見せ、「説明を表示」で全部開く（文は前のまま DOM に在る） */
 #modal-body .aj-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:-6px 0 8px}
+#modal-body #aj-tabs{margin:0 0 12px}
+#modal-body #aj-tabs button,#modal-body #aj-b-coach button{min-height:44px}
+#modal-body[data-ajtab="basic"]>details.settings-group,#modal-body[data-ajtab="disp"]>details.settings-group:not([data-ajt="disp"]),#modal-body[data-ajtab="ai"]>details.settings-group:not([data-ajt="ai"]),#modal-body:not([data-ajtab="basic"])>#aj-basic{display:none}
+#modal-body #aj-basic .toggle select{display:block;width:100%;max-width:100%;margin-top:4px}
+#modal-body #aj-now{margin-top:10px}
+@media (forced-colors:active){#modal-body #aj-tabs button.on,#modal-body #aj-b-coach button.on{background:Highlight;color:HighlightText;border-color:Highlight;forced-color-adjust:none}}
 #modal-body .aj-bar .aj-hint{font-size:.7rem;color:var(--gin)}
 #modal-body:has(#aj-desc-btn) label.toggle>span{min-width:0;flex:1 1 0}
 #modal-body:has(#aj-desc-btn):not(.aj-full) label.toggle .desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -416,7 +422,52 @@ button:focus:not(:focus-visible){outline:none}
 #rot-band .rb-i{font-size:1.1rem;color:var(--shu)}
 #topbar-more{display:contents}
 #btn-more{display:none}
-#btn-joseki{display:none!important}    
+#btn-joseki{order:0}
+#home-tabs,#btn-home-adjust{display:none}
+#home-hd{position:absolute;top:0;left:4px;z-index:2;display:flex;gap:8px}
+#home-hd .setup-version{position:relative;top:auto;right:auto}
+#btn-quick-find::before{content:"";position:absolute;inset:-9px -4px}
+#setup-screen #ob-card{padding:14px 16px;border-color:var(--kin)}
+#setup-screen #ob-card h2{margin:0 0 4px;font-size:1rem}
+#setup-screen #ob-card .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px;margin-top:10px}
+#setup-screen #ob-card .actions .btn{min-height:48px;font-size:.85rem;line-height:1.35;padding-left:8px;padding-right:8px;white-space:normal}
+#setup-screen #hr-card{display:none;padding:14px 16px}
+#setup-screen #hr-card h2{margin:0 0 4px;font-size:.95rem}
+#setup-screen #hr-list{display:grid;gap:8px;margin-top:10px}
+#setup-screen #hr-list:empty{display:none}
+#setup-screen #hr-list .btn{min-height:44px;justify-content:flex-start;text-align:left;font-size:.85rem}
+#modal-body #qf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px;margin:10px 0 14px}
+#modal-body #qf-list .btn{min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left}
+#modal-body #qf-list .qf-s{font-size:.72rem;font-weight:400;color:var(--gin);letter-spacing:0}
+#modal-body #qf-back{margin:-4px 0 10px;min-height:44px}
+@media (min-width:1024px) and (pointer:coarse){#setup-screen .title-block{margin-top:34px}}
+@media (max-width:1023.98px){
+  #setup-screen[data-ht="review"]>#hr-card{display:block}
+  #setup-screen:not([data-ht="play"])>#ob-card{display:none!important}
+}
+@media (max-width:1023.98px){
+  #setup-screen{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  #home-tabs{display:block;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--ink1);border-top:1px solid var(--hair2);padding:0 6px env(safe-area-inset-bottom)}
+  #home-tabs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:480px;margin:0 auto}
+  #home-tabs button{position:relative;min-height:56px;padding:6px 2px;border:0;border-top:3px solid transparent;border-radius:0;background:none;color:var(--gin);font:inherit;font-size:.82rem;font-weight:600;letter-spacing:.04em;cursor:pointer}
+  #home-tabs button[aria-current="true"]{color:var(--kin);border-top-color:var(--kin)}
+  #home-tabs button:focus-visible{outline:2px solid var(--kin);outline-offset:-3px}
+  #setup-screen:has(#ent-miss:not([hidden]),#ent-srs:not([hidden]),#keiko-panel:not([style*="none"])) #home-tabs button[data-ht="review"]::after{content:"";position:absolute;top:9px;right:calc(50% - 2.6em);width:6px;height:6px;border-radius:50%;background:var(--kin)}
+  #btn-home-adjust{display:inline-flex}
+  html:has(#setup-screen:not([style*="none"])){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  #btn-home-adjust::before{content:"";position:absolute;inset:-9px -6px}
+  #setup-screen:not([data-ht="play"]) #ent-ttl{display:none}
+  #setup-screen[data-ht="play"]>#tutorial-panel,#setup-screen[data-ht="play"]>#ent-panel,#setup-screen[data-ht="play"]>.footer-links,#setup-screen[data-ht="play"]>#keiko-panel,#setup-screen[data-ht="play"]>#btn-qr-scan,#setup-screen[data-ht="play"]>#btn-a11y-audit-setup{display:none!important}
+  #setup-screen[data-ht="learn"]>#matsuri-note,#setup-screen[data-ht="learn"]>#resume-panel,#setup-screen[data-ht="learn"]>#path-panel,#setup-screen[data-ht="learn"]>#ladder-panel,#setup-screen[data-ht="learn"]>#setup-go,#setup-screen[data-ht="learn"]>#setup-adv,#setup-screen[data-ht="learn"]>#setup-note,#setup-screen[data-ht="learn"]>#keiko-panel,#setup-screen[data-ht="learn"]>#btn-qr-scan,#setup-screen[data-ht="learn"]>#btn-a11y-audit-setup{display:none!important}
+  #setup-screen[data-ht="review"]>#matsuri-note,#setup-screen[data-ht="review"]>#resume-panel,#setup-screen[data-ht="review"]>#path-panel,#setup-screen[data-ht="review"]>#ladder-panel,#setup-screen[data-ht="review"]>#setup-go,#setup-screen[data-ht="review"]>#setup-adv,#setup-screen[data-ht="review"]>#setup-note,#setup-screen[data-ht="review"]>#tutorial-panel,#setup-screen[data-ht="review"]>.footer-links,#setup-screen[data-ht="review"]>#btn-qr-scan,#setup-screen[data-ht="review"]>#btn-a11y-audit-setup{display:none!important}
+  #setup-screen[data-ht="tools"]>#matsuri-note,#setup-screen[data-ht="tools"]>#resume-panel,#setup-screen[data-ht="tools"]>#path-panel,#setup-screen[data-ht="tools"]>#ladder-panel,#setup-screen[data-ht="tools"]>#setup-go,#setup-screen[data-ht="tools"]>#setup-adv,#setup-screen[data-ht="tools"]>#setup-note,#setup-screen[data-ht="tools"]>#tutorial-panel,#setup-screen[data-ht="tools"]>.footer-links,#setup-screen[data-ht="tools"]>#keiko-panel{display:none!important}
+  #setup-screen[data-ht="learn"] .ent-grid>button:not(#ent-help):not(#ent-patterns):not(#ent-puzzle):not(#ent-drill):not(#ent-joseki){display:none!important}
+  #setup-screen[data-ht="review"] .ent-grid>button:not(#ent-career):not(#ent-games):not(#ent-miss):not(#ent-srs){display:none!important}
+  #setup-screen[data-ht="tools"] .ent-grid>button:not(#ent-kifuvid):not(#ent-editor):not(#ent-adjust){display:none!important}
+  body:has(#setup-screen:not([style*="none"])) #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media (max-width:1023.98px) and (pointer:coarse){#setup-screen .title-block{margin-top:34px}}
+@media (max-width:1023.98px) and (forced-colors:active){#home-tabs button{border-top-color:Canvas}#home-tabs button[aria-current="true"]{color:Highlight;border-top-color:Highlight}#setup-screen #home-tabs button[data-ht="review"]::after{background:Highlight}}    
  
 
 
@@ -2516,6 +2567,8 @@ body.theme-hc #setup-screen .ladder-btn.on::after,body.theme-hc #setup-screen .l
 #daily-row[data-st=quit]::after{content:"途中";color:var(--gin)}
 #setup-screen .ent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #setup-screen .ent-grid .btn{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px}
+#setup-screen .ent-grid .btn[data-sub]::after{content:attr(data-sub);font-size:.68rem;font-weight:400;line-height:1.3;color:var(--gin);text-align:center;letter-spacing:0}
+#ent-patterns{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2.5' y='4' width='6' height='12' rx='1.5'/%3E%3Crect x='11.5' y='4' width='6' height='12' rx='1.5'/%3E%3C/svg%3E")}
 #setup-screen .ent-grid .btn::before{content:"";width:20px;height:20px;flex:none;background:currentColor;opacity:.85;
   -webkit-mask:var(--ent-i) center/contain no-repeat;mask:var(--ent-i) center/contain no-repeat}
 #ent-career{--ent-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M10 2.5A7.5 7.5 0 0 1 17.5 10H10z' fill='%23000'/%3E%3C/svg%3E")}
@@ -2819,10 +2872,11 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 </div>
 
 <!-- ================= 設定画面 ================= -->
-<div id="setup-screen">
+<div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.34 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.34</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.38 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.38</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+  <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
@@ -2852,6 +2906,11 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
   </div>
   <!-- v220.30 PATH: はじめての方の順番（① 短い入門 → ② ガイド → ③ 助言つき練習 → ④ 実戦）。1 行。次の 1 つを目立たせ、済んだ所に ✓。4 つとも済んだら隠す。
        出ている間はガイドの枠を「この設定で」の下へ移し、開始ボタンの位置（入門 S-23・390×844 で上端 798 以下）を変えない -->
+  <div class="panel setup-card" id="ob-card" role="group" aria-labelledby="ob-ttl" hidden>
+    <h2 class="serif" id="ob-ttl">ごいたへようこそ</h2>
+    <p class="desc">今の段階を選ぶと、相手の強さと助言の量を合わせます。</p>
+    <div class="actions"><button type="button" class="btn primary" id="ob-beginner">はじめて・ルールから知る</button><button type="button" class="btn" id="ob-exp">ルールは知っている・すぐ打つ</button></div>
+  </div>
   <div class="panel setup-card path-card" id="path-panel" role="group" aria-labelledby="path-ttl" hidden>
     <div class="path-row"><span class="path-ttl serif" id="path-ttl">はじめての方の順番</span><ol class="path-steps" id="path-steps"></ol></div>
   </div>
@@ -2918,6 +2977,11 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
     <div class="actions" id="watchrec-row" style="display:none"><button class="btn" id="btn-watchrec">録画して観戦</button></div>
     <p class="desc" id="watchrec-note" style="display:none">画面の録画が始まってから、観戦（全席AI）を配ります。最初の1手から録れ、試合が決まる（先取点に届く）まで録り続けます。結果を映してから録画を自動で止めて、保存・共有の窓を開きます（パソコンのブラウザだけ・長くても20分まで）。<span id="watchrec-reveal"></span></p>
     <p class="desc">席の構成・先取点は下の「詳しい設定」で、AI・助言・盤面の表示は「調整」で変えられます。</p>
+  </div>
+  <div class="panel setup-card" id="hr-card" role="group" aria-labelledby="hr-ttl">
+    <h2 class="serif" id="hr-ttl">最近の記録</h2>
+    <p class="desc" id="hr-sum"></p>
+    <div id="hr-list"></div>
   </div>
   <div class="panel setup-card ent-card" id="ent-panel" role="group" aria-labelledby="ent-ttl">
     <h2 class="serif" id="ent-ttl">学ぶ・記録</h2>
@@ -3010,6 +3074,12 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
   </details>
   <button type="button" class="title-link setup-a11y-audit" id="btn-a11y-audit-setup">表示・読み上げの実機診断</button>
   <div id="setup-note">AIはあなたの伏せ駒の種類を見ません。五しの相談は公式どおり、保持者の相方が自分の手駒だけを見て判断します。</div>
+  <nav id="home-tabs" aria-label="はじめの画面の切り替え（選んだ種類の枠だけ上に出ます）"><div>
+    <button type="button" data-ht="play" aria-current="true">遊ぶ</button>
+    <button type="button" data-ht="learn" aria-current="false" tabindex="-1">学ぶ</button>
+    <button type="button" data-ht="review" aria-current="false" tabindex="-1">振り返る</button>
+    <button type="button" data-ht="tools" aria-current="false" tabindex="-1">ツール</button>
+  </div></nav>
   <div class="footer-links" role="group" aria-label="宇出津のごいた案内">
     <button type="button" class="title-link" id="btn-ushitsu-info">宇出津とごいた — 大会・保存会情報</button>
     <button type="button" class="title-link" id="btn-tour-checklist">宇出津へ出るまえに — 出場前チェックリスト</button>
@@ -3032,7 +3102,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
       <button class="btn small ghost" id="btn-ushitsu">宇出津と大会</button>
       <button class="btn small ghost" id="btn-puzzle">詰めごいた</button>
       <button class="btn small ghost" id="btn-joseki">定石</button>
-      <button class="btn small ghost" id="btn-patterns">定石</button>
+      <button class="btn small ghost" id="btn-patterns">基本の型</button>
       <div class="tbm-sep" role="separator" aria-hidden="true"></div>
       <div class="tbm-label" aria-hidden="true">記録</div>
       <button class="btn small ghost" id="btn-career">成績</button>
@@ -19584,7 +19654,7 @@ if (typeof document !== "undefined") (() => {
     _modalOnClose = null;   
     _modalBeforeClose = null;   
     _modalLocked = false;   
-    $("modal-body").classList.remove("sp-wide");   /* v249.22 SP: 棋譜プレイヤーの広い窓を、ほかの窓では戻す */
+    $("modal-body").classList.remove("sp-wide"); $("modal-body").removeAttribute("data-ajtab");   /* v249.36 AT: 調整のタブの印を、ほかの窓に残さない */   /* v249.22 SP: 棋譜プレイヤーの広い窓を、ほかの窓では戻す */
     $("modal-body").innerHTML = html;
     enhanceTouchLabels($("modal-body"));
     $("ov-modal").classList.add("show");
@@ -28530,6 +28600,78 @@ if (typeof document !== "undefined") (() => {
   function tutNextKey(p) { return TUT_ORDER.find(k => !(p.cleared || []).includes(k)) || null; }
   
   const PATH_GUIDE = ["jo", "uke", "fuse", "ou", "ten"];
+  /* v249.37 HT: はじめの画面のタブ。枠は動かさず、#setup-screen の data-ht で見せる枠を選ぶ（1024px 未満だけ CSS が効く。広い画面は前のまま全部見える）。
+     選んだタブは同じ起動の間だけ覚える（開き直すと「遊ぶ」）。 */
+  const HT_IDS = ["play", "learn", "review", "tools"];
+  function homeTab(t, focus) {
+    const s = $("setup-screen"), nav = $("home-tabs"); if (!s || !nav || HT_IDS.indexOf(t) < 0) return;
+    const was = s.getAttribute("data-ht"); s.setAttribute("data-ht", t); app._homeTab = t;
+    if (t === "review") { try { entRender(); } catch { /* 続ける */ } }   /* v249.38 HR: 成績の読み込みなどで増えた記録を、タブを開いた時に映す */
+    nav.querySelectorAll("[data-ht]").forEach(b0 => { const b = /** @type {any} */ (b0), on = b.getAttribute("data-ht") === t; b.setAttribute("aria-current", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    if (was !== t) { try { window.scrollTo(0, 0); } catch { /* 続ける */ } }
+  }
+  /* v249.38 OB: はじめての案内の札。この端末に goita_ の保存が 1 つも無い時（FIRST_RUN_DEVICE）で、まだ選んでいない間だけ出す。
+     選ぶと goita_onboard_v1 に "beginner"／"experienced" を書き、対局プリセットを合わせる。選ぶまで「はじめての方の順番」は出さない。 */
+  const OB_KEY = "goita_onboard_v1";
+  function obGet() { try { return DATA_STORAGE.getItem(OB_KEY) || ""; } catch { return ""; } }
+  function obPending() { return FIRST_RUN_DEVICE && !obGet(); }
+  function obRender() { const c = $("ob-card"); if (c) c.hidden = !obPending(); }
+  function obChoose(kind) {
+    try { DATA_STORAGE.setItem(OB_KEY, kind); } catch { /* 続ける */ }
+    try { applyLadderPreset(kind === "beginner" ? "beginner" : "practice"); ladderSync(); } catch { /* 続ける */ }
+    if (obPending()) { const c = $("ob-card"); if (c) c.hidden = true; app._obDone = kind; }   /* 保存できない端末でも、この起動の間は閉じる */
+    else obRender();
+    renderPathPanel(); homeTab("play", false);
+    const f = /** @type {any} */ (kind === "beginner" ? document.querySelector("#path-steps .next button") : $("btn-start"));
+    if (f && f.focus) { try { f.focus({preventScroll: true}); } catch { /* 続ける */ } }
+    toast(kind === "beginner" ? "「はじめて」に合わせました。① 入門から順にどうぞ。" : "「腕試し」に合わせました。「対局をはじめる」で始まります。");
+  }
+  /* v249.38 QF: やりたいことから探す（6 つの近道）。窓を開いた先には「← 探すに戻る」を足す（1 段だけ戻る） */
+  const QF_ITEMS = [["rule", "ルールを知りたい", "遊び方（図で 5 枚）"], ["guide", "操作しながら覚えたい", "体験ガイドの巻を順に"], ["play", "すぐ 1 局打ちたい", "対局プリセットを選んで「対局をはじめる」"],
+    ["puzzle", "終盤の問題を解きたい", "詰めごいた"], ["review", "打った局を見直したい", "過去の局を 1 手ずつ"], ["video", "棋譜から動画を作りたい", "棋譜の文字から 2D／3D の動画"]];
+  function qfBack() {
+    const m = $("modal-body"); if (!m || !$("ov-modal").classList.contains("show") || m.querySelector("#qf-back")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn small ghost"; b.id = "qf-back"; b.textContent = "← 探すに戻る";
+    b.addEventListener("click", () => { closeModal(); openQuickFind(); }); m.insertBefore(b, m.firstChild);
+  }
+  function qfGo(k) {
+    closeModal();
+    if (k === "rule") { const hb = $("btn-help"); if (hb) hb.click(); qfBack(); }
+    else if (k === "guide") { homeTab("learn", false); const tp = /** @type {any} */ ($("tutorial-panel")); if (tp) tp.open = true; const h = $("qs-guide-sub"); if (h) { try { h.focus({preventScroll: true}); h.scrollIntoView({block: "center"}); } catch { /* 続ける */ } } }
+    else if (k === "play") { homeTab("play", false); const b = $("btn-start"); if (b) { try { b.focus({preventScroll: true}); b.scrollIntoView({block: "center"}); } catch { /* 続ける */ } } }
+    else if (k === "puzzle") { openPuzzle(); qfBack(); }
+    else if (k === "review") { if (pglRecs().length) { openPastGames(); qfBack(); } else { homeTab("review", false); toast("保存してある局が、まだありません。1 局打つと、ここから見直せます。"); } }
+    else if (k === "video") { openKifuVideo(); qfBack(); }
+  }
+  function openQuickFind() {
+    const m = modal('<h2 class="serif">やりたいことから探す</h2><div id="qf-list" role="group" aria-label="やりたいこと"></div><div class="row"><button type="button" class="btn primary" id="qf-close">閉じる</button></div>');
+    const list = m.querySelector("#qf-list");
+    QF_ITEMS.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.setAttribute("data-qf", t[0]);
+      const a = document.createElement("span"); a.className = "qf-m"; a.textContent = t[1]; const s = document.createElement("span"); s.className = "qf-s"; s.textContent = t[2];
+      b.appendChild(a); b.appendChild(s); b.addEventListener("click", () => qfGo(t[0])); list.appendChild(b); });
+    /** @type {any} */ (m.querySelector("#qf-close")).onclick = closeModal;
+  }
+  /* v249.38 HR: 「振り返る」のタブの最近の記録（通算の 1 行と、新しい 3 局）。広い画面では出さない（前の並びのまま） */
+  function homeReviewRender() {
+    const sum = $("hr-sum"), list = $("hr-list"); if (!sum || !list) return;
+    const cs = app.career || [], eff = cs.filter(c => !c.hinted), t = eff.reduce((a, c) => ({h: a.h + (c.h || 0), ag: a.ag + (c.agree || 0)}), {h: 0, ag: 0});
+    const recs = pglRecs();
+    sum.textContent = !cs.length && !recs.length ? "まだ記録がありません。1 局打つと、ここに成績と見直せる局が出ます。"
+      : (cs.length ? "記録 " + cs.length + " 局" + (t.h ? "・判断の一致 " + (t.ag / t.h * 100).toFixed(0) + "%（助言なしの " + eff.length + " 局）" : "") + "。" : "") + (recs.length ? "新しい局から見直せます。" : "");
+    list.textContent = "";
+    recs.slice(0, 3).forEach(r => { const x = /** @type {any} */ (pglLabel(r, true)), b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.no + " — " + x.what;
+      b.addEventListener("click", () => { enterFromSetupScreen(); openReviewOn(r, 0); }); list.appendChild(b); });
+  }
+  function homeTabsInit() {
+    const nav = $("home-tabs"); if (!nav) return;
+    { const q = $("btn-quick-find"); if (q) q.addEventListener("click", () => openQuickFind()); }
+    { const a = $("ob-beginner"), e = $("ob-exp"); if (a) a.addEventListener("click", () => obChoose("beginner")); if (e) e.addEventListener("click", () => obChoose("experienced")); }
+    obRender();
+    const all = [...nav.querySelectorAll("[data-ht]")];
+    all.forEach((b, i) => { b.addEventListener("click", () => homeTab(b.getAttribute("data-ht"), false));
+      b.addEventListener("keydown", ev => { const k = /** @type {KeyboardEvent} */ (ev).key, d = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0; if (!d) return; ev.preventDefault(); homeTab(all[(i + d + all.length) % all.length].getAttribute("data-ht"), true); }); });
+    const aj = $("btn-home-adjust"); if (aj) aj.addEventListener("click", () => openAdjustFromSetup());
+  }
   function renderPathPanel() {
     const host = $("path-panel"), ol = $("path-steps"); if (!host || !ol) return;
     let q = {completed: false, practiceCompleted: false}, cl = [];
@@ -28537,6 +28679,7 @@ if (typeof document !== "undefined") (() => {
     const steps = [
       {label: "短い入門", short: "入門", sub: "5つの操作", done: !!q.completed, go: () => startQuickStart({})},
       {label: "ガイド", short: "ガイド", sub: "序の巻〜四の巻", done: PATH_GUIDE.every(k => cl.includes(k)), go: () => {
+        homeTab("learn", false);   /* v249.37 HT: ガイドの枠は「学ぶ」のタブに在る */
         const tp = $("tutorial-panel"); if (tp) tp.open = true;
         const h = $("qs-guide-sub"); if (h) { try { h.focus({preventScroll: true}); h.scrollIntoView({block: "center"}); } catch (e) {} } }},
       {label: "助言つき練習", short: "練習", sub: "1局", done: !!q.practiceCompleted, go: () => startQuickPractice()},
@@ -28545,7 +28688,7 @@ if (typeof document !== "undefined") (() => {
         if (b) { try { b.focus({preventScroll: true}); b.scrollIntoView({block: "center"}); } catch (e) {} } }}
     ];
     const next = steps.findIndex(s => !s.done);
-    host.hidden = next < 0;
+    host.hidden = next < 0 || obGet() === "experienced" || (obPending() && !app._obDone) || app._obDone === "experienced";   /* v249.38 OB: 案内の札を選ぶまでと、「ルールは知っている」を選んだ後は出さない */
     ol.innerHTML = "";
     const tp = $("tutorial-panel"), go = $("setup-go");   
     if (tp && go) { if (next >= 0) { if (go.nextElementSibling !== tp) go.after(tp); } else if (host.nextElementSibling !== tp) host.after(tp); }
@@ -29325,6 +29468,7 @@ if (typeof document !== "undefined") (() => {
       updateTutorialPanel(); renderKeikoPanel(); keikoEvalWeakAsync(); keikoEvalGradAsync();
       const tp = $("tutorial-panel");                                                             
       if (tp) tp.open = true;
+      homeTab("learn", false);   /* v249.37 HT: 短い入門の入口とガイドの枠は「学ぶ」のタブに在る */
       const target = opts.openGuide ? $("qs-guide-sub") : $("qs-entry-main");
       if (target) { try { target.focus({preventScroll: true}); target.scrollIntoView({block: "center"}); } catch (e) {} }
     }
@@ -30427,11 +30571,14 @@ if (typeof document !== "undefined") (() => {
     m.querySelector("#pgl-close").onclick = closeModal;
     m.querySelectorAll(".pgl-go").forEach(b => b.onclick = () => { const r = items[+b.dataset.n]; if (!r) return; closeModal(); enterFromSetupScreen(); openReviewOn(r, 0); });
   }
+  const ENT_SUB = {"ent-career": "一致率と通算の記録", "ent-help": "ルールと点を図で", "ent-puzzle": "終盤を解く問題", "ent-joseki": "合図・攻め・受け", "ent-patterns": "形の図鑑と例", "ent-drill": "相方との合図の練習",
+    "ent-adjust": "音・見た目・コーチ", "ent-kifuvid": "棋譜の文字から作る", "ent-games": "1 手ずつ見直す", "ent-miss": "逃した上がりを解く", "ent-srs": "時期が来た問題", "ent-editor": "好きな配りを作る"};   /* v249.35 ES */
   function entRender() {
     try {
       const mi = $("ent-miss"), sr = $("ent-srs");
       if (mi) mi.hidden = !(allMisses().length > 0);
       { const pg = $("ent-games"); if (pg) pg.hidden = !(pglRecs().length > 0); }
+      try { homeReviewRender(); } catch { /* 続ける */ }   /* v249.38 HR */
       if (sr) { const n = srsDue().length; sr.hidden = !(n > 0); if (n > 0) sr.textContent = "復習（" + n + " 問）"; }
     } catch (e) {}
   }
@@ -31649,6 +31796,20 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.38", d: "2026-12-15", tag: "", tagJa: "画面", t: "はじめての方への案内と、やりたいことから探す近道を足しました", p: [
+      "はじめて開いた端末では「ごいたへようこそ」の札が出ます。「はじめて」か「ルールは知っている」を選ぶと、相手の強さと助言の量を合わせます（前から使っている端末には出ません）。",
+      "上の「？ 探す」から、ルール・体験ガイド・すぐ 1 局・詰めごいた・過去の局・棋譜から動画へ行けます。",
+      "スマホの「振り返る」には、通算の記録の 1 行と新しい 3 局が出ます。"]},
+    {v: "v249.37", d: "2026-12-15", tag: "", tagJa: "画面", t: "スマホでは、はじめの画面を「遊ぶ」「学ぶ」「振り返る」「ツール」の 4 つに分けました", p: [
+      "画面の下の帯で切り替えます。開いた時は「遊ぶ」で、対局プリセットと「対局をはじめる」がすぐ出ます。",
+      "遊び方・詰めごいた・定石などは「学ぶ」、成績・過去の局・復習は「振り返る」、調整・局面エディタ・棋譜から動画・QR は「ツール」です。上の「⚙ 調整」からも調整を開けます。",
+      "パソコンなど広い画面は前のままです。"]},
+    {v: "v249.36", d: "2026-12-15", tag: "", tagJa: "画面", t: "調整の窓を「基本」「表示と操作」「AI 詳細」の 3 つに分けました", p: [
+      "調整を開くと、まず「基本」（コーチ濃度・AIの間合い・自動で「なし」・効果音・テーマ・駒の見た目）だけが出ます。",
+      "前からの項目は 1 つも減っていません。「表示と操作」「AI 詳細」に分かれて入っています。設定の保存も前のままです。"]},
+    {v: "v249.35", d: "2026-12-15", tag: "", tagJa: "画面", t: "対局中のメニューの「定石」を「基本の型」と「定石」に分け、はじめの画面の入口に 1 行の説明を付けました", p: [
+      "対局中のメニューで「定石」と出ていた釦は、開く窓（型の図鑑）に合わせて「基本の型」にしました。定石カタログを開く「定石」も対局中から開けます。",
+      "はじめの画面の「学ぶ・記録」の入口に、何ができるかを 1 行で添えました。「基本の型」の入口も足しました。"]},
     {v: "v249.34", d: "2026-12-15", tag: "", tagJa: "録画", t: "画面の録画（パソコン）で、前後を切る・名場面を 3D 実況動画にする・マイクの声を混ぜる、ができるようにしました", p: [
       "録画ができた窓の「前後を切る」で、始めと終わりを秒で選び、その区間だけの動画に替えられます。選んだ区間を再生しながら録り直すので、区間の長さだけ時間がかかります。",
       "「録画して観戦」で録った試合は、録画ができた窓の「この試合の名場面を 3D 実況動画にする」から、点の一番大きい局・最終局・倍付けの局（多くて 3 局）を、棋譜から立体・実況と解説つきの動画に作れます。",
@@ -32568,13 +32729,48 @@ if (typeof document !== "undefined") (() => {
   $("btn-career").addEventListener("click", openCareer);
   { const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };   /* v223.12 ENT */
     on("ent-help", () => { const hb = $("btn-help"); if (hb) hb.click(); });   /* v246.2 HL: はじめの画面の「遊び方」は対局中の上の帯の「遊び方」と同じ窓 */
+    { const jk = $("ent-joseki");   /* v249.35 ES: 型の図鑑の入口（対局中の「基本の型」と同じ窓）と、入口ごとの 1 行の説明 */
+      if (jk && jk.parentNode && !$("ent-patterns")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "ent-patterns"; b.textContent = "基本の型"; b.addEventListener("click", () => openPatterns()); jk.parentNode.insertBefore(b, jk.nextSibling); }
+      Object.keys(ENT_SUB).forEach(id => { const b = $(id); if (b) b.setAttribute("data-sub", ENT_SUB[id]); }); }
     on("ent-career", () => openCareer()); on("ent-puzzle", () => openPuzzle()); on("ent-joseki", () => { const jb = $("btn-joseki"); if (jb) jb.click(); });
+    homeTabsInit();   /* v249.37 HT */
     on("ent-drill", () => openDrillList()); on("ent-adjust", () => openAdjustFromSetup()); on("ent-kifuvid", () => openKifuVideo()); on("setup-adj-open", () => openAdjustFromSetup()); on("ent-games", () => openPastGames()); on("ent-miss", () => openMissDrill()); on("ent-srs", () => srsReviewStart()); }
   $("file-career").addEventListener("change", ev => {
     if (ev.target.files[0]) loadCareer(ev.target.files[0]);
     ev.target.value = "";
   });
 
+  /* v249.36 AT: 調整の窓のタブ。群は消さず、選んだタブの群だけ見せる（隠れた欄も保存は同じ: cfgFormRead は id で読む）。
+     「基本」はよく触る 6 項目の写しで、変えると本物の欄（s-*）へ書き戻す。開いた時は「基本」（同じ起動の間は、前に見ていたタブ） */
+  const AJ_TABS = [["basic", "基本"], ["disp", "表示と操作"], ["ai", "AI 詳細"]], AJ_GROUP = ["disp", "ai", "disp", "disp", "disp", "ai"];
+  function ajTabsInit(m) {
+    const bar = m.querySelector(".aj-bar"), gs = [...m.querySelectorAll("details.settings-group")].filter(d => d.parentNode === m); if (!bar || gs.length !== AJ_GROUP.length) return;
+    gs.forEach((d, i) => d.setAttribute("data-ajt", AJ_GROUP[i]));
+    const q = sel => /** @type {any} */ (m.querySelector(sel));
+    const mk = (tag, cls, txt) => { const e = /** @type {any} */ (document.createElement(tag)); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+    const tabs = mk("div", "coach-tier"); tabs.id = "aj-tabs"; tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "調整の種類（選んだ種類の項目だけ下に出ます）");
+    AJ_TABS.forEach(t => { const b = mk("button", "", t[1]); b.type = "button"; b.setAttribute("data-ajt", t[0]); tabs.appendChild(b); });
+    const box = mk("div"); box.id = "aj-basic";
+    const cw = mk("div", "coach-tier-wrap"), lb = mk("div", "lbl2", "コーチ濃度"), cb = mk("div", "coach-tier"); cb.id = "aj-b-coach"; cb.setAttribute("role", "group"); cb.setAttribute("aria-label", "コーチ濃度");
+    [["off", "オフ"], ["std", "標準"], ["full", "詳しい"]].forEach(t => { const b = mk("button", "", t[1]); b.type = "button"; b.setAttribute("data-tier", t[0]); cb.appendChild(b); });
+    cw.appendChild(lb); cw.appendChild(cb); cw.appendChild(mk("div", "desc", "オフ＝案内なし／標準（既定）＝ヒントと手がかり／詳しい＝推奨手・候補手・カウントまで。1 つずつ決めるには「表示と操作」の「① コーチ」へ。")); box.appendChild(cw);
+    const sel = (id, real, label) => { const r = q("#" + real); if (!r) return; const l = mk("label", "toggle", label), s = mk("select"); s.id = id; s.setAttribute("data-real", real); [...r.options].forEach(o => s.add(new Option(o.textContent, o.value))); l.appendChild(s); box.appendChild(l);
+      s.addEventListener("change", () => { r.value = s.value; r.dispatchEvent(new Event("change", {bubbles: true})); }); };
+    const chk = (id, real, label) => { const r = q("#" + real); if (!r) return; const l = mk("label", "toggle"), c = mk("input"); c.type = "checkbox"; c.id = id; c.setAttribute("data-real", real); l.appendChild(c); l.appendChild(mk("span", "", label)); box.appendChild(l);
+      c.addEventListener("change", () => { if (r.checked !== c.checked) r.click(); }); };
+    sel("aj-b-speed", "s-speed", "AIの間合い（AIが打つまでの待ち時間）"); chk("aj-b-autopass", "s-autopass", "受けられない時は自動で「なし」"); chk("aj-b-sound", "s-sound", "効果音");
+    sel("aj-b-theme", "s-theme", "テーマ（配色）"); sel("aj-b-komastyle", "s-komastyle", "駒の見た目");
+    { const now = ($("setup-summary") || {}).textContent || "", p = mk("p", "note", (now ? "今の対局の設定: " + now.trim().split("。")[0] + "。" : "") + "席の強さと先取点は、はじめの画面の「対局プリセット」と「詳しい設定」で変えます。文字の大きさは上の「対局の文字を大きく」。"); p.id = "aj-now"; box.appendChild(p); }
+    bar.after(tabs); tabs.after(box);
+    const sync = () => { box.querySelectorAll("[data-real]").forEach(e0 => { const e = /** @type {any} */ (e0), r = q("#" + e.getAttribute("data-real")); if (!r) return; if (e.type === "checkbox") e.checked = !!r.checked; else e.value = r.value; });
+      let any = false; cb.querySelectorAll("button").forEach(b => { const r = q('#s-coachtier [data-tier="' + b.getAttribute("data-tier") + '"]'), on = !!(r && r.classList.contains("on")); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (on) any = true; });
+      lb.textContent = "コーチ濃度" + (any ? "" : "（カスタム）"); };
+    cb.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const r = q('#s-coachtier [data-tier="' + b.getAttribute("data-tier") + '"]'); if (r) r.click(); sync(); }));
+    const show = (t, focus) => { m.setAttribute("data-ajtab", t); app._ajTab = t; tabs.querySelectorAll("button").forEach(b0 => { const b = /** @type {any} */ (b0), on = b.getAttribute("data-ajt") === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); sync(); };
+    tabs.querySelectorAll("button").forEach((b, i, all) => { b.addEventListener("click", () => show(b.getAttribute("data-ajt"), false));
+      b.addEventListener("keydown", ev => { const k = /** @type {KeyboardEvent} */ (ev).key, d = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0; if (!d) return; ev.preventDefault(); show(all[(i + d + all.length) % all.length].getAttribute("data-ajt"), true); }); });
+    show(AJ_TABS.some(t => t[0] === app._ajTab) ? app._ajTab : "basic", false);
+  }
   $("btn-settings").addEventListener("click", () => {
     const m = modal(`
       <h2 class="serif">調整</h2>
@@ -32793,7 +32989,8 @@ if (typeof document !== "undefined") (() => {
       renderSetupSummary(); vidWatchRecNote();   /* v243.10 MV: はじめの画面の概要・プリセットの印・録画の一言を今の設定に */
       renderAll();
     };
-    _modalBeforeClose = commitAdjust;
+    _modalBeforeClose = () => { commitAdjust(); m.removeAttribute("data-ajtab"); };   /* v249.36 AT */
+    ajTabsInit(m);
     m.querySelector("#s-close").onclick = () => closeModal();
   });
   
