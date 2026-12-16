@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-DI3BT+FQnoRqMjDaXmq0vRLcop2d/hAqSJLiRoc4N8k=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-tFv9yhk3j5b1Rs6ox8hFAGec/PK1u3MP+/9lma1fSuI=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2881,7 +2881,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.39 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.39</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.41 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.41</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -12713,6 +12713,7 @@ if (typeof document !== "undefined") (() => {
     livebar: {label: "形勢バー（対局中の勝率）", desc: "対局中、この局のあなた組の勝率を盤上のバーで表示（将棋の評価バー風）。相手の手駒は使わない自分の視点の推定です。"},
     riverseq: {label: "場に手数の番号を表示", desc: "場に出た駒へ「何手目か」の通し番号を小さく重ねます。カウンティングや振り返りの読みに便利（既定OFF）。"},
     aiIcon: {label: "AIのアイコンを席に表示", desc: "対局中、AIの席の名前の前に強さのアイコン（初心者・定石のみ・標準・強い・強いの派生型・最強）を出します（既定OFF）。"},
+    board3dCh: {label: "3Dの卓に相方と相手の人形を出す", desc: "「盤面を3Dで表示」がオンの時、相方と相手の席に AI の人形が座り、手を伸ばして駒を出します（既定OFF）。人形が入るように、卓は少し小さく映ります。"},
     board3d: {label: "盤面を3Dで表示", desc: "対局の盤面を立体の卓で表示します。手前に並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（既定OFF）。体験ガイドの間と、3Dを描けない端末では、ふつうの盤面のままです。"},
     passHist: {label: "直前の「なし」を席カードに表示", desc: "各席が最近「なし」で通した攻め駒を名札の下に小さく並べます（青＝相方の攻め、朱＝敵の攻め。既定OFF）。"},
     watchReveal: {label: "観戦時に4席の手駒を公開", desc: "観戦（全席AI）のときだけ、全員の手駒と伏せ駒を表向きで表示します。人間が打つ対局では働きません（既定OFF）。"},
@@ -12767,7 +12768,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -20336,7 +20337,8 @@ if (typeof document !== "undefined") (() => {
       if (srV === "detail" && !isHuman(seat) && app.cfg.explain && a.why) srMsg += `。${termPlain(a.why)}`;
       announce(srMsg);
     }
-    if (app.cfg.sound) { const _sm = {attack: sound.place, receive: sound.receive, bury: sound.bury, pass: sound.pass}[a.type]; if (_sm) _sm(a.koma); }   
+    if (app.cfg.sound) { const _sm = {attack: sound.place, receive: sound.receive, bury: sound.bury, pass: sound.pass}[a.type], _d = pbLandWait(a.type), _k = a.koma;   /* v249.40 PA: 3D の盤面では、音は駒が着いた時に鳴らす */
+      if (_sm) { if (_d > 0) setTimeout(() => { try { _sm(_k); } catch { /* 音は無くても続ける */ } }, _d); else _sm(_k); } }   
     if (isHuman(seat) && a.type === "pass") haptic("pass");
     if (a.type === "pass") floatSeatLabel(seat, "なし", "nashi");   
     if (app.cfg.explain && !isHuman(seat) && a.why) log(`　└ ${termPlain(a.why)}`, false, "ai-note");
@@ -25394,6 +25396,7 @@ if (typeof document !== "undefined") (() => {
     };
     V3.pose = {}; V3.at = {}; V3.atN = {}; V3.hb = {}; V3.hbN = {}; void ik0;   /* v249.12 AT: 装甲の腕の届き（err）とつかみ（hold）・描いた回数と三角の数（試験が読む） */   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
     G.SEATS.forEach(seat => {
+      if (ctx.skip && ctx.skip[seat]) return;   /* v249.41 PD: 3D の盤面で自分が打つ時は、手前の席（自分）の腕を描かない */
       const tier = vid3dTier(rec, seat), C = V3C[tier], m = C.m, P = vid3dPose(seat, tier, m, ctx), base = vid3dChAt(seat); V3.pose[seat] = P;
       const W = M.mul(M.tr(base.x, 0, base.z), M.mul(M.ry(base.a), M.sc(V3.CK, V3.CK, V3.CK)));   /* 人形の座標 → 卓（大きさ V3.CK） */
       const K = V3.CK, at = V3AT[tier] || null, hl0 = P.hand ? vid3dLoc(seat, P.hand.to) : null, hl1 = hl0 ? [hl0[0] / K, hl0[1] / K] : null, ch = P.cheer || 0;
@@ -25635,7 +25638,13 @@ if (typeof document !== "undefined") (() => {
      描くのは局面が変わった時と、直前の 1 手が動く間（約 0.36 秒）だけ（動かしっぱなしにしない＝スマホでも軽い）。
      自分の手駒は手前に大きく並べ、押した駒は 2D の手駒の列（#hand・見えなくしてあるが読み上げとキーボードには残る）の同じ駒へ渡す。
      2D の盤（#board）は消さずに隠すだけなので、対局の流れ・記録・成績は 2D と同じ。体験ガイドの間は吹き出しが 2D の盤を指すので 3D にしない。 */
-  const PB = {cv: null, cx: null, on: false, raf: 0, n: -1, gk: "", anim: null, hands: {}, hit: [], vp: null, fitK: "", warned: false, dn: null, last: null, draws: 0, ms: 0, mvN: 0, aria: ""};
+  const PB = {cv: null, cx: null, on: false, raf: 0, n: -1, gk: "", anim: null, hands: {}, hit: [], vp: null, fitK: "", warned: false, dn: null, last: null, draws: 0, ms: 0, mvN: 0, aria: "",
+    cp: null, deal: null, over: null, ph: "", fz: null, zm: null, gw: null, camMv: false, seal: "", sndN: 0, landN: 0, dealN: 0, fzN: 0,
+    crec: null, cctx: null, chm: null, chn: -1, chN: 0, chL: 0, chErr: ""};   /* v249.41 PD: 人形（席の形・姿勢の元・手を伸ばす 1 手・描いた回数） */
+  function pbCh() { return PB.on && !!app.cfg.board3dCh; }   /* v249.40 PA・PC: 配り・局の終わり・寄り・番の光の覚えと、煙が読む数 */
+  function pbEz(q) { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); }
+  function pbLand(type) { return Math.round(Math.min({bury: 420, receive: 340, attack: 390}[type] || 340, Math.max(150, (app.cfg.speed || 850) * 0.55))); }   /* v249.40 PA: 駒が着くまでの長さ（3D の動画と同じ 伏せ 420・受け 340・攻め 390ms。AI の速さが速い時は縮む） */
+  function pbLandWait(type) { if (!PB.on || app.review || !type || type === "pass" || _flipReduced()) return 0; PB.sndN++; return pbLand(type); }
   const PBR = ["S", "E", "N", "W"];   /* 席の回り（自分の席を手前に回す） */
   function pbMe() { return app.humanSeat || "S"; }
   function pbVs(seat) { return PBR[(PBR.indexOf(seat) - PBR.indexOf(pbMe()) + 4) % 4]; }
@@ -25649,17 +25658,34 @@ if (typeof document !== "undefined") (() => {
     if (ok && V3.gl.isContextLost()) ok = false;
     if (want && !ok && !PB.warned) { PB.warned = true; toast("この端末では 3D の盤面を描けないので、ふつうの盤面で続けます。"); }
     if (PB.on !== ok) { PB.on = ok; document.body.classList.toggle("b3d-on", ok); wrap.hidden = !ok; PB.n = -1; PB.anim = null; try { fitBoardToHeight(); } catch { /* 続ける */ } }
+    if (ok && app.cfg.board3dCh && !PB.chL) { PB.chL = 1; const pr = vid3dChLoad(); if (pr && pr.then) pr.then(() => { PB.chL = 2; if (PB.on) pbReq(); }, () => { PB.chL = 2; }); }   /* v249.41 PD: 顔の絵ができたら描き直す */
     if (ok) pbReq();
   }
-  function pbCam(w, h) {   /* 卓の全部（自分の大きい手駒まで）が入る一番近い所。画面の形ごとに 1 度だけ決める */
-    const k = w + "x" + h; if (PB.fitK === k && PB.vp) return PB.vp;
+  function pbCam(w, h) {   /* 卓の全部（自分の大きい手駒まで）が入る一番近い所。画面の形ごとに 1 度だけ決める */   /* v249.40 PC: 戻り値は {e（目）, c（見る先）} */
+    const ch = pbCh(), k = w + "x" + h + (ch ? "c" : ""); if (PB.fitK === k && PB.cp) return PB.cp;
     const c = [0, 0, 0.55], el = 1.02, pts = [[-4.85, 0.3, -4.75], [4.85, 0.3, -4.75], [0, 0.3, -4.75], [-4.85, 0.3, 6.05], [4.85, 0.3, 6.05], [0, 0.3, 6.05], [-4.85, 0.3, 0], [4.85, 0.3, 0]];
-    let vp = null;
+    if (ch) { pts.push([-1.2, 3.2, -6.2], [1.2, 3.2, -6.2]); if (w / h >= 1.15) pts.push([-6.4, 3.2, -0.9], [6.4, 3.2, 0.9]); else pts.push([-5.7, 1.3, 0], [5.7, 1.3, 0]); }   /* v249.41 PD: 向かいの人形の頭まで入れる。横長の画面は左右の人形の頭まで・縦長の画面は左右の人形の腕と肩まで（卓が小さくなり過ぎないように） */
+    let e = [0, 9, 9];
     for (let d = 9; d <= 44; d += 0.25) {
-      vp = V3M.mul(V3M.persp(0.62, w / h, 1, 90), V3M.look([0, Math.sin(el) * d, c[2] + Math.cos(el) * d], c));
-      const m = vp; if (pts.every(p => { const q = V3M.xf(m, p); return Math.abs(q[0]) <= 0.97 && q[1] >= -0.97 && q[1] <= 0.9; })) break;
+      e = [0, Math.sin(el) * d, c[2] + Math.cos(el) * d];
+      const m = V3M.mul(V3M.persp(0.62, w / h, 1, 90), V3M.look(e, c)); if (pts.every(p => { const q = V3M.xf(m, p); return Math.abs(q[0]) <= 0.97 && q[1] >= -0.97 && q[1] <= 0.9; })) break;
     }
-    PB.fitK = k; PB.vp = vp; return vp;
+    PB.fitK = k; PB.cp = {e, c}; return PB.cp;
+  }
+  /* v249.40 PC: 今のカメラ。自分の番は手駒の方へ少し寄る・リーチと上がりはその席へ寄って戻る・局の始めは高い所から降りる。
+     動かすのは番が自分へ来た時／離れた時と勝負所だけ（毎手は動かさない）。動きを減らす設定では、いつも pbCam の所から動かない */
+  function pbView(w, h, st, now, rm) {
+    const b = pbCam(w, h), L = (x, y, t) => x.map((v, i) => v + (y[i] - v) * t); let e = b.e.slice(), c = b.c.slice(), mv = false;
+    const me = pbMe(), tgt = !rm && pbBig(me) && st.actor === me && st.phase !== "over" && !PB.deal ? 1 : 0;
+    if (!PB.zm) PB.zm = {v: tgt, a: tgt, b: tgt, t0: 0};
+    const z = PB.zm; if (z.b !== tgt) { z.a = z.v; z.b = tgt; z.t0 = now; }
+    { const q = rm ? 1 : Math.min(1, (now - z.t0) / 420); z.v = z.a + (z.b - z.a) * pbEz(q); if (q < 1) mv = true; }
+    if (z.v > 0) { const H = [0, 0, 4.4]; e = L(e, H, 0.07 * z.v); c = L(c, H, 0.16 * z.v); }
+    const f = PB.fz;
+    if (f && rm) PB.fz = null;
+    else if (f) { const dt = now - f.t0; if (dt >= f.T) PB.fz = null; else { const kz = f.z * pbEz((dt - f.d) / 500) * pbEz((f.T - dt) / 380); if (kz > 0) { e = L(e, f.p, kz); c = L(c, f.p, Math.min(1, kz * 1.3)); } f.k = kz; mv = true; } }
+    if (PB.deal && !rm) { const u = 1 - pbEz((now - PB.deal.t0) / 800); if (u > 0) { e = [e[0], e[1] + 4.5 * u, e[2] - 2.2 * u]; mv = true; } }
+    PB.camMv = mv; PB.vp = V3M.mul(V3M.persp(0.62, w / h, 1, 90), V3M.look(e, c)); return PB.vp;
   }
   function pbItems(st, reveal) {   /* 今の局面の駒の並び。{x, z, yaw, k（"" は裏）, down, sc, tint, lift, …}。自分の伏せ駒は裏向きのまま、字の札を上に重ねる（lbl） */
     const items = [], tray = $("hand"), ae = document.activeElement;
@@ -25692,11 +25718,16 @@ if (typeof document !== "undefined") (() => {
     gl.viewport(0, 0, w, h); gl.clearColor(0.043, 0.078, 0.102, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(V3.pg); gl.bindVertexArray(V3.va); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, V3.tex); gl.uniform1i(u.uTex, 0);
     if (V3.sty !== komaSty()) { const sy = komaSty(); V3.sty = sy; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid3dAtlas(sy)); gl.generateMipmap(gl.TEXTURE_2D); }
-    const VP = pbCam(w, h);
+    const VP = PB.vp || pbView(w, h, displayState() || {}, performance.now(), true);   /* v249.40 PC: カメラは pbDraw が決めた物 */
     gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform3f(u.uL, -0.35, 1, 0.55); gl.uniform3f(u.uTint, 0, 0, 0);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
     gl.uniform1f(u.uMode, 3); gl.uniformMatrix4fv(u.uM, false, V3M.sc(20, 1, 20)); gl.drawArrays(gl.TRIANGLES, V3.n0, 6);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(u.uMode, 2);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    if (PB.gw && PB.gw.q > 0) {   /* v249.40 PC: 番の席の側の木枠を、組の色（自分の組＝藍・相手の組＝朱）で光らせる */
+      const vs = pbVs(PB.gw.s), p = vid3dAt(vs, 5.66, 0), cl = G.team(PB.gw.s) === G.team(pbMe()) ? [0.42, 0.6, 0.95] : [0.95, 0.42, 0.26], R = V3M.mul(V3M.tr(p[0], 0.003, p[1]), V3M.ry(V3S[vs].a));
+      gl.uniform1f(u.uMode, 0); gl.uniform4f(u.uCol, cl[0], cl[1], cl[2], 0.32 * PB.gw.q); gl.uniformMatrix4fv(u.uM, false, V3M.mul(R, V3M.sc(10.6, 1, 0.78))); gl.drawArrays(gl.TRIANGLES, V3.n0, 6);
+      gl.uniform4f(u.uCol, cl[0], cl[1], cl[2], 0.5 * PB.gw.q); gl.uniformMatrix4fv(u.uM, false, V3M.mul(R, V3M.sc(10.6, 1, 0.16))); gl.drawArrays(gl.TRIANGLES, V3.n0, 6); }
+    gl.uniform1f(u.uMode, 2);
     items.forEach(it => { const l = it.lift || 0, s = it.sc || 1; gl.uniform4f(u.uCol, 0, 0, 0, 0.42 / (1 + 3 * l));
       gl.uniformMatrix4fv(u.uM, false, V3M.mul(V3M.tr(it.x + 0.1 + l * 0.8, 0.004, it.z + 0.12 + l * 0.7), V3M.mul(V3M.ry(it.yaw), V3M.sc((1.15 + l * 1.2) * s, 1, (1.28 + l * 1.2) * s)))); gl.drawArrays(gl.TRIANGLES, V3.n0, 6); });
     gl.depthMask(true); gl.disable(gl.BLEND);
@@ -25713,6 +25744,9 @@ if (typeof document !== "undefined") (() => {
       else { if (V3.sty === "real" || V3.sty === "hen") gl.uniform4f(u.uCol, 0.80, 0.66, 0.40, 1); else gl.uniform4f(u.uCol, 0.90, 0.82, 0.60, 1); gl.drawArrays(gl.TRIANGLES, 18, 30); }
     });
     gl.uniform3f(u.uTint, 0, 0, 0);
+    if (pbCh() && PB.crec) {   /* v249.41 PD: 相方と相手の人形（3D の動画の人形をそのまま使う）。描けない時は人形なしで続ける */
+      try { gl.uniform1f(u.uMode, 0); vid3dChars(PB.crec, {}, null, items, PB.cctx || {}); PB.chN++; } catch (e) { PB.chErr = String(e); }
+      gl.uniform1f(u.uMode, 0); gl.uniform3f(u.uTint, 0, 0, 0); gl.bindTexture(gl.TEXTURE_2D, V3.tex); }
     return VP;
   }
   function pbDraw() {
@@ -25723,23 +25757,65 @@ if (typeof document !== "undefined") (() => {
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.height = ch + "px"; }
     const now = performance.now(), hs = st.history || [], gk = app.matchNo + ":" + app.gameNo + ":" + (app.review ? "r" : "");
     const reveal = app.review ? true : (app.tutReveal ? true : ((st.phase === "over" && !qsNoReveal()) || (!app.humanSeat && !!app.cfg.watchReveal)));
-    if (!app.review && PB.gk === gk && hs.length === PB.n + 1 && !_flipReduced()) {   /* 直前の 1 手: 手駒の所から置き場へ動かす */
+    const rm = _flipReduced(), newGk = PB.gk !== gk;
+    if (!app.review && !newGk && hs.length === PB.n + 1 && !rm) {   /* 直前の 1 手: 手駒の所から置き場へ動かす */   /* v249.40 PA: 弧を描く・長さは 3D の動画と同じ・着いた後に小さく弾む */
       const m = hs[hs.length - 1];
       if (m && m.act !== "pass") { const ph = PB.hands[m.seat] || [], big = pbBig(m.seat); let j = big ? ph.indexOf(m.koma) : ph.length - 1; if (j < 0) j = Math.max(0, ph.length - 1);
-        PB.anim = {t0: now, seat: m.seat, act: m.act, from: pbHandAt(m.seat, j, Math.max(1, ph.length), big), big}; PB.mvN++; }
-    } else if (PB.gk !== gk || hs.length !== PB.n) PB.anim = null;
+        PB.anim = {t0: now, A: pbLand(m.act), seat: m.seat, act: m.act, from: pbHandAt(m.seat, j, Math.max(1, ph.length), big), big, hit: 0}; PB.mvN++;
+        const nh = (st.hands[m.seat] || []).length;   /* v249.40 PC: 攻めて手駒が残り 1〜2 枚（リーチ）なら、着いた後にその席へ少し寄って戻る */
+        if (m.act === "attack" && nh >= 1 && nh <= 2 && st.phase !== "over") { const p = vid3dAt(pbVs(m.seat), 2.6, 0); PB.fz = {t0: now, d: PB.anim.A, T: PB.anim.A + 1500, z: 0.08, p: [p[0], 0, p[1]], why: "reach", k: 0}; PB.fzN++; } }
+    } else if (newGk || hs.length !== PB.n) PB.anim = null;
+    if (newGk) { PB.over = null; PB.fz = null; PB.ph = "";   /* v249.40 PA: 局の始めの配り（2D の配りの動きが出る時だけ＝「演出の長さ」が最小の時・練習・動きを減らす設定では出さない） */
+      PB.deal = !app.review && !rm && hs.length === 0 && st.phase !== "over" && dealAnimAllowed() && !!app._dealAnimUntil && now < app._dealAnimUntil + 400 ? {t0: now} : null; if (PB.deal) PB.dealN++; }
+    if (st.phase === "over" && PB.ph && PB.ph !== "over" && !app.review) {   /* v249.40 PA・PC: 局の終わり（伏せ駒と他家の手駒を返す・点の判子・上がりの駒へ寄って戻る） */
+      PB.over = {t0: now}; const r = app.lastWin, wr = r && !r.draw && r.winner ? (st.board[r.winner] || []) : null;
+      if (wr && !rm) { const p = vid3dAt(pbVs(r.winner), 3.1, (Math.max(0, wr.length - 1) - 1.5) * 0.8); PB.fz = {t0: now, d: 300, T: 2300, z: 0.11, p: [p[0], 0, p[1]], why: "end", k: 0}; PB.fzN++; } }
+    if (st.phase !== "over") PB.over = null;
+    PB.ph = st.phase;
     PB.gk = gk; PB.n = hs.length; G.SEATS.forEach(s => { PB.hands[s] = (st.hands[s] || []).slice().sort(byPts); });
     const items = pbItems(st, reveal);
-    { const m = hs.length ? hs[hs.length - 1] : null;   /* 直前に置いた駒（受け・伏せ）はうっすら光らせる。攻めは「今の攻め」の光 */
-      if (m && m.act !== "pass" && st.phase !== "over") { const it = items.find(x => x.seat === m.seat && x.tail && (m.act === "attack" ? x.atk : x.def)); if (it) { it.lastMv = true; if (!it.tint) it.tint = [0.08, 0.055, 0]; } } }
+    { const m = hs.length ? hs[hs.length - 1] : null;   /* 直前に置いた駒（受け・伏せ）はうっすら光らせる。攻めは「今の攻め」の光 */   /* v249.40 PA: 上がりの攻めも動かす */
+      if (m && m.act !== "pass") { const it = items.find(x => x.seat === m.seat && x.tail && (m.act === "attack" ? x.atk : x.def)); if (it) { it.lastMv = true; if (!it.tint && st.phase !== "over") it.tint = [0.08, 0.055, 0]; } } }
     let moving = false;
-    if (PB.anim) { const a = PB.anim, A = 360, q = Math.min(1, (now - a.t0) / A), it = items.find(x => x.lastMv && x.seat === a.seat);
-      if (q >= 1 || !it) PB.anim = null;
-      else { const e = a.act === "attack" ? Math.pow(q, 1.4) : q * q * (3 - 2 * q); it.x = a.from[0] + (it.x - a.from[0]) * e; it.z = a.from[1] + (it.z - a.from[1]) * e; it.lift = 0.3 * Math.sin(Math.PI * q); it.tilt = 0.139 * Math.sin(Math.PI * q);
+    if (PB.anim) { const a = PB.anim, q = (now - a.t0) / a.A, it = items.find(x => x.lastMv && x.seat === a.seat), S = 150;
+      if (!it || now - a.t0 >= a.A + S) PB.anim = null;
+      else if (q < 1) { const e = a.act === "attack" ? Math.pow(q, 1.6) : q * q * (3 - 2 * q); it.x = a.from[0] + (it.x - a.from[0]) * e; it.z = a.from[1] + (it.z - a.from[1]) * e; it.lift = (a.act === "attack" ? 0.5 : 0.34) * Math.sin(Math.PI * q); it.tilt = 0.139 * Math.sin(Math.PI * q);
         if (a.big) it.sc = 1.3 + (1 - 1.3) * e;
         if (a.act === "bury" && it.down) it.down = it.k ? Math.min(1, Math.max(0, (q - 0.35) / 0.5)) : 1;
-        it.tint = null; it.lbl = ""; moving = true; } }
-    const VP = pbRender(items, w, h);
+        it.tint = null; it.lbl = ""; moving = true; }
+      else { const u = (now - a.t0 - a.A) / S;   /* 着いた手応え: 小さく弾んで、明るく光ってから収まる */
+        if (!a.hit) { a.hit = 1; PB.landN++; }
+        it.lift = 0.07 * Math.sin(Math.PI * u); it.tint = [0.24 * (1 - u), 0.18 * (1 - u), 0.05 * (1 - u)]; it.lbl = ""; moving = true; } }
+    if (PB.deal) { const dq = now - PB.deal.t0, ord = dealSeatOrder(); let left = 0;   /* v249.40 PA: 配り。卓の真ん中の 4 つの山から、席の順に 1 枚ずつ手駒の所へ（自分の駒は飛ぶ間に表へ返る） */
+      items.forEach(it => { if (!it.hand) return; const q = (dq - ord.indexOf(it.seat) * 120 - it.j * 30) / 260; if (q >= 1) return; left++;
+        const p0 = vid3dAt(pbVs(it.seat), 1.15, 0), e = pbEz(q), fd = it.down; it.hx = it.x; it.hz = it.z;
+        it.x = p0[0] + (it.x - p0[0]) * e; it.z = p0[1] + (it.z - p0[1]) * e; it.lift = (1 - e) * it.j * 0.1 + (q > 0 ? 0.55 * Math.sin(Math.PI * q) : 0); it.down = fd ? 1 : 1 - e; it.sc = 1 + ((it.sc || 1) - 1) * e; it.tint = null; });
+      if (left) moving = true; else PB.deal = null; }
+    if (PB.over && reveal && !rm) { const oq = (now - PB.over.t0 - 150) / 300;   /* v249.40 PA: 局の終わりに、裏だった駒を返して見せる */
+      if (oq < 1) { const hid = pbItems(st, false), e = pbEz(oq); items.forEach((it, i) => { if (hid[i] && hid[i].down > 0.5 && !(it.down > 0.5) && !(it.lastMv && PB.anim)) it.down = 1 - e; }); moving = true; } }
+    { const act = st.phase !== "over" && !app.review && !PB.deal ? st.actor : null;   /* v249.40 PC: 番の席の光（番が替わった時に 0.3 秒で点く・点いた後は描き続けない） */
+      if ((PB.gw ? PB.gw.s : null) !== act) PB.gw = act ? {s: act, t0: now, q: 0} : null;
+      if (PB.gw) { PB.gw.q = rm ? 1 : Math.min(1, (now - PB.gw.t0) / 320); if (PB.gw.q < 1) moving = true; } }
+    if (pbCh()) {   /* v249.41 PD: 席の形（今の対局の AI の段・自分の席から見た並び）と、直前の 1 手で手を伸ばす人形の姿勢の元。動きを減らす設定では休みの姿勢のまま */
+      const mt = recMetaNow(), tr = {}, sy = {}; G.SEATS.forEach(s0 => { const v = pbVs(s0); tr[v] = mt.tiers ? mt.tiers[s0] : null; sy[v] = mt.sty ? mt.sty[s0] || null : null; });
+      PB.crec = {meta: {hs: app.humanSeat ? "S" : null, tiers: tr, sty: mt.sty ? sy : null}, humanSeat: null};
+      if (!newGk && !rm && !app.review && hs.length === PB.chn + 1) { const m = hs[hs.length - 1], vs = pbVs(m.seat);
+        if (m.act === "pass") PB.chm = {t0: now, A: 0, vs, act: "pass", from: null, to: null};
+        else { const fin = pbItems(st, reveal).find(x => x.seat === m.seat && x.tail && (m.act === "attack" ? x.atk : x.def));
+          PB.chm = fin ? {t0: now, A: pbLand(m.act), vs, act: m.act, from: PB.anim && PB.anim.t0 === now ? PB.anim.from : [fin.x, fin.z], to: [fin.x, fin.z]} : null; } }
+      else if (newGk || hs.length !== PB.chn) PB.chm = null;
+      PB.chn = hs.length;
+      let cc = /** @type {any} */ ({skip: app.humanSeat ? {S: 1} : null}); const cm = PB.chm, lw = app.lastWin;
+      if (cm && (rm || now - cm.t0 >= (cm.act === "pass" ? 320 : cm.A + 420))) PB.chm = null;
+      else if (cm) { const dt = now - cm.t0, li = items.find(x => x.lastMv);
+        cc = cm.act === "pass" ? {skip: cc.skip, anim: true, dt, A: 0, dur: 520, last: {seat: cm.vs}, a: {type: "pass"}, mv: null, kind: "move"}
+          : {skip: cc.skip, anim: true, dt, A: cm.A, dur: cm.A + 420, last: {seat: cm.vs}, a: {type: cm.act}, mv: {from: cm.from, cur: li && dt < cm.A ? [li.x, li.z] : cm.to, to: cm.to, lift: li ? li.lift || 0 : 0}, kind: "move"};
+        moving = true; }
+      else if (PB.over && !rm && lw && !lw.draw && lw.winner && now - PB.over.t0 < 1800) { cc = {skip: cc.skip, anim: true, dt: now - PB.over.t0, kind: "end", win: pbVs(lw.winner), match: false}; moving = true; }   /* 上がった組の人形が小さく応える */
+      PB.cctx = cc;
+    } else { PB.chm = null; PB.chn = hs.length; PB.crec = null; }
+    const VP = pbView(w, h, st, now, rm); if (PB.camMv) moving = true;
+    pbRender(items, w, h);
     const cx = PB.cx || (PB.cx = cv.getContext("2d")); if (!cx) return;
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(V3.cv, 0, 0);
     const C = vidColors(), P = (x, y, z) => { const q = V3M.xf(VP, [x, y, z]); return [(q[0] * 0.5 + 0.5) * w, (0.5 - q[1] * 0.5) * h]; }, f = n => Math.round(n * dpr);
@@ -25762,15 +25838,29 @@ if (typeof document !== "undefined") (() => {
     const say = (($("stage-idle") || {}).textContent || "").replace(/\s+/g, " ").trim();
     if (say) { cx.font = "700 " + f(12.5) + 'px "Hiragino Mincho ProN", "Yu Mincho", serif'; const ls = vidWrap(cx, say, w * 0.4, 2), c0 = P(0, 0.1, 0), lh = f(19);
       ls.forEach((l, i) => { pill(l, c0[0], c0[1] + (i - (ls.length - 1) / 2) * lh, 12.5, null, 0); }); }
+    PB.seal = "";
+    if (st.phase === "over" && !app.review && app.lastWin) {   /* v249.40 PA: 点の判子（上がりの駒の上に点・流局は卓の真ん中）。2D の判子は 3D の間は見えないので、その代わり */
+      const r = app.lastWin, oq = PB.over && !rm ? (now - PB.over.t0 - 420) / 240 : 1;
+      if (oq < 1) moving = true;
+      if (oq > 0) { const wi = !r.draw && r.winner ? items.find(x => x.seat === r.winner && x.atk && x.tail) : null, c0 = wi ? P(wi.x, 0.3, wi.z) : P(0, 0.2, 0), e = pbEz(oq), R = f(wi ? 27 : 31) * (1 + 0.9 * (1 - e));
+        const t1 = r.draw ? "流局" : String(r.pts || 0), t2 = r.draw ? "" : "点", x = Math.max(R + f(4), Math.min(w - R - f(4), c0[0])), y = Math.max(R + f(4), Math.min(h - R - f(4), c0[1] - (wi ? f(50) : 0)));
+        cx.save(); cx.globalAlpha = Math.min(1, oq * 1.5); cx.translate(x, y); cx.rotate(-0.14);
+        cx.fillStyle = "rgba(24,10,8,.62)"; cx.beginPath(); cx.arc(0, 0, R, 0, Math.PI * 2); cx.fill(); cx.strokeStyle = C.shu; cx.lineWidth = f(3.5); cx.stroke();
+        cx.beginPath(); cx.arc(0, 0, R - f(5), 0, Math.PI * 2); cx.lineWidth = f(1); cx.stroke();
+        cx.fillStyle = C.shu; cx.font = "700 " + Math.round(R * (r.draw ? 0.62 : 0.86)) + 'px "Hiragino Mincho ProN", "Yu Mincho", serif'; cx.fillText(t1, 0, t2 ? -R * 0.12 : 0);
+        if (t2) { cx.font = "700 " + Math.round(R * 0.36) + 'px "Hiragino Mincho ProN", "Yu Mincho", serif'; cx.fillText(t2, 0, R * 0.52); }
+        cx.restore(); PB.seal = t1 + t2; } }
     const hit = [];
-    items.forEach(it => { if (!it.hand || !it.el) return; const c = P(it.x, 0.24, it.z), a = P(it.x + 0.55, 0.24, it.z), b0 = P(it.x, 0.24, it.z - 0.8), b1 = P(it.x, 0.24, it.z + 0.8);
+    items.forEach(it => { if (!it.hand || !it.el) return; const X = it.hx != null ? it.hx : it.x, Z = it.hz != null ? it.hz : it.z, c = P(X, 0.24, Z), a = P(X + 0.55, 0.24, Z), b0 = P(X, 0.24, Z - 0.8), b1 = P(X, 0.24, Z + 0.8);   /* v249.40 PA: 配る間も、押す的は着く所 */
       hit.push({j: it.j, k: it.k, x: c[0] / dpr, y: c[1] / dpr, rx: Math.max(14, Math.abs(a[0] - c[0]) / dpr), ry: Math.max(18, Math.abs(b1[1] - b0[1]) / dpr / 2 + 4), el: it.el, act: !!it.act, dis: !!it.dis});
       const bd = it.slot ? it.slot.querySelector(".rh-badge") : null; if (bd && bd.textContent) pill(bd.textContent, c[0], b1[1] + f(5), 9.5, bd.classList.contains("rh-safe") ? C.aoi : C.shu, 1); });
     PB.hit = hit;
     { const sc = $("b3d-sc"); if (sc) { const sv = scoreView(), kv = !!(sv && sv.kv), tgt = (sv && sv.tg) || app.cfg.target || 150, a = G.team(me), b = a === "NS" ? "EW" : "NS";
       const t = "第" + Math.max(1, app.gameNo) + "局　" + teamDisp(a) + " " + (kv ? "–" : app.scores[a]) + " ／ " + teamDisp(b) + " " + (kv ? "–" : app.scores[b]) + "（" + tgt + "点先取）"; if (sc.textContent !== t) sc.textContent = t; } }
     { const t = "3D の盤面。" + (say ? say + "。" : "") + labs.join("、"); if (PB.aria !== t) { PB.aria = t; cv.setAttribute("aria-label", t); } }
-    PB.draws++; PB.ms = performance.now() - now; PB.last = {w, h, cw, ch, dpr, moving, reveal, n: items.length, items: items.map(it => ({seat: it.seat, k: it.k, down: it.down, hand: !!it.hand, atk: !!it.atk, def: !!it.def, x: it.x, z: it.z, sc: it.sc, lift: it.lift}))};   /* 煙が読む */
+    PB.draws++; PB.ms = performance.now() - now; PB.last = {w, h, cw, ch, dpr, moving, reveal, n: items.length, items: items.map(it => ({seat: it.seat, k: it.k, down: it.down, hand: !!it.hand, atk: !!it.atk, def: !!it.def, x: it.x, z: it.z, sc: it.sc, lift: it.lift})),
+      fx: {deal: !!PB.deal, over: !!PB.over, seal: PB.seal, glow: PB.gw ? PB.gw.s : "", gq: PB.gw ? PB.gw.q : 0, zm: PB.zm ? PB.zm.v : 0, fz: PB.fz ? PB.fz.why : "", fk: PB.fz ? PB.fz.k : 0, A: PB.anim ? PB.anim.A : 0,
+        ch: pbCh() && PB.crec ? {n: PB.chN, tiers: ["S", "W", "N", "E"].map(v => vid3dTier(PB.crec, v)), drawn: Object.keys(V3.pose || {}).sort().join(""), mvs: PB.chm ? PB.chm.vs : "", ma: PB.chm ? PB.chm.act : "", hw: PB.chm && V3.pose && V3.pose[PB.chm.vs] && V3.pose[PB.chm.vs].hand ? V3.pose[PB.chm.vs].hand.w : 0, cheer: PB.cctx && PB.cctx.kind === "end" ? PB.cctx.win : "", face: PB.chL, err: PB.chErr} : null}};   /* 煙が読む */
     if (moving) pbReq();
   }
   function pbPick(x, y) {   /* 画面の点に一番近い自分の手駒（駒の幅と長さの中だけ） */
@@ -28204,6 +28294,7 @@ if (typeof document !== "undefined") (() => {
     ["aiIcon", "b", null, "s-aiIcon"],
     ["komaStyle", "s", null, "s-komastyle"],
     ["board3d", "b", null, "s-board3d"],
+    ["board3dCh", "b", null, "s-board3dch"],
     ["watchReveal", "b", null, "s-watchReveal"],
     ["recMic", "b", null, "s-recMic"],
     ["countsHold", "b", null, "s-countsHold"],
@@ -31977,6 +32068,14 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.41", d: "2026-12-16", tag: "", tagJa: "画面", t: "3D の盤面に、相方と相手の人形が座るようにしました（調整で選ぶ・既定はオフ）", p: [
+      "「調整」→「表示と操作」の「3Dの卓に相方と相手の人形を出す」をオンにすると、3D の盤面の相方と相手の席に AI の人形が座ります（「盤面を3Dで表示」がオンの時）。",
+      "人形は手を伸ばして駒を出し、「なし」では首を振り、上がった組は小さく応えます。",
+      "人形が入るように卓は少し小さく映ります。「動きを減らす」設定では、人形は動きません。"]},
+    {v: "v249.40", d: "2026-12-16", tag: "", tagJa: "画面", t: "3D の盤面で、駒を打った手応えと、番・勝負所のカメラの動きを足しました", p: [
+      "駒が弧を描いて卓に置かれ、置かれた時に音が鳴ります。局の始めは駒が配られ、局の終わりは伏せ駒が開いて点の判子が出ます。",
+      "自分の番は手駒に少し寄り、番の席の枠が光ります。あと 1〜2 枚で上がる攻めと、局の終わりは、その駒に少し寄ります。",
+      "「動きを減らす」設定と、演出の長さ「最小」では、寄りや配りの動きは出ません。"]},
     {v: "v249.39", d: "2026-12-16", tag: "", tagJa: "画面", t: "対局の盤面を 3D の卓で表示して、そのまま打てるようにしました（調整で選ぶ・既定はオフ）", p: [
       "「調整」→「表示と操作」の「盤面を3Dで表示」をオンにすると、対局の盤面が立体の卓になります。",
       "手前に大きく並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（1 タップ・2 タップ・フリックの操作モードは今までどおり）。",
@@ -33052,6 +33151,8 @@ if (typeof document !== "undefined") (() => {
             <span>${toggleLabelHtml("aiIcon")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-board3d" ${app.cfg.board3d ? "checked" : ""}>
             <span>${toggleLabelHtml("board3d")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-board3dch" ${app.cfg.board3dCh ? "checked" : ""}>
+            <span>${toggleLabelHtml("board3dCh")}</span></label>
           <label class="toggle"><span>駒の見た目<span class="desc">見やすい（既定）＝字を濃く大きく・縁を付けて、小さな画面でも見分けやすく。本物風＝竹の繊維と節・彫って墨を入れた字・面取りを再現。麻雀牌風＝白い牌に色の字。ドット絵＝麻雀牌風の字を点で。変体字＝本物風の竹駒の字を変体仮名・変体漢字に。試合の画面と3Dの動画に効きます。</span>
             <select id="s-komastyle" style="margin-top:4px">
               <option value="clear" ${komaSty() === "clear" ? "selected" : ""}>見やすい</option>
