@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-l5FzIcFMcdn162fb4vZS75lfby8ZAsyRhnbKJBg9Z3I=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-XR1//J6b5f7dXbbF8McRx+LG5nvYyc4AAgplje1oc/c=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-DI3BT+FQnoRqMjDaXmq0vRLcop2d/hAqSJLiRoc4N8k=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -440,6 +440,12 @@ button:focus:not(:focus-visible){outline:none}
 #modal-body #qf-list .btn{min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left}
 #modal-body #qf-list .qf-s{font-size:.72rem;font-weight:400;color:var(--gin);letter-spacing:0}
 #modal-body #qf-back{margin:-4px 0 10px;min-height:44px}
+#b3d{display:none;margin:0 auto 8px;width:100%;max-width:760px}
+#b3d-sc{font-size:.82rem;color:var(--gin);text-align:center;padding:2px 4px 6px;font-variant-numeric:tabular-nums}
+#b3d-cv{display:block;width:100%;border-radius:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body.b3d-on #b3d{display:block}
+body.b3d-on #board{display:none}
+body.b3d-on #hand{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:1024px) and (pointer:coarse){#setup-screen .title-block{margin-top:34px}}
 @media (max-width:1023.98px){
   #setup-screen[data-ht="review"]>#hr-card{display:block}
@@ -2875,7 +2881,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v249.38 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.38</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v249.39 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v249.39</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -3130,6 +3136,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
   </section>
   <div id="summary-toast" aria-hidden="true"></div>
 
+  <div id="b3d" hidden><div id="b3d-sc" aria-live="off"></div><canvas id="b3d-cv" width="8" height="8" role="img" aria-label="3D の盤面"></canvas></div>
   <div id="board" role="main" aria-label="対局盤面" tabindex="-1">
     <div id="turn-token" aria-hidden="true"><span class="serif">番</span></div>
     <div id="count-overlay" hidden aria-hidden="true"></div>
@@ -12706,6 +12713,7 @@ if (typeof document !== "undefined") (() => {
     livebar: {label: "形勢バー（対局中の勝率）", desc: "対局中、この局のあなた組の勝率を盤上のバーで表示（将棋の評価バー風）。相手の手駒は使わない自分の視点の推定です。"},
     riverseq: {label: "場に手数の番号を表示", desc: "場に出た駒へ「何手目か」の通し番号を小さく重ねます。カウンティングや振り返りの読みに便利（既定OFF）。"},
     aiIcon: {label: "AIのアイコンを席に表示", desc: "対局中、AIの席の名前の前に強さのアイコン（初心者・定石のみ・標準・強い・強いの派生型・最強）を出します（既定OFF）。"},
+    board3d: {label: "盤面を3Dで表示", desc: "対局の盤面を立体の卓で表示します。手前に並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（既定OFF）。体験ガイドの間と、3Dを描けない端末では、ふつうの盤面のままです。"},
     passHist: {label: "直前の「なし」を席カードに表示", desc: "各席が最近「なし」で通した攻め駒を名札の下に小さく並べます（青＝相方の攻め、朱＝敵の攻め。既定OFF）。"},
     watchReveal: {label: "観戦時に4席の手駒を公開", desc: "観戦（全席AI）のときだけ、全員の手駒と伏せ駒を表向きで表示します。人間が打つ対局では働きません（既定OFF）。"},
     recMic: {label: "画面の録画にマイクの声を混ぜる（生声実況）", desc: "パソコンのブラウザで画面を録る時だけ。録画を始める時にマイクを使ってよいか聞かれます。断った時や使えない時は、ゲームの音だけで録ります（既定OFF）。"},   /* v249.34 MC */
@@ -12759,7 +12767,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -18718,6 +18726,7 @@ if (typeof document !== "undefined") (() => {
     qsAfterRender();   
     syncKifuBtn();   
     exclTagSync();
+    try { pbSync(); } catch { /* 続ける（3D の盤面を描けない時は、ふつうの盤面のまま） */ }   /* v249.39 PB */
     recordPerf("render", perfNow() - _renderT0);
   }
    
@@ -25621,6 +25630,177 @@ if (typeof document !== "undefined") (() => {
     if (lay.side) { ctx.setTransform(1, 0, 0, 1, 0, 0); vidSide(ctx, C, lay, recs, pre ? {ri: s.ri, upto: s.upto - 1, kind: "move", t0: s.t0, t1: s.t1} : s, o); }   /* v247.29 V8: 横欄も着くまでは 1 手前 */
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
+  /* v249.39 PB: 対局の画面の 3D 盤面（調整「盤面を3Dで表示」・既定はオフ）。
+     描く場は 3D の動画と同じ V3（WebGL2 は 1 つだけ）。今の局面（displayState）を V3.cv に描き、見える canvas（#b3d-cv）へ写して、その上に席の札・今の状況・伏せ駒の札を字で重ねる。
+     描くのは局面が変わった時と、直前の 1 手が動く間（約 0.36 秒）だけ（動かしっぱなしにしない＝スマホでも軽い）。
+     自分の手駒は手前に大きく並べ、押した駒は 2D の手駒の列（#hand・見えなくしてあるが読み上げとキーボードには残る）の同じ駒へ渡す。
+     2D の盤（#board）は消さずに隠すだけなので、対局の流れ・記録・成績は 2D と同じ。体験ガイドの間は吹き出しが 2D の盤を指すので 3D にしない。 */
+  const PB = {cv: null, cx: null, on: false, raf: 0, n: -1, gk: "", anim: null, hands: {}, hit: [], vp: null, fitK: "", warned: false, dn: null, last: null, draws: 0, ms: 0, mvN: 0, aria: ""};
+  const PBR = ["S", "E", "N", "W"];   /* 席の回り（自分の席を手前に回す） */
+  function pbMe() { return app.humanSeat || "S"; }
+  function pbVs(seat) { return PBR[(PBR.indexOf(seat) - PBR.indexOf(pbMe()) + 4) % 4]; }
+  function pbBig(seat) { return !!app.humanSeat && seat === app.humanSeat && !app.review; }   /* 手前に大きく並べる席（自分で打つ時だけ） */
+  function pbHandAt(seat, j, n, big) { return big ? vid3dAt(pbVs(seat), 4.85, (j - (n - 1) / 2) * 1.1) : vid3dAt(pbVs(seat), 4.05, (j - (n - 1) / 2) * 0.84); }
+  function pbReq() { if (!PB.raf) PB.raf = requestAnimationFrame(pbDraw); }
+  function pbSync() {
+    const wrap = $("b3d"); if (!wrap) return;
+    const want = !!(app.cfg && app.cfg.board3d) && !app.tutorial && !!displayState();
+    let ok = want && vid3dInit();
+    if (ok && V3.gl.isContextLost()) ok = false;
+    if (want && !ok && !PB.warned) { PB.warned = true; toast("この端末では 3D の盤面を描けないので、ふつうの盤面で続けます。"); }
+    if (PB.on !== ok) { PB.on = ok; document.body.classList.toggle("b3d-on", ok); wrap.hidden = !ok; PB.n = -1; PB.anim = null; try { fitBoardToHeight(); } catch { /* 続ける */ } }
+    if (ok) pbReq();
+  }
+  function pbCam(w, h) {   /* 卓の全部（自分の大きい手駒まで）が入る一番近い所。画面の形ごとに 1 度だけ決める */
+    const k = w + "x" + h; if (PB.fitK === k && PB.vp) return PB.vp;
+    const c = [0, 0, 0.55], el = 1.02, pts = [[-4.85, 0.3, -4.75], [4.85, 0.3, -4.75], [0, 0.3, -4.75], [-4.85, 0.3, 6.05], [4.85, 0.3, 6.05], [0, 0.3, 6.05], [-4.85, 0.3, 0], [4.85, 0.3, 0]];
+    let vp = null;
+    for (let d = 9; d <= 44; d += 0.25) {
+      vp = V3M.mul(V3M.persp(0.62, w / h, 1, 90), V3M.look([0, Math.sin(el) * d, c[2] + Math.cos(el) * d], c));
+      const m = vp; if (pts.every(p => { const q = V3M.xf(m, p); return Math.abs(q[0]) <= 0.97 && q[1] >= -0.97 && q[1] <= 0.9; })) break;
+    }
+    PB.fitK = k; PB.vp = vp; return vp;
+  }
+  function pbItems(st, reveal) {   /* 今の局面の駒の並び。{x, z, yaw, k（"" は裏）, down, sc, tint, lift, …}。自分の伏せ駒は裏向きのまま、字の札を上に重ねる（lbl） */
+    const items = [], tray = $("hand"), ae = document.activeElement;
+    G.SEATS.forEach(seat => {
+      const vs = pbVs(seat), yaw = V3S[vs].a, rows = st.board[seat] || [], mine = !!app.humanSeat && seat === app.humanSeat;
+      rows.forEach((row, ci) => {
+        const side = (ci - 1.5) * 0.8, tail = ci === rows.length - 1;
+        if (row.def) { const bury = row.def.type === "bury", show = !bury || reveal || mine, p = vid3dAt(vs, 2.1, side);
+          items.push({x: p[0], z: p[1], yaw, k: show && row.def.koma ? row.def.koma : "", down: bury && !reveal ? 1 : 0, lbl: bury && !reveal && mine && row.def.koma ? row.def.koma : "", seat, def: true, tail: tail && !row.atk, sc: 1, lift: 0, tint: null}); }
+        if (row.atk) { const p = vid3dAt(vs, 3.1, side), now = !!(st.pendingAttack && seat === st.attacker && tail && st.phase !== "over");
+          items.push({x: p[0], z: p[1], yaw, k: row.atk, down: 0, seat, atk: true, tail, sc: 1, lift: 0, tint: now ? [0.12, 0.08, 0] : null}); }
+      });
+      const hand = (st.hands[seat] || []).slice().sort(byPts), big = pbBig(seat), show = reveal || mine;
+      const kids = big && tray && tray.children.length === hand.length ? tray.children : null;
+      hand.forEach((k, j) => {
+        const p = pbHandAt(seat, j, hand.length, big), it = /** @type {any} */ ({x: p[0], z: p[1], yaw, k: show ? k : "", down: show ? 0 : 1, seat, hand: true, j, sc: big ? 1.3 : 1, lift: 0, tint: null, el: null, slot: null});
+        const el = kids && kids[j] ? /** @type {any} */ (kids[j].firstElementChild) : null;
+        if (el && el.textContent === k) { it.el = el; it.slot = kids[j];
+          const act = el.getAttribute("role") === "button", armed = el.classList.contains("armed"), foc = ae === el;
+          it.act = act; it.dis = el.classList.contains("dis"); it.rec = el.classList.contains("rec");
+          if (armed) { it.lift = 0.3; it.tint = [0.2, 0.15, 0.02]; } else if (foc) { it.lift = 0.14; it.tint = [0.1, 0.1, 0.1]; } else if (it.rec) it.tint = [0.13, 0.1, 0]; else if (it.dis) it.tint = [-0.2, -0.2, -0.2]; }
+        items.push(it);
+      });
+    });
+    return items;
+  }
+  function pbRender(items, w, h) {   /* V3.cv に卓と駒を描く（vid3dScene と同じ描き方・人形なし） */
+    const gl = V3.gl, u = V3.u, cv = V3.cv;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(0.043, 0.078, 0.102, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(V3.pg); gl.bindVertexArray(V3.va); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, V3.tex); gl.uniform1i(u.uTex, 0);
+    if (V3.sty !== komaSty()) { const sy = komaSty(); V3.sty = sy; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid3dAtlas(sy)); gl.generateMipmap(gl.TEXTURE_2D); }
+    const VP = pbCam(w, h);
+    gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform3f(u.uL, -0.35, 1, 0.55); gl.uniform3f(u.uTint, 0, 0, 0);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    gl.uniform1f(u.uMode, 3); gl.uniformMatrix4fv(u.uM, false, V3M.sc(20, 1, 20)); gl.drawArrays(gl.TRIANGLES, V3.n0, 6);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(u.uMode, 2);
+    items.forEach(it => { const l = it.lift || 0, s = it.sc || 1; gl.uniform4f(u.uCol, 0, 0, 0, 0.42 / (1 + 3 * l));
+      gl.uniformMatrix4fv(u.uM, false, V3M.mul(V3M.tr(it.x + 0.1 + l * 0.8, 0.004, it.z + 0.12 + l * 0.7), V3M.mul(V3M.ry(it.yaw), V3M.sc((1.15 + l * 1.2) * s, 1, (1.28 + l * 1.2) * s)))); gl.drawArrays(gl.TRIANGLES, V3.n0, 6); });
+    gl.depthMask(true); gl.disable(gl.BLEND);
+    const T = 0.24, cell = i => [(i % 3) / 3, Math.floor(i / 3) / 3, 1 / 3, 1 / 3], ki = k => { const i = V3K.indexOf(k || ""); return i < 0 ? 8 : i; };
+    items.forEach(it => {
+      const fl = (it.down || 0) * Math.PI, s = V3.PS * (it.sc || 1), m = V3M.mul(V3M.tr(it.x, it.lift || 0, it.z), V3M.mul(V3M.ry(it.yaw), V3M.mul(V3M.rx(it.tilt || 0), V3M.mul(V3M.tr(0, T / 2, 0), V3M.mul(V3M.rz(fl), V3M.mul(V3M.tr(0, -T / 2, 0), V3M.sc(s, 1, s)))))));
+      gl.uniformMatrix4fv(u.uM, false, m);
+      const t = it.tint || [0, 0, 0]; gl.uniform3f(u.uTint, t[0], t[1], t[2]);
+      const bx = V3.sty === "mj" || V3.sty === "dot", o = bx ? V3.nb : 0, nf = bx ? 6 : 9;
+      gl.uniform1f(u.uMode, 1); gl.uniform4fv(u.uUV, cell(ki(it.k))); gl.drawArrays(gl.TRIANGLES, o, nf);
+      gl.uniform4fv(u.uUV, cell(8)); gl.drawArrays(gl.TRIANGLES, o + nf, nf);
+      gl.uniform1f(u.uMode, 0);
+      if (bx) { gl.uniform4f(u.uCol, 0.95, 0.93, 0.85, 1); gl.drawArrays(gl.TRIANGLES, o + 12, 24); gl.uniform4f(u.uCol, 0.15, 0.48, 0.31, 1); gl.drawArrays(gl.TRIANGLES, o + 36, 24); }
+      else { if (V3.sty === "real" || V3.sty === "hen") gl.uniform4f(u.uCol, 0.80, 0.66, 0.40, 1); else gl.uniform4f(u.uCol, 0.90, 0.82, 0.60, 1); gl.drawArrays(gl.TRIANGLES, 18, 30); }
+    });
+    gl.uniform3f(u.uTint, 0, 0, 0);
+    return VP;
+  }
+  function pbDraw() {
+    PB.raf = 0; if (!PB.on) return;
+    const st = displayState(), cv = /** @type {any} */ (PB.cv), wrap = $("b3d"); if (!st || !cv || !wrap) return;
+    const cw = Math.round(wrap.clientWidth); if (cw < 40) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), ch = Math.round(Math.min(Math.max(cw, 240), Math.max(260, window.innerHeight * 0.6))), w = Math.round(cw * dpr), h = Math.round(ch * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.height = ch + "px"; }
+    const now = performance.now(), hs = st.history || [], gk = app.matchNo + ":" + app.gameNo + ":" + (app.review ? "r" : "");
+    const reveal = app.review ? true : (app.tutReveal ? true : ((st.phase === "over" && !qsNoReveal()) || (!app.humanSeat && !!app.cfg.watchReveal)));
+    if (!app.review && PB.gk === gk && hs.length === PB.n + 1 && !_flipReduced()) {   /* 直前の 1 手: 手駒の所から置き場へ動かす */
+      const m = hs[hs.length - 1];
+      if (m && m.act !== "pass") { const ph = PB.hands[m.seat] || [], big = pbBig(m.seat); let j = big ? ph.indexOf(m.koma) : ph.length - 1; if (j < 0) j = Math.max(0, ph.length - 1);
+        PB.anim = {t0: now, seat: m.seat, act: m.act, from: pbHandAt(m.seat, j, Math.max(1, ph.length), big), big}; PB.mvN++; }
+    } else if (PB.gk !== gk || hs.length !== PB.n) PB.anim = null;
+    PB.gk = gk; PB.n = hs.length; G.SEATS.forEach(s => { PB.hands[s] = (st.hands[s] || []).slice().sort(byPts); });
+    const items = pbItems(st, reveal);
+    { const m = hs.length ? hs[hs.length - 1] : null;   /* 直前に置いた駒（受け・伏せ）はうっすら光らせる。攻めは「今の攻め」の光 */
+      if (m && m.act !== "pass" && st.phase !== "over") { const it = items.find(x => x.seat === m.seat && x.tail && (m.act === "attack" ? x.atk : x.def)); if (it) { it.lastMv = true; if (!it.tint) it.tint = [0.08, 0.055, 0]; } } }
+    let moving = false;
+    if (PB.anim) { const a = PB.anim, A = 360, q = Math.min(1, (now - a.t0) / A), it = items.find(x => x.lastMv && x.seat === a.seat);
+      if (q >= 1 || !it) PB.anim = null;
+      else { const e = a.act === "attack" ? Math.pow(q, 1.4) : q * q * (3 - 2 * q); it.x = a.from[0] + (it.x - a.from[0]) * e; it.z = a.from[1] + (it.z - a.from[1]) * e; it.lift = 0.3 * Math.sin(Math.PI * q); it.tilt = 0.139 * Math.sin(Math.PI * q);
+        if (a.big) it.sc = 1.3 + (1 - 1.3) * e;
+        if (a.act === "bury" && it.down) it.down = it.k ? Math.min(1, Math.max(0, (q - 0.35) / 0.5)) : 1;
+        it.tint = null; it.lbl = ""; moving = true; } }
+    const VP = pbRender(items, w, h);
+    const cx = PB.cx || (PB.cx = cv.getContext("2d")); if (!cx) return;
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(V3.cv, 0, 0);
+    const C = vidColors(), P = (x, y, z) => { const q = V3M.xf(VP, [x, y, z]); return [(q[0] * 0.5 + 0.5) * w, (0.5 - q[1] * 0.5) * h]; }, f = n => Math.round(n * dpr);
+    const pill = (t, x, y, px, stroke, lw) => { cx.font = "700 " + f(px) + 'px "Hiragino Mincho ProN", "Yu Mincho", serif'; const tw = cx.measureText(t).width + f(px * 1.2), hh = f(px * 1.75);
+      x = Math.max(tw / 2 + f(3), Math.min(w - tw / 2 - f(3), x)); y = Math.max(hh / 2 + f(3), Math.min(h - hh / 2 - f(3), y));
+      cx.fillStyle = "rgba(10,14,12,.74)"; _rr(cx, x - tw / 2, y - hh / 2, tw, hh, hh / 2); cx.fill();
+      if (stroke) { cx.strokeStyle = stroke; cx.lineWidth = f(lw || 1.5); _rr(cx, x - tw / 2, y - hh / 2, tw, hh, hh / 2); cx.stroke(); }
+      cx.fillStyle = C.fg; cx.fillText(t, x, y + f(0.5)); return tw; };
+    cx.textBaseline = "middle"; cx.textAlign = "center";
+    const passed = new Set(); for (let i = hs.length - 1; i >= 0 && hs[i].act === "pass"; i--) passed.add(hs[i].seat);
+    const me = pbMe(), labs = [];
+    items.forEach(it => { if (it.lbl && it.down > 0.5 && !it.lift) { const q = P(it.x, 0.25, it.z); pill(it.lbl, q[0], q[1], 10.5, C.gind, 1); } });
+    G.SEATS.forEach(seat => {
+      const vs = pbVs(seat), big = pbBig(seat), p = vs === "W" ? [-5.3, -3.95] : vs === "E" ? [5.3, -3.95] : vs === "N" ? [0, -4.95] : big ? [-3.2, 3.82] : [0, 4.95], q = P(p[0], 0.3, p[1]);
+      const n = (st.hands[seat] || []).length, turn = seat === st.actor && st.phase !== "over" && !app.review;
+      const t = seatDisp(seat) + (seat === st.parent ? "・親" : "") + "　残" + n + (passed.has(seat) ? "　なし" : "");
+      pill(t, q[0], q[1], big ? 12 : 12.5, turn ? C.kin : G.team(seat) === G.team(me) ? C.aoi : C.shu, turn ? 2.5 : 1.5);
+      labs.push(t + (turn ? "（番）" : ""));
+    });
+    const say = (($("stage-idle") || {}).textContent || "").replace(/\s+/g, " ").trim();
+    if (say) { cx.font = "700 " + f(12.5) + 'px "Hiragino Mincho ProN", "Yu Mincho", serif'; const ls = vidWrap(cx, say, w * 0.4, 2), c0 = P(0, 0.1, 0), lh = f(19);
+      ls.forEach((l, i) => { pill(l, c0[0], c0[1] + (i - (ls.length - 1) / 2) * lh, 12.5, null, 0); }); }
+    const hit = [];
+    items.forEach(it => { if (!it.hand || !it.el) return; const c = P(it.x, 0.24, it.z), a = P(it.x + 0.55, 0.24, it.z), b0 = P(it.x, 0.24, it.z - 0.8), b1 = P(it.x, 0.24, it.z + 0.8);
+      hit.push({j: it.j, k: it.k, x: c[0] / dpr, y: c[1] / dpr, rx: Math.max(14, Math.abs(a[0] - c[0]) / dpr), ry: Math.max(18, Math.abs(b1[1] - b0[1]) / dpr / 2 + 4), el: it.el, act: !!it.act, dis: !!it.dis});
+      const bd = it.slot ? it.slot.querySelector(".rh-badge") : null; if (bd && bd.textContent) pill(bd.textContent, c[0], b1[1] + f(5), 9.5, bd.classList.contains("rh-safe") ? C.aoi : C.shu, 1); });
+    PB.hit = hit;
+    { const sc = $("b3d-sc"); if (sc) { const sv = scoreView(), kv = !!(sv && sv.kv), tgt = (sv && sv.tg) || app.cfg.target || 150, a = G.team(me), b = a === "NS" ? "EW" : "NS";
+      const t = "第" + Math.max(1, app.gameNo) + "局　" + teamDisp(a) + " " + (kv ? "–" : app.scores[a]) + " ／ " + teamDisp(b) + " " + (kv ? "–" : app.scores[b]) + "（" + tgt + "点先取）"; if (sc.textContent !== t) sc.textContent = t; } }
+    { const t = "3D の盤面。" + (say ? say + "。" : "") + labs.join("、"); if (PB.aria !== t) { PB.aria = t; cv.setAttribute("aria-label", t); } }
+    PB.draws++; PB.ms = performance.now() - now; PB.last = {w, h, cw, ch, dpr, moving, reveal, n: items.length, items: items.map(it => ({seat: it.seat, k: it.k, down: it.down, hand: !!it.hand, atk: !!it.atk, def: !!it.def, x: it.x, z: it.z, sc: it.sc, lift: it.lift}))};   /* 煙が読む */
+    if (moving) pbReq();
+  }
+  function pbPick(x, y) {   /* 画面の点に一番近い自分の手駒（駒の幅と長さの中だけ） */
+    const cv = /** @type {any} */ (PB.cv); if (!cv) return null; const r = cv.getBoundingClientRect(); x -= r.left; y -= r.top;
+    let best = null, bd = 1;
+    PB.hit.forEach(t => { const d = Math.max(Math.abs(x - t.x) / t.rx, Math.abs(y - t.y) / t.ry); if (d <= bd) { bd = d; best = t; } });
+    return best;
+  }
+  function pbInit() {
+    const cv = /** @type {any} */ ($("b3d-cv")), tray = $("hand"); if (!cv) return; PB.cv = cv; app._pb = PB;   /* 煙が読む */
+    cv.addEventListener("pointerdown", ev => { PB.dn = PB.on ? {t: pbPick(ev.clientX, ev.clientY), x: ev.clientX, y: ev.clientY, ts: ev.timeStamp} : null; });
+    cv.addEventListener("pointercancel", () => { PB.dn = null; });
+    cv.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse") { const t = pbPick(ev.clientX, ev.clientY); cv.style.cursor = t && t.act ? "pointer" : ""; } });
+    cv.addEventListener("pointerup", ev => {
+      const d = PB.dn; PB.dn = null; if (!d || !d.t || !PB.on) return;
+      const el = d.t.el, dy = d.y - ev.clientY, dx = Math.abs(ev.clientX - d.x), dt = ev.timeStamp - d.ts;
+      if (!el || !el.isConnected) return;
+      if (!d.t.act) { if (d.t.dis && dx < 12 && Math.abs(dy) < 12) toast("「" + d.t.k + "」は、今は出せません。"); return; }
+      if (dy > 28 && dy > dx * 1.4 && dt < 500) {   /* 上へはじく: 2D の手駒と同じ道（フリックの判定）へ渡す */
+        el.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, clientX: d.x, clientY: d.y, pointerType: ev.pointerType}));
+        el.dispatchEvent(new PointerEvent("pointerup", {bubbles: true, cancelable: true, clientX: ev.clientX, clientY: ev.clientY, pointerType: ev.pointerType}));
+      } else if (dx < 12 && Math.abs(dy) < 12) el.click();   /* 押す: 1 タップ・2 タップ（選んでからもう一度）は操作モードのまま */
+      pbReq();
+    });
+    cv.addEventListener("touchstart", ev => { if (!PB.on || (app.cfg.opMode || "tap") !== "flick") return; const t0 = ev.touches[0]; if (t0) { const t = pbPick(t0.clientX, t0.clientY); if (t && t.act) ev.preventDefault(); } }, {passive: false});   /* はじく間に画面が流れないように */
+    if (tray) { try { new MutationObserver(() => { if (PB.on) pbReq(); }).observe(tray, {subtree: true, childList: true, attributes: true, attributeFilter: ["class"]}); } catch { /* 続ける */ }
+      tray.addEventListener("focusin", () => { if (PB.on) pbReq(); }); tray.addEventListener("focusout", () => { if (PB.on) pbReq(); }); }
+    window.addEventListener("resize", () => { if (PB.on) { PB.fitK = ""; pbReq(); } });
+  }
+  pbInit();
   function vidLayout(asp) {
     const d = VID.ASP[asp] || VID.ASP.x, w = d[0], h = d[1];
     if (asp === "yoko") { const s = h / VID.H; return {asp, w, h, s, bx: 0, by: 0, side: {x: Math.round(VID.W * s) + 8, y: 0, w: w - Math.round(VID.W * s) - 8, h}}; }
@@ -28023,6 +28203,7 @@ if (typeof document !== "undefined") (() => {
     ["passHist", "b", null, "s-passHist"],
     ["aiIcon", "b", null, "s-aiIcon"],
     ["komaStyle", "s", null, "s-komastyle"],
+    ["board3d", "b", null, "s-board3d"],
     ["watchReveal", "b", null, "s-watchReveal"],
     ["recMic", "b", null, "s-recMic"],
     ["countsHold", "b", null, "s-countsHold"],
@@ -31796,6 +31977,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v249.39", d: "2026-12-16", tag: "", tagJa: "画面", t: "対局の盤面を 3D の卓で表示して、そのまま打てるようにしました（調整で選ぶ・既定はオフ）", p: [
+      "「調整」→「表示と操作」の「盤面を3Dで表示」をオンにすると、対局の盤面が立体の卓になります。",
+      "手前に大きく並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（1 タップ・2 タップ・フリックの操作モードは今までどおり）。",
+      "体験ガイドの間と、3D を描けない端末では、ふつうの盤面のままです。"]},
     {v: "v249.38", d: "2026-12-15", tag: "", tagJa: "画面", t: "はじめての方への案内と、やりたいことから探す近道を足しました", p: [
       "はじめて開いた端末では「ごいたへようこそ」の札が出ます。「はじめて」か「ルールは知っている」を選ぶと、相手の強さと助言の量を合わせます（前から使っている端末には出ません）。",
       "上の「？ 探す」から、ルール・体験ガイド・すぐ 1 局・詰めごいた・過去の局・棋譜から動画へ行けます。",
@@ -32865,6 +33050,8 @@ if (typeof document !== "undefined") (() => {
             <span>${toggleLabelHtml("riverseq")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-aiIcon" ${app.cfg.aiIcon ? "checked" : ""}>
             <span>${toggleLabelHtml("aiIcon")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-board3d" ${app.cfg.board3d ? "checked" : ""}>
+            <span>${toggleLabelHtml("board3d")}</span></label>
           <label class="toggle"><span>駒の見た目<span class="desc">見やすい（既定）＝字を濃く大きく・縁を付けて、小さな画面でも見分けやすく。本物風＝竹の繊維と節・彫って墨を入れた字・面取りを再現。麻雀牌風＝白い牌に色の字。ドット絵＝麻雀牌風の字を点で。変体字＝本物風の竹駒の字を変体仮名・変体漢字に。試合の画面と3Dの動画に効きます。</span>
             <select id="s-komastyle" style="margin-top:4px">
               <option value="clear" ${komaSty() === "clear" ? "selected" : ""}>見やすい</option>
