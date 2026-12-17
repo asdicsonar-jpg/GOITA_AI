@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-BYBh7ZvMz0twk2B4ukWhvXZnp/zl7/+7e8uh3e3c6Hw=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-PjquqCg2qj99KhymyeIkQ5Rb47AZ7kbZPyapK99F9o4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2881,7 +2881,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.0 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.0</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -23900,7 +23900,7 @@ if (typeof document !== "undefined") (() => {
   }
   function tweetIntent(text, url) {
     const u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text || "") + (url ? "&url=" + encodeURIComponent(url) : "");
-    try { window.open(u, "_blank", "noopener"); } catch (e) { location.href = u; }
+    try { window.open(u, "_blank", "noopener,noreferrer"); } catch (e) { location.href = u; }
   }
   
   
@@ -24321,19 +24321,31 @@ if (typeof document !== "undefined") (() => {
       if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
   /* v249.10 VV: 段 B の声（VOICEVOX:ずんだもん・四国めたん）。字幕の文の部品を前もって作った MP3 のパック（vo.<sha12>.bin）を読み、時間割と MP4 の音に使う */
-  const VVO = {URL: "vo.02c9b7603bca.bin", CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
+  const VVO = {URL: "vo.02c9b7603bca.bin", BYTES: 6882364, SHA256: "02c9b7603bca1f54bb3ed45d065c39d6c102e83e9c66c0d66af6659ded126fbe", MAX_HEAD: 1048576, CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
     NOTE: "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。動画を上げる時は、説明にも「VOICEVOX:ずんだもん・四国めたん」と書いてください。"};
   function vidVoLoad() {   /* パックを 1 度だけ読む。頭は "GVO1"・u32（頭の JSON の長さ）・JSON {credit, a: {文: [位置, 長さ, ms]}, b: {…}}・MP3 を並べた物 */
-    if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(b => {
-      const u = new Uint8Array(b), dv = new DataView(b); if (b.byteLength < 8 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== "GVO1") throw new Error("vo magic");
-      const n = dv.getUint32(4, true), hd = JSON.parse(new TextDecoder().decode(u.subarray(8, 8 + n))); if (!hd || !hd.a || !hd.b) throw new Error("vo head");
-      VVO.buf = b; VVO.off = 8 + n; VVO.hd = hd; return hd; }).catch(e => { VVO.p = null; VVO.bad = true; throw e; });
+    if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(async b => {
+      const c = await vidVoCheck(b); VVO.buf = b; VVO.off = c.off; VVO.hd = c.hd; return c.hd; }).catch(e => { VVO.p = null; VVO.bad = true; throw e; });
     return VVO.p;
+  }
+  /* v250.1 SV: 声のパックを使う前に確かめる（大きさ → sha256 → 頭の形 → 全部の部品の位置・長さ・ms）。合わなければ throw（VVO.bad・字幕だけで続く）。
+     sha256 は crypto.subtle が使える所（https・localhost・file）だけ。使えない所（http で開いた時）は大きさと形で確かめる。VVO の BYTES・SHA256 は mkweb.py が実物と照らす */
+  function vidVoEntOk(e, len) { return Array.isArray(e) && e.length === 3 && Number.isSafeInteger(e[0]) && e[0] >= 0 && Number.isSafeInteger(e[1]) && e[1] > 0 && Number.isFinite(e[2]) && e[2] >= 0 && e[0] + e[1] <= len; }
+  async function vidVoCheck(b) {
+    if (VVO.BYTES && b.byteLength !== VVO.BYTES) throw new Error("vo size");
+    const cs = globalThis.crypto && globalThis.crypto.subtle;
+    if (VVO.SHA256 && cs && typeof cs.digest === "function") { const hex = Array.from(new Uint8Array(await cs.digest("SHA-256", b)), x => x.toString(16).padStart(2, "0")).join(""); if (hex !== VVO.SHA256) throw new Error("vo sha256"); }
+    const u = new Uint8Array(b), dv = new DataView(b); if (b.byteLength < 8 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== "GVO1") throw new Error("vo magic");
+    const n = dv.getUint32(4, true); if (n === 0 || n > VVO.MAX_HEAD || 8 + n > b.byteLength) throw new Error("vo head len");
+    const hd = GoitaSec.safeJsonParse(new TextDecoder().decode(u.subarray(8, 8 + n))), len = b.byteLength - 8 - n, obj = x => !!x && typeof x === "object" && !Array.isArray(x);
+    if (!obj(hd) || !obj(hd.a) || !obj(hd.b)) throw new Error("vo head");
+    for (const d of [hd.a, hd.b]) for (const k of Object.keys(d)) if (!vidVoEntOk(d[k], len)) throw new Error("vo entry");
+    return {hd, off: 8 + n};
   }
   function vidVoKeys(t, w) {   /* 1 行を「、」「。」で切り、長い順に部品を当てる。全部当たらなければ null（その行は字幕だけ） */
     const d = VVO.hd && VVO.hd[w ? "b" : "a"], s = String(t || ""); if (!d || !s) return null;
     const ps = s.match(/[^、。]*[、。]/g) || []; if (ps.join("") !== s) return null;
-    const out = []; for (let i = 0; i < ps.length;) { let j = ps.length; while (j > i && !d[ps.slice(i, j).join("")]) j--; if (j === i) return null; out.push(ps.slice(i, j).join("")); i = j; }
+    const out = []; for (let i = 0; i < ps.length;) { let j = ps.length; while (j > i && !Object.prototype.hasOwnProperty.call(d, ps.slice(i, j).join(""))) j--; if (j === i) return null; out.push(ps.slice(i, j).join("")); i = j; }
     return out;
   }
   function vidVoMs(ks, w) { const d = VVO.hd[w ? "b" : "a"]; return ks.reduce((s, k) => s + d[k][2], 0) + VVO.GAP * (ks.length - 1); }
@@ -24841,7 +24853,7 @@ if (typeof document !== "undefined") (() => {
   }
   function vidLineShare(text, url) {
     const u = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(vidPubUrl(url)) + "&text=" + encodeURIComponent(text || "");
-    try { window.open(u, "_blank", "noopener"); } catch (e) { location.href = u; }
+    try { window.open(u, "_blank", "noopener,noreferrer"); } catch (e) { location.href = u; }
   }
   function vidShareHtml(o) {
     /* v243.5 SH: 上から「動画を見る → ① 保存する・送る → ② 投稿する」の順。押した結果は #vm-done に残す。ボタンの名前と下の説明は、できた後に vidShareWire が端末に合わせて書く */
@@ -25038,7 +25050,7 @@ if (typeof document !== "undefined") (() => {
      駒は五角の柱（将棋の駒と同じ形・32 枚とも同じ大きさ）。字は 2D の canvas に描いて貼る。台は木目。カメラは自分（南）の斜め上で固定。
      並びは 2D と同じ（受け・伏せは場の真ん中寄り・攻めは手前・手駒はさらに手前）。伏せ駒は裏向きで、局の終わりに表へ返る。
      直前の 1 手は手駒の所から弧を描いて置き場へ動く（伏せは裏返る）。同じ時刻なら同じ絵。WebGL2 が無い端末では 3D は選べない。 */
-  const V3 = {ok: null, cv: null, gl: null, pg: null, u: null, buf: null, tex: null, key: "", sc: null, sx: null, hi: null, PS: 0.84};   /* v247.26 V5: PS＝駒の大きさ（形は幅 0.8・長さ 1） */
+  const V3 = {ok: null, cv: null, gl: null, pg: null, u: null, buf: null, tex: null, key: "", sc: null, sx: null, hi: null, PS: 0.84, lost: false, lostN: 0, backN: 0};   /* v247.26 V5: PS＝駒の大きさ（形は幅 0.8・長さ 1） */
   const V3K = ["し", "香", "馬", "銀", "金", "角", "飛", "王", ""];   /* 字の絵の並び（最後は裏） */
   const V3M = {
     id() { const o = new Float32Array(16); o[0] = o[5] = o[10] = o[15] = 1; return o; },
@@ -25096,11 +25108,19 @@ if (typeof document !== "undefined") (() => {
       c.restore(); });
     return cv;
   }
+  /* v250.1 SG: 描く場（WebGL2）を失った時（スマホの復帰・GPU の取り直し）。preventDefault で戻れるようにし、失っている間は 3D を使わない（3D の盤面は 2D へ）。
+     戻った知らせで GL の資源の覚えを消し、同じ canvas の上に作り直す（getContext は同じ場を返す）。聞き手は canvas を作った時に 1 度だけ */
+  function vid3dLost() { return V3.lost || (V3.ok === true && !!V3.gl && V3.gl.isContextLost()); }
+  function vid3dWatch(cv) {
+    cv.addEventListener("webglcontextlost", e => { e.preventDefault(); V3.lost = true; V3.lostN++; try { pbSync(); } catch { /* 続ける */ } });
+    cv.addEventListener("webglcontextrestored", () => { Object.assign(V3, {lost: false, ok: null, gl: null, pg: null, u: null, buf: null, va: null, tex: null, chTx: null, key: ""}); V3.backN++; try { pbSync(); } catch { /* 続ける */ } });
+  }
   function vid3dInit() {   /* 1 度だけ: 描く場・影の絵の決まり・駒の形・字の絵。できなければ false */
+    if (vid3dLost()) return false;   /* v250.1 SG: 失っている間は覚えずに false */
     if (V3.ok !== null) return V3.ok;
     V3.ok = false;
     try {
-      const cv = document.createElement("canvas"); cv.width = 8; cv.height = 8;
+      const cv = V3.cv || document.createElement("canvas"); if (!V3.cv) { cv.width = 8; cv.height = 8; V3.cv = cv; vid3dWatch(cv); }
       const gl = cv.getContext("webgl2", {antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false}); if (!gl) return false;
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) || "shader"); return o; };
       const pg = gl.createProgram();
@@ -25656,7 +25676,7 @@ if (typeof document !== "undefined") (() => {
     const want = !!(app.cfg && app.cfg.board3d) && !app.tutorial && !!displayState();
     let ok = want && vid3dInit();
     if (ok && V3.gl.isContextLost()) ok = false;
-    if (want && !ok && !PB.warned) { PB.warned = true; toast("この端末では 3D の盤面を描けないので、ふつうの盤面で続けます。"); }
+    if (want && !ok && !PB.warned && !vid3dLost()) { PB.warned = true; toast("この端末では 3D の盤面を描けないので、ふつうの盤面で続けます。"); }
     if (PB.on !== ok) { PB.on = ok; document.body.classList.toggle("b3d-on", ok); wrap.hidden = !ok; PB.n = -1; PB.anim = null; try { fitBoardToHeight(); } catch { /* 続ける */ } }
     if (ok && app.cfg.board3dCh && !PB.chL) { PB.chL = 1; const pr = vid3dChLoad(); if (pr && pr.then) pr.then(() => { PB.chL = 2; if (PB.on) pbReq(); }, () => { PB.chL = 2; }); }   /* v249.41 PD: 顔の絵ができたら描き直す */
     if (ok) pbReq();
@@ -26758,7 +26778,7 @@ if (typeof document !== "undefined") (() => {
     q("#vm-redo").onclick = () => { const v = q("#vm-video"); sayStop(); show("#vm-sayrow", false); show("#vm-sayvrow", false); sayNote(""); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
   }
   /* 打っている画面をそのまま録る（PC のブラウザだけ。スマホのブラウザには画面を録る口が無い）。録った物は「捨てる」か次の録画まで、端末のメモリの中に置く。 */
-  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0, want: "", long: false, mid: 0, mic: null, starting: false};   /* v243.5: auto＝「録画して観戦」で始めた録画（勝負がついたら止める・rev1）・dur＝できた録画の長さ ms・long＝長く録る形（上限 AUTO_MAX・ビット数 BPS_LONG。want は次に始める録画への頼み） */
+  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0, want: "", long: false, mid: 0, mic: null, starting: false, abort: false};   /* v243.5: auto＝「録画して観戦」で始めた録画（勝負がついたら止める・rev1）・dur＝できた録画の長さ ms・long＝長く録る形（上限 AUTO_MAX・ビット数 BPS_LONG。want は次に始める録画への頼み） */
   function vidLiveSupported() { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && typeof MediaRecorder === "function" && !matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; } }
   /* 録画中・録画できた事を知らせる小さな札。対局の画面では、上の帯の題の隣へ「帯の流れの中に」置く（画面に被せないので、手駒や操作のボタンに重ならない。幅が狭い時は題を隠して場所を空ける）。
      上の帯が見えない画面（はじめの画面など）では、画面の左上に被せて置く。1 秒ごとに置き場を見直す。 */
@@ -26798,10 +26818,14 @@ if (typeof document !== "undefined") (() => {
   }
   function vidLiveDiscard() { if (vidLive.url) { try { URL.revokeObjectURL(vidLive.url); } catch (e) {} } vidLive.blob = null; vidLive.url = ""; vidLive.fname = ""; if (!vidLive.mr) vidLivePill(""); }
   function vidLiveStop() {
+    if (vidLive.starting) vidLive.abort = true;   /* v250.1 SR: 始める途中（画面・マイクの問いの間）なら中断の印。何度呼んでもよい */
     const mr = vidLive.mr; if (!mr) return;
     try { if (mr.state !== "inactive") mr.stop(); } catch (e) {}
+    if (vidLive.mic) { try { vidLive.mic.stop(); } catch { /* 続ける */ } vidLive.mic = null; }   /* v250.1 SR: マイクは録画の終わりの知らせ（onstop）を待たずに、その場で切る */
     try { if (vidLive.stream) vidLive.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
   }
+  /* v250.1 SR: ページを離れる時（再読み込み・別のページ・戻る）に、録画・マイク・QR のカメラ 2 つを止める。タブを替えただけ（visibilitychange）では止めない＝録画は続く */
+  window.addEventListener("pagehide", () => { try { vidLiveStop(); } catch { /* 続ける */ } try { dupCamStop(); } catch { /* 続ける */ } try { qrScanStop(); } catch { /* 続ける */ } });
   /* v249.34 MC: 画面の録画にマイクの声を混ぜる（設計書 v1.1 §5.3・パソコンだけ・調整の「画面の録画にマイクの声を混ぜる」）。画面の音（駒の音）とマイクを WebAudio で 1 本にまとめる。
      マイクを断られた・使えない時は null（ゲームの音だけで録り続ける）。マイクは録画が止まる時に切る */
   const VMIC = {GAIN: 1, WAIT: 30000};
@@ -26873,8 +26897,12 @@ if (typeof document !== "undefined") (() => {
     const n = document.createElement("p"); n.className = "note"; n.id = "vm-hinote"; n.textContent = "録画した試合の名場面です: " + vidHiText(p) + "。" + [d3 ? "立体" : "", cm ? "実況と解説" + (vo ? "（声つき）" : "") : ""].filter(Boolean).join("・") + "で作る設定にしました。下で変えられます。";
     const op = document.getElementById("vm-opt"); if (op) op.insertBefore(n, op.firstChild);
   }
-  async function vidLiveStart() {
+  async function vidLiveStart() {   /* v250.1 SR: 始めから録り出すまで（画面の問い・マイクの問い・canvas を待つ間）を 1 つの鍵で守る。前はマイクの問いの間だけで、ほかの待ちの間にもう 1 度始められた */
     if (vidLive.mr || vidLive.starting) return;
+    vidLive.starting = true; vidLive.abort = false;
+    try { await vidLiveStart1(); } finally { vidLive.starting = false; vidLive.abort = false; }
+  }
+  async function vidLiveStart1() {
     vidLiveDiscard();
     vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0; vidLive.long = vidLive.want === "long"; vidLive.want = ""; vidLive.mid = 0;   /* v243.5 */
     let stream = null;
@@ -26885,10 +26913,12 @@ if (typeof document !== "undefined") (() => {
       else toast("このブラウザでは画面を録画できませんでした");
       return;
     }
-    let mix = null; if (app.cfg.recMic) { vidLive.starting = true; try { mix = await vidMicMix(stream); } finally { vidLive.starting = false; } }   /* v249.34 MC: マイクの問いの間は、もう 1 度押しても始めない */
-    if (stream.getVideoTracks().every(t => t.readyState === "ended")) { if (mix) mix.stop(); toast("録画を始めませんでした"); return; }   /* 問いの間に画面の共有を止めた */
+    const gone = () => vidLive.abort || stream.getVideoTracks().every(t => t.readyState === "ended"), drop = (lc, mx) => { if (lc) lc.stop(); if (mx) mx.stop(); try { stream.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } toast("録画を始めませんでした"); };   /* v250.1 SR: 待ちの後ごとに見て、止められていたら取った物を全部放す */
+    if (gone()) { drop(null, null); return; }
+    let mix = null; if (app.cfg.recMic) mix = await vidMicMix(stream);   /* v249.34 MC: マイクの問いの間は、もう 1 度押しても始めない */
+    if (gone()) { drop(null, mix); return; }   /* 問いの間に画面の共有を止めた */
     const src = mix ? new MediaStream([...stream.getVideoTracks(), mix.track]) : stream;
-    const lc = await vidLiveCanvas(src).catch(() => null), rs = lc ? lc.stream : src;   /* v243.2 MP4: 大きさの決まった canvas に描き直して録る（録る途中で画面の大きさが変わると緑のコマが点滅する動画になった） */
+    const lc = await vidLiveCanvas(src).catch(() => null), rs = lc ? lc.stream : src; if (gone()) { drop(lc, mix); return; }   /* v243.2 MP4: 大きさの決まった canvas に描き直して録る（録る途中で画面の大きさが変わると緑のコマが点滅する動画になった） */
     const mime = vidMime(rs.getAudioTracks().length > 0); let mr = null;
     const bps = vidLive.long ? VID.BPS_LONG : VID.BPS;   /* v243.5 rev1: 「録画して観戦」は勝負がつくまで録るので、ビット数を半分にして大きさを抑える */
     try { mr = new MediaRecorder(rs, mime ? {mimeType: mime, videoBitsPerSecond: bps} : {videoBitsPerSecond: bps}); }
@@ -31108,8 +31138,8 @@ if (typeof document !== "undefined") (() => {
       
       
       '<button type="button" class="title-link" id="rc-ushitsu-link" style="font-size:inherit;padding:0">宇出津とごいたの詳しい話 →</button></p>' +
-      '<p><a href="https://goita.jp/ngps/" target="_blank" rel="noopener">支部一覧（保存会公式）→</a></p>' +
-      '<p><a href="https://goita.jp/taikai/taikaisankahoho/" target="_blank" rel="noopener">能登の大会に参加するには（保存会公式）→</a></p>';
+      '<p><a href="https://goita.jp/ngps/" target="_blank" rel="noopener noreferrer">支部一覧（保存会公式）→</a></p>' +
+      '<p><a href="https://goita.jp/taikai/taikaisankahoho/" target="_blank" rel="noopener noreferrer">能登の大会に参加するには（保存会公式）→</a></p>';
   }
   function openReadinessChecklist() {
     const m = modal(readinessChecklistHtml() +
@@ -32068,6 +32098,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.1", d: "2026-12-17", tag: "", tagJa: "セキュリティ", t: "録画・声・3D まわりの守りを固めました", p: [
+      "動画に入れる声のデータは、大きさと中身の照合（SHA-256）が合った時だけ使います。合わない時は、今までどおり字幕だけで続けます。1度読んだ声のデータは端末に保存するので、電波の無い所でも声つきの動画を作れます。",
+      "画面の録画は、始める途中でもう1度押しても二重に始まりません。止めた時はマイクをすぐ切り、ページを離れる時は録画・マイク・QRのカメラを止めます。",
+      "3Dの盤面や3Dの動画で、スマホの復帰などで描く場を失っても、戻った後にまた3Dで描けます（前は読み込み直すまで戻りませんでした）。失っている間はふつうの盤面で続けます。",
+      "外のサイトへのリンク（X・LINE・保存会など）は、開いた先に元のページの情報を渡さない形にそろえました。"]},
     {v: "v250.0", d: "2026-12-17", tag: "", tagJa: "AI", t: "強いAIが、最初の香の攻めを1回通して様子を見るようになりました", p: [
       "強いAIは、敵の香の攻めに同じ香を持っていれば必ず受けていました。今は、手駒が8枚で香が1枚だけの時、敵の最初の香の攻めに、攻めた敵のすぐ次の番で応える場面に限って、受けずに通します。1枚だけの香を後に残すためです。",
       "強いAI 4人の対局 約19,000局で、同じ場面から「受ける」と「通す」の両方を打って比べました。通したほうが1回あたり約2.6点よく、試合の勝ちやすさも上がりました。自分が最後の番の時や、その敵の2回目以降の香の攻めでは通すと損だったので、今までどおり受けます。協力型のAIと最強AIは変えていません。"]},
@@ -33415,10 +33450,10 @@ if (typeof document !== "undefined") (() => {
       <p class="note">練習の仕上がりは<button type="button" class="title-link" id="ui-checklist-link" style="font-size:inherit;padding:0">出場前チェックリスト →</button>で確かめられます。</p>
       <h3 class="serif" style="margin-top:12px">公式リンク</h3>
       <ul>
-        <li><a href="https://goita.jp/" target="_blank" rel="noopener">能登ごいた保存会</a></li>
-        <li><a href="https://goita.jp/ngps/" target="_blank" rel="noopener">支部一覧</a></li>
-        <li><a href="https://goita.jp/taikai/taikaisankahoho/" target="_blank" rel="noopener">大会への参加方法</a></li>
-        <li><a href="https://abarematsuri.jp/" target="_blank" rel="noopener">あばれ祭 公式サイト</a></li>
+        <li><a href="https://goita.jp/" target="_blank" rel="noopener noreferrer">能登ごいた保存会</a></li>
+        <li><a href="https://goita.jp/ngps/" target="_blank" rel="noopener noreferrer">支部一覧</a></li>
+        <li><a href="https://goita.jp/taikai/taikaisankahoho/" target="_blank" rel="noopener noreferrer">大会への参加方法</a></li>
+        <li><a href="https://abarematsuri.jp/" target="_blank" rel="noopener noreferrer">あばれ祭 公式サイト</a></li>
       </ul>
       <p class="note" style="font-size:.64rem;color:var(--gin)">掲載情報は2026年7月時点の確認によるものです。開催日程・参加方法など最新の情報は各公式サイトでご確認ください。</p>
       <div class="row"><button class="btn primary" id="ui-close">閉じる</button></div>`);
