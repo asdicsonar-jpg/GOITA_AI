@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-PjquqCg2qj99KhymyeIkQ5Rb47AZ7kbZPyapK99F9o4=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Tktoop4XtIOR3hBZgdCYCN5yUBous+7XpNZp+6P0DPY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -41,6 +41,7 @@
   --hair:rgba(242,234,218,.08); --hair2:rgba(242,234,218,.16);
   --kinari:#f2eada; --gin:#8da0b3; --gin-d:#74869a;
   --kin:#c2a35d; --shu:#e0553a; --shu-d:#b4452f; --aoi:#74b0a1;
+  --kin-tint:rgba(194,163,93,.11); --aoi-tint:rgba(116,176,161,.14); --shu-tint:rgba(224,85,58,.15);
   --koma-face0:#f7eed8; --koma-face1:#ecdcb4; --koma-ink:#17110a;
   --koma-rim:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,0 89,13 100,100 0,100 11,13' fill='none' stroke='rgba%2870,48,18,.55%29' stroke-width='2.6' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='50,4.5 86,16.5 96,96 4,96 14,16.5' fill='none' stroke='rgba%28255,252,240,.75%29' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");   /* v248.2 KS: 見やすい駒の縁（外は細く濃く・内に面取りの光） */
   --koma-rim-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgba%28255,246,214,.85%29'/%3E%3Cstop offset='.55' stop-color='rgba%28255,240,200,.25%29'/%3E%3Cstop offset='1' stop-color='rgba%2870,42,10,.55%29'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,0 89,13 100,100 0,100 11,13' fill='none' stroke='url%28%23g%29' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='50,0 89,13 100,100 0,100 11,13' fill='none' stroke='rgba%2860,36,10,.6%29' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");   /* v248.2 KS: 本物風の面取り */
@@ -73,6 +74,7 @@ body.theme-kinari{
   --hair:rgba(60,48,24,.14); --hair2:rgba(60,48,24,.28);
   --kinari:#2a2214; --gin:#5a5240; --gin-d:#7c7360;
   --kin:#8f7327; --shu:#b53c26; --aoi:#357061; --foe:#5f5088;
+  --kin-tint:rgba(143,115,39,.11); --aoi-tint:rgba(53,112,97,.12); --shu-tint:rgba(181,60,38,.12);
   --koma-face0:#fdf8ec; --koma-face1:#f0e7d2; --koma-ink:#17110a;
   background:radial-gradient(120% 90% at 50% -10%, #efe7d3 0%, transparent 60%), #ddd3bb;
 }
@@ -101,6 +103,7 @@ body.theme-hc{
   --kinari:#ffffff; --gin:#dbe4ee; --gin-d:#c4cede;
   --hair:rgba(242,234,218,.3); --hair2:rgba(242,234,218,.52);
   --kin:#e2c26c; --shu:#ff6a4d; --aoi:#8fd6c4; --foe:#b7a6e0;
+  --kin-tint:rgba(226,194,108,.18); --aoi-tint:rgba(143,214,196,.20); --shu-tint:rgba(255,106,77,.22);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{font-size:100%}    
@@ -1533,7 +1536,7 @@ body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-nm{grid-column:2;font-wei
 body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-recmark{grid-column:3;font-size:0;color:var(--kinari)}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-recmark::after{content:"AI の推奨";font-size:.6rem;font-weight:400;color:var(--kin);border:1px solid var(--kin);border-radius:999px;padding:1px 7px;white-space:nowrap}@media (max-width:359px){body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-recmark::after{content:"推奨";padding:1px 5px}body:not(.theme-hc) :is(#sheet-body,#side-ai-body) :is(.cd-hd,.cd-row){grid-template-columns:1.5em minmax(0,1fr) auto minmax(44px,22%) 3.4em;column-gap:6px}}
 body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-bar{grid-column:4;display:block;height:6px;border-radius:3px;background:var(--ink3)}.cd-bar>i{display:block;height:100%;border-radius:3px;background:var(--aoi)}.cd-rec .cd-bar>i{background:var(--kin)}
 body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-m{grid-column:5;color:var(--kinari);font-variant-numeric:tabular-nums}
-body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-row.cd-rec{background:color-mix(in srgb,var(--kin) 10%,transparent);box-shadow:inset 2px 0 0 var(--kin)}
+body:not(.theme-hc) :is(#sheet-body,#side-ai-body) .cd-row.cd-rec{background:var(--kin-tint);box-shadow:inset 2px 0 0 var(--kin)}
 .cd-bw5{width:5%}.cd-bw10{width:10%}.cd-bw15{width:15%}.cd-bw20{width:20%}.cd-bw25{width:25%}.cd-bw30{width:30%}.cd-bw35{width:35%}.cd-bw40{width:40%}.cd-bw45{width:45%}.cd-bw50{width:50%}.cd-bw55{width:55%}.cd-bw60{width:60%}.cd-bw65{width:65%}.cd-bw70{width:70%}.cd-bw75{width:75%}.cd-bw80{width:80%}.cd-bw85{width:85%}.cd-bw90{width:90%}.cd-bw95{width:95%}.cd-bw100{width:100%}
 #linebox .ln-grid{display:grid;grid-template-columns:3.6em repeat(var(--ln-n,7),minmax(0,1fr));align-items:center;justify-items:center;gap:0;font-size:.72rem}   /* v247.6 TB: この先の一例を席×手順の表に */
 #linebox .ln-no{font-size:.62rem;color:var(--gin);padding-bottom:4px;font-variant-numeric:tabular-nums}
@@ -1569,20 +1572,56 @@ body:not(.theme-hc) :is(#sheet-body,#side-ai-body) #beliefbox .bfoot::before{con
 #aikpibox .kp-v.num{font-size:1.42rem;line-height:1.15;font-variant-numeric:tabular-nums}#aikpibox .kp-u{font-size:.7rem;font-weight:400;color:var(--gin);margin-left:2px}
 #aikpibox .kp-v.kc-close{color:var(--kin)}#aikpibox .kp-v.kc-clear{color:var(--aoi)}
 #aikpibox .kp-s{font-size:.62rem;color:var(--gin-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1em}
-body:not(.theme-hc) :is(#sheet-body,#side-ai-body)>:is(#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){background:var(--ink2);border:1px solid var(--hair);border-radius:12px;padding:11px 12px 10px}   /* v247.5 DS: 札の形をそろえる */
-body:not(.theme-hc) :is(#sheet-body,#side-ai-body)>#advicebox{box-shadow:inset 3px 0 0 var(--kin)}
-:is(#sheet-body,#side-ai-body)>:is(#beliefbox,#readingbox){padding-top:3px}
+body:not(.theme-hc) #ai-pro-body>:is(#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){background:var(--ink2);border:1px solid var(--hair);border-radius:12px;padding:11px 12px 10px}   /* v247.5 DS: 札の形をそろえる */
+body:not(.theme-hc) #ai-pro-body>#advicebox{box-shadow:inset 3px 0 0 var(--kin)}
+#ai-pro-body>:is(#beliefbox,#readingbox){padding-top:3px}
 body:not(.theme-hc) :is(#sheet-body,#side-ai-body) :is(.eg-ttl,.ln-head,.av-head,.collapse-head){font-size:.8rem;font-weight:700;color:var(--kinari);letter-spacing:.03em}
-@media (prefers-contrast:no-preference){body:not(.theme-kinari):not(.theme-hc) :is(#sheet-body,#side-ai-body)>:is(#aikpibox,#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){--gin-d:#8b9cb0}}
-body.theme-kinari :is(#sheet-body,#side-ai-body)>:is(#aikpibox,#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){--gin-d:#5f5746;--kin:#6b5519;--aoi:#2b5f51}
-body:not(.theme-kinari):not(.theme-hc) :is(#sheet-body,#side-ai-body)>#beliefbox :is(td.ou,th.ou){color:#dcc388}
+@media (prefers-contrast:no-preference){body:not(.theme-kinari):not(.theme-hc) #ai-pro-body>:is(#aikpibox,#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){--gin-d:#8b9cb0}}
+body.theme-kinari #ai-pro-body>:is(#aikpibox,#eqgraphbox,#beliefbox,#readingbox,#advicebox,#linebox){--gin-d:#5f5746;--kin:#6b5519;--aoi:#2b5f51}
+body:not(.theme-kinari):not(.theme-hc) #ai-pro-body>#beliefbox :is(td.ou,th.ou){color:#dcc388}
 #analysis-sheet #sheet-body,#side-ai #side-ai-body{gap:10px}
+#aidash{display:none;flex:none;flex-direction:column;gap:10px}#aidash.show{display:flex}
+#ai-pro{display:flex;flex:none;flex-direction:column;gap:10px}
+#ai-pro-body{display:flex;flex-direction:column;gap:10px}#ai-pro-body[hidden],#ai-pro-btn[hidden]{display:none}
+#ai-pro-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:1px dashed var(--hair2);border-radius:12px;background:transparent;color:var(--kinari);font:inherit;text-align:left;cursor:pointer}
+#ai-pro-btn[aria-expanded="true"]{border-style:solid;border-color:var(--kin)}
+#ai-pro-btn .ai-pro-chev{flex:none;color:var(--kin);transition:transform .18s}#ai-pro-btn[aria-expanded="true"] .ai-pro-chev{transform:rotate(90deg)}
+#ai-pro-btn .ai-pro-txt{display:flex;flex-direction:column;gap:1px;min-width:0}#ai-pro-btn .ai-pro-ttl{font-size:.84rem;font-weight:700}#ai-pro-btn .ai-pro-sub{font-size:.64rem;color:var(--gin);line-height:1.4}
+#aidash .ad-card{background:var(--ink2);border:1px solid var(--hair);border-radius:12px;padding:11px 12px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#aidash .ad-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#aidash .ad-pill{display:flex;align-items:center;gap:7px;min-width:0;font-size:.82rem;font-weight:700;color:var(--kinari);line-height:1.4}
+#aidash .ad-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gin-d)}#aidash .ad-dot.d-bury{background:var(--kin)}#aidash .ad-dot.d-attack{background:var(--aoi)}#aidash .ad-dot.d-respond{background:var(--shu)}
+#aidash .ad-no{flex:none;font-size:.66rem;color:var(--gin);font-variant-numeric:tabular-nums;white-space:nowrap}
+#aidash .ad-eq{display:flex;flex-direction:column;gap:5px}#aidash .ad-eq-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#aidash .ad-tone{font-size:1.02rem;font-weight:700;color:var(--kinari)}#aidash .tone-good{color:var(--aoi)}#aidash .tone-even{color:var(--kin)}#aidash .tone-bad{color:var(--shu)}
+#aidash .ad-eq-n{font-size:.66rem;color:var(--gin);font-variant-numeric:tabular-nums;white-space:nowrap}
+#aidash .ad-gauge{position:relative;height:10px;border-radius:5px;background:var(--shu-tint);overflow:hidden}#aidash .ad-gauge>i{display:block;height:100%;width:50%;background:var(--aoi);transition:width .25s}
+#aidash .ad-gauge::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--kinari);opacity:.6}
+#aidash .ad-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#aidash .ad-seat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;border:1px solid var(--hair);border-radius:9px;padding:5px 2px 6px}
+#aidash .ad-seat-n{font-size:.64rem;color:var(--gin)}#aidash .ad-seat-c{font-size:.78rem;font-weight:700;color:var(--kinari);font-variant-numeric:tabular-nums;white-space:nowrap}
+#aidash .ad-seat.reach-ally{border-color:var(--kin);background:var(--kin-tint)}#aidash .ad-seat.reach-foe{border-color:var(--shu);background:var(--shu-tint)}
+#aidash .ad-reach{font-size:.62rem;font-weight:700;line-height:1.5;border:1px solid currentColor;border-radius:999px;padding:0 6px}#aidash .reach-ally .ad-reach{color:var(--kin)}#aidash .reach-foe .ad-reach{color:var(--shu)}
+#aidash .ad-act{border-left:4px solid var(--kin);background:linear-gradient(var(--kin-tint),var(--kin-tint)),var(--ink2)}
+#aidash .ad-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--gin);letter-spacing:.04em}
+#aidash .ad-cl{flex:none;font-size:.66rem;letter-spacing:0;border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}#aidash .ad-cl-clear{color:var(--aoi)}#aidash .ad-cl-close{color:var(--kin)}#aidash .ad-cl-even{color:var(--gin)}
+#aidash .ad-move{font-size:1.3rem;font-weight:700;color:var(--kinari);line-height:1.3}
+#aidash .ad-why{font-size:.78rem;line-height:1.6;color:var(--kinari)}
+#aidash .ad-coop{font-size:.72rem;line-height:1.5;color:var(--kinari);border:1px solid var(--hair2);border-radius:8px;padding:6px 8px}
+#aidash .ad-reveal{align-self:flex-start;min-height:44px;padding-left:16px;padding-right:16px}
+#aidash .ad-tip{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:baseline;font-size:.76rem;line-height:1.55;color:var(--kinari)}
+#aidash .ad-tag{justify-self:start;font-size:.62rem;line-height:1.5;border:1px solid var(--hair2);border-radius:999px;padding:0 7px;color:var(--gin);white-space:nowrap}
+#aidash .t-warn .ad-tag{color:var(--shu);border-color:var(--shu)}#aidash .t-chance .ad-tag{color:var(--kin);border-color:var(--kin)}
+body.theme-kinari #aidash .ad-card{--gin-d:#5f5746;--kin:#6b5519;--aoi:#2b5f51;--shu:#9a2f1c}
+body.theme-hc #aidash .ad-card,body.theme-hc #aidash .ad-seat{border-color:var(--hair2)}body.theme-hc #aidash .ad-act{border:2px solid var(--kin)}
+@media (prefers-reduced-motion:reduce){#aidash .ad-gauge>i,#ai-pro-btn .ai-pro-chev{transition:none}}
+@media (forced-colors:active){#aidash .ad-card,#aidash .ad-seat,#aidash .ad-gauge,#ai-pro-btn{border:1px solid CanvasText}#aidash .ad-act,#aidash .ad-seat:is(.reach-ally,.reach-foe){border:2px solid Highlight}#aidash .ad-gauge>i{background:Highlight}}
 #eqgraphbox .eg-now-t{white-space:nowrap}
 #eqgraphbox .eg-ax{font-size:10px;fill:var(--gin-d);font-variant-numeric:tabular-nums}   /* v247.5 DS */
 #side-ai-body{display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;max-height:min(60dvh,560px);overflow-y:auto;border-top:1px solid var(--hair)}
 #side-ai{container-type:inline-size}   /* v247.7 TG: 右の欄が 560px 以上の時は札を 2 列に（要点の帯とこの先の一例は幅いっぱい・グラフと手がかり、手駒の推定と推奨手が並ぶ）。狭い札の中は幅 320 の時と同じ詰め方。画面の幅が 1480px 以上の時は、盤の幅はそのままに右の欄を 620px に広げる（振り返りの時は前のまま） */
 @media (min-width:1480px) and (hover:hover) and (pointer:fine){body:not(.reviewing) #main-screen.show{max-width:1420px;grid-template-columns:minmax(0,1fr) 620px}}
-@container (min-width:560px){#side-ai-body:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}#side-ai-body>:is(#aikpibox,#linebox){grid-column:1/-1}#side-ai-body>#eqgraphbox{order:1}#side-ai-body>#readingbox{order:2}#side-ai-body>#beliefbox{order:3}#side-ai-body>#advicebox{order:4}#side-ai-body>#linebox{order:5}body:not(.theme-hc) #side-ai-body .cd-recmark::after{content:"推奨";padding:1px 5px}body:not(.theme-hc) #side-ai-body :is(.cd-hd,.cd-row){grid-template-columns:1.5em minmax(0,1fr) auto minmax(44px,22%) 3.4em;column-gap:6px}}
+@container (min-width:560px){#side-ai-body #ai-pro-body:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}#side-ai-body #ai-pro-body>:is(#aikpibox,#linebox){grid-column:1/-1}#side-ai-body #ai-pro-body>#eqgraphbox{order:1}#side-ai-body #ai-pro-body>#readingbox{order:2}#side-ai-body #ai-pro-body>#beliefbox{order:3}#side-ai-body #ai-pro-body>#advicebox{order:4}#side-ai-body #ai-pro-body>#linebox{order:5}body:not(.theme-hc) #side-ai-body .cd-recmark::after{content:"推奨";padding:1px 5px}body:not(.theme-hc) #side-ai-body :is(.cd-hd,.cd-row){grid-template-columns:1.5em minmax(0,1fr) auto minmax(44px,22%) 3.4em;column-gap:6px}}
 #side-ai-body[hidden]{display:none}#side-ai-body #beliefbox,#side-ai-body #readingbox,#side-ai-body #advicebox{margin:0}
 body.sheet-open{overflow:hidden}
 @media(min-width:760px){#sheet-body{width:100%;max-width:720px;margin:0 auto}}
@@ -2881,7 +2920,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.1 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.1</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.3 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.3</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -3194,13 +3233,19 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
   <aside id="analysis-sheet" role="dialog" aria-modal="true" aria-labelledby="analysis-sheet-title" aria-hidden="true" inert>
     <button id="sheet-grab" type="button" aria-label="AI分析を閉じる（下にドラッグでも閉じる）"><span class="grab-bar" aria-hidden="true"></span><span class="grab-ttl" id="analysis-sheet-title">AI分析</span><span class="grab-x" aria-hidden="true">閉じる</span></button>
     <div id="sheet-body">
-      <div id="aikpibox" role="region" aria-label="今の要点"></div>
-      <div id="eqgraphbox" role="region" aria-label="形勢の推移"></div>
-      <div id="declbox"></div>
-      <div id="beliefbox"></div>
-      <div id="readingbox"></div>
-      <div id="advicebox"></div>
-      <div id="linebox" role="region" aria-label="この先の一例"></div>
+      <section id="aidash" role="region" aria-label="AI分析ダッシュボード"></section>
+      <section id="ai-pro" role="region" aria-label="くわしい分析">
+        <button type="button" id="ai-pro-btn" class="ai-pro-toggle" aria-expanded="true" aria-controls="ai-pro-body" hidden><span class="ai-pro-chev" aria-hidden="true">▸</span><span class="ai-pro-txt"><span class="ai-pro-ttl" id="ai-pro-ttl">くわしい分析を閉じる</span><span class="ai-pro-sub">形勢の推移・手駒の推定・手がかり・推奨手と候補手・この先の一例</span></span></button>
+        <div id="ai-pro-body">
+          <div id="aikpibox" role="region" aria-label="今の要点" hidden></div>
+          <div id="eqgraphbox" role="region" aria-label="形勢の推移"></div>
+          <div id="declbox"></div>
+          <div id="beliefbox"></div>
+          <div id="readingbox"></div>
+          <div id="advicebox"></div>
+          <div id="linebox" role="region" aria-label="この先の一例"></div>
+        </div>
+      </section>
     </div>
   </aside>
 
@@ -18464,6 +18509,111 @@ if (typeof document !== "undefined") (() => {
     }));
     el.classList.add("show");
   }
+  /* v250.2 AD: AI分析のダッシュボード（#aidash）。もう出ている箱（#advicebox・#beliefbox・#readingbox・#eqgraphbox）と app._eqLive、局面の公開の情報（番・攻めの駒・4 人の残りの枚数）を読んで、
+     やさしい言葉に言い替えるだけ。探索・乱数・推奨の計算（getRec・candidateRanking）は呼ばない。「推奨は自分で開くまで出さない」の間は推奨を読まず、釦は今の「推奨を見る」を押す。
+     振り返り・入門ではダッシュボードを出さず、くわしい分析は今までどおり開いたまま（畳む釦も出さない）。くわしい分析の開け閉めはページを開いている間だけ覚える（app._aiProOpen・保存しない） */
+  const AD_TONE = [[80, "大優勢（押し切り圏内）", "tone-good"], [62, "やや有利", "tone-good"], [39, "互角（勝負どころ）", "tone-even"], [21, "ややピンチ", "tone-bad"], [0, "大ピンチ（守り重視）", "tone-bad"]];
+  const AD_CL = {"明確": ["これ一択！", "ad-cl-clear"], "際どい": ["迷いどころ（少し有利）", "ad-cl-close"], "互角": ["どれでもOK", "ad-cl-even"]};
+  function dashModel(st) {
+    if (!st || app.review || app.tutorial || document.body.classList.contains("tut") || document.body.classList.contains("tut-quickstart")) return null;
+    const me = app.humanSeat || null, base = me || "S", over = st.phase === "over", n = st.history ? st.history.length : 0;
+    const mine = !!me && !over && st.actor === me;
+    const m = {pill: "", dot: "", no: (app.gameNo > 0 ? "第" + app.gameNo + "局・" : "") + n + "手目", eq: null, seats: [], act: null, tips: []};
+    if (over) m.pill = "この局は終了しました";
+    else if (mine && st.phase === "bury") { m.pill = "あなたの番（伏せる駒を選ぶ）"; m.dot = "d-bury"; }
+    else if (mine && st.phase === "attack") { m.pill = "あなたの攻めの番"; m.dot = "d-attack"; }
+    else if (mine) { m.pill = "あなたの受けの番" + (st.pendingAttack ? "（" + seatDisp(st.attacker) + "から「" + st.pendingAttack + "」の攻め）" : ""); m.dot = "d-respond"; }
+    else m.pill = "いまは" + (me ? seatDisp(st.actor) : (SEAT_JA[st.actor] || st.actor)) + "の番";
+    const eg = $("eqgraphbox"), L = app._eqLive;
+    const P = eg && eg.classList.contains("show") && L && L.rec === app.rec ? L.pts.filter(p => p[0] <= n) : [];
+    if (P.length) {
+      const cur = Math.round(P[P.length - 1][1] * 100); let prev = null;
+      for (const p of P) if (p[0] <= n - 10) prev = Math.round(p[1] * 100);
+      const d = prev == null ? null : cur - prev, t = AD_TONE.find(x => cur >= Number(x[0])) || AD_TONE[AD_TONE.length - 1];
+      m.eq = {cur, tone: t[1], cls: t[2], note: "この局の勝率 " + cur + "%" + (d == null ? "" : "（10 手前から " + (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d) + "）")};
+    }
+    const i0 = G.SEATS.indexOf(base), order = [base, G.partnerOf(base), G.nextSeat(base), G.SEATS[(i0 + 3) % 4]];
+    for (const s of order) {
+      const c = st.hands && st.hands[s] ? st.hands[s].length : 0, ally = G.team(s) === G.team(base);
+      const reach = !over && c > 0 && c <= 2;
+      m.seats.push({s, name: me ? seatDispFor(base, s) : (SEAT_JA[s] || s), c, reach: reach ? (ally ? "reach-ally" : "reach-foe") : ""});
+      if (reach && me && s !== base && m.tips.length < 3) m.tips.push(ally
+        ? {cls: "t-chance", tag: "チャンス", t: seatDispFor(base, s) + "があと" + c + "枚（リーチ）です。" + seatDispFor(base, s) + "に番を渡す流れを意識しましょう。"}
+        : {cls: "t-warn", tag: "注意", t: seatDispFor(base, s) + "があと" + c + "枚（リーチ）です。攻めを受けられると、そのまま上がられる危険があります。"});
+    }
+    const adv = $("advicebox");
+    if (over) m.act = null;
+    else if (!me) m.act = {h: "いまの行動", t: "観戦中です。形勢と残りの枚数を見ながら、次の一手を予想してみましょう。"};
+    else if (!mine) m.act = {h: "いまの行動", t: "いまは" + seatDisp(st.actor) + "の番です。形勢や気をつけるポイントを確かめながら、次の一手を考えておきましょう。"};
+    else if (!app.cfg.advice) m.act = {h: "AIのおすすめ（オフ）", t: "推奨手はオフになっています。おすすめの一手を出すには、「調整」のコーチで「推奨手の提案」をオンにしてください。"};
+    else if (adviceHiddenNow(st)) m.act = {h: "AIのおすすめ（自分で考え中）", t: "まずは自分で次の一手を考えてみましょう。迷った時だけAIのおすすめを開けます。", ask: true};
+    else {
+      const mv = adv && adv.classList.contains("show") ? adv.querySelector(".av-move") : null;
+      if (mv && mv.textContent) {
+        const cl = adv.querySelector(".cd-cl"), why = adv.querySelector(".av-why"), co = adv.querySelector(".av-coop"), c2 = cl && AD_CL[cl.textContent];
+        m.act = {h: "AIのおすすめ", mv: mv.textContent, cl: c2 ? c2[0] : "", clc: c2 ? c2[1] : "", why: why ? why.textContent : "", coop: co ? co.textContent.replace(/^連携：/, "") : ""};
+      } else m.act = {h: "いまの行動", t: "あなたの番です。手駒から次の一手を選びましょう。"};
+    }
+    if (!over && me) {
+      const bf = $("beliefbox");
+      if (bf && bf.classList.contains("show")) for (const r of bf.querySelectorAll(".bs-row")) {
+        if (m.tips.length >= 3) break;
+        const up = r.querySelector(".bs-up"), se = r.querySelector(".bs-seat"); if (!up || !se || !se.firstChild) continue;
+        const who = String(se.firstChild.textContent || ""), ks = up.textContent.replace(/^多め\s*/, "").split("・").filter(Boolean).slice(0, 2);
+        if (who && ks.length) m.tips.push({cls: "t-guess", tag: who === "相方" ? "相方の予想" : "相手の予想", t: who + "は「" + ks.join("」「") + "」を多めに持っていそうです（推定）。"});
+      }
+      const rd = $("readingbox"), r0 = rd && rd.classList.contains("show") ? rd.querySelector(".rd-row") : null;
+      if (r0 && m.tips.length < 3) {
+        const rel = r0.querySelector(".rd-rel"), f = r0.querySelector(".rd-f"), rr = r0.querySelector(".rd-r");
+        if (f && f.textContent) m.tips.push({cls: "t-read", tag: "手がかり", t: termPlain((rel ? rel.textContent + "：" : "") + f.textContent + (rr && rr.textContent ? " → " + rr.textContent : ""))});
+      }
+    }
+    return m;
+  }
+  function adProSync(has) {
+    const btn = $("ai-pro-btn"), body = $("ai-pro-body"), ttl = $("ai-pro-ttl"); if (!btn || !body) return;
+    const open = !has || !!app._aiProOpen;
+    if (btn.hidden !== !has) btn.hidden = !has;
+    if (body.hidden !== !open) body.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (ttl) { const t = open ? "くわしい分析を閉じる" : "くわしい分析を見る"; if (ttl.textContent !== t) ttl.textContent = t; }
+  }
+  function renderDash(st) {
+    const el = $("aidash"), btn = $("ai-pro-btn"); if (!el || !btn) return;
+    if (!app._dashWired) { app._dashWired = true;
+      btn.addEventListener("click", () => { app._aiProOpen = !app._aiProOpen; adProSync(el.classList.contains("show")); });
+      el.addEventListener("click", ev => { const t = ev.target instanceof Element ? ev.target.closest(".ad-reveal") : null; if (!t) return; const b = document.querySelector("#advicebox .av-reveal"); if (b instanceof HTMLElement) b.click(); }); }
+    let m; try { m = dashModel(st); } catch { m = null; }
+    adProSync(!!m);
+    if (!m) { if (el.classList.contains("show") || el.firstChild) { el.classList.remove("show"); el.textContent = ""; } app._dashKey = null; return; }
+    const key = JSON.stringify(m);
+    if (app._dashKey === key && el.classList.contains("show")) return;
+    app._dashKey = key;
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const cards = [];
+    { const c = mk("section", "ad-card ad-sit"); c.setAttribute("aria-label", "いまの状況");
+      const top = mk("div", "ad-top"), pill = mk("div", "ad-pill"); pill.appendChild(mk("span", "ad-dot" + (m.dot ? " " + m.dot : ""))).setAttribute("aria-hidden", "true"); pill.appendChild(mk("span", "ad-pill-t", m.pill));
+      top.appendChild(pill); top.appendChild(mk("span", "ad-no", m.no)); c.appendChild(top);
+      if (m.eq) { const q = mk("div", "ad-eq"), h = mk("div", "ad-eq-h"); h.appendChild(mk("span", "ad-tone " + m.eq.cls, m.eq.tone)); h.appendChild(mk("span", "ad-eq-n", m.eq.note)); q.appendChild(h);
+        const g = mk("div", "ad-gauge"), f = mk("i"); g.setAttribute("aria-hidden", "true"); f.style.width = Math.max(0, Math.min(100, m.eq.cur)) + "%"; g.appendChild(f); q.appendChild(g); c.appendChild(q); }
+      const ss = mk("div", "ad-seats"); ss.setAttribute("role", "list"); ss.setAttribute("aria-label", "4 人の残りの手駒");
+      for (const s of m.seats) { const d = mk("div", "ad-seat" + (s.reach ? " " + s.reach : "")); d.setAttribute("role", "listitem"); d.setAttribute("data-seat", s.s);
+        d.appendChild(mk("span", "ad-seat-n", s.name)); d.appendChild(mk("span", "ad-seat-c", "残" + s.c + "枚")); if (s.reach) d.appendChild(mk("span", "ad-reach", "リーチ")); ss.appendChild(d); }
+      c.appendChild(ss); cards.push(c); }
+    if (m.act) { const a = m.act, c = mk("section", "ad-card ad-act"); c.setAttribute("aria-label", "つぎにやること");
+      const h = mk("div", "ad-h"); h.appendChild(mk("span", "ad-h-t", a.h)); if (a.cl) h.appendChild(mk("span", "ad-cl " + a.clc, a.cl)); c.appendChild(h);
+      if (a.mv) { c.appendChild(mk("div", "ad-move", a.mv));
+        const src = document.querySelector("#advicebox .av-why"); if (src && a.why) { const w = src.cloneNode(true); if (w instanceof HTMLElement) { w.className = "ad-why"; c.appendChild(w); } }
+        if (a.coop) c.appendChild(mk("div", "ad-coop", "相方との連携：" + a.coop)); }
+      else c.appendChild(mk("div", "ad-why", a.t));
+      if (a.ask) { const b = mk("button", "btn small ad-reveal", "AIのおすすめを見る"); b.type = "button"; c.appendChild(b); }
+      cards.push(c); }
+    if (m.tips.length) { const c = mk("section", "ad-card ad-tips"); c.setAttribute("aria-label", "気をつけるポイント"); c.appendChild(mk("div", "ad-h", "気をつけるポイント"));
+      for (const t of m.tips) { const r = mk("div", "ad-tip " + t.cls); r.appendChild(mk("span", "ad-tag", t.tag)); r.appendChild(mk("span", "ad-tip-t", t.t)); c.appendChild(r); }
+      cards.push(c); }
+    el.replaceChildren(...cards);
+    el.classList.add("show");
+  }
   function computeRiverSeq(st) {
     const map = {}, cells = {N: [], W: [], S: [], E: []};
     let seq = 0;
@@ -18719,6 +18869,7 @@ if (typeof document !== "undefined") (() => {
     renderAdvice(st);
     renderLine(st);   /* v247.4 LN */
     renderKpi(st);
+    renderDash(st);
     updateSheet(st);
     renderTurnFocus();
     _flipPlay();
@@ -19190,7 +19341,7 @@ if (typeof document !== "undefined") (() => {
   
    
   /* v243.7 SA: PC の 2 列の時は、AI分析の中身を右の列の欄に出す（覆い・scrim・inert・フォーカスの閉じ込めは使わない）。既定は畳む */
-  const SIDE_BOXES = ["aikpibox", "eqgraphbox", "declbox", "beliefbox", "readingbox", "advicebox", "linebox"];   /* v247.4 LN */   /* v247.2 EQ: 形勢の推移を頭に */
+  const SIDE_BOXES = ["aidash", "ai-pro"];   /* v247.4 LN */   /* v247.2 EQ: 形勢の推移を頭に */
   function sideMQ() { if (sideMQ._m === undefined) { try { sideMQ._m = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"); } catch (e) { sideMQ._m = null; } } return sideMQ._m; }
   function sideMode() {
     const mq = sideMQ(), b = document.body;
@@ -25276,6 +25427,16 @@ if (typeof document !== "undefined") (() => {
       pr: [[-0.2, 1.05, 0.76], [0.3, 1.18, 0.85], [0.9, 1.20, 0.85], [1.5, 1.15, 0.80], [1.95, 1.00, 0.70], [2.25, 0.72, 0.56], [2.4, 0.46, 0.40]],
       c: {body: "#3b353d", trim: "#f0dfa3", skin: "#332d35", hair: "#3b353d", hair2: "#3b353d"}}
   };
+  const V3HH = {   /* v250.3 HK: 人の席・段の無い席の人形（白磁×金継ぎ）。体の仕組みは V3HB と同じ。V3HB に足さないのは、前の版の試験が V3HB の中身を 3 つと決めているため */
+    hito: {fam: "human", top: 2.32, sx: 1.04, sy: 1.94, L1: 1.78, L2: 2.00, ut: 0.56, ft: 0.48, fz: 0.45, cd: 1.38, G: 0.36, gy: 0.0, sl: "long", drop: [],
+      pr: [[-0.20, 1.04, 0.66], [0.35, 1.12, 0.70], [0.90, 1.12, 0.70], [1.45, 1.08, 0.66], [1.85, 1.04, 0.60], [2.10, 0.86, 0.50], [2.24, 0.48, 0.38], [2.32, 0.28, 0.26]],
+      c: {body: "#243248", inner: "#dfd6c5", trim: "#c9a655", skin: "#f0e8da", hair: "#243248", hair2: "#c9a655"}}
+  };
+  const V3HK = ["#c9a655", "#c96b57", "#74b0a1", "#9eabb8"];   /* v250.3 HK: 2 席以上が人の人形の時の差し色（自分 燻し金・下家 朱・相方 浅葱・上家 銀鼠）。1 席だけなら金 */
+  function vid3dHitoTrim(rec, seat, me) {
+    if (G.SEATS.filter(s => vid3dTier(rec, s) === "hito").length <= 1) return V3HK[0];
+    return V3HK[(G.SEATS.indexOf(seat) - G.SEATS.indexOf(G.SEATS.includes(me) ? me : "S") + 4) % 4] || V3HK[0];
+  }
   function vid3dHbMeshes(put, cnt) {   /* v249.16 HB: 人物・クマの形。戻り値 {名: [始め, 数]}。grid＝点の格子（行 × 列）から三角を作り、法線は隣の点の差から（丸みが読める）・外向き */
     const out = {}, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
     const grid = (Pt, R, Cn, wrap, ctr) => { const P = []; for (let i = 0; i < R; i++) { P.push([]); for (let j = 0; j < Cn; j++) P[i].push(Pt(i, j)); }
@@ -25290,7 +25451,7 @@ if (typeof document !== "undefined") (() => {
     const ell = (cx, cy, cz, rx, ry, rz, t0, t1, R, Cn) => grid((i, j) => { const th = t0 + (t1 - t0) * i / (R - 1), ph = 2 * Math.PI * j / Cn; return [cx + rx * Math.sin(th) * Math.sin(ph), cy + ry * Math.cos(th), cz + rz * Math.sin(th) * Math.cos(ph)]; }, R, Cn, true, () => [cx, cy, cz]);
     const tube = (rs, L) => { grid((i, j) => { const [t, rx, rz] = rs[i], a = 2 * Math.PI * j / 12; return [rx * Math.sin(a), t * L, rz * Math.cos(a)]; }, rs.length, 12, true, p => [0, p[1], 0]);
       cap(rs[0][0] * L, rs[0][1], rs[0][2], -1); cap(rs[rs.length - 1][0] * L, rs[rs.length - 1][1], rs[rs.length - 1][2], 1); };
-    Object.keys(V3HB).forEach(k => { const p = V3HB[k], pr = p.pr, u = p.ut / 2, f = p.ft / 2;
+    Object.keys(V3HB).concat(Object.keys(V3HH)).forEach(k => { const p = V3HB[k] || V3HH[k], pr = p.pr, u = p.ut / 2, f = p.ft / 2;
       mk(k + ".torso", () => { grid((i, j) => { const a = 2 * Math.PI * j / 12; return [pr[i][1] * Math.sin(a), pr[i][0], pr[i][2] * Math.cos(a)]; }, pr.length, 12, true, q => [0, q[1], 0]);
         cap(pr[0][0], pr[0][1], pr[0][2], -1); cap(pr[pr.length - 1][0], pr[pr.length - 1][1], pr[pr.length - 1][2], 1); });
       mk(k + ".up", () => tube([[-0.06, u * 0.92, u * 0.92], [0.3, u, u], [0.7, u * 0.92, u * 0.9], [p.sl === "short" ? 1.04 : 1.0, u * 0.86, u * 0.84]], p.L1));
@@ -25317,6 +25478,16 @@ if (typeof document !== "undefined") (() => {
     const b = V3HB.strong_bold, rAt = y => { const pr = b.pr; for (let i = 0; i + 1 < pr.length; i++) if (y <= pr[i + 1][0]) { const t = (y - pr[i][0]) / (pr[i + 1][0] - pr[i][0]); return [pr[i][1] + (pr[i + 1][1] - pr[i][1]) * t, pr[i][2] + (pr[i + 1][2] - pr[i][2]) * t]; } return [pr[pr.length - 1][1], pr[pr.length - 1][2]]; };
     mk("strong_bold.moon", () => grid((i, j) => { const u = -1 + 2 * j / 12, ph = 0.95 * u, yc = 1.62 + 0.24 * u * u, h = 0.09 * (1 - 0.55 * u * u), y = yc + (i ? h : -h), r = rAt(y);
       return [(r[0] + 0.025) * Math.sin(ph), y, (r[1] + 0.025) * Math.cos(ph)]; }, 2, 13, false, q => [0, q[1], 0]));
+    /* v250.3 HK: 人の席の人形（白磁×金継ぎ）の飾り。金継ぎ＝頭の球（半径 0.5）に沿って額の右上から左の頬・顎の下へ走る細い帯／首／V 字の内襟／前立てと肩の金の線／袖口の金の帯 */
+    const hk = V3HH.hito, hkR = y => { const pr = hk.pr; for (let i = 0; i + 1 < pr.length; i++) if (y <= pr[i + 1][0]) { const t = Math.max(0, (y - pr[i][0]) / (pr[i + 1][0] - pr[i][0])); return [pr[i][1] + (pr[i + 1][1] - pr[i][1]) * t, pr[i][2] + (pr[i + 1][2] - pr[i][2]) * t]; } return [pr[pr.length - 1][1], pr[pr.length - 1][2]]; };
+    const hkP = (y, ph, off) => { const r = hkR(y); return [(r[0] + off) * Math.sin(ph), y, (r[1] + off) * Math.cos(ph)]; }, hkV = y => 0.07 + 0.50 * Math.max(0, (y - 1.62) / 0.62);   /* 胴の面の点・V 字の半分の開き（下 1.62 で閉じ、襟元で開く） */
+    mk("hito.kintsugi", () => grid((i, j) => { const uu = j / 14, th = 0.22 + 1.92 * uu, ph = 0.58 - 1.18 * uu + 0.08 * Math.sin(uu * 4.2), w = (i ? 1 : -1) * 0.030 * (0.7 + 0.5 * Math.sin(uu * Math.PI)), R = 0.520;
+      return [R * (Math.sin(th) * Math.sin(ph) + w * Math.cos(ph)), R * Math.cos(th), R * (Math.sin(th) * Math.cos(ph) - w * Math.sin(ph))]; }, 2, 15, false, () => [0, 0, 0]));
+    mk("hito.neck", () => grid((i, j) => { const a = 2 * Math.PI * j / 12; return [0.22 * Math.sin(a), 2.18 + 0.36 * i, 0.20 * Math.cos(a)]; }, 2, 12, true, q => [0, q[1], 0]));
+    mk("hito.inner", () => grid((i, j) => { const y = 1.62 + 0.55 * i / 5; return hkP(y, (j - 1) * hkV(y), 0.018); }, 6, 3, false, q => [0, q[1], 0]));
+    mk("hito.piping", () => { [-1, 1].forEach(s => { grid((i, j) => { const y = 0.05 + 2.14 * i / 11, v = hkV(y); return hkP(y, s * (v + (j ? 0.045 : -0.045) / Math.max(0.5, hkR(y)[1])), 0.026); }, 12, 2, false, q => [0, q[1], 0]);
+      grid((i, j) => { const ph = s * (0.62 + 0.86 * i / 6), y = 2.02 + (j ? 0.035 : -0.035); return hkP(y, ph, 0.024); }, 7, 2, false, q => [0, q[1], 0]); }); });
+    mk("hito.cuff", () => { const f = hk.ft / 2; grid((i, j) => { const a = 2 * Math.PI * j / 12; return [(f * 0.82 + 0.014) * Math.sin(a), (0.86 + 0.11 * i) * hk.L2, (f * 0.78 + 0.014) * Math.cos(a)]; }, 2, 12, true, q => [0, q[1], 0]); });
     return out;
   }
   const V3C = {   /* 段 → 形。b＝胴の色・w/h/d＝胴の幅・高さ・奥行き・hd＝頭の幅・高さ・奥行き・hc＝頭の横と後ろの色・ht＝頭の上の色・ac＝腕の色・hn＝手の色と形・f＝顔の切り出し [x, y, w, h]（96px の絵の中）・x＝飾り・m＝所作 */
@@ -25344,7 +25515,7 @@ if (typeof document !== "undefined") (() => {
     t1: {b: "#3d48a8", w: 2.4, h: 2.5, d: 1.6, hd: [1.8, 1.35, 1.6], hc: "#3d48a8", ht: "#3d48a8", ac: "#3d48a8", hn: ["#d9a83a", "claw"], f: [30, 29, 38, 28],
       x: [["b", "h", 0, 0.95, 0, 0.14, 0.7, 1.0, "#d9a83a"], ["b", "h", -0.95, 0, 0.3, 0.1, 1.1, 0.9, "#d9a83a"], ["b", "h", 0.95, 0, 0.3, 0.1, 1.1, 0.9, "#d9a83a"], ["s", "t", -1.42, 2.15, 0, 1.15, 1.0, 1.2, "#4652b8"], ["s", "t", 1.42, 2.15, 0, 1.15, 1.0, 1.2, "#4652b8"], ["b", "t", 0, 1.3, 0.81, 0.5, 0.9, 0.06, "#d9a83a"], ["b", "t", 0, 1.35, 0.82, 0.12, 0.62, 0.06, "#3d48a8"]],
       m: {rf: 0.24, lift: 0.7, head: 0.25, lean: 0.8, tilt: 0, eye: 1}},
-    hito: {b: "#cbb48a", w: 2.0, h: 2.3, d: 1.2, hd: [1.4, 1.5, 1.4], hc: "#d8c39a", ht: "#d8c39a", ac: "#cbb48a", hn: ["#d8c39a", "hand"], f: null, x: [], m: {rf: 0.3, lift: 1, head: 0.8, lean: 1, tilt: 0}}
+    hito: {b: "#243248", w: 2.1, h: 2.32, d: 1.38, hd: [1.46, 1.70, 1.48], hc: "#f0e8da", ht: "#f0e8da", ac: "#243248", hn: ["#f0e8da", "hand"], f: null, x: [], m: {rf: 0.3, lift: 0.85, head: 0.85, lean: 0.85, tilt: 0}}
   };
   const V3CK = ["naive", "basic", "solver", "strong", "strong_cooperative", "strong_solid", "strong_bold", "t1"];   /* 顔の絵の並び（4×2 の升） */
   function vid3dTier(rec, seat) {   /* その席の形: 記録の AI の段。人の席・段の無い記録は木の人形 */
@@ -25414,14 +25585,14 @@ if (typeof document !== "undefined") (() => {
       let v = [hint[0] - k * uu[0], hint[1] - k * uu[1], hint[2] - k * uu[2]]; const vl = Math.hypot(v[0], v[1], v[2]) || 1; v = [v[0] / vl, v[1] / vl, v[2] / vl];
       return {el: [S[0] + uu[0] * e + v[0] * h, S[1] + uu[1] * e + v[1] * h, S[2] + uu[2] * e + v[2] * h], hd: [S[0] + uu[0] * Lm, S[1] + uu[1] * Lm, S[2] + uu[2] * Lm]};
     };
-    V3.pose = {}; V3.at = {}; V3.atN = {}; V3.hb = {}; V3.hbN = {}; void ik0;   /* v249.12 AT: 装甲の腕の届き（err）とつかみ（hold）・描いた回数と三角の数（試験が読む） */   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
+    V3.pose = {}; V3.at = {}; V3.atN = {}; V3.hb = {}; V3.hbN = {}; V3.hh = {}; void ik0;   /* v249.12 AT: 装甲の腕の届き（err）とつかみ（hold）・描いた回数と三角の数（試験が読む） */   /* v249.5 FE: 描いた時の 4 席の姿勢（試験が読む） */
     G.SEATS.forEach(seat => {
       if (ctx.skip && ctx.skip[seat]) return;   /* v249.41 PD: 3D の盤面で自分が打つ時は、手前の席（自分）の腕を描かない */
-      const tier = vid3dTier(rec, seat), C = V3C[tier], m = C.m, P = vid3dPose(seat, tier, m, ctx), base = vid3dChAt(seat); V3.pose[seat] = P;
+      const tier = vid3dTier(rec, seat), tc = tier === "hito" ? vid3dHitoTrim(rec, seat, o && o.me) : "", C = V3C[tier], m = C.m, P = vid3dPose(seat, tier, m, ctx), base = vid3dChAt(seat); V3.pose[seat] = P;
       const W = M.mul(M.tr(base.x, 0, base.z), M.mul(M.ry(base.a), M.sc(V3.CK, V3.CK, V3.CK)));   /* 人形の座標 → 卓（大きさ V3.CK） */
       const K = V3.CK, at = V3AT[tier] || null, hl0 = P.hand ? vid3dLoc(seat, P.hand.to) : null, hl1 = hl0 ? [hl0[0] / K, hl0[1] / K] : null, ch = P.cheer || 0;
       /* v249.12 AT: 装甲の手は駒の手前の縁を爪ではさむ（つかむ所＝駒の真ん中から肩の側へ 0.30・高さは駒の厚みの真ん中）。置く所が左（+x）の遠くなら左手で運ぶ（右手では骨の長さで届かない所が出るため・1 手の間は替えない）。駒の動きと着く時刻は変えない */
-      const hb = V3HB[tier] || null, bd = at || hb, gG = at ? V3ATG : hb ? hb.G : 0;   /* v249.16 HB: 人物・クマの体（hb）も装甲の体（at）と同じ傾けと手の選び（bd＝どちらかの体） */
+      const hb = V3HB[tier] || V3HH[tier] || null, bd = at || hb, gG = at ? V3ATG : hb ? hb.G : 0;   /* v249.16 HB: 人物・クマの体（hb）も装甲の体（at）と同じ傾けと手の選び（bd＝どちらかの体） */
       const hs = bd && hl1 && ctx.mv && ctx.mv.to ? vid3dHand(bd, [ctx.mv.from, ctx.mv.to].filter(Boolean).map(q => { const l = vid3dLoc(seat, q); return [l[0] / K, 0.16 / K, l[1] / K]; }), gG) : -1, rx0 = bd ? bd.sx * 0.78 : C.w * 0.32, rz = bd ? bd.fz + bd.cd / 2 + 0.35 : 1.25, rest = [hs * rx0, 0.32 + 1.5 * ch, rz - 0.5 * ch];   /* v249.15 RP: 短い腕では、取る所と置く所の両方に届きやすい側の手で運ぶ（vid3dHand・1 手の間は替えない）。休みの手は胸の前の卓の縁 */
       const hl = hl1 && bd ? (() => { const dx = hs * bd.sx - hl1[0], dz = bd.fz + 0.1 - hl1[1], l = Math.hypot(dx, dz) || 1; return [hl1[0] + dx / l * 0.30 / K, hl1[1] + dz / l * 0.30 / K]; })() : hl1, hy0 = P.hand ? (at ? P.hand.y - 0.2 : hb ? P.hand.y - hb.gy : P.hand.y) / K : 0;
       const tgt = hl ? [rest[0] + (hl[0] - rest[0]) * P.hand.w, rest[1] + (hy0 - rest[1]) * P.hand.w, rest[2] + (hl[1] - rest[2]) * P.hand.w] : rest;
@@ -25435,7 +25606,8 @@ if (typeof document !== "undefined") (() => {
         hmd(T, tier + ".torso", c.body);
         if (tier === "strong_cooperative") [-1, 1].forEach(s => { hN.calls++; hN.tris += 12; box(M.mul(T, M.mul(M.tr(s * 0.15, 2.21, 0.30), M.mul(M.ry(s * 0.55), M.mul(M.rx(0.5), M.sc(0.28, 0.05, 0.24))))), c.trim); });
         if (tier === "strong_solid") { hN.calls++; hN.tris += 12; box(M.mul(T, M.mul(M.tr(0, 2.2, 0.27), M.mul(M.rx(0.35), M.sc(0.62, 0.07, 0.16)))), c.trim); }
-        if (tier === "strong_bold") hmd(T, tier + ".moon", c.trim); }   /* 胴 */
+        if (tier === "strong_bold") hmd(T, tier + ".moon", c.trim);
+        if (tier === "hito") { hmd(T, "hito.neck", c.skin); hmd(T, "hito.inner", c.inner); hmd(T, "hito.piping", tc); } }   /* 胴 */
       if (!near && at) { const c = at.c;   /* v249.12 AT: 腰・腹（暗い）・下の胸・胸（上は内へ傾く）・胸のハッチ（縁と板）・首の座・肩の装甲（胴に留める）。前の胴と胴の飾りは描かない */
         msh(T, tier + ".waist", c.sec); msh(T, tier + ".abd", c.joint); msh(T, tier + ".lchest", c.armor); msh(T, tier + ".chest", c.armor);
         [-1, 1].forEach(s => bx(M.mul(T, M.mul(M.tr(s * 0.40 * at.cw, 0.14, 0.04), M.sc(0.22, 0.34, 0.5 * at.cd))), c.armor));   /* v249.15 RP: 腰の左右の小さな装甲（短い腰） */
@@ -25459,7 +25631,8 @@ if (typeof document !== "undefined") (() => {
       if (fi >= 0 && V3.chTx) { gl.bindTexture(gl.TEXTURE_2D, V3.chTx); gl.uniform1f(u.uMode, 1); gl.uniform4f(u.uUV, (fi % 4) / 4, Math.floor(fi / 4) / 2, 1 / 4, 1 / 2);
         if (P.eye) gl.uniform3f(u.uTint, 0.10, 0.06, 0.16);
         gl.uniformMatrix4fv(u.uM, false, hm); gl.drawArrays(gl.TRIANGLES, V3.nc, 6); gl.uniform3f(u.uTint, 0, 0, 0); gl.uniform1f(u.uMode, 0); gl.bindTexture(gl.TEXTURE_2D, V3.tex); }
-      else { gl.uniformMatrix4fv(u.uM, false, hm); col(C.hc); gl.drawArrays(gl.TRIANGLES, V3.nc, 6); }
+      else if (tier !== "hito") { gl.uniformMatrix4fv(u.uM, false, hm); col(C.hc); gl.drawArrays(gl.TRIANGLES, V3.nc, 6); }
+      if (tier === "hito") hmd(hm, "hito.kintsugi", tc);
       if (hb && V3.atm[tier + ".hair"]) { hmd(Hh, tier + ".hair", hb.c.hair); hmd(Hh, tier + ".hair2", hb.c.hair2); }   /* v249.16 HB: 前の球と箱の髪は描かず、髪の殻を頭と一緒に動かす */
       C.x.filter((x, i) => x[1] === "h" && !(hb && hb.drop.includes(i))).forEach(x => { const mm = M.mul(Hh, M.mul(M.tr(x[2], x[3], x[4]), M.sc(x[5], x[6], x[7]))); if (x[0] === "s") sph(mm, x[8]); else box(mm, x[8]); }); }
       /* 腕: 右手（−x）が駒を運ぶ。左手は卓の縁に置いたまま */
@@ -25492,11 +25665,12 @@ if (typeof document !== "undefined") (() => {
           hmd(M.mul(W, F1), tier + ".up", c.body);
           const ew = hb.ft * 0.5; hN.calls++; hN.tris += V3.nsN / 3; sph(M.mul(W, M.mul(M.tr(r.el[0], r.el[1], r.el[2]), M.sc(ew * 2, ew * 2, ew * 2))), arm);   /* 肘の隙間を同じ色の小さな面でふさぐ */
           hmd(M.mul(W, F2), tier + ".fore", arm);
+          if (tier === "hito") hmd(M.mul(W, F2), "hito.cuff", tc);
           if (hb.sl === "short") hmd(M.mul(W, M.mul(F1, M.mul(M.tr(0, hb.L1 * 1.0, 0), M.sc(1.02, 0.06, 1.02)))), tier + ".up", c.trim);   /* 袖口の明るい縁 */
           hmd(M.mul(W, Hm), tier + ".palm", fur ? c.body : c.skin);
           if (!fur) { hN.calls++; hN.tris += 12; box(M.mul(W, M.mul(Hm, M.mul(M.tr(-sd * 0.19, 0.16, 0.05), M.mul(M.rz(-sd * 0.5), M.sc(0.08, 0.20, 0.09))))), c.skin); }   /* 小さな親指 */
           const hold = sd === hs && !!P.hand && P.hand.w >= 1 && ctx.dt != null && ctx.dt < ctx.A;
-          if (sd === hs) V3.hb[seat] = {tier, hold, hs, err: Math.hypot(r.hd[0] + ax[0] * G - tg[0], r.hd[1] + ax[1] * G - tg[1], r.hd[2] + ax[2] * G - tg[2]), grip: tg, wrist: r.hd, el: r.el, v: r.v, S, L: [hb.L1, hb.L2], lean: rl ? rl.t : 0, th: rl ? rl.th : 0};
+          if (sd === hs) (tier === "hito" ? V3.hh : V3.hb)[seat] = {tier, hold, hs, err: Math.hypot(r.hd[0] + ax[0] * G - tg[0], r.hd[1] + ax[1] * G - tg[1], r.hd[2] + ax[2] * G - tg[2]), grip: tg, wrist: r.hd, el: r.el, v: r.v, S, L: [hb.L1, hb.L2], lean: rl ? rl.t : 0, th: rl ? rl.th : 0};
           return; }
         const r = ik(S, tg, 2.3, 2.6, [sd * 0.9, -0.6, -0.2]), Sw = S;
         seg(W, Sw, r.el, 0.46, C.ac); seg(W, r.el, r.hd, 0.4, C.ac);
@@ -32098,6 +32272,14 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.3", d: "2026-12-17", tag: "", tagJa: "3D", t: "3D の人の席の人形を、白磁と金継ぎの姿にしました", p: [
+      "3D の動画と 3D の棋譜再生で、人の席（と、AI の段が分からない席）の人形が新しくなりました。白磁の卵形の頭に一筋の金継ぎ、墨藍の羽織、金の縁取りと袖口、白磁の手です。顔は描きません。",
+      "棋譜の文字から作る動画のように 2 席以上が人の人形になる時は、金継ぎと縁取りの色だけを席で替えます（自分＝金・相方＝浅葱・下家＝朱・上家＝銀鼠）。",
+      "AI の人形（ロボット・人物・クマ）と、駒の動き・着く間合いは今までどおりです。"]},
+    {v: "v250.2", d: "2026-12-17", tag: "", tagJa: "AI分析", t: "AI分析を、ひと目で分かるダッシュボードにしました", p: [
+      "AI分析を開くと、まず「いまの状況」（だれの番か・形勢・4人の残りの枚数）、「つぎにやること」（AIのおすすめとやさしい理由）、「気をつけるポイント」の3枚が出ます。残り2枚以下の席には「リーチ」の印が付きます。",
+      "今までの細かい分析（形勢の推移・手駒の推定・手がかり・推奨手と候補手・この先の一例）は、下の「くわしい分析を見る」を押すと今までどおり全部見られます。1度開くと、ページを開いている間は開いたままです。",
+      "「推奨は自分で開くまで出さない」にしている時は、ダッシュボードでも「AIのおすすめを見る」を押すまで推奨を出しません。振り返りと入門の画面は今までどおりです。"]},
     {v: "v250.1", d: "2026-12-17", tag: "", tagJa: "セキュリティ", t: "録画・声・3D まわりの守りを固めました", p: [
       "動画に入れる声のデータは、大きさと中身の照合（SHA-256）が合った時だけ使います。合わない時は、今までどおり字幕だけで続けます。1度読んだ声のデータは端末に保存するので、電波の無い所でも声つきの動画を作れます。",
       "画面の録画は、始める途中でもう1度押しても二重に始まりません。止めた時はマイクをすぐ切り、ページを離れる時は録画・マイク・QRのカメラを止めます。",
