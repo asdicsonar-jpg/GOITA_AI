@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Tktoop4XtIOR3hBZgdCYCN5yUBous+7XpNZp+6P0DPY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-v53hP0iuwnNEMC1XBFhcoXX8lHQ0uGJdW90Ooo29mbw=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2674,6 +2674,151 @@ body.theme-hc #review .rv-head #rv-stats{border-color:var(--kin)}
 body.theme-kinari #review>#rv-graph+#rv-seek-row{background:rgba(60,48,24,.05)}
 #rv-seek-row .btn.small{min-width:36px;min-height:32px}
 #rv-lesson{border-radius:12px}
+#rv-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:0 0 auto}
+#rv-steps[hidden],#rv-labbar[hidden],#rv-s1[hidden],#rv-s2[hidden]{display:none}
+.rv-step{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 6px;border:1px solid var(--hair2);border-radius:10px;background:var(--ink2);color:var(--gin);font:inherit;cursor:pointer;position:relative}
+.rv-step .rv-step-n{font-size:.62rem;letter-spacing:.08em}
+.rv-step .rv-step-t{font-size:.82rem;color:var(--kinari)}
+.rv-step[aria-selected="true"]{border-color:var(--kin);background:var(--kin-tint)}
+.rv-step:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+.rv-step-b{position:absolute;top:3px;right:6px;font-size:.62rem;color:var(--kin)}
+.rv-step-b:empty{display:none}
+#review:is(.rv-s1,.rv-s2)>:not(.rv-head):not(#rv-steps):not(#rv-s1):not(#rv-s2){display:none!important}
+#review:is(.rv-s1,.rv-s2) .rv-head>:not(#rv-title):not(#rv-open-tag):not(#rv-close):not(.sp){display:none!important}
+#review.rv-new.rv-s3:not(.rv-set) .rv-head>:is(label,#rv-clarity,#rv-share,#rv-report){display:none!important}
+#review.rv-new.rv-s3:not(.rv-set)>#rv-legend{display:none}
+#review.rv-new.rv-s3[data-sub="all"]>#rv-worst,#review.rv-new.rv-s3[data-sub="worst"]>#rv-list{display:none}
+#rv-s1,#rv-s2{display:flex;flex-direction:column;gap:9px;flex:0 0 auto}
+.rv-ban{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--hair2);border-radius:12px;background:var(--ink2)}
+.rv-ban.rv-win{border-color:var(--aoi);background:var(--aoi-tint)}
+.rv-ban-t{font-size:1rem;color:var(--kinari)}
+.rv-ban-s{font-size:.8rem;color:var(--gin)}
+.rv-ban-m{font-size:.74rem;color:var(--gin)}
+.rv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rv-kpi{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--hair2);border-radius:10px;background:var(--ink2);min-width:0}
+.rv-kpi-l,.rv-kpi-s{font-size:.64rem;color:var(--gin);line-height:1.35}
+.rv-kpi-v{font-size:.95rem;color:var(--kinari);line-height:1.25}
+.rv-kpi.acc{box-shadow:inset 0 2px 0 var(--kin)}
+.rv-kpi.luck.good,.rv-kpi.sync{box-shadow:inset 0 2px 0 var(--aoi)}
+.rv-kpi.luck.bad{box-shadow:inset 0 2px 0 var(--shu)}
+.rv-line{margin:0;font-size:.82rem;color:var(--kinari);line-height:1.6}
+.rv-nice{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:10px 12px;border:1px solid var(--aoi);border-radius:12px;background:var(--aoi-tint)}
+.rv-nice-h{font-size:.7rem;color:var(--aoi)}
+.rv-nice-t{font-size:.9rem;color:var(--kinari)}
+.rv-nice-w{font-size:.76rem;color:var(--gin)}
+.rv-nice .btn{min-height:44px}
+.rv-cta{display:flex;flex-direction:column;gap:6px}
+.rv-cta .btn{min-height:48px;width:100%}
+.rv2-prog{font-size:.72rem;color:var(--gin)}
+.rv2-lock{font-size:.74rem;padding:6px 10px;border:1px dashed var(--hair2);border-radius:8px;color:var(--gin);background:var(--ink2)}
+.rv2-q{margin:0;font-size:.9rem;color:var(--kinari)}
+.rv2-choices{display:flex;flex-direction:column;gap:6px}
+.rv2-ch{min-height:52px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;text-align:left;width:100%}
+.rv2-ch b{font-size:.92rem}
+.rv2-hint{font-size:.7rem;color:var(--gin)}
+.rv2-real,.rv2-best{font-size:.64rem;padding:1px 7px;border:1px solid var(--hair2);border-radius:999px;color:var(--gin);margin-left:auto}
+.rv2-best{border-color:var(--aoi);color:var(--aoi)}
+.rv2-real+.rv2-best{margin-left:0}
+.rv2-ch.picked{border-color:var(--kin);background:var(--kin-tint)}
+.rv2-ch.best{border-color:var(--aoi)}
+.rv2-ch:disabled{opacity:1;cursor:default;color:var(--kinari)}
+.rv2-fb{display:flex;flex-direction:column;gap:6px}
+.rv2-fb:empty{display:none}
+.rv2-fb:focus{outline:none}
+.rv2-fb p{margin:0;font-size:.78rem;line-height:1.6;color:var(--kinari)}
+.rv2-res{font-size:.9rem;padding:8px 10px;border-radius:10px}
+.rv2-res.ok{background:var(--aoi-tint);color:var(--aoi)}
+.rv2-res.ng{background:var(--kin-tint);color:var(--kin)}
+.rv2-fb p.rv2-srs,.rv2-fb p.rv2-cmp{color:var(--gin);font-size:.72rem}
+.rv2-open{padding:6px 10px;border:1px dashed var(--hair2);border-radius:8px}
+.rv-done{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--kin);border-radius:12px;background:var(--kin-tint)}
+.rv-done-t{font-size:1rem;color:var(--kinari)}
+.rv-done-s{font-size:.76rem;color:var(--gin)}
+#rv-labbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:0 0 auto}
+#rv-lab-seg,#rv-lab-sub{display:inline-flex}
+#rv-labbar .btn{min-height:44px}
+#rv-lab-seg .btn:first-child,#rv-lab-sub .btn:first-child{border-radius:10px 0 0 10px}
+#rv-lab-seg .btn:last-child,#rv-lab-sub .btn:last-child{border-radius:0 10px 10px 0;margin-left:-1px}
+#rv-labbar .btn[aria-pressed="true"],#rv-lab-set[aria-expanded="true"]{border-color:var(--kin);background:var(--kin-tint);color:var(--kinari);position:relative}
+#rv-lab-set{margin-left:auto}
+#rv-open-tag.rv-closed{border-color:var(--aoi);color:var(--aoi)}
+#lh-card .btn{min-height:44px;width:100%}
+@media (max-width:1023.98px){#setup-screen[data-ht="play"]>#lh-card,#setup-screen[data-ht="tools"]>#lh-card{display:none!important}}
+@media (min-width:1024px){body #setup-screen>#lh-card{grid-column:2;grid-row:23}body #setup-screen>#tutorial-panel{grid-row:24}body #setup-screen>#btn-qr-scan{grid-row:25}body #setup-screen>#setup-adv{grid-row:26}body #setup-screen>#ladder-panel+#setup-go{grid-row:21 / span 6;align-self:start}}
+#lh-root{display:flex;flex-direction:column;gap:10px;text-align:left}
+.lh-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lh-stat{font-size:.74rem;padding:3px 10px;border:1px solid var(--hair2);border-radius:999px;color:var(--gin)}
+.lh-stat.due{border-color:var(--kin);color:var(--kin);background:var(--kin-tint)}
+.lh-loop{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:.68rem;color:var(--gin)}
+.lh-loop .lh-here{padding:1px 8px;border:1px solid var(--aoi);border-radius:999px;color:var(--aoi);background:var(--aoi-tint)}
+.lh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lh-tabs .rv-step-t{font-size:.72rem;white-space:nowrap}
+.lh-tabs .rv-step{padding:4px 2px}
+.lh-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:980px){.lh-panel{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.lh-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lh-hero,.lh-sec{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border:1px solid var(--hair2);border-radius:12px;background:var(--ink2);min-width:0}
+.lh-hero{border-color:var(--kin);background:var(--kin-tint)}
+.lh-hero.lh-skipped{border-color:var(--hair2);background:var(--ink2)}
+.lh-hero.lh-done{border-color:var(--aoi);background:var(--aoi-tint)}
+.lh-badge{font-size:.68rem;color:var(--kin);letter-spacing:.04em}
+.lh-hero.lh-done .lh-badge{color:var(--aoi)}
+.lh-src,.lh-note{font-size:.72rem;color:var(--gin);margin:0;line-height:1.55}
+.lh-hero-t{font-size:1rem;color:var(--kinari)}
+.lh-hero-d{margin:0;font-size:.8rem;color:var(--kinari);line-height:1.6}
+.lh-h{margin:0;font-size:.82rem;color:var(--kinari);font-weight:600}
+.lh-board{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border:1px solid var(--hair2);border-radius:10px;background:var(--ink1)}
+.lh-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:30px}
+.lh-k{font-size:.68rem;color:var(--gin);min-width:5.5em}
+.lh-v{font-size:.76rem;color:var(--kinari)}
+.lh-komas{display:inline-flex;flex-wrap:wrap;gap:3px}
+.lh-rec{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border:1px solid var(--hair2);border-radius:10px}
+.lh-rec[data-res="win"]{box-shadow:inset 3px 0 0 var(--aoi)}
+.lh-rec[data-res="lose"]{box-shadow:inset 3px 0 0 var(--shu)}
+.lh-rec-t{font-size:.8rem;color:var(--kinari)}
+.lh-rec-b{display:flex;flex-wrap:wrap;gap:4px}
+.lh-rec-b:empty{display:none}
+.lh-rec-row{display:flex;flex-wrap:wrap;gap:6px}
+.lh-rec-row .btn,.lh-sec>.btn.small,.lh-q .btn{min-height:44px}
+.lh-chip{font-size:.66rem;padding:1px 8px;border:1px solid var(--hair2);border-radius:999px;color:var(--gin);white-space:nowrap}
+.lh-chip.acc,.lh-chip.ch{border-color:var(--kin);color:var(--kin)}
+.lh-chip.good{border-color:var(--aoi);color:var(--aoi)}
+.lh-chip.bad{border-color:var(--shu);color:var(--shu)}
+.lh-crow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:4px 8px;align-items:center;min-height:44px;padding:4px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--kinari);font:inherit;text-align:left;width:100%}
+button.lh-crow{cursor:pointer;border-color:var(--hair2)}
+button.lh-crow.on{border-color:var(--kin);background:var(--kin-tint)}
+button.lh-crow:focus-visible,.lh-vol:focus-visible,.lh-card:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+.lh-cn{font-size:.76rem}
+.lh-cv{font-size:.76rem;text-align:right;color:var(--gin)}
+.lh-cd{grid-column:1 / -1;font-size:.68rem;color:var(--gin);line-height:1.45}
+.lh-bar{display:block;height:8px;border-radius:999px;background:var(--ink1);border:1px solid var(--hair2);overflow:hidden}
+.lh-bar.wide{height:10px}
+.lh-bar>i{display:block;height:100%;background:var(--kin)}
+.lh-bar>i.lo{background:var(--shu)}
+.lh-bar>i.hi{background:var(--aoi)}
+.lh-trend{width:100%;height:auto;max-height:120px}
+.lh-trend .g{stroke:var(--hair2);stroke-width:1;stroke-dasharray:3 3}
+.lh-trend .p{fill:none;stroke:var(--kin);stroke-width:2}
+.lh-trend .d{fill:var(--kin)}
+.lh-sec>.lh-chip{align-self:flex-start}
+.lh-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 10px;border:1px solid var(--hair2);border-radius:10px}
+.lh-q.due{border-color:var(--kin)}
+.lh-q-t{font-size:.8rem;color:var(--kinari)}
+.lh-q-s{grid-column:1;font-size:.68rem;color:var(--gin)}
+.lh-q-go{grid-column:2;grid-row:1 / span 2}
+.lh-vols,.lh-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.lh-vols{grid-template-columns:minmax(0,1fr)}}
+.lh-vol,.lh-card{min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;width:100%}
+.lh-vol{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.lh-vol-t{font-size:.76rem}
+.lh-vol-s,.lh-card-s{font-size:.66rem;color:var(--gin)}
+.lh-vol.done .lh-vol-s{color:var(--aoi)}
+.lh-vol.next{border-color:var(--kin)}
+.lh-vol.next .lh-vol-s{color:var(--kin)}
+.lh-card b{font-size:.84rem}
+.lh-card:disabled{opacity:.55}
+@media (forced-colors:active){.lh-hero,.lh-sec,.lh-rec,.lh-q,.lh-board,.lh-chip,.lh-bar{border:1px solid CanvasText}.lh-bar>i{background:Highlight}button.lh-crow.on{border-color:Highlight}}
+@media (forced-colors:active){.rv-step,.rv-kpi,.rv-ban,.rv-nice,.rv2-ch,.rv-done,.rv2-lock{border:1px solid CanvasText}.rv-step[aria-selected="true"],.rv2-ch.picked,#rv-labbar .btn[aria-pressed="true"]{border-color:Highlight}}
 body:not(.theme-hc) #rv-lesson:has(#rv-lesson-actions:not([hidden])){border-color:var(--shu);background:rgba(120,40,28,.22)}
 body.theme-kinari #rv-lesson:has(#rv-lesson-actions:not([hidden])){background:rgba(170,56,36,.07)}
 #rv-lesson .rv-lesson-head{justify-content:space-between}
@@ -2920,7 +3065,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.3 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.3</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.5 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.5</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -3027,6 +3172,11 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
     <h2 class="serif" id="hr-ttl">最近の記録</h2>
     <p class="desc" id="hr-sum"></p>
     <div id="hr-list"></div>
+  </div>
+  <div class="panel setup-card" id="lh-card" role="group" aria-labelledby="lh-card-ttl">
+    <h2 class="serif" id="lh-card-ttl">学ぶ・稽古</h2>
+    <p class="desc" id="lh-card-sum"></p>
+    <button type="button" class="btn" id="btn-learn-hub">今日の稽古と学びの棚を開く</button>
   </div>
   <div class="panel setup-card ent-card" id="ent-panel" role="group" aria-labelledby="ent-ttl">
     <h2 class="serif" id="ent-ttl">学ぶ・記録</h2>
@@ -3261,6 +3411,19 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
       <span class="sp"></span>
       <button class="btn small" id="rv-share">局面を共有</button>
       <button class="btn small" id="rv-close">対局へ戻る</button></div>
+    <div id="rv-steps" role="tablist" aria-label="振り返りの 3 ステップ" hidden>
+      <button type="button" role="tab" class="rv-step" id="rv-step1" data-rvs="1" aria-selected="false" aria-controls="rv-s1" tabindex="-1"><span class="rv-step-n">STEP 1</span><span class="rv-step-t">サマリー</span></button>
+      <button type="button" role="tab" class="rv-step" id="rv-step2" data-rvs="2" aria-selected="false" aria-controls="rv-s2" tabindex="-1"><span class="rv-step-n">STEP 2</span><span class="rv-step-t">分岐点</span><span class="rv-step-b" id="rv-step2-badge"></span></button>
+      <button type="button" role="tab" class="rv-step" id="rv-step3" data-rvs="3" aria-selected="false" aria-controls="rv-list" tabindex="-1"><span class="rv-step-n">STEP 3</span><span class="rv-step-t">詳細ラボ</span></button>
+    </div>
+    <section id="rv-s1" role="tabpanel" aria-labelledby="rv-step1" hidden></section>
+    <section id="rv-s2" role="tabpanel" aria-labelledby="rv-step2" hidden></section>
+    <div id="rv-labbar" hidden>
+      <div id="rv-lab-seg" role="group" aria-label="手駒の出し方"><button type="button" class="btn small" data-hm="closed" aria-pressed="true">実戦情報（主）</button><button type="button" class="btn small" data-hm="open" aria-pressed="false">全手駒（参考）</button></div>
+      <div id="rv-lab-sub" role="group" aria-label="一覧の切り替え"><button type="button" class="btn small" data-sub="all" aria-pressed="true">全手リスト</button><button type="button" class="btn small" data-sub="worst" aria-pressed="false">悪手ランキング</button></div>
+      <button type="button" class="btn small" id="rv-lab-redo" hidden>この局面を解き直す</button>
+      <button type="button" class="btn small" id="rv-lab-set" aria-expanded="false">表示設定</button>
+    </div>
     <section id="rv-lesson" role="region" aria-labelledby="rv-lesson-title" tabindex="-1">
       <div class="rv-lesson-head"><span class="rv-lesson-lens">実戦情報レンズ（主評価）</span><h3 id="rv-lesson-title">今回の課題</h3></div>
       <div id="rv-lesson-body"></div>
@@ -12761,6 +12924,7 @@ if (typeof document !== "undefined") (() => {
     board3dCh: {label: "3Dの卓に相方と相手の人形を出す", desc: "「盤面を3Dで表示」がオンの時、相方と相手の席に AI の人形が座り、手を伸ばして駒を出します（既定OFF）。人形が入るように、卓は少し小さく映ります。"},
     board3d: {label: "盤面を3Dで表示", desc: "対局の盤面を立体の卓で表示します。手前に並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（既定OFF）。体験ガイドの間と、3Dを描けない端末では、ふつうの盤面のままです。"},
     passHist: {label: "直前の「なし」を席カードに表示", desc: "各席が最近「なし」で通した攻め駒を名札の下に小さく並べます（青＝相方の攻め、朱＝敵の攻め。既定OFF）。"},
+    rvClassic: {label: "振り返りを詳細ラボから開く（前の形）", desc: "オンにすると、振り返りをサマリーからではなく、全員の手駒を開いた詳細ラボ（前の振り返りと同じ形）から開きます（既定OFF）。"},
     watchReveal: {label: "観戦時に4席の手駒を公開", desc: "観戦（全席AI）のときだけ、全員の手駒と伏せ駒を表向きで表示します。人間が打つ対局では働きません（既定OFF）。"},
     recMic: {label: "画面の録画にマイクの声を混ぜる（生声実況）", desc: "パソコンのブラウザで画面を録る時だけ。録画を始める時にマイクを使ってよいか聞かれます。断った時や使えない時は、ゲームの音だけで録ります（既定OFF）。"},   /* v249.34 MC */
     countsHold: {label: "駒数を長押しで表示", desc: "手駒欄の「駒数」ボタンを押している間だけ、まだ見えていない駒の数（自分の手駒を除く）を盤に重ねて表示します。競技どおりに遊ぶなら「カウント表」と両方OFF（既定OFF）。"},
@@ -12813,7 +12977,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -18851,11 +19015,11 @@ if (typeof document !== "undefined") (() => {
     const st = displayState();
     app._riverSeq = (app.cfg.riverseq && st && st.history) ? computeRiverSeq(st) : null;
     app._watchReveal = !app.humanSeat && !!app.cfg.watchReveal;
-    const reveal = app.review ? true : (app.tutReveal ? true : ((st && st.phase === "over" && !qsNoReveal()) || app._watchReveal));   
+    const reveal = app.review ? rvReveal() : (app.tutReveal ? true : ((st && st.phase === "over" && !qsNoReveal()) || app._watchReveal));   
     
     app._flipReveal = (!app.review && st && st.phase === "over" && app._revealedGame !== app.gameNo);
     if (app._flipReveal) app._revealedGame = app.gameNo;
-    G.SEATS.forEach(s => renderCard(s, st, reveal));
+    G.SEATS.forEach(s => renderCard(s, st, reveal || rvOwn(s)));   /* v250.4 RS: 伏せ駒の振り返りでは自分の手駒だけ開く */
     renderStage(st);
     renderScores();
     renderWatchInfo(st);
@@ -25950,7 +26114,7 @@ if (typeof document !== "undefined") (() => {
     const dpr = Math.min(2, window.devicePixelRatio || 1), ch = Math.round(Math.min(Math.max(cw, 240), Math.max(260, window.innerHeight * 0.6))), w = Math.round(cw * dpr), h = Math.round(ch * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.height = ch + "px"; }
     const now = performance.now(), hs = st.history || [], gk = app.matchNo + ":" + app.gameNo + ":" + (app.review ? "r" : "");
-    const reveal = app.review ? true : (app.tutReveal ? true : ((st.phase === "over" && !qsNoReveal()) || (!app.humanSeat && !!app.cfg.watchReveal)));
+    const reveal = app.review ? rvReveal() : (app.tutReveal ? true : ((st.phase === "over" && !qsNoReveal()) || (!app.humanSeat && !!app.cfg.watchReveal)));
     const rm = _flipReduced(), newGk = PB.gk !== gk;
     if (!app.review && !newGk && hs.length === PB.n + 1 && !rm) {   /* 直前の 1 手: 手駒の所から置き場へ動かす */   /* v249.40 PA: 弧を描く・長さは 3D の動画と同じ・着いた後に小さく弾む */
       const m = hs[hs.length - 1];
@@ -27205,6 +27369,7 @@ if (typeof document !== "undefined") (() => {
     app.matchRecs = app.matchRecs || []; app.importedRecs = app.importedRecs || [];
     app.importedRecs.push(recOrdMark(rec)); app.lastRec = rec;   /* v249.0 RO */
     enterFromSetupScreen();   
+    app._rvForce3 = true;   /* v250.4 RS: 共有から開いた局は詳細ラボ・全員の手駒（前と同じ） */
     openReviewOn(rec, idx != null ? idx : rec.moves.length - 1);
     toast("共有された局面を読み込みました");
   }
@@ -27577,6 +27742,266 @@ if (typeof document !== "undefined") (() => {
       {srcMv: mv, move: {type: mv.cf.type, koma: mv.cf.koma}, why: mv.cf.why, judged: false},
       "今回の課題: 第" + (lesson.rec.matchNo || "?") + "試合・第" + lesson.rec.gameNo + "局 #" + (lesson.i + 1));
   }
+  /* v250.4 RS: 振り返りの 3 ステップ（① サマリー ② 伏せ駒の分岐点チャレンジ ③ 詳細ラボ＝前の振り返りの全部）。
+     状態は app._rvState（保存しない）。手駒の出し方は closed（自分の手駒だけ）／open（全員）の 2 つ。「相方の視点」は一覧の注釈のまま。
+     設定「振り返りを詳細ラボから開く（前の形）」（cfg.rvClassic）がオンの時と、人の手が無い局・共有 URL から開いた時は、前と同じに ③・全員の手駒で開く。 */
+  function rvMeOf(rec) { try { return kfSeatOf(rec); } catch { return null; } }
+  function rvEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function rvBtn(cls, text, fn) { const b = /** @type {any} */ (rvEl("button", cls, text)); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function rvStateAt(rec, i) { try { return rebuildState(rec, i); } catch { return null; } }
+  function rvCandN(rec, i) { try { const c = rbCands(rec, i); return c.list ? c.list.length : 0; } catch { return 0; } }
+  function rvCmp(rec, i) { try { const mv = rec.moves[i]; return rbCompute(rec, i, {type: mv.cf.type, koma: mv.cf.koma || null}); } catch { return null; } }
+  function rvReveal() { const S = app._rvState; return !S || S.handMode !== "closed"; }
+  function rvOwn(s) { const S = app._rvState; return !!(app.review && S && S.handMode === "closed" && s === (app.humanSeat || S.me)); }
+  function rvRank(a) { return a == null ? "―" : a >= 95 ? "S" : a >= 85 ? "A" : a >= 75 ? "B+" : a >= 65 ? "B" : a >= 50 ? "C+" : "C"; }
+  function rvMine(rec, me, i) { const mv = rec.moves[i]; return !!(mv && mv.human && mv.seat === me && mv.action); }
+  function rvPartnerCtx(rec, me, i) {   /* 相方の攻めが場に在る時の自分の手か */
+    for (let j = i - 1; j >= 0; j--) { const m = rec.moves[j]; if (!m || !m.action) continue; if (m.action.type === "attack") return m.seat !== me && G.team(m.seat) === G.team(me); }
+    return false;
+  }
+  function buildReviewSummary(rec, me) {
+    const cs = coachSummary(rec), N = rec.moves.length, res = rec.result || null, myT = G.team(me), opT = myT === "NS" ? "EW" : "NS";
+    const accuracy = cs.h ? Math.round(100 * cs.agree / cs.h) : null;
+    let eq0 = null;
+    try {
+      const ref = app.humanSeat || "S";
+      let v = (rec.eqCurve && rec.eqCurve.length === N + 1 && rec.eqCurve[0] != null) ? rec.eqCurve[0] : G.gameEquityMC(rebuildState(rec, 0), ref, {k: 24, seed: rec.gameNo * 977});
+      if (typeof v === "number" && isFinite(v)) eq0 = G.team(ref) === myT ? v : 1 - v;
+    } catch { eq0 = null; }
+    const luckTier = eq0 == null ? null : eq0 >= 0.57 ? "good" : eq0 < 0.43 ? "bad" : "even";
+    let sn = 0, sa = 0, nice = null, niceRank = 9, niceScore = -1, first = -1;
+    for (let i = 0; i < N; i++) {
+      if (!rvMine(rec, me, i)) continue;
+      const mv = rec.moves[i]; if (mv.forced) continue;
+      if (first < 0) first = i;
+      if (!mv.cf) continue;
+      if (rvPartnerCtx(rec, me, i)) { sn++; if (mv.cf.agree) sa++; }
+      if (!mv.cf.agree) continue;
+      let rank = 3, score = 0, why = "AI と同じ判断でした。";
+      if (mv.cf.src === "solver") { rank = 1; score = solverProofScore(mv); why = "上がりまでの読み切りの手順を保ちました。"; }
+      else { const n = rvCandN(rec, i);
+        if (n >= 3) { rank = 2; score = n; why = "選べる手が " + n + " 通りある中で、AI と同じ手を選びました。"; } }
+      if (rank < niceRank || (rank === niceRank && score > niceScore)) { niceRank = rank; niceScore = score; nice = {i, why}; }
+    }
+    if (!nice && first >= 0) nice = {i: first, why: "落ち着いた出だしでした。ここから形を作っています。"};
+    const syncRate = sn ? Math.round(100 * sa / sn) : null;
+    let outcome = "none", pts = 0;
+    if (res && res.draw) outcome = "draw"; else if (res && res.winner) { outcome = G.team(res.winner) === myT ? "win" : "lose"; pts = res.pts || 0; }
+    const sb = rec.scoresBefore || {NS: 0, EW: 0}, kv = !!rec.kvText;
+    const mine = (sb[myT] || 0) + (outcome === "win" ? pts : 0), theirs = (sb[opT] || 0) + (outcome === "lose" ? pts : 0);
+    let line;
+    if (accuracy == null) line = "この局は、比べられる自分の手がありませんでした。";
+    else if (luckTier === "bad" && accuracy >= 75) line = "配りが厳しい中でも、粘り強く打てました。";
+    else if (luckTier === "bad") line = "苦しい配りでした。結果より、分岐点の 1 手を確かめましょう。";
+    else if (luckTier === "good" && accuracy >= 75) line = "有利な配りを、落ち着いて生かせました。";
+    else if (luckTier === "good") line = "配りは有利でした。取りこぼした 1 手を分岐点で確かめましょう。";
+    else if (accuracy >= 85) line = "互角の配りで、AI とほぼ同じ判断を続けられました。";
+    else line = "互角の配りでした。判断が分かれた手を、分岐点で解き直してみましょう。";
+    return {accuracy, rank: rvRank(accuracy), eq0, luckTier, syncRate, syncN: sn, nicePlay: nice, coachLine: line, outcome, pts, mine, theirs, kv, moves: N, agree: cs.agree, h: cs.h};
+  }
+  function rvHash(a, b) { let h = (Math.imul((a | 0) + 17, 2654435761) ^ Math.imul((b | 0) + 3, 40503)) >>> 0; h ^= h >>> 13; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 16)) >>> 0; }
+  function rvChoices(rec, i, mv) {
+    const ai = {type: mv.cf.type, koma: mv.cf.koma || null}, real = {type: mv.action.type, koma: mv.action.koma || null};
+    const out = [{a: ai, tag: "ai"}, {a: real, tag: "real"}];
+    try { const c = rbCands(rec, i);
+      if (c.list) { const rest = c.list.filter(x => !kfeSame(x, ai) && !kfeSame(x, real)); const third = rest.find(x => x.type === "pass") || rest[0];
+        if (third) out.push({a: {type: third.type, koma: third.koma || null}, tag: "alt"}); }
+    } catch { /* 2 択のまま */ }
+    const h = rvHash(rec.gameNo || 0, i), n = out.length, k = h % n, r = out.slice(k).concat(out.slice(0, k));
+    if (n === 3 && ((h >>> 8) & 1)) { const t = r[1]; r[1] = r[2]; r[2] = t; }
+    return r;
+  }
+  function buildReviewChallenges(rec, me) {
+    const N = rec.moves.length, used = new Set(), out = [];
+    const ok = i => { const mv = rec.moves[i]; return rvMine(rec, me, i) && !mv.forced && mv.cf && mv.cf.type && !mv.cf.agree && !used.has(i); };
+    const sol = [];
+    for (const raw of (Array.isArray(rec.misses) ? rec.misses : [])) { const i = Number(raw); if (!Number.isInteger(i) || i < 0 || i >= N || !ok(i) || rec.moves[i].cf.src !== "solver") continue; sol.push({i, score: solverProofScore(rec.moves[i])}); }
+    sol.sort((a, b) => (b.score - a.score) || (a.i - b.i)).slice(0, 2).forEach(x => { used.add(x.i); out.push({i: x.i, kind: "solver", proof: x.score, cmp: null}); });
+    const rest = []; for (let i = 0; i < N && rest.length < 6; i++) if (ok(i) && rec.moves[i].cf.src !== "solver") rest.push(i);
+    let best = null;
+    for (const i of rest) {   /* 実戦情報レンズの差が一番大きい手（今ある「2 つの手の比べ」で測る。全員の手駒は使わない） */
+      const r = rvCmp(rec, i);
+      const m = r && r.pts && typeof r.pts.m === "number" ? r.pts.m : null;
+      if (m != null && (!best || m > best.m)) best = {i, m, r};
+    }
+    if (best && out.length < 3) { used.add(best.i); out.push({i: best.i, kind: "lens", proof: 0, cmp: best.r}); }
+    else if (!best && rest.length && out.length < 3) { used.add(rest[0]); out.push({i: rest[0], kind: "lens", proof: 0, cmp: null}); }
+    if (out.length < 3) { const p = rest.find(i => !used.has(i) && rvPartnerCtx(rec, me, i)); if (p != null) { used.add(p); out.push({i: p, kind: "partner", proof: 0, cmp: null}); } }
+    out.sort((a, b) => a.i - b.i);
+    out.forEach(q => { q.id = "q" + q.i; q.mv = rec.moves[q.i]; q.choices = rvChoices(rec, q.i, q.mv); });
+    return out;
+  }
+  function rvInit(rec, idx) {
+    if (app._rvState && app._rvState.rec === rec) { rvPaint(); return; }
+    const me = rvMeOf(rec), classic = !!app.cfg.rvClassic, force3 = !!app._rvForce3; app._rvForce3 = false;
+    const hum = !!me && rec.moves.some(m => m && m.human && m.seat === me);
+    const S = app._rvState = {rec, me, classic, hum, step: 3, handMode: "open", lab: "closed", summary: null, challenges: [], qIndex: 0, answers: {}, openRevealed: {}, srsNote: {}, labSubtab: "all", labSettingsOpen: false};
+    if (hum) { try { S.summary = buildReviewSummary(rec, me); S.challenges = buildReviewChallenges(rec, me); } catch { S.summary = null; S.challenges = []; } }
+    if (S.summary) { _rvSum.set(rec, S.summary); _rvChN.set(rec, S.challenges.length); }   /* v250.5 LH: 学習ハブの「最近の振り返り」の印に使う */
+    if (classic || !hum || !S.summary || force3) { S.lab = "open"; rvPaint(); return; }
+    if (idx > 0) { S.handMode = "closed"; rvPaint(); return; }   /* 手を指して開いた時（逃しの一覧など）は ③ から */
+    S.step = 1; S.handMode = "closed";
+    if (app.review) app.review.idx = rec.moves.length - 1;
+    rvPaint();
+    requestAnimationFrame(() => { try { const r = $("review"); if (r && window.innerWidth < 1024) r.scrollIntoView({block: "start"}); } catch { /* 続ける */ } });
+  }
+  function rvGo(step, opt) {
+    const S = app._rvState, rec = app.reviewRec; if (!S || !rec || !app.review) return;
+    const o = opt || {}, N = rec.moves.length;
+    if (step !== 3 && (S.classic && !S.hum || !S.summary)) return;
+    S.step = step;
+    if (step === 1) { S.handMode = "closed"; app.review = {idx: N - 1}; }
+    else if (step === 2) {
+      if (o.q != null) S.qIndex = Math.max(0, Math.min(S.challenges.length, o.q));
+      const q = S.challenges[S.qIndex];
+      S.handMode = q && S.openRevealed[q.id] ? "open" : "closed";
+      app.review = q ? {idx: q.i, pre: true} : {idx: N - 1};
+    } else { S.handMode = S.lab; app.review = {idx: o.idx != null ? Math.max(0, Math.min(N - 1, o.idx | 0)) : (S.labIdx != null ? S.labIdx : N - 1)}; }
+    rvPaint();
+    try { renderReviewList(); } catch { /* 続ける */ }
+    renderAll();
+    try { renderEquityGraph(rec); } catch { /* 続ける */ }
+    if (o.focus) { const t = /** @type {any} */ (document.querySelector('#rv-steps [aria-selected="true"]')); if (t) { try { t.focus({preventScroll: true}); } catch { t.focus(); } } }
+  }
+  function rvFocusEl() { const S = app._rvState; return S && !S.classic && S.step !== 3 ? document.querySelector('#rv-steps [aria-selected="true"]') : null; }
+  function rvLeft() { const S = app._rvState; return S ? S.challenges.filter(q => S.answers[q.id] == null).length : 0; }
+  function rvPaintOff() { const r = $("review"); if (r) { r.classList.remove("rv-s1", "rv-s2", "rv-s3", "rv-new", "rv-set"); r.removeAttribute("data-sub"); } }
+  function rvPaint() {
+    const S = app._rvState, r = $("review"), nav = $("rv-steps"); if (!S || !r || !nav) return;
+    [1, 2, 3].forEach(n => r.classList.toggle("rv-s" + n, S.step === n));
+    const neo = !S.classic && S.hum && !!S.summary;
+    r.classList.toggle("rv-new", neo); r.classList.toggle("rv-set", !!S.labSettingsOpen); r.setAttribute("data-sub", S.labSubtab);
+    nav.hidden = !(S.hum && S.summary);
+    const left = rvLeft();
+    nav.querySelectorAll("[data-rvs]").forEach(b0 => { const b = /** @type {any} */ (b0), on = +b.getAttribute("data-rvs") === S.step; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    { const bd = $("rv-step2-badge"); if (bd) bd.textContent = !S.challenges.length ? "✓" : left ? left + "問" : "✓"; }
+    { const tag = $("rv-open-tag"); if (tag) { tag.textContent = S.handMode === "closed" ? "伏せ駒（実戦と同じ情報）" : (neo ? "全員の手駒を公開中（参考）" : "全員の手駒を表示中"); tag.classList.toggle("rv-closed", S.handMode === "closed"); } }
+    const s1 = $("rv-s1"), s2 = $("rv-s2"), lb = $("rv-labbar");
+    if (s1) s1.hidden = S.step !== 1; if (s2) s2.hidden = S.step !== 2; if (lb) lb.hidden = !(S.step === 3 && neo);
+    if (S.step === 1) rvRender1(); else if (S.step === 2) rvRender2(); else rvRenderLab();
+  }
+  function rvKpi(label, big, sub, cls) { const d = rvEl("div", "rv-kpi" + (cls ? " " + cls : "")); d.appendChild(rvEl("span", "rv-kpi-l", label)); d.appendChild(rvEl("b", "rv-kpi-v", big)); d.appendChild(rvEl("span", "rv-kpi-s", sub)); return d; }
+  function rvRender1() {
+    const S = app._rvState, host = $("rv-s1"), m = S && S.summary; if (!host || !m) return;
+    host.textContent = "";
+    const ban = rvEl("div", "rv-ban rv-" + m.outcome);
+    ban.appendChild(rvEl("b", "rv-ban-t", m.outcome === "win" ? "あなたの組の勝ち" : m.outcome === "lose" ? "相手の組の勝ち" : m.outcome === "draw" ? "流局" : "途中まで"));
+    ban.appendChild(rvEl("span", "rv-ban-s", (m.kv ? "" : m.mine + " − " + m.theirs + "　") + (m.pts ? m.pts + " 点の上がり・" : "") + m.moves + " 手"));
+    ban.appendChild(rvEl("span", "rv-ban-m", m.outcome === "win" ? "勝った局にも、次に生かせる 1 手があります。" : m.outcome === "lose" ? "結果と、判断の良し悪しは別です。落ち着いて見直しましょう。" : "結果と、判断の良し悪しは別です。"));
+    host.appendChild(ban);
+    const grid = rvEl("div", "rv-kpis"); grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "この局の 3 つの指標");
+    grid.appendChild(rvKpi("判断精度（実戦情報）", m.accuracy == null ? "―" : m.accuracy + "点 " + m.rank, m.accuracy == null ? "比べられる手なし" : "AI と一致 " + m.agree + " / " + m.h + " 手", "acc"));
+    grid.appendChild(rvKpi("配り運", m.luckTier === "good" ? "有利な配り" : m.luckTier === "bad" ? "苦しい配り" : m.luckTier === "even" ? "互角の配り" : "―", m.eq0 == null ? "測れませんでした" : "はじめの見込み " + Math.round(m.eq0 * 100) + "%", "luck " + (m.luckTier || "")));
+    grid.appendChild(rvKpi("相方シンクロ", m.syncRate == null ? "―" : m.syncRate + "%", m.syncRate == null ? "該当局面なし" : "相方の攻めへの応じ " + m.syncN + " 手", "sync"));
+    host.appendChild(grid);
+    host.appendChild(rvEl("p", "rv-line", m.coachLine));
+    if (m.nicePlay) {
+      const mv = S.rec.moves[m.nicePlay.i], card = rvEl("div", "rv-nice");
+      card.appendChild(rvEl("span", "rv-nice-h", "★ この局のナイスプレー"));
+      card.appendChild(rvEl("b", "rv-nice-t", "第" + (m.nicePlay.i + 1) + "手　" + reviewLessonMoveText(mv.action)));
+      card.appendChild(rvEl("span", "rv-nice-w", m.nicePlay.why));
+      const b = rvBtn("btn small", "この場面を見る", () => rvGo(3, {idx: m.nicePlay.i, focus: true})); b.id = "rv-nice-go"; card.appendChild(b);
+      host.appendChild(card);
+    }
+    const left = rvLeft(), n = S.challenges.length, row = rvEl("div", "rv-cta");
+    const main = n && left ? rvBtn("btn primary", "分岐点を解き直す（約60秒・残り" + left + "問）", () => rvGo(2, {q: S.challenges.findIndex(q => S.answers[q.id] == null), focus: true}))
+      : rvBtn("btn primary", n ? "分岐点は全部解きました。詳細ラボを見る" : "AI と分かれた手はありませんでした。詳細ラボを見る", () => rvGo(3, {focus: true}));
+    main.id = "rv-cta-main"; row.appendChild(main);
+    if (n && left) { const sub = rvBtn("btn", "すぐ詳細ラボ（棋譜の全部）を見る", () => rvGo(3, {focus: true})); sub.id = "rv-cta-sub"; row.appendChild(sub); }
+    host.appendChild(row);
+  }
+  function rvActHint(a) { return a.type === "pass" ? "受けずに様子を見る" : a.type === "receive" ? "この駒で受けて手番を取る" : a.type === "bury" ? "この駒を伏せて出る" : "この駒で攻める"; }
+  function rvPartnerLine(rec, me, i) {
+    const st = rvStateAt(rec, i);
+    if (!st) return "";
+    const p = G.SEATS.find(s => s !== me && G.team(s) === G.team(me)); if (!p) return "";
+    let last = null; for (let j = (st.history || []).length - 1; j >= 0; j--) if (st.history[j].seat === p) { last = st.history[j]; break; }
+    const what = !last ? "まだ動いていません" : last.act === "pass" ? "直前は「なし」で通しました" : last.act === "attack" ? "直前は「" + last.koma + "」で攻めました" : last.act === "receive" ? "直前は「" + last.koma + "」で受けました" : "直前は駒を伏せて出ました";
+    return "相方は残り " + st.hands[p].length + " 枚。" + what + "。";
+  }
+  function rvSrsRecord(q) {   /* 1 問につき 1 回だけ。読み切りの在る局面は詰めの札、定石に当たる手で外した時は定石の札。ほかは記録しない */
+    const S = app._rvState, rec = S.rec, mv = q.mv;
+    try {
+      if (q.kind === "solver") {
+        const pl = srsSlim(rec, q.i), sig = JSON.stringify([pl.initialHands, pl.moves]);
+        const dup = srsLoad().cards.some(c => c.kind === "puzzle" && c.payload && c.payload.upto === q.i && JSON.stringify([c.payload.initialHands, c.payload.moves]) === sig);
+        if (!dup) srsAddPuzzle(pl, null, null);
+        app._lhDirty = true; return "「" + reviewLessonConcept(mv) + "」を間隔復習の一覧に" + (dup ? "記録済みです。" : "記録しました。");
+      }
+      const key = josekiFromWhy(mv.cf.why || "");
+      if (key && JOSEKI[key] && S.answers[q.id] !== "ai") {
+        const dup = srsLoad().cards.some(c => c.kind === "joseki" && c.payload && c.payload.key === key);
+        if (!dup) srsAddJoseki(key);
+        app._lhDirty = true; return "定石「" + JOSEKI[key].name + "」を間隔復習の一覧に" + (dup ? "記録済みです。" : "記録しました。");
+      }
+    } catch { /* 記録できなくても続ける */ }
+    return "";
+  }
+  function rvAnswer(q, tag) {
+    const S = app._rvState; if (!S || S.answers[q.id] != null) return;
+    S.answers[q.id] = tag;
+    S.srsNote[q.id] = rvSrsRecord(q);
+    if (!q.cmp) q.cmp = rvCmp(S.rec, q.i);
+    rvPaint();
+    const f = $("rv2-fb"); if (f) { try { f.focus({preventScroll: true}); } catch { f.focus(); } }
+  }
+  function rvRender2() {
+    const S = app._rvState, host = $("rv-s2"); if (!host || !S) return;
+    host.textContent = "";
+    const qs = S.challenges, n = qs.length;
+    if (!n) { host.appendChild(rvEl("p", "rv-line", "課題なし（✓）— この局は、AI と分かれた自分の手がありませんでした。")); const b = rvBtn("btn primary", "詳細ラボで棋譜の全部を見る", () => rvGo(3, {focus: true})); b.id = "rv2-lab"; host.appendChild(b); return; }
+    if (S.qIndex >= n) {
+      const okN = qs.filter(q => S.answers[q.id] === "ai").length, card = rvEl("div", "rv-done");
+      card.appendChild(rvEl("b", "rv-done-t", "最善一致：" + okN + " / " + n + "問"));
+      card.appendChild(rvEl("span", "rv-done-s", "おつかれさまでした。記録した札は「学ぶ・稽古」で、時期が来たら出ます。"));
+      const row = rvEl("div", "rv-cta");
+      const a = rvBtn("btn primary", "詳細ラボで棋譜の全部を見る", () => rvGo(3, {focus: true})); a.id = "rv2-lab"; row.appendChild(a);
+      const b = rvBtn("btn", "もう一度解き直す", () => { S.answers = {}; S.openRevealed = {}; rvGo(2, {q: 0, focus: true}); }); b.id = "rv2-again"; row.appendChild(b);
+      card.appendChild(row); host.appendChild(card); return;
+    }
+    const q = qs[S.qIndex], mv = q.mv, ans = S.answers[q.id], rec = S.rec;
+    host.appendChild(rvEl("div", "rv2-prog", "分岐点 " + (S.qIndex + 1) + " / " + n + "　第" + (q.i + 1) + "手"));
+    if (ans == null || !S.openRevealed[q.id]) host.appendChild(rvEl("div", "rv2-lock", "🔒 他家・相方の手駒は伏せています（実戦と同じ情報量）"));
+    const st = rvStateAt(rec, q.i);
+    host.appendChild(rvEl("p", "rv2-q", st && st.pendingAttack && st.phase !== "attack" ? "「" + st.pendingAttack + "」で攻められています。あなたならどうしますか？" : "あなたの番です。どう打ちますか？"));
+    const box = rvEl("div", "rv2-choices"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "手を選ぶ");
+    q.choices.forEach(c => {
+      const b = rvBtn("btn rv2-ch", null, () => rvAnswer(q, c.tag)); b.setAttribute("data-tag", ans == null ? "" : c.tag);
+      b.appendChild(rvEl("b", "", reviewLessonMoveText(c.a))); b.appendChild(rvEl("span", "rv2-hint", rvActHint(c.a)));
+      if (c.tag === "real") b.appendChild(rvEl("span", "rv2-real", "実戦の手"));
+      if (ans != null) { b.disabled = true; if (c.tag === ans) b.classList.add("picked"); if (c.tag === "ai") { b.classList.add("best"); b.appendChild(rvEl("span", "rv2-best", "AI の手")); } }
+      box.appendChild(b);
+    });
+    host.appendChild(box);
+    const live = rvEl("div", "rv2-fb"); live.id = "rv2-fb"; live.setAttribute("aria-live", "polite"); live.tabIndex = -1; host.appendChild(live);
+    if (ans == null) return;
+    const good = ans === "ai";
+    live.appendChild(rvEl("b", "rv2-res " + (good ? "ok" : "ng"), good ? "✓ ナイス判断！AI と同じ手です" : "△ 惜しい！実戦情報での AI の手は「" + reviewLessonMoveText(mv.cf) + "」"));
+    { const r = q.cmp, m = r && r.pts && typeof r.pts.m === "number" && r.n ? r.pts.m : null;
+      if (m != null) live.appendChild(rvEl("p", "rv2-cmp", "実戦の手「" + reviewLessonMoveText(mv.action) + "」と比べて、AI の手は平均 " + (m >= 0 ? "+" : "−") + Math.abs(m).toFixed(1) + " 点" + (r.status === "ok" ? "" : "（差は小さく、はっきりしません）") + "。見えない手駒を " + r.n + " 通り置いて測りました。")); }
+    { const p = rvEl("p", "rv2-why"); p.appendChild(rvEl("span", "rvlf", "実戦情報レンズ：")); p.appendChild(document.createTextNode(termPlain(mv.cf.why || (q.proof > 0 ? "この手順なら上がりまでの道筋を保てます" : "その時点で見えていた情報では、この手の期待が上でした")) + (q.proof > 0 ? "（" + q.proof + " 点の上がり筋）" : ""))); live.appendChild(p); }
+    { const t = rvPartnerLine(rec, S.me, q.i); if (t) { const p = rvEl("p", "rv2-pt"); p.appendChild(rvEl("span", "rvlf", "相方ワンポイント：")); p.appendChild(document.createTextNode(t)); live.appendChild(p); } }
+    if (S.srsNote[q.id]) live.appendChild(rvEl("p", "rv2-srs", S.srsNote[q.id]));
+    if (S.openRevealed[q.id]) live.appendChild(rvEl("p", "rv2-open", "【事後の参考】盤に、実際の全員の手駒を開きました。悪手の判定や成績には使いません。"));
+    const row = rvEl("div", "rv-cta");
+    if (!S.openRevealed[q.id]) { const o = rvBtn("btn", "全員の手駒を開いて答え合わせ（参考）", () => { S.openRevealed[q.id] = true; S.handMode = "open"; rvPaint(); renderAll(); }); o.id = "rv2-reveal"; row.appendChild(o); }
+    const nx = rvBtn("btn primary", S.qIndex + 1 < n ? "次の分岐点へ" : "結果を見る", () => rvGo(2, {q: S.qIndex + 1})); nx.id = "rv2-next"; row.appendChild(nx);
+    live.appendChild(row);
+  }
+  function rvRenderLab() {
+    const S = app._rvState; if (!S) return;
+    if (app.review) S.labIdx = app.review.idx;
+    const seg = $("rv-lab-seg"); if (seg) seg.querySelectorAll("[data-hm]").forEach(b0 => { const b = /** @type {any} */ (b0), on = b.getAttribute("data-hm") === S.lab; b.setAttribute("aria-pressed", String(on)); });
+    { const b = $("rv-lab-set"); if (b) b.setAttribute("aria-expanded", String(!!S.labSettingsOpen)); }
+    document.querySelectorAll("#rv-lab-sub [data-sub]").forEach(b0 => { const b = /** @type {any} */ (b0); b.setAttribute("aria-pressed", String(b.getAttribute("data-sub") === S.labSubtab)); });
+    { const b = /** @type {any} */ ($("rv-lab-redo")), qi = app.review ? S.challenges.findIndex(q => q.i === app.review.idx) : -1; if (b) { b.hidden = qi < 0; b.dataset.q = String(qi); } }
+  }
+  function rvLabMode(m) { const S = app._rvState; if (!S || S.step !== 3) return; S.lab = S.handMode = m; const c = /** @type {any} */ ($("rv-coach")); if (c && c.checked !== (m === "closed")) { c.checked = m === "closed"; renderReviewList(); } rvPaint(); renderAll(); }
+  function rvStepsKey(ev) {
+    const S = app._rvState; if (!S || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight" && ev.key !== "Home" && ev.key !== "End")) return;
+    ev.preventDefault();
+    rvGo(ev.key === "Home" ? 1 : ev.key === "End" ? 3 : Math.max(1, Math.min(3, S.step + (ev.key === "ArrowRight" ? 1 : -1))), {focus: true});
+  }
   function openReviewOn(rec, idx) {
     if (!rec || !rec.moves.length) return;
     if (app.study && rec !== app.study.lineRec) studyEnd(true);   /* v244.3 ST: ほかの棋譜を開いたら仮説を閉じる */
@@ -27616,13 +28041,14 @@ if (typeof document !== "undefined") (() => {
       ? `一致${cs.agree}/${cs.h} 逃し${cs.miss}${cs.avgT != null ? " ⏱" + cs.avgT.toFixed(1) + "秒" : ""}` : "";
     $("review").classList.add("show");
     document.body.classList.add("reviewing");
+    rvInit(rec, idx);   /* v250.4 RS */
     renderReviewLesson(rec);
     renderReviewList();
     computeEquityCurve(rec);
     renderAll();
     status(`${rec.imported && rec.origin !== "local" ? "（読込）" : ""}第${rec.matchNo || "?"}試合・第${rec.gameNo}局の振り返り — 手を${tapWord()}で再現、▶で巻き戻して再プレイ`);
     if (enteringReview) requestAnimationFrame(() => {
-      const target = $("rv-lesson") || $("rv-close");
+      const target = /** @type {any} */ (rvFocusEl()) || $("rv-lesson") || $("rv-close");
       if (target) { try { target.focus({preventScroll: true}); } catch (e) { target.focus(); } }
     });
   }
@@ -27634,6 +28060,7 @@ if (typeof document !== "undefined") (() => {
     const back = app._reviewPrevFocus;
     app._reviewPrevFocus = null;
     app._reviewLesson = null;
+    app._rvState = null; rvPaintOff();   /* v250.4 RS */
     app.review = null;
     
     if (app._humanSeatBeforeReview !== undefined) {
@@ -27707,6 +28134,7 @@ if (typeof document !== "undefined") (() => {
   function renderReviewList() {
     if (app.study) { if (app.reviewRec !== app.study.lineRec) studyEnd(true); else studyRender(); }   /* v244.3 ST: 仮説の筋を見ている間は検討の欄も描き直す（ほかの棋譜に替わったら仮説を閉じる） */
     try { rcPaint(); } catch { /* 続ける */ }
+    try { if (app._rvState && app._rvState.step === 3) rvRenderLab(); } catch { /* 続ける */ }
     const list = $("rv-list");
     { const sk = $("rv-seek"); if (sk && app.reviewRec && app.review) {
         const N = app.reviewRec.moves.length, pos = app.review.idx;
@@ -27870,6 +28298,7 @@ if (typeof document !== "undefined") (() => {
   
   function reviewSeekTo(idx) {
     if (!app.reviewRec || !app.review) return;
+    if (app._rvState && app._rvState.step !== 3) return;   /* v250.4 RS: サマリーと分岐点の間は手を送らない（先の手を見せない） */
     const N = app.reviewRec.moves.length;
     app.review.idx = Math.max(0, Math.min(N - 1, idx | 0));
     renderReviewList(); renderAll(); renderEquityGraph(app.reviewRec);
@@ -27946,6 +28375,12 @@ if (typeof document !== "undefined") (() => {
   }
   $("rv-close").addEventListener("click", closeReviewToGame);
   $("rv-lesson-redo").addEventListener("click", reviewLessonRedo);
+  /* v250.4 RS: 3 ステップの切り替え・詳細ラボの帯 */
+  { const nav = $("rv-steps"); if (nav) { nav.querySelectorAll("[data-rvs]").forEach(b => b.addEventListener("click", () => rvGo(+b.getAttribute("data-rvs")))); nav.addEventListener("keydown", rvStepsKey); } }
+  document.querySelectorAll("#rv-lab-seg [data-hm]").forEach(b => b.addEventListener("click", () => rvLabMode(b.getAttribute("data-hm"))));
+  document.querySelectorAll("#rv-lab-sub [data-sub]").forEach(b => b.addEventListener("click", () => { const S = app._rvState; if (!S) return; S.labSubtab = b.getAttribute("data-sub") === "worst" ? "worst" : "all"; rvPaint(); }));
+  { const b = $("rv-lab-set"); if (b) b.addEventListener("click", () => { const S = app._rvState; if (!S) return; S.labSettingsOpen = !S.labSettingsOpen; rvPaint(); }); }
+  { const b = $("rv-lab-redo"); if (b) b.addEventListener("click", () => { const q = +(b.dataset.q || -1); if (q >= 0) rvGo(2, {q, focus: true}); }); }
   $("rv-lesson-later").addEventListener("click", () => {
     const host = $("rv-lesson"); if (host) host.hidden = true;
     announce("今回の課題を閉じました。学習失敗には記録されません。");
@@ -28500,6 +28935,7 @@ if (typeof document !== "undefined") (() => {
     ["board3d", "b", null, "s-board3d"],
     ["board3dCh", "b", null, "s-board3dch"],
     ["watchReveal", "b", null, "s-watchReveal"],
+    ["rvClassic", "b", null, "s-rvClassic"],
     ["recMic", "b", null, "s-recMic"],
     ["countsHold", "b", null, "s-countsHold"],
     ["autoPass", "b", null, "s-autopass"],
@@ -31054,9 +31490,228 @@ if (typeof document !== "undefined") (() => {
       const mi = $("ent-miss"), sr = $("ent-srs");
       if (mi) mi.hidden = !(allMisses().length > 0);
       { const pg = $("ent-games"); if (pg) pg.hidden = !(pglRecs().length > 0); }
+      try { lhCardRender(); } catch { /* 続ける */ }   /* v250.5 LH */
       try { homeReviewRender(); } catch { /* 続ける */ }   /* v249.38 HR */
       if (sr) { const n = srsDue().length; sr.hidden = !(n > 0); if (n > 0) sr.textContent = "復習（" + n + " 問）"; }
     } catch (e) {}
+  }
+  /* v250.5 LH: 学ぶ・稽古（学習ハブ）。はじめの画面の今の枠（教材・稽古札・最近の記録・学ぶ・記録）は動かさず、窓 1 枚に 3 タブで束ねる。
+     ① 今日のおすすめ（稽古札は常に 1 件・その場で解く 60 秒稽古・最近の振り返り） ② 弱点・成績（判断精度の推移・概念別プロフィール・間隔復習の一覧） ③ ドリル・ガイド（全 14 巻と今の入口の全部）。
+     保存は今の鍵だけ（goita_srs_v1・goita_keiko_v1・goita_tutorial_progress・成績）。新しい鍵は足さない。 */
+  const _rvSum = new WeakMap(), _rvChN = new WeakMap();   /* 局ごとのサマリーと分岐点の数（保存しない） */
+  const LH_CARDS = [["ent-puzzle", "詰めごいた", "終盤の読み切りを短い時間で鍛える"], ["ent-drill", "協調ドリル", "相方との合図・なしの判断を練習"], ["ent-joseki", "定石", "合図・攻め・受けの基本の型を確かめる"],
+    ["ent-patterns", "基本の型", "形の図鑑と例"], ["ent-miss", "逃し復習", "逃した上がりだけを集めて解き直す"], ["ent-srs", "復習", "時期が来た問題をまとめて解く"], ["ent-games", "過去の局", "保存した局から 3 ステップ振り返りを開く"],
+    ["ent-help", "遊び方", "駒の点とルールを図で確かめる"], ["ent-career", "成績", "一致率と通算の記録"], ["ent-kifuvid", "棋譜から動画", "棋譜の文字から動画を作る"], ["ent-editor", "局面エディタ", "好きな配りを作って試す"]];
+  function lhDue() { try { return srsDue().slice().sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0) || ((b.lapses || 0) - (a.lapses || 0))); } catch { return []; } }
+  function lhAllCards() { try { return srsLoad().cards.slice().sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)); } catch { return []; } }
+  function lhTut() { const p = tutLoad(), done = (p.cleared || []).filter(k => TUT_ORDER.includes(k)).length, next = tutNextKey(p); return {p, done, total: TUT_ORDER.length, next, pct: tutPct(p)}; }
+  function lhTutName(key) { const n = TUT_ORDER.indexOf(key) + 1, t = TUT[key] && TUT[key].title ? TUT[key].title : key; return "第" + n + "巻：" + t; }
+  function lhCardLabel(c) {
+    if (c.kind === "joseki") { const k = c.payload && c.payload.key; return {t: "定石「" + (k && JOSEKI[k] ? JOSEKI[k].name : "？") + "」", concept: (k && JK2CONCEPT[k]) || null, sub: "定石の確かめ"}; }
+    const up = c.payload && typeof c.payload.upto === "number" ? c.payload.upto : null;
+    return {t: "読み切りの局面" + (up != null ? "（第" + (up + 1) + "手）" : ""), concept: "endgame", sub: c.band ? "詰めごいた" : "対局の振り返りから"};
+  }
+  function lhDueLabel(c) { const t = today(); if (c.due > t) return "あと " + daysBetween(t, c.due) + " 日"; const d = daysBetween(c.due, t); return d > 0 ? d + " 日超過" : "今日"; }
+  function lhProbe(card) {   /* 札の局面と正しい 1 手（今の復習と同じ調べ方）。解けない形なら null */
+    try {
+      const st = rebuildState(card.payload, card.payload.upto); if (!st) return null;
+      let probe;
+      if (card.band === "adv" && card.stage === 1) { const un = {}; for (const f of G.SEATS.filter(s => G.team(s) !== G.team(st.actor))) for (const km of st.hands[f]) un[km] = (un[km] || 0) + 1; probe = G.puzzleTruthProbe(st, st.actor, un); }
+      else probe = G.freshSolverProbe(st, st.actor, false);
+      return probe && probe.move ? {st, move: {type: probe.move.type, koma: probe.move.koma || null}, why: probe.why || ""} : null;
+    } catch { return null; }
+  }
+  function lhLegal(st) {
+    const s = st.actor, h = st.hands[s] || [], out = [], seen = new Set(), add = (type, koma) => { const k = type + ":" + (koma || "-"); if (!seen.has(k)) { seen.add(k); out.push({type, koma: koma || null}); } };
+    if (st.phase === "bury") h.forEach(k => add("bury", k));
+    else if (st.phase === "attack") G.legalAttacks(h, st.history, s).forEach(k => add("attack", k));
+    else { add("pass", null); G.legalReceives(h, st.pendingAttack).forEach(k => add("receive", k)); }
+    return out;
+  }
+  function lhPick() {   /* 今日の稽古札は 1 件だけ: ① 期日の札 ② 教材の次の巻 ③ 弱点のドリル（無ければ協調ドリル） */
+    if (keikoDismissedToday()) return {kind: "skipped"};
+    const due = lhDue();
+    if (due.length) {   /* その場で解ける札（選ぶ手が 2 つ以上）を先に。無ければ期日の古い札 */
+      let best = null;
+      for (const c of due.slice(0, 8)) { if (c.kind !== "puzzle") continue; const pr = lhProbe(c); if (!pr) continue; if (lhLegal(pr.st).length >= 2) { best = {card: c, probe: pr}; break; } }
+      return best ? {kind: "due", card: best.card, n: due.length, probe: best.probe} : {kind: "due", card: due[0], n: due.length, probe: null};
+    }
+    const tu = lhTut(); if (tu.next) return {kind: "tut", key: tu.next};
+    const w = keikoProposeWeak(); if (w) return {kind: "weak", w};
+    return {kind: "drill"};
+  }
+  function lhGo(fn) { closeModal(); try { fn(); } catch { /* 開けなくても続ける */ } }
+  function lhEnt(id) { const b = $(id); if (b) lhGo(() => b.click()); }
+  function lhTab(t, focus) { const L = app._lh; if (!L) return; L.tab = t; renderLearningHub(); if (focus) { const b = /** @type {any} */ (document.querySelector('#lh-tabs [aria-selected="true"]')); if (b) b.focus(); } }
+  function lhDrillStart(card, pr) { const L = app._lh; if (!L) return; const p = pr || lhProbe(card); if (!p || lhLegal(p.st).length < 2) { toast("この札は今の形では解けません。「復習」からお試しください。"); return; }
+    const legal = lhLegal(p.st), same = (a, b) => a.type === b.type && (a.koma || null) === (b.koma || null), rest = legal.filter(a => !same(a, p.move)), opts = [p.move];
+    const h = rvHash(String(card.id || "").length * 131 + (card.payload.upto | 0), card.reps | 0), pick = rest.find(a => a.type === "pass") || rest[h % Math.max(1, rest.length)];
+    if (pick) opts.push(pick); const r2 = rest.filter(a => a !== pick); if (r2.length) opts.push(r2[(h >>> 5) % r2.length]);
+    const k = h % opts.length; L.drill = {card, st: p.st, move: p.move, why: p.why, opts: opts.slice(k).concat(opts.slice(0, k)), ans: null, ok: null}; L.tab = "today"; renderLearningHub();
+    const f = /** @type {any} */ (document.querySelector("#lh-drill .lh-ch")); if (f) f.focus(); }
+  function lhDrillAnswer(i) { const L = app._lh, d = L && L.drill; if (!d || d.ans != null) return; const a = d.opts[i]; d.ans = i; d.ok = a.type === d.move.type && (a.koma || null) === (d.move.koma || null);
+    try { const store = srsLoad(), c = store.cards.find(x => x.id === d.card.id); if (c) { srsGrade(c, d.ok); srsSaveStore(store); d.card = c; } } catch { /* 保存できなくても続ける */ }
+    try { renderKeikoPanel(); } catch { /* 続ける */ }
+    renderLearningHub(); const f = $("lh-fb"); if (f) f.focus(); }
+  function lhKomaRow(list) { const r = rvEl("span", "lh-komas"); list.forEach(k => r.appendChild(komaEl(k, "mini"))); return r; }
+  function lhRenderDrill(host) {
+    const L = app._lh, d = L.drill, st = d.st, me = st.actor, box = rvEl("div", "lh-drill"); box.id = "lh-drill";
+    box.appendChild(rvEl("div", "rv2-lock", "🔒 他家・相方の手駒は伏せています（実戦と同じ情報量）"));
+    const bd = rvEl("div", "lh-board");
+    { const r = rvEl("div", "lh-row"); r.appendChild(rvEl("span", "lh-k", "場")); r.appendChild(st.pendingAttack && st.phase !== "attack" && st.phase !== "bury" ? lhKomaRow([st.pendingAttack]) : rvEl("span", "lh-v", "攻め駒なし（あなたが出す番）"));
+      if (st.pendingAttack && st.attacker && st.phase !== "attack" && st.phase !== "bury") r.appendChild(rvEl("span", "lh-v", seatDisp(st.attacker) + "の攻め")); bd.appendChild(r); }
+    { const r = rvEl("div", "lh-row"); r.appendChild(rvEl("span", "lh-k", "あなたの手駒")); r.appendChild(lhKomaRow((st.hands[me] || []).slice().sort(byPts))); bd.appendChild(r); }
+    { const r = rvEl("div", "lh-row"); r.appendChild(rvEl("span", "lh-k", "ほかの席")); r.appendChild(rvEl("span", "lh-v", G.SEATS.filter(s => s !== me).map(s => seatDisp(s) + " 残" + st.hands[s].length + "枚").join("・"))); bd.appendChild(r); }
+    box.appendChild(bd);
+    box.appendChild(rvEl("p", "rv2-q", "この局面は、確実に上がれます。最初の 1 手は？"));
+    const ch = rvEl("div", "rv2-choices"); ch.setAttribute("role", "group"); ch.setAttribute("aria-label", "手を選ぶ");
+    d.opts.forEach((a, i) => { const b = rvBtn("btn rv2-ch lh-ch", null, () => lhDrillAnswer(i)); b.appendChild(rvEl("b", "", reviewLessonMoveText(a))); b.appendChild(rvEl("span", "rv2-hint", rvActHint(a)));
+      if (d.ans != null) { b.disabled = true; if (i === d.ans) b.classList.add("picked"); if (a.type === d.move.type && (a.koma || null) === (d.move.koma || null)) { b.classList.add("best"); b.appendChild(rvEl("span", "rv2-best", "正しい手")); } } ch.appendChild(b); });
+    box.appendChild(ch);
+    const fb = rvEl("div", "rv2-fb"); fb.id = "lh-fb"; fb.setAttribute("aria-live", "polite"); fb.tabIndex = -1; box.appendChild(fb);
+    if (d.ans != null) {
+      fb.appendChild(rvEl("b", "rv2-res " + (d.ok ? "ok" : "ng"), d.ok ? "✓ 正解です" : "△ 惜しい！正しい手は「" + reviewLessonMoveText(d.move) + "」"));
+      if (d.why) fb.appendChild(rvEl("p", "rv2-why", termPlain(d.why)));
+      { const n = daysBetween(today(), d.card.due); fb.appendChild(rvEl("p", "rv2-srs", d.ok ? "次は " + n + " 日後に出します。" : "明日もう一度出します。")); }
+      const row = rvEl("div", "rv-cta"), more = lhDue().filter(c => c.id !== d.card.id && c.kind === "puzzle").find(c => { const q = lhProbe(c); return !!q && lhLegal(q.st).length >= 2; });
+      if (more) { const b = rvBtn("btn primary", "次の 1 問", () => lhDrillStart(more, null)); b.id = "lh-drill-next"; row.appendChild(b); }
+      { const b = rvBtn(more ? "btn" : "btn primary", "稽古を終える", () => { L.drill = null; renderLearningHub(); }); b.id = "lh-drill-end"; row.appendChild(b); }
+      fb.appendChild(row);
+    }
+    host.appendChild(box);
+  }
+  function lhHero(host) {
+    const L = app._lh, card = rvEl("section", "lh-hero"); card.id = "lh-hero"; card.setAttribute("aria-label", "今日の稽古札");
+    if (L.drill) { card.appendChild(rvEl("span", "lh-badge", "今日の稽古札（60 秒）")); lhRenderDrill(card); host.appendChild(card); return; }
+    const p = L.pk || lhPick(); L.pick = p.kind;
+    const head = (badge, src, title, desc) => { card.appendChild(rvEl("span", "lh-badge", badge)); if (src) card.appendChild(rvEl("span", "lh-src", src)); card.appendChild(rvEl("b", "lh-hero-t", title)); card.appendChild(rvEl("p", "lh-hero-d", desc)); };
+    const row = rvEl("div", "rv-cta"), main = (t, fn) => { const b = rvBtn("btn primary", t, fn); b.id = "lh-main"; row.appendChild(b); }, skip = () => { const b = rvBtn("btn", "今日はいい", () => { keikoDismissToday(); renderLearningHub(); }); b.id = "lh-skip"; row.appendChild(b); };
+    if (p.kind === "skipped") { card.classList.add("lh-skipped"); head("今日の稽古札", "", "今日はお休みにしました", "気が変わったら、いつでも出し直せます。");
+      const b = rvBtn("btn", "もう一度表示する", () => { try { DATA_STORAGE.setItem(KEIKO_STORAGE_KEY, JSON.stringify({})); } catch { /* 続ける */ } try { renderKeikoPanel(); } catch { /* 続ける */ } renderLearningHub(); }); b.id = "lh-unskip"; row.appendChild(b); }
+    else if (p.kind === "due") { const lb = lhCardLabel(p.card);
+      head("今日の稽古札（1 件に厳選）", lb.sub + "・" + lhDueLabel(p.card) + (p.n > 1 ? "・ほかに " + (p.n - 1) + " 件" : ""), lb.t, p.probe ? "伏せ駒のまま、最初の 1 手を選びます。答えるとすぐに次の出題日が決まります。" : "「復習する」で、この札から順に解きます。");
+      if (p.probe) main("60秒で稽古する", () => lhDrillStart(p.card, p.probe)); else main("復習する", () => lhGo(() => srsReviewStart()));
+      skip(); }
+    else if (p.kind === "tut") { head("今日の稽古札（1 件に厳選）", "復習待ちは 0 件です", lhTutName(p.key), "初心者向け・完全ガイドの続きです。1 巻は 2 分ほどで終わります。"); main("第" + (TUT_ORDER.indexOf(p.key) + 1) + "巻をはじめる（約2分）", () => lhGo(() => startTutorial(p.key))); skip(); }
+    else if (p.kind === "weak") { head("今日の稽古札（1 件に厳選）", "復習とガイドは済んでいます", p.w.label + " を 1 つ練習", "この分野は AI と違う手が多めです（習熟度 " + Math.round(p.w.m * 100) + "）。"); main("ドリルへ", () => lhGo(() => launchConceptPractice(p.w.k))); skip(); }
+    else { card.classList.add("lh-done"); head("今日の稽古 完了 ✓", "復習とガイドは済んでいます", "協調ドリルを 1 問だけ", "相方との合図を 1 問だけ確かめて、次の対局へ。"); main("協調ドリルを1問だけ試す", () => lhEnt("ent-drill")); skip(); }
+    card.appendChild(row); host.appendChild(card);
+  }
+  function lhRecent(host) {
+    const sec = rvEl("section", "lh-sec"); sec.appendChild(rvEl("h3", "lh-h", "最近の振り返りから"));
+    const recs = pglRecs().slice(0, 3);
+    if (!recs.length) { sec.appendChild(rvEl("p", "lh-note", "まだ局がありません。1 局打つと、ここから 3 ステップ振り返りを開けます。")); host.appendChild(sec); return; }
+    recs.forEach((r, n) => { const x = /** @type {any} */ (pglLabel(r, true)), it = rvEl("div", "lh-rec"); it.setAttribute("data-res", x.res);
+      it.appendChild(rvEl("b", "lh-rec-t", x.no + " — " + x.what)); const bd = rvEl("span", "lh-rec-b"); bd.id = "lh-rec-b" + n; it.appendChild(bd);
+      const sm = _rvSum.get(r); if (sm) lhRecBadges(bd, sm, _rvChN.get(r));
+      const row = rvEl("div", "lh-rec-row");
+      row.appendChild(rvBtn("btn small", "3 ステップ振り返りを開く", () => lhGo(() => { enterFromSetupScreen(); openReviewOn(r, 0); })));
+      if (_rvChN.get(r) > 0) row.appendChild(rvBtn("btn small", "分岐点を解く", () => lhGo(() => { enterFromSetupScreen(); openReviewOn(r, 0); rvGo(2, {q: 0, focus: true}); })));
+      it.appendChild(row); sec.appendChild(it); });
+    host.appendChild(sec);
+    const tok = app._lh; let i = 0;   /* 指標は窓を出した後に 1 局ずつ（重い調べで窓を待たせない） */
+    const step = () => { if (app._lh !== tok || tok.tab !== "today" || i >= recs.length) return; const r = recs[i], el = $("lh-rec-b" + i); i++;
+      if (el && !_rvSum.get(r)) { try { const me = rvMeOf(r); if (me && r.moves.some(m => m && m.human)) { ensureAnalyzed(r); const sm = buildReviewSummary(r, me); _rvSum.set(r, sm); lhRecBadges(el, sm, _rvChN.get(r)); } } catch { /* この局は印なし */ } }
+      setTimeout(step, 0); };
+    setTimeout(step, 30);
+  }
+  function lhRecBadges(el, sm, chN) { el.textContent = "";
+    if (sm.accuracy != null) el.appendChild(rvEl("span", "lh-chip acc", "精度 " + sm.accuracy + "点 " + sm.rank));
+    if (sm.luckTier) el.appendChild(rvEl("span", "lh-chip " + sm.luckTier, sm.luckTier === "good" ? "有利な配り" : sm.luckTier === "bad" ? "苦しい配り" : "互角の配り"));
+    if (sm.syncRate != null) el.appendChild(rvEl("span", "lh-chip", "シンクロ " + sm.syncRate + "%"));
+    if (chN > 0) el.appendChild(rvEl("span", "lh-chip ch", "分岐点 " + chN + "問")); }
+  function lhRows() { const c = app._conceptProfileCache; return c && Array.isArray(c.rows) ? c.rows : null; }
+  function lhDueByConcept() { const m = {}; lhDue().forEach(c => { const k = lhCardLabel(c).concept; if (k) m[k] = (m[k] || 0) + 1; }); return m; }
+  function lhBar(m) { const w = rvEl("span", "lh-bar"), i = rvEl("i", m == null ? "" : m < 0.4 ? "lo" : m < 0.7 ? "mid" : "hi"); i.style.width = (m == null ? 0 : Math.round(m * 100)) + "%"; w.appendChild(i); return w; }
+  function lhProfile(host, full) {
+    const L = app._lh, sec = rvEl("section", "lh-sec"); sec.appendChild(rvEl("h3", "lh-h", full ? "概念別プロフィール" : "概念別プロフィール（要約）"));
+    const rows = lhRows(), due = lhDueByConcept();
+    if (!rows) { sec.appendChild(rvEl("p", "lh-note", (app.matchRecs || []).length + (app.importedRecs || []).length ? "集計中です…" : "まだ記録がありません。対局を重ねると、分野ごとの得意・不得意が見えてきます。")); if (!L.asked) { L.asked = true; try { keikoEvalWeakAsync(); } catch { /* 続ける */ } } }
+    else { const list = rows.slice().sort((a, b) => (a.m == null ? 2 : a.m) - (b.m == null ? 2 : b.m)), show = full ? list : list.filter(r => r.m != null).slice(0, 4);
+      if (!show.length) sec.appendChild(rvEl("p", "lh-note", "まだ手の数が足りません（1 分野 5 手から出ます）。"));
+      show.forEach(r => { const on = full && L.filter === r.k, b = /** @type {any} */ (rvEl(full ? "button" : "div", "lh-crow" + (on ? " on" : "")));
+        if (full) { b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("data-k", r.k); b.addEventListener("click", () => { L.filter = on ? null : r.k; renderLearningHub(); const f = /** @type {any} */ (document.querySelector('.lh-crow[data-k="' + r.k + '"]')); if (f) f.focus(); }); }
+        b.appendChild(rvEl("span", "lh-cn", r.label)); b.appendChild(lhBar(r.m)); b.appendChild(rvEl("span", "lh-cv", r.m == null ? "―" : String(Math.round(r.m * 100))));
+        if (full) b.appendChild(rvEl("span", "lh-cd", (due[r.k] ? "復習待ち " + due[r.k] + " 件・" : "") + (r.m == null ? "手が 5 手に足りません（" + r.s.seen + " 手）" : conceptDiag(r.s, r.m))));
+        sec.appendChild(b); }); }
+    if (!full) { const b = rvBtn("btn small", "詳しく見る →", () => lhTab("weak", true)); b.id = "lh-to-weak"; sec.appendChild(b); }
+    host.appendChild(sec);
+  }
+  function lhGuideCard(host, full) {
+    const tu = lhTut(), sec = rvEl("section", "lh-sec"); sec.appendChild(rvEl("h3", "lh-h", "初心者向け・完全ガイド"));
+    sec.appendChild(rvEl("p", "lh-note", tu.done + " / " + tu.total + " 巻 完了（" + tu.pct + "%）")); const bar = rvEl("span", "lh-bar wide"), i = rvEl("i", "hi"); i.style.width = tu.pct + "%"; bar.appendChild(i); sec.appendChild(bar);
+    if (!full) { const b = rvBtn("btn small", "全14巻・各種ドリルを開く", () => lhTab("guide", true)); b.id = "lh-to-guide"; sec.appendChild(b); host.appendChild(sec); return; }
+    const L = app._lh, row = rvEl("div", "rv-cta");
+    if (tu.next) { const b = rvBtn("btn primary", "続きから学ぶ：" + lhTutName(tu.next), () => lhGo(() => startTutorial(tu.next))); b.id = "lh-tut-next"; row.appendChild(b); } else sec.appendChild(rvEl("p", "lh-note", "全巻を終えました。気になる巻は、いつでもやり直せます。"));
+    { const b = /** @type {any} */ (rvBtn("btn", L.vols ? "全14巻の一覧を閉じる" : "全14巻を一覧表示", () => { L.vols = !L.vols; renderLearningHub(); const f = $("lh-vols-btn"); if (f) f.focus(); })); b.id = "lh-vols-btn"; b.setAttribute("aria-expanded", String(!!L.vols)); row.appendChild(b); }
+    sec.appendChild(row);
+    if (L.vols) { const g = rvEl("div", "lh-vols"); g.id = "lh-vols"; TUT_ORDER.forEach(k => { const done = (tu.p.cleared || []).includes(k), b = rvBtn("btn lh-vol" + (done ? " done" : k === tu.next ? " next" : ""), null, () => lhGo(() => startTutorial(k)));
+        b.appendChild(rvEl("span", "lh-vol-t", lhTutName(k))); b.appendChild(rvEl("span", "lh-vol-s", done ? "✓ 済" : k === tu.next ? "次へ" : "未")); g.appendChild(b); });
+      { const b = rvBtn("btn lh-vol", "巻の地図を開く", () => lhGo(() => openTutorialMap())); b.id = "lh-map"; g.appendChild(b); } sec.appendChild(g); }
+    host.appendChild(sec);
+  }
+  function lhTrend(host) {
+    const sec = rvEl("section", "lh-sec"); sec.appendChild(rvEl("h3", "lh-h", "判断精度の推移（配り運を除いた実力）"));
+    const pts = (app.career || []).filter(c => c && !c.hinted && !c.undone && c.h > 0).slice(-12).map(c => Math.round(100 * (c.agree || 0) / c.h));
+    if (pts.length < 2) { sec.appendChild(rvEl("p", "lh-note", pts.length ? "直近の 1 局は " + pts[0] + " 点です。2 局から線が出ます。" : "まだ記録がありません。助言なしで打った局から出します。")); host.appendChild(sec); return; }
+    const NS = "http://www.w3.org/2000/svg", W = 300, H = 90, svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "lh-trend"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "直近 " + pts.length + " 局の判断精度。はじめ " + pts[0] + " 点、いま " + pts[pts.length - 1] + " 点");
+    const X = i => 10 + (W - 20) * i / (pts.length - 1), Y = v => 8 + (H - 16) * (1 - v / 100);
+    [50, 100].forEach(v => { const l = document.createElementNS(NS, "line"); l.setAttribute("x1", "10"); l.setAttribute("x2", String(W - 10)); l.setAttribute("y1", String(Y(v))); l.setAttribute("y2", String(Y(v))); l.setAttribute("class", "g"); svg.appendChild(l); });
+    const pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")); pl.setAttribute("class", "p"); svg.appendChild(pl);
+    pts.forEach((v, i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", X(i).toFixed(1)); c.setAttribute("cy", Y(v).toFixed(1)); c.setAttribute("r", i === pts.length - 1 ? "4" : "2.5"); c.setAttribute("class", "d"); svg.appendChild(c); });
+    sec.appendChild(svg); sec.appendChild(rvEl("span", "lh-chip acc", "直近 " + pts[pts.length - 1] + "点 " + rvRank(pts[pts.length - 1]) + "（" + pts.length + " 局）")); host.appendChild(sec);
+  }
+  function lhQueue(host) {
+    const L = app._lh, sec = rvEl("section", "lh-sec"); sec.id = "lh-queue"; const t = today();
+    let cards = lhAllCards();
+    const all = cards.length; if (L.filter) cards = cards.filter(c => lhCardLabel(c).concept === L.filter);
+    sec.appendChild(rvEl("h3", "lh-h", "間隔復習の一覧" + (L.filter ? "（" + CONCEPTS[L.filter] + " で絞り込み中）" : "")));
+    if (!cards.length) sec.appendChild(rvEl("p", "lh-note", all ? "この分野の札はありません。もう一度押すと絞り込みを外せます。" : "札はまだありません。振り返りの分岐点や詰めごいたで、ここに入ります。"));
+    cards.slice(0, 20).forEach(c => { const lb = lhCardLabel(c), it = rvEl("div", "lh-q" + (c.due <= t ? " due" : "")); it.appendChild(rvEl("b", "lh-q-t", lb.t)); it.appendChild(rvEl("span", "lh-q-s", (lb.concept ? CONCEPTS[lb.concept] + "・" : "") + lb.sub + "・" + lhDueLabel(c)));
+      if (c.due <= t) it.appendChild(rvBtn("btn small lh-q-go", "今すぐ解く", () => { const pr = c.kind === "puzzle" ? lhProbe(c) : null; if (pr && lhLegal(pr.st).length >= 2) lhDrillStart(c, pr); else lhGo(() => { const s = srsLoad(), x = s.cards.find(y => y.id === c.id); if (!x) return; app._srsStore = s; app._srsQueue = [x]; app._srsReviewedCount = 0; app._srsPrunedCount = 0; srsReviewNext(); }); }));
+      sec.appendChild(it); });
+    if (cards.length > 20) sec.appendChild(rvEl("p", "lh-note", "ほか " + (cards.length - 20) + " 件"));
+    host.appendChild(sec);
+  }
+  function lhShelf(host) {
+    const sec = rvEl("section", "lh-sec"); sec.appendChild(rvEl("h3", "lh-h", "目的別トレーニング・記録")); const g = rvEl("div", "lh-shelf"); g.id = "lh-shelf";
+    LH_CARDS.forEach(c => { const src = /** @type {any} */ ($(c[0])); if (!src) return; const off = !!src.hidden, b = rvBtn("btn lh-card", null, () => lhEnt(c[0])); b.setAttribute("data-ent", c[0]); b.disabled = off;
+      b.appendChild(rvEl("b", "", c[1])); b.appendChild(rvEl("span", "lh-card-s", off ? "まだありません" : c[2])); if (c[0] === "ent-srs" && !off) b.appendChild(rvEl("span", "lh-chip ch", lhDue().length + " 件")); g.appendChild(b); });
+    sec.appendChild(g); host.appendChild(sec);
+  }
+  function renderLearningHub() {
+    const L = app._lh, root = $("lh-root"); if (!L || !root) return;
+    root.textContent = "";
+    const due = lhDue().length, t = today(); const doneToday = lhAllCards().some(c => c.last === t && (c.reps || 0) > 0);
+    const hd = rvEl("div", "lh-head"); { const b = rvEl("span", "lh-stat" + (due ? " due" : ""), due ? "復習待ち " + due + "件" : doneToday ? "今日の稽古 完了 ✓" : "復習待ち 0件"); b.id = "lh-stat"; hd.appendChild(b); }
+    { const lp = rvEl("div", "lh-loop"); lp.setAttribute("aria-label", "上達のサイクル"); ["対局", "3ステップ振り返り", "学ぶ・稽古", "次の対局"].forEach((s, i) => { if (i) lp.appendChild(rvEl("span", "lh-arrow", "→")); lp.appendChild(rvEl("span", i === 2 ? "lh-here" : "", s)); }); hd.appendChild(lp); }
+    root.appendChild(hd);
+    const nav = rvEl("div", "lh-tabs"); nav.id = "lh-tabs"; nav.setAttribute("role", "tablist"); nav.setAttribute("aria-label", "学ぶ・稽古のタブ");
+    const TABS = [["today", "今日のおすすめ"], ["weak", "弱点・成績"], ["guide", "ドリル・ガイド"]]; L.pk = L.drill ? (L.pk || {kind: "due"}) : lhPick(); const pick0 = L.pk.kind;
+    TABS.forEach(x => { const on = L.tab === x[0], b = rvBtn("rv-step", null, () => lhTab(x[0], true)); b.setAttribute("role", "tab"); b.id = "lh-tab-" + x[0]; b.setAttribute("aria-selected", String(on)); b.setAttribute("aria-controls", "lh-panel"); b.tabIndex = on ? 0 : -1;
+      b.appendChild(rvEl("span", "rv-step-t", x[1])); if (x[0] === "today") b.appendChild(rvEl("span", "rv-step-b", pick0 === "drill" || pick0 === "skipped" ? "✓" : "1")); nav.appendChild(b); });
+    nav.addEventListener("keydown", ev => { if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return; ev.preventDefault(); const i = TABS.findIndex(x => x[0] === L.tab), j = Math.max(0, Math.min(2, i + (ev.key === "ArrowRight" ? 1 : -1))); lhTab(TABS[j][0], true); });
+    root.appendChild(nav);
+    const pn = rvEl("div", "lh-panel lh-" + L.tab); pn.id = "lh-panel"; pn.setAttribute("role", "tabpanel"); pn.setAttribute("aria-labelledby", "lh-tab-" + L.tab);
+    if (L.tab === "today") { const a = rvEl("div", "lh-col"), b = rvEl("div", "lh-col"); lhHero(a); lhRecent(a); lhProfile(b, false); lhGuideCard(b, false); pn.appendChild(a); pn.appendChild(b); }
+    else if (L.tab === "weak") { const a = rvEl("div", "lh-col"), b = rvEl("div", "lh-col"); lhTrend(a); lhProfile(a, true); lhQueue(b); pn.appendChild(a); pn.appendChild(b); }
+    else { const a = rvEl("div", "lh-col"), b = rvEl("div", "lh-col"); lhGuideCard(a, true); lhShelf(b); pn.appendChild(a); pn.appendChild(b); }
+    root.appendChild(pn);
+    { const row = rvEl("div", "row"); const b = rvBtn("btn", "はじめの画面へ戻る", () => closeModal()); b.id = "lh-close"; row.appendChild(b); root.appendChild(row); }
+  }
+  function openLearningHub(tab) {
+    app._lhDirty = false;
+    const m = modal('<h2 class="serif" id="lh-ttl">学ぶ・稽古</h2><div id="lh-root"></div>');
+    $("modal-body").classList.add("sp-wide");
+    app._lh = {tab: tab === "weak" || tab === "guide" ? tab : "today", filter: null, drill: null, vols: false, asked: false, pick: null};
+    _modalOnClose = () => { app._lh = null; try { renderKeikoPanel(); } catch { /* 続ける */ } };
+    renderLearningHub();
+    return m;
+  }
+  function lhCardRender() {
+    const s = $("lh-card-sum"); if (!s) return; const due = lhDue().length, tu = lhTut();
+    s.textContent = (due ? "復習待ち " + due + " 件" : "復習待ちはありません") + "・ガイド " + tu.done + " / " + tu.total + " 巻";
   }
   function renderKeikoPanel() {
     const panel = $("keiko-panel"); if (!panel) return;
@@ -31088,9 +31743,10 @@ if (typeof document !== "undefined") (() => {
         const stats = buildConceptProfile(recs);
         const rows = Object.keys(CONCEPTS).map(k => ({k, label: CONCEPTS[k], s: stats[k], m: conceptMastery(stats[k])}));
         const weak = rows.filter(r => r.m != null && r.m < 0.6).sort((a, b) => a.m - b.m);
-        app._conceptProfileCache = {top: weak.length ? weak[0] : null};
+        app._conceptProfileCache = {top: weak.length ? weak[0] : null, rows};   /* v250.5 LH: 学習ハブが全部の行を読む */
       } catch (e) { app._conceptProfileCache = {top: null}; }
       renderKeikoPanel();
+      if (app._lh) renderLearningHub();
     };
     if (typeof requestIdleCallback === "function") requestIdleCallback(run, {timeout: 1500});
     else setTimeout(run, 30);
@@ -32272,6 +32928,14 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.5", d: "2026-12-17", tag: "", tagJa: "学ぶ", t: "「学ぶ・稽古」の窓ができました（今日の稽古札・60 秒稽古・弱点と復習・ガイドの棚）", p: [
+      "はじめの画面の「学ぶ・稽古」から開きます。「今日のおすすめ」には、いまやると良い稽古を 1 件だけ出します（期日の来た復習 → ガイドの次の巻 → 弱点のドリルの順）。",
+      "期日の来た読み切りの札は、その場で解けます。ほかの人の手駒を伏せたまま最初の 1 手を選ぶと、すぐに次の出題日が決まります。振り返りの分岐点で記録した札も、ここに出ます。",
+      "「弱点・成績」に判断精度の推移・分野ごとの習熟・間隔復習の一覧、「ドリル・ガイド」に全 14 巻と、詰めごいた・協調ドリル・定石・成績などの入口をまとめました。今までの入口もそのまま使えます。"]},
+    {v: "v250.4", d: "2026-12-17", tag: "", tagJa: "振り返り", t: "振り返りを、サマリー・分岐点・詳細ラボの 3 ステップにしました", p: [
+      "振り返りは、まず伏せ駒のままのサマリーから開きます。判断精度（AI との一致）・配り運・相方シンクロの 3 つと、この局のナイスプレーを 1 手だけ出します。",
+      "「分岐点」では、ほかの人の手駒を伏せたまま、AI と分かれた手を最大 3 問、選び直せます。答えた後に、当時わかっていた情報での説明が出ます。全員の手駒は、自分で開いた時だけ見えます。",
+      "今までの振り返り（全手の一覧・形勢のグラフ・悪手ツアー・別の手を試す・共有）は「詳細ラボ」に全部あります。調整の「振り返りを詳細ラボから開く（前の形）」で、前と同じ開き方に戻せます。"]},
     {v: "v250.3", d: "2026-12-17", tag: "", tagJa: "3D", t: "3D の人の席の人形を、白磁と金継ぎの姿にしました", p: [
       "3D の動画と 3D の棋譜再生で、人の席（と、AI の段が分からない席）の人形が新しくなりました。白磁の卵形の頭に一筋の金継ぎ、墨藍の羽織、金の縁取りと袖口、白磁の手です。顔は描きません。",
       "棋譜の文字から作る動画のように 2 席以上が人の人形になる時は、金継ぎと縁取りの色だけを席で替えます（自分＝金・相方＝浅葱・下家＝朱・上家＝銀鼠）。",
@@ -33236,6 +33900,7 @@ if (typeof document !== "undefined") (() => {
     { const jk = $("ent-joseki");   /* v249.35 ES: 型の図鑑の入口（対局中の「基本の型」と同じ窓）と、入口ごとの 1 行の説明 */
       if (jk && jk.parentNode && !$("ent-patterns")) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "ent-patterns"; b.textContent = "基本の型"; b.addEventListener("click", () => openPatterns()); jk.parentNode.insertBefore(b, jk.nextSibling); }
       Object.keys(ENT_SUB).forEach(id => { const b = $(id); if (b) b.setAttribute("data-sub", ENT_SUB[id]); }); }
+    on("btn-learn-hub", () => openLearningHub());   /* v250.5 LH */
     on("ent-career", () => openCareer()); on("ent-puzzle", () => openPuzzle()); on("ent-joseki", () => { const jb = $("btn-joseki"); if (jb) jb.click(); });
     homeTabsInit();   /* v249.37 HT */
     on("ent-drill", () => openDrillList()); on("ent-adjust", () => openAdjustFromSetup()); on("ent-kifuvid", () => openKifuVideo()); on("setup-adj-open", () => openAdjustFromSetup()); on("ent-games", () => openPastGames()); on("ent-miss", () => openMissDrill()); on("ent-srs", () => srsReviewStart()); }
@@ -33385,6 +34050,8 @@ if (typeof document !== "undefined") (() => {
             <span>${toggleLabelHtml("passHist")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-watchReveal" ${app.cfg.watchReveal ? "checked" : ""}>
             <span>${toggleLabelHtml("watchReveal")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-rvClassic" ${app.cfg.rvClassic ? "checked" : ""}>
+            <span>${toggleLabelHtml("rvClassic")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-recMic" ${app.cfg.recMic ? "checked" : ""}>
             <span>${toggleLabelHtml("recMic")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-countsHold" ${app.cfg.countsHold ? "checked" : ""}>
