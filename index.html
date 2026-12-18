@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-ERvbKUbROObnmvrc0lFeIrq0t26F1MaSo54YFiC+DoU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-MG2JZ0gju1XeOKibKR6B43BoRsY69Du1hv1pnECLPFo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -1014,6 +1014,13 @@ body.deal-done .koma.deal-in{animation:none}
 .king-slash{animation:kingSlash .9s ease-out both;z-index:5}
 @media (prefers-reduced-motion:reduce){.fkoma-pos.flip-reveal,.koma.reveal-pop,.king-slash{animation:none}}
  
+.snd-more{margin:4px 0 10px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.snd-more>*{min-width:0;max-width:100%}
+.snd-more .snd-try{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.snd-more .btn{min-height:44px;min-width:64px}
+.snd-more .snd-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;font-size:.84rem}
+.snd-more select,.snd-more input[type=range]{min-height:44px}
+.snd-more input[type=range]{flex:1 1 120px;min-width:0;width:auto;max-width:100%}
 .seat-float{position:fixed;transform:translate(-50%,-50%);z-index:36;pointer-events:none;
   font-family:var(--serif);font-weight:700;letter-spacing:.16em;white-space:nowrap}
 .seat-float.nashi{font-size:1.65rem;font-weight:400;letter-spacing:.2em;color:var(--kinari);
@@ -3066,7 +3073,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.17 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.17</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.19 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.19</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -12979,7 +12986,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, q3d: "std", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, q3d: "std", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, soundSchemaVersion: 2, sfxProfile: "noto", jingleStyle: "tsuzumi", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -17946,7 +17953,7 @@ if (typeof document !== "undefined") (() => {
     const maxDealAnimMs = (dealSeatOrder().length - 1) * 120 + 7 * 30 + 300;   
     app._dealCleanupT = setTimeout(dealCleanup, Math.max(fx().dealMs, maxDealAnimMs) + 250);
     if (app.cfg.sound) {
-      G.SEATS.forEach((s, i) => setTimeout(() => { try { sound.dealTick(); } catch (e) {} }, i * 120));   
+      G.SEATS.forEach((s, i) => setTimeout(() => { try { sound.dealTick(s); } catch { /* 続ける */ } }, i * 120));   /* v250.18 SE: 配りの音は駒によらない・席の定位だけ */   
     }
   }
    
@@ -18011,124 +18018,291 @@ if (typeof document !== "undefined") (() => {
     }, beatMs);
   }
   
-  const sound = (() => {
-    let ctx = null;
+  /* v250.18 SE: 音の仕組み（サウンドエンジン改訂設計書 v2.1 §3〜§7・§12）。合成の数字（SND.R）を 1 つにして、対局の音（sound）と動画・棋譜の再生の音（vidSfx）が同じ式を使う。
+     情報の境：伏せ・受け・配り・なしの音は駒によらない（駒の名を受け取らない）。攻めは公開の駒だけから light・mid・king に分ける。乱数は音だけの Mulberry32（ゲームの乱数と Math.random は引かない）。 */
+  const SND = (() => {
+    const VER = "snd2.1-r1";
+    const KINDS = ["attack", "receive", "bury", "pass", "deal", "win", "lose", "yaku", "error", "tick", "uiCorrect", "uiMiss"];
+    const PROF = {   /* §6.2 の 3 層（表皮・空洞・卓）。音作りの初めの値で、竹駒の実測ではない */
+      noto: {cF: 3200, q: 3.5, cG: 0.44, cav: 980, bF: 185, bG: 0.22, dec: 0.055},
+      urushi: {cF: 2150, q: 2.8, cG: 0.36, cav: 740, bF: 132, bG: 0.34, dec: 0.075},
+      chashitsu: {cF: 3900, q: 4.5, cG: 0.38, cav: 1240, bF: 210, bG: 0.16, dec: 0.050}};
+    const MUL = {bury: [0.72, 0.62, 0.85], receive: [1.08, 0.92, 0.85], light: [1.15, 0.88, 0.90], mid: [0.96, 1.08, 1.05], king: [0.90, 1.22, 1.25]};
+    const TRIM = {sfx: 0.5, ui: 0.7};   /* 出口のトリム（§5.3 の 0.25 から、前の音と同じ大きさに合わせて測って決めた値。v2.1 §5.3） */
+    const ENUM = {sfxProfile: ["noto", "urushi", "chashitsu", "legacy"], jingleStyle: ["tsuzumi", "suzu", "hyoshigi"], uiSoundStyle: ["koto", "mokkin", "minimal"], bgmStyle: ["off", "ambient", "iki", "zen"], ambStyle: ["off", "sea", "rain", "night"]};
+    const DEF = {sfxProfile: "noto", jingleStyle: "tsuzumi", uiSoundStyle: "koto", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true};
+    const SEAT_POS = {front: [0, 14000, 1], left: [-0.55, 7200, 0.88], right: [0.55, 7200, 0.88], back: [0, 4200, 0.72]};
+    function mulberry32(a) { return function () { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function h32(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
+    function rng(key, use) { return mulberry32(h32(String(key) + "|" + VER + "|" + use)); }   /* 用途ごとに別の流れ（1 つ省いても後のゆらぎが変わらない） */
+    function fin(v, lo, hi, d) { return typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
+    function cfgOf(c) {   /* §12.1 の型の確かめ。不正な値は既定へ（AudioParam へ NaN を渡さない） */
+      const o = {};
+      for (const k in ENUM) o[k] = c && ENUM[k].includes(c[k]) ? c[k] : DEF[k];
+      o.volSfx = Math.round(fin(c && c.volSfx, 0, 100, DEF.volSfx));
+      o.stereoPan = !(c && c.stereoPan === false);
+      o.volBgm = Math.round(fin(c && c.volBgm, 0, 100, DEF.volBgm)); o.volAmb = Math.round(fin(c && c.volAmb, 0, 100, DEF.volAmb)); o.revWet = Math.round(fin(c && c.revWet, 0, 35, DEF.revWet));   /* v250.19 SM: revWet は残響の量 0..35（%）で、音量ではない */
+      o.bgmReactive = !(c && c.bgmReactive === false);
+      return o;
+    }
+    function gainOf(v) { const x = fin(v, 0, 100, 0) / 100; return x * x; }   /* §5.2 保存値 0..100 → (v/100)^2 */
+    function classOf(koma) {   /* §6.2 攻めの分け方。正式の点の表（G.POINTS）を使い、名の比べや表の写しをしない。分からない駒は mid */
+      const p = koma != null && G.POINTS && Object.prototype.hasOwnProperty.call(G.POINTS, koma) ? G.POINTS[koma] : null;
+      return typeof p !== "number" ? "mid" : p >= 50 ? "king" : p >= 30 ? "mid" : "light";
+    }
+    function ev(kind, o) {   /* §3.1 SoundEvent。kind が知らない物・数が有限でない物は捨てる。伏せ・受け・配り・なしには駒の事を入れない */
+      if (!KINDS.includes(kind)) return null;
+      const e = {kind};
+      if (o && ["N", "E", "S", "W"].includes(o.seat)) e.seat = o.seat;
+      if (kind === "attack") e.attackClass = o && (o.attackClass === "light" || o.attackClass === "mid" || o.attackClass === "king") ? o.attackClass : "mid";
+      if (kind === "tick") e.countIndex = Math.round(fin(o && o.countIndex, 0, 16, 0));
+      return e;
+    }
+    const NB = new WeakMap();   /* 白い雑音 1 秒（固定の key の音だけの乱数・Context の sampleRate で 1 度だけ作る） */
+    function noiseBuf(c) {
+      const h = NB.get(c); if (h && h.sr === c.sampleRate) return h.b;
+      const n = Math.max(1, Math.floor(c.sampleRate)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), r = rng("noise", "white");
+      for (let i = 0; i < n; i++) d[i] = r() * 2 - 1;
+      NB.set(c, {sr: c.sampleRate, b}); return b;
+    }
+    function fq(c, f) { return Math.min(c.sampleRate * 0.45, Math.max(20, f)); }
+    function envG(g, t0, a, end, peak) {   /* 0 から peak へ（a 秒）・指数で下げて終わりは 0。終わりは必ず attack より後 */
+      const e = Math.max(a + 0.004, end), p = Math.max(0.0002, peak);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(p, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + e); g.gain.linearRampToValueAtTime(0, t0 + e + 0.004);
+      return t0 + e + 0.005;
+    }
+    function tone(c, out, V, type, f0, f1, tf, peak, a, end, t0) {
+      const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(fq(c, f0), t0); if (f1) o.frequency.exponentialRampToValueAtTime(fq(c, f1), t0 + Math.max(0.005, tf));
+      const te = envG(g, t0, a, end, peak); o.connect(g); g.connect(out); o.start(t0); o.stop(te + 0.01); V.src.push(o); V.end = Math.max(V.end, te + 0.01);
+    }
+    function noise(c, out, V, r, ftype, f, q, peak, a, end, t0) {
+      const nb = noiseBuf(c), len = Math.max(a + 0.004, end) + 0.01, off = r() * Math.max(0, nb.duration - len - 0.01);
+      const s = c.createBufferSource(); s.buffer = nb; const bp = c.createBiquadFilter(); bp.type = ftype; bp.frequency.value = fq(c, f); bp.Q.value = q;
+      const g = c.createGain(); const te = envG(g, t0, a, end, peak); s.connect(bp); bp.connect(g); g.connect(out); s.start(t0, off, len); V.src.push(s); V.end = Math.max(V.end, te + 0.01);
+    }
+    function pluck(c, out, V, type, f, t0, dur, peak) {   /* §6.3 共通の pluck: osc→lowpass（f×4.5 から f×1.1 へ）→gain */
+      const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(fq(c, f), t0);
+      lp.type = "lowpass"; lp.frequency.setValueAtTime(fq(c, f * 4.5), t0); lp.frequency.exponentialRampToValueAtTime(fq(c, f * 1.1), t0 + Math.max(0.01, dur));
+      const te = envG(g, t0, 0.008, dur, peak); o.connect(lp); lp.connect(g); g.connect(out); o.start(t0); o.stop(te + 0.01); V.src.push(o); V.end = Math.max(V.end, te + 0.01);
+    }
+    function hit(c, out, V, r, prof, cls, t0, mg, jit) {   /* 打つ音（§6.2）。cls＝bury・receive・light・mid・king */
+      const m = MUL[cls] || MUL.mid, j = jit != null ? jit : 0.97 + r() * 0.06, mulF = m[0], mulG = m[1] * (mg || 1), mulD = m[2];
+      if (prof === "legacy") {
+        noise(c, out, V, r, "bandpass", cls === "bury" ? 1400 : cls === "king" ? 2300 : 1850, 6, 0.28 * (mg || 1), 0.002, 0.05, t0);
+        tone(c, out, V, "sine", cls === "bury" ? 150 : 190, 0, 0, 0.14 * (mg || 1), 0.004, 0.05, t0); return;
+      }
+      const P = PROF[prof] || PROF.noto;
+      noise(c, out, V, r, "bandpass", P.cF * mulF * j, P.q, P.cG * mulG, 0.002, 0.022 * mulD, t0);
+      tone(c, out, V, "triangle", P.cav * mulF * j, P.cav * mulF * j * 0.72, P.dec * mulD, 0.24 * mulG, 0.003, P.dec * mulD, t0);
+      tone(c, out, V, "sine", P.bF * j, P.bF * j * 0.62, 0.075 * mulD, P.bG * mulG, 0.004, 0.08 * mulD, t0);
+      if (cls === "king" && jit == null) tone(c, out, V, "sine", 1760 * j, 0, 0, 0.09, 0.005, 0.24, t0);
+    }
+    const NOTE = {D4: 293.66, G4: 392, A4: 440, D5: 587.33, E5: 659.25};
+    function drum(c, out, V, t0) { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(190, t0); o.frequency.exponentialRampToValueAtTime(115, t0 + 0.09); o.frequency.exponentialRampToValueAtTime(155, t0 + 0.22);
+      const te = envG(g, t0, 0.008, 0.28, 0.32); o.connect(g); g.connect(out); o.start(t0); o.stop(te + 0.01); V.src.push(o); V.end = Math.max(V.end, te + 0.01); }
+    function lose2(c, out, V, t0) { pluck(c, out, V, "sine", 329.63, t0, 0.28, 0.12); pluck(c, out, V, "sine", 261.63, t0 + 0.11, 0.35, 0.12); }
+    function note(c, out, type, f, t0, dur, peak, a) {   /* v250.19 SM: BGM の 1 音（osc→lowpass→包絡→g）。a が長い時は入りと抜けを直線で（ドローン） */
+      const V = {src: [], end: t0, kind: "bgm"}, g = c.createGain(); V.node = g; g.connect(out);
+      const o = c.createOscillator(), lp = c.createBiquadFilter(), eg = c.createGain(); o.type = type; o.frequency.setValueAtTime(fq(c, f), t0);
+      lp.type = "lowpass"; lp.frequency.setValueAtTime(fq(c, f * 4.5), t0); lp.frequency.exponentialRampToValueAtTime(fq(c, f * 1.1), t0 + Math.max(0.01, dur));
+      const aa = Math.max(0.005, a || 0.008), e = Math.max(aa + 0.004, dur), p = Math.max(0.0002, peak);
+      eg.gain.setValueAtTime(0, t0); eg.gain.linearRampToValueAtTime(p, t0 + aa);
+      if (aa > 0.05) { eg.gain.setValueAtTime(p, t0 + Math.max(aa, e - aa)); eg.gain.linearRampToValueAtTime(0, t0 + e); } else { eg.gain.exponentialRampToValueAtTime(0.0001, t0 + e); eg.gain.linearRampToValueAtTime(0, t0 + e + 0.004); }
+      o.connect(lp); lp.connect(eg); eg.connect(g); o.start(t0); o.stop(t0 + e + 0.02); V.src.push(o); V.end = t0 + e + 0.02; return V;
+    }
+    function wood(c, out, t0, f, q, peak, end) { const V = {src: [], end: t0, kind: "bgm"}, g = c.createGain(); V.node = g; g.connect(out); noise(c, g, V, rng("wood:" + Math.round(t0 * 1000), "w"), "bandpass", f, q, peak, 0.002, end, t0); return V; }
+    function render(c, out, e, t0, o) {   /* §3.1 renderEvent。c は Context（Offline も）・out はその Context の行き先・o = {profile, jingle, ui, key, pan}。戻りは {src, end} */
+      const V = {src: [], end: t0, kind: e.kind};
+      const cf = cfgOf(o || {}), r = rng(o && o.key != null ? o.key : "0", e.kind);
+      let dst = out;
+      const isUi = e.kind === "error" || e.kind === "uiMiss" || e.kind === "uiCorrect" || e.kind === "tick";
+      const tr = c.createGain(); tr.gain.value = isUi ? TRIM.ui : TRIM.sfx; V.node = tr;
+      const pp = o && o.pan && !isUi && cf.stereoPan ? o.pan : null;
+      if (pp && (pp[0] || pp[1] < 14000 || pp[2] !== 1)) {   /* §7 席の定位（手前は何も足さない） */
+        let n = tr; if (pp[1] < 14000) { const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = fq(c, pp[1]); n.connect(lp); n = lp; }
+        if (pp[2] !== 1) { const g = c.createGain(); g.gain.value = pp[2]; n.connect(g); n = g; }
+        if (pp[0] && typeof c.createStereoPanner === "function") { const p = c.createStereoPanner(); p.pan.value = pp[0]; n.connect(p); n = p; }
+        n.connect(dst);
+      } else tr.connect(dst);
+      dst = tr;
+      const k = e.kind;
+      if (k === "attack") hit(c, dst, V, r, cf.sfxProfile, e.attackClass || "mid", t0);
+      else if (k === "receive" || k === "bury") hit(c, dst, V, r, cf.sfxProfile, k, t0);
+      else if (k === "deal") hit(c, dst, V, r, cf.sfxProfile, "bury", t0, 0.65);
+      else if (k === "pass") noise(c, dst, V, r, "bandpass", 1200 * (0.97 + r() * 0.06), 2.2, 0.35, 0.015, 0.085, t0);   /* peak は v2.1 §6.2 で 0.14→0.35（測って前のなしの大きさに） */
+      else if (k === "win") {
+        if (cf.jingleStyle === "suzu") [587.33, 880, 1174.66, 1760].forEach((f, i) => pluck(c, dst, V, "sine", f, t0 + i * 0.06, 0.85, 0.11));
+        else if (cf.jingleStyle === "hyoshigi") { hit(c, dst, V, r, "noto", "mid", t0, 1, 1); hit(c, dst, V, r, "noto", "mid", t0 + 0.14, 1, 1); pluck(c, dst, V, "sine", NOTE.D5, t0 + 0.26, 0.7, 0.12); }
+        else { drum(c, dst, V, t0); [NOTE.D4, NOTE.G4, NOTE.A4, NOTE.D5].forEach((f, i) => pluck(c, dst, V, "triangle", f, t0 + 0.12 + i * 0.075, 0.9, 0.16)); }
+      } else if (k === "yaku") { drum(c, dst, V, t0); [NOTE.A4, NOTE.D5, NOTE.E5].forEach((f, i) => pluck(c, dst, V, "triangle", f, t0 + 0.12 + i * 0.075, 0.6, 0.12)); }
+      else if (k === "lose" || k === "error" || k === "uiMiss") lose2(c, dst, V, t0);
+      else if (k === "tick") pluck(c, dst, V, "triangle", 520 + (e.countIndex || 0) * 28, t0, 0.08, 0.06);
+      else if (k === "uiCorrect") {
+        if (cf.uiSoundStyle === "mokkin") { pluck(c, dst, V, "sine", 659.25, t0, 0.25, 0.15); pluck(c, dst, V, "sine", 880, t0 + 0.07, 0.35, 0.15); }
+        else if (cf.uiSoundStyle === "minimal") pluck(c, dst, V, "sine", 783.99, t0, 0.18, 0.10);
+        else { pluck(c, dst, V, "triangle", 440, t0, 0.45, 0.15); pluck(c, dst, V, "triangle", 587.33, t0 + 0.08, 0.6, 0.16); }
+      }
+      return V;
+    }
+    return {VER, KINDS, ENUM, DEF, SEAT_POS, cfgOf, gainOf, classOf, ev, render, rng, h32, note, wood};
+  })();
+  const sound = (() => {   /* v250.18 SE: 対局の音の口（前の名前と呼び方のまま）。中は SND の公開イベントと共通の合成。音が出せなくても対局は止めない */
+    let ctx = null, bus = null, lim = null, okRun = false, seed = 0, nEv = 0;
+    const act = [];   /* 鳴っている音（v2.1 §5.3 同時に 6 つまで・配りと数えは古い物を省く） */
+    const PRIO = {win: 3, lose: 3, yaku: 3, attack: 2, receive: 2, bury: 2, pass: 2, error: 2, uiMiss: 2, uiCorrect: 2, deal: 1, tick: 1};
     function ac() {
-      if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+      if (!ctx) { try { const AC = window.AudioContext || /** @type {any} */ (window).webkitAudioContext; if (AC) ctx = new AC(); } catch { ctx = null; } }
+      if (ctx && !bus) { try {
+        lim = ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.15;   /* §5.3 安全段（補助） */
+        bus = ctx.createGain(); const post = ctx.createGain(); post.gain.value = document.hidden ? 0 : 0.8; M.post = post; bus.connect(lim); lim.connect(post); post.connect(ctx.destination); graph(); vol();   /* 安全段の後を 0.8（最悪の重なりで -1 dBFS の内。v2.1 §5.3 の測り） */
+        const u = new Uint32Array(1); (window.crypto || /** @type {any} */ (window).msCrypto).getRandomValues(u); seed = u[0];   /* §4.2 音だけの seed（ゲームの乱数と別） */
+      } catch { bus = null; } }
       return ctx;
     }
-    function blip(freq, dur, type, gain) {
-      if (!app.cfg.sound) return;
-      const c = ac(); if (!c) return;
-      if (c.state === "suspended") c.resume();
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = type || "triangle"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, c.currentTime);
-      g.gain.exponentialRampToValueAtTime(gain || 0.18, c.currentTime + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (dur || 0.06));
-      o.connect(g); g.connect(c.destination);
-      o.start(); o.stop(c.currentTime + (dur || 0.06) + 0.02);
+    function vol() { if (!bus || !ctx) return; mix(); const g = SND.gainOf(SND.cfgOf(app.cfg).volSfx); try { bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setTargetAtTime(g, ctx.currentTime, 0.02 / 3); } catch { bus.gain.value = g; } }
+    function resume() { const c = ac(); if (!c) return null; if (c.state === "running") { okRun = true; return c; }
+      try { const p = c.resume(); if (p && p.then) p.then(() => { okRun = c.state === "running"; }, () => { okRun = false; }); } catch { okRun = false; } return c; }
+    function seatPan(seat) {   /* §7.1 画面の上の席の場所から（描いた札の位置）。3D の盤面・分からない席は真ん中 */
+      try { if (!seat || (typeof PB !== "undefined" && PB.on)) return null;
+        const r = s => { const el = cardOf[s]; if (!el || !el.getBoundingClientRect) return null; const b = el.getBoundingClientRect(); return b.width || b.height ? [b.left + b.width / 2, b.top + b.height / 2] : null; };
+        const all = G.SEATS.map(r).filter(Boolean), me = r(seat); if (all.length < 4 || !me) return null;
+        const cx = all.reduce((s, p) => s + p[0], 0) / 4, cy = all.reduce((s, p) => s + p[1], 0) / 4, dx = me[0] - cx, dy = me[1] - cy;
+        return Math.abs(dx) > Math.abs(dy) ? SND.SEAT_POS[dx < 0 ? "left" : "right"] : SND.SEAT_POS[dy > 0 ? "front" : "back"];
+      } catch { return null; } }
+    /* v250.19 SE: BGM・環境音・残響（設計書 v2.1 §5.1・§6.1・§8・§11.2）。どれも既定 OFF。音の時計（currentTime）で先に予約し、JS のタイマーの時刻で鳴らさない。
+       テンションは公開の値だけ（各席の手駒の「枚数」・攻めの数・公開の点と目標点。手駒の中身・伏せた駒・AI の評価は読まない）。 */
+    const M = {gen: 0, timer: 0, watch: 0, step: 0, next: 0, style: "off", amb: "off", ten: 0, tenKey: null, bgmIn: null, bgm: null, bgmDuck: null, ambBus: null, ambNode: null, sfxIn: null, sendS: null, sendB: null, conv: [], pink: null, pinkJob: 0, voices: [], post: null, seedM: 0, nNote: 0};
+    const SCALE = {calm: [293.66, 329.63, 392, 440, 523.25, 587.33], tense: [293.66, 311.13, 392, 440, 466.16, 587.33]};
+    const STY = {ambient: {st: [0.88, 0.88, 0.68], p: [0.55, 0.72, 0.85]}, iki: {st: [0.44, 0.44, 0.36]}, zen: {st: [1.4, 1.4, 1.4]}};
+    const AMB = {sea: ["lowpass", 480, 0.707, 0.14, 260], rain: ["bandpass", 1800, 0.7, 0.25, 180], night: ["lowpass", 320, 0.707, 0.09, 140]};
+    const IKI = [0, 2, 3, 2, 4, 3, 1, 0], BGM_TRIM = 0.5;   /* §5.3 BGM のトリム（測って決めた値・v2.1） */
+    function pubState() {   /* §4.1 PublicAudioState: 公開の値だけを拾う（手駒は枚数だけ） */
+      const st = app.st; if (!st || !st.hands) return null;
+      const n = G.SEATS.map(s => Array.isArray(st.hands[s]) ? st.hands[s].length : 8), atk = Array.isArray(st.history) ? st.history.filter(h => h && h.act === "attack").length : 0;
+      const tg = Number(app.cfg.target), sc = app.scores ? [Number(app.scores.NS), Number(app.scores.EW)] : [];
+      const gap = Number.isFinite(tg) && tg > 0 && sc.length === 2 && sc.every(Number.isFinite) ? tg - Math.max(sc[0], sc[1]) : null;
+      return {minLeft: Math.min(...n), atk, gap, key: String(app.gameNo) + ":" + String(app.matchNo)};
     }
-    
-    function clack(bpFreq, level, bodyFreq, w) {
-      if (!app.cfg.sound) return;
-      
-      if (w != null) {
-        const wf = weightFactors(w);
-        bpFreq = (bpFreq || 1800) * (1 + (wf.bandMul - 1) * 0.5);
-        level = (level != null ? level : 0.5) * (1 + (wf.gainMul - 1) * 0.5);
-        bodyFreq = (bodyFreq || 170) * (1 + (wf.pitchMul - 1) * 0.5);
-      }
-      const c = ac(); if (!c) return;
-      if (c.state === "suspended") c.resume();
-      const t = c.currentTime;
-      try {
-        const n = Math.max(1, Math.floor(c.sampleRate * 0.06));
-        const buf = c.createBuffer(1, n, c.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-        const src = c.createBufferSource(); src.buffer = buf;
-        const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = bpFreq || 1800; bp.Q.value = 6;
-        const ng = c.createGain();
-        ng.gain.setValueAtTime((level || 0.5) * 0.5, t);
-        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-        src.connect(bp); bp.connect(ng); ng.connect(c.destination);
-        src.start(t); src.stop(t + 0.07);
-      } catch (e) {}
-      const o = c.createOscillator(), g = c.createGain();   
-      o.type = "sine"; o.frequency.value = bodyFreq || 170;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime((level || 0.5) * 0.2, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-      o.connect(g); g.connect(c.destination);
-      o.start(t); o.stop(t + 0.07);
+    function tension(ps) {   /* 0 early・1 mid・2 late（v2.1 D16: mid は攻め 4 つ以上か残り 4 枚以下・late は残り 2 枚以下か目標点まで 30 点以内） */
+      if (!ps) return 0;
+      return ps.minLeft <= 2 || (ps.gap != null && ps.gap <= 30) ? 2 : ps.atk >= 4 || ps.minLeft <= 4 ? 1 : 0;
     }
-     
-
-
-
-    function weightFactors(w) {
-      return {
-        pitchMul:    (1150 - 320 * w) / 1050,   
-        pitchEndMul: (260 - 120 * w) / 210,      
-        gainMul:     (0.8 + 0.5 * w) / 1.3,      
-        bandMul:     (2900 - 500 * w) / 2900,    
-      };
+    function tenNow() {   /* 局の中は上がるだけ・局が替われば計り直す。「局面に合わせる」が切なら いつも early */
+      const cf = SND.cfgOf(app.cfg); if (!cf.bgmReactive) return 0;
+      const ps = pubState(), k = ps ? ps.key : null, t = tension(ps);
+      if (k !== M.tenKey) { M.tenKey = k; M.ten = t; } else if (t > M.ten) M.ten = t;
+      return M.ten;
     }
-    
-    function bamboo(w) {
-      if (!app.cfg.sound) return;
-      const c = ac(); if (!c) return;
-      if (c.state === "suspended") c.resume();
-      const t = c.currentTime;
-      const wf = weightFactors(w != null ? w : 1);   
-      try {
-        const n = Math.max(1, Math.floor(c.sampleRate * 0.025));
-        const buf = c.createBuffer(1, n, c.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
-        const src = c.createBufferSource(); src.buffer = buf;
-        const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2900 * wf.bandMul; bp.Q.value = 4;
-        const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1600;
-        const ng = c.createGain();
-        ng.gain.setValueAtTime(0.5, t);
-        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
-        src.connect(bp); bp.connect(hp); hp.connect(ng); ng.connect(c.destination);
-        src.start(t); src.stop(t + 0.05);
-      } catch (e) {}
-      
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(1050 * wf.pitchMul, t);
-      o.frequency.exponentialRampToValueAtTime(210 * wf.pitchEndMul, t + 0.03);   
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.22, t + 0.001);      
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);     
-      o.connect(g); g.connect(c.destination);
-      o.start(t); o.stop(t + 0.07);
-      
-      const o2 = c.createOscillator(), g2 = c.createGain();
-      o2.type = "sine";
-      o2.frequency.setValueAtTime(2100 * wf.pitchMul, t);
-      o2.frequency.exponentialRampToValueAtTime(430 * wf.pitchEndMul, t + 0.026);
-      g2.gain.setValueAtTime(0.0001, t);
-      g2.gain.exponentialRampToValueAtTime(0.075 * wf.gainMul, t + 0.001);
-      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
-      o2.connect(g2); g2.connect(c.destination);
-      o2.start(t); o2.stop(t + 0.06);
+    function irBuf(c) {   /* §6.1 短い合成残響 2ch 0.38 秒・ch ごとの seed・(1-i/N)^2.8 */
+      const n = Math.max(1, Math.round(c.sampleRate * 0.38)), b = c.createBuffer(2, n, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch), r = SND.rng("ir", "ch" + ch); for (let i = 0; i < n; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / n, 2.8); }
+      return b;
+    }
+    function pinkMake(sr, done) {   /* §6.1 周期化したピンク風の雑音 3 秒。k/3 Hz の整数の周期だけ足すので、末尾から頭へ継ぎ目なく続く。8 つに分けて作る */
+      const N = Math.round(sr * 3), d = new Float32Array(N), hi = Math.min(12000, sr / 2 * 0.8), ks = [];
+      for (let j = 0; j < 128; j++) { const k = Math.round(32 * Math.pow(hi / 32, j / 127) * 3); if (k > 0 && !ks.includes(k)) ks.push(k); }
+      const r = SND.rng("pink", "phase"), ph = ks.map(() => r() * Math.PI * 2), job = ++M.pinkJob; let j0 = 0;
+      const part = () => { if (job !== M.pinkJob) return; const j1 = Math.min(ks.length, j0 + 16);
+        for (let j = j0; j < j1; j++) { const w = 2 * Math.PI * ks[j] / N, p = ph[j]; for (let i = 0; i < N; i++) d[i] += Math.sin(w * i + p); }
+        j0 = j1; if (j0 < ks.length) { setTimeout(part, 0); return; }
+        let m = 0; for (let i = 0; i < N; i++) m += d[i]; m /= N; let ss = 0, pk = 0; for (let i = 0; i < N; i++) { d[i] -= m; ss += d[i] * d[i]; pk = Math.max(pk, Math.abs(d[i])); }
+        let g = 0.06 / Math.sqrt(ss / N || 1); if (pk * g > 0.3) g = 0.3 / pk; for (let i = 0; i < N; i++) d[i] *= g;
+        done(d); };
+      setTimeout(part, 0);
+    }
+    function graph() {   /* 音楽と残響の道を作る（1 度だけ）。SFX: 合成→sfxIn→（dry）bus・（send）残響→bus。BGM: bgmIn→bgm（音量）→bgmDuck→安全段 */
+      const c = ctx; if (!c || !bus || M.sfxIn) return;
+      M.sfxIn = c.createGain(); M.sfxIn.connect(bus);
+      M.bgm = c.createGain(); M.bgmDuck = c.createGain(); M.bgmIn = c.createGain(); M.bgmIn.connect(M.bgm); M.bgm.connect(M.bgmDuck); M.bgmDuck.connect(lim);
+      M.ambBus = c.createGain(); M.ambBus.connect(lim);
+      M.sendS = c.createGain(); M.sendB = c.createGain(); M.sfxIn.connect(M.sendS); M.bgmIn.connect(M.sendB);
+      try { const ir = irBuf(c); [[M.sendS, bus], [M.sendB, M.bgm]].forEach(([s, d]) => { const cv = c.createConvolver(); cv.normalize = true; cv.buffer = ir; s.connect(cv); cv.connect(d); M.conv.push(cv); }); } catch { M.sendS.disconnect(); M.sendB.disconnect(); }
+      const u = new Uint32Array(1); (window.crypto || /** @type {any} */ (window).msCrypto).getRandomValues(u); M.seedM = u[0];
+      mix();
+    }
+    function mix() {   /* §5.2 音量（20 ms のランプ）・残響量 0..0.35（legacy と品質低は 0） */
+      const c = ctx; if (!c || !M.sfxIn) return; const cf = SND.cfgOf(app.cfg), t = c.currentTime;
+      const set = (p, v) => { try { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, 0.02 / 3); } catch { p.value = v; } };
+      const w = cf.revWet / 100;
+      set(M.sendS.gain, cf.sfxProfile === "legacy" ? 0 : w); set(M.sendB.gain, w);
+      set(M.bgm.gain, SND.gainOf(cf.volBgm)); set(M.ambBus.gain, SND.gainOf(cf.volAmb));
+    }
+    function note(t, type, f, dur, peak, a) { const c = ctx; if (!c) return;   /* BGM の音（同時 8 まで・古い音が終わったら空く） */
+      const now = c.currentTime; for (let i = M.voices.length - 1; i >= 0; i--) if (M.voices[i].end <= now) M.voices.splice(i, 1);
+      if (M.voices.length >= 8) return;
+      const V = SND.note(c, M.bgmIn, type, f, t, dur, peak * BGM_TRIM, a); V.gen = M.gen; M.voices.push(V); M.nNote++; }
+    function stepSec(ten) { const s = STY[M.style]; return s ? s.st[ten] : 1; }
+    function playStep(t, i) {
+      const ten = i % 8 === 0 ? tenNow() : M.ten, sc = ten === 2 ? SCALE.tense : SCALE.calm, r = SND.rng(M.seedM + ":" + i, "bgm"), sp = stepSec(ten);
+      if (M.style === "ambient") { if (r() < STY.ambient.p[ten]) note(t, "triangle", sc[Math.floor(r() * 6) % 6], 1.35, 0.16, 0.008); }
+      else if (M.style === "iki") { note(t, "triangle", sc[IKI[i % 8]], 0.42, 0.15, 0.008); if (ten > 0 && i % 2 === 0) { const c = ctx; if (c) { const V = SND.wood(c, M.bgmIn, t, 2400, 5, 0.07, 0.025); V.gen = M.gen; M.voices.push(V); } } }
+      else if (M.style === "zen") { if (i % 2 === 0) note(t, "sine", sc[Math.floor(r() * 6) % 6], 2.2, 0.11, 0.008); }
+      if (i % 4 === 0) { const d = sp * 3.8, a = Math.min(0.2 + 0.05, d * 0.25);   /* ドローン（D 146.83・late は 220 を控えめに重ねる・入りと抜けは 200 ms 以上か長さの 25%） */
+        note(t, "sine", 146.83, d, ten === 2 ? 0.14 : 0.10, a); if (ten === 2) note(t, "sine", 220, d, 0.05, a); }
+    }
+    function tick() {   /* 25 ms ごと・100 ms 先まで予約。遅れて過ぎた歩は捨てる（まとめて鳴らさない） */
+      const c = ctx; if (!c || M.style === "off") return; const now = c.currentTime;
+      if (M.next < now) { const sp = stepSec(M.ten); const k = Math.ceil((now - M.next) / sp); M.step += k; M.next += k * sp; }
+      while (M.next < now + 0.1) { playStep(M.next, M.step); M.next += stepSec(M.ten); M.step++; }
+    }
+    function bgmStop(fade) { const c = ctx; M.gen++; if (M.timer) { clearInterval(M.timer); M.timer = 0; } if (!c) return;   /* 世代を替え、予約した音を止める */
+      const t = c.currentTime, f = fade || 0.2; M.voices.forEach(V => { try { V.node.gain.cancelScheduledValues(t); V.node.gain.setValueAtTime(V.node.gain.value, t); V.node.gain.linearRampToValueAtTime(0, t + f); V.src.forEach(s => s.stop(t + f + 0.02)); } catch { /* 止まっている */ } }); M.voices = []; M.style = "off"; }
+    function bgmStart(style) { const c = ctx; if (!c) return; bgmStop(0.2); M.style = style; M.step = 0; M.next = c.currentTime + 0.25; M.tenKey = null; tenNow(); M.timer = setInterval(() => { try { tick(); } catch { bgmStop(); } }, 25); }
+    function ambStop(fade) { const n = M.ambNode, c = ctx; M.ambNode = null; M.amb = "off"; if (!n || !c) return; const t = c.currentTime, f = fade || 0.3;
+      try { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + f); n.src.stop(t + f + 0.02); n.lfo.stop(t + f + 0.02); } catch { /* 止まっている */ }
+      setTimeout(() => { try { n.src.disconnect(); n.lfo.disconnect(); n.lg.disconnect(); n.f.disconnect(); n.g.disconnect(); } catch { /* 外れている */ } }, (f + 0.1) * 1000); }
+    function ambStart(style) { const c = ctx; if (!c || !AMB[style]) return;
+      if (!M.pink || M.pink.sr !== c.sampleRate) { if (M.pink === "wait") return; M.pink = "wait"; const sr = c.sampleRate; pinkMake(sr, d => { if (!ctx) return; const b = ctx.createBuffer(1, d.length, sr); b.getChannelData(0).set(d); M.pink = {sr, b}; sync(); }); return; }   /* 作り終わるまでは無音で待つ */
+      ambStop(0.3); const A = AMB[style], t = c.currentTime;
+      const src = c.createBufferSource(); src.buffer = M.pink.b; src.loop = true; const f = c.createBiquadFilter(); f.type = /** @type {BiquadFilterType} */ (A[0]); f.frequency.value = A[1]; f.Q.value = A[2];
+      const lfo = c.createOscillator(); lfo.frequency.value = A[3]; const lg = c.createGain(); lg.gain.value = Math.min(A[4], A[1] * 0.8); lfo.connect(lg); lg.connect(f.frequency);
+      const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.3);
+      src.connect(f); f.connect(g); g.connect(M.ambBus); src.start(t); lfo.start(t); M.ambNode = {src, f, lfo, lg, g}; M.amb = style; }
+    function want() { return !!app.cfg.sound && !document.hidden && !!ctx && okRun && !!app.st; }
+    function sync() {   /* 設定・画面・見えるかに合わせて、BGM と環境音を始める・替える・止める */
+      const cf = SND.cfgOf(app.cfg), on = want();
+      if (on) graph(); mix();
+      const b = on ? cf.bgmStyle : "off", a = on ? cf.ambStyle : "off";
+      if (b !== M.style) { if (b === "off") bgmStop(0.2); else bgmStart(b); }
+      if (a !== M.amb) { if (a === "off") ambStop(0.3); else ambStart(a); }
+      const need = !!app.cfg.sound && (cf.bgmStyle !== "off" || cf.ambStyle !== "off");
+      if (need && !M.watch) M.watch = setInterval(() => { try { sync(); } catch { /* 続ける */ } }, 1000);
+      else if (!need && M.watch) { clearInterval(M.watch); M.watch = 0; }
+    }
+    function duckEnd() { const c = ctx; if (!c || !M.bgmDuck) return; const t = c.currentTime;   /* §8.2 終局は BGM を 400 ms で下げて終局の音を先に */
+      try { M.bgmDuck.gain.cancelScheduledValues(t); M.bgmDuck.gain.setValueAtTime(M.bgmDuck.gain.value, t); M.bgmDuck.gain.linearRampToValueAtTime(0.3162, t + 0.4); M.bgmDuck.gain.setValueAtTime(0.3162, t + 2.2); M.bgmDuck.gain.linearRampToValueAtTime(1, t + 2.8); } catch { /* 続ける */ } }
+    document.addEventListener("visibilitychange", () => {   /* §11.2 見えなくなったらモニターを 250 ms で 0・BGM と環境音を止める。戻ったら設定どおりに今から（過去の音はまとめて鳴らさない） */
+      const c = ctx; if (!c || !M.post) return; const t = c.currentTime;
+      try { M.post.gain.cancelScheduledValues(t); M.post.gain.setValueAtTime(M.post.gain.value, t); M.post.gain.linearRampToValueAtTime(document.hidden ? 0 : 0.8, t + 0.25); } catch { /* 続ける */ }
+      if (document.hidden) { bgmStop(0.2); ambStop(0.2); } else sync();
+    });
+    function play(kind, o) {
+      if (!app.cfg.sound && !(o && o.preview)) return;
+      const e = SND.ev(kind, o); if (!e) return;
+      const key = seed + ":" + (nEv++);   /* §4.2 通し番号は省く・鳴らすを決める前に進める（1 つ省いても後のゆらぎは変わらない） */
+      const c = resume(); if (!c || !bus) return;
+      const now = c.currentTime; for (let i = act.length - 1; i >= 0; i--) if (act[i].end <= now) act.splice(i, 1);
+      if (act.length >= 6) { const p = PRIO[kind] || 1, lo = act.reduce((m, v) => (PRIO[v.kind] || 1) < (PRIO[m.kind] || 1) ? v : m, act[0]);
+        if ((PRIO[lo.kind] || 1) > p || (p === 1 && (PRIO[lo.kind] || 1) === 1 && kind === lo.kind)) return;   /* 低い音は省く（配り・数えは古い物を溜めない） */
+        try { lo.node.gain.setValueAtTime(lo.node.gain.value, now); lo.node.gain.linearRampToValueAtTime(0, now + 0.015); lo.src.forEach(s => s.stop(now + 0.02)); } catch { /* 止まっている */ } act.splice(act.indexOf(lo), 1); }
+      try { const V = SND.render(c, M.sfxIn || bus, e, now + 0.005, Object.assign(SND.cfgOf(app.cfg), {key, pan: o && o.pan})); act.push(V); } catch { /* 音だけ鳴らない（対局は続ける） */ }
     }
     return {
-      enable() { const c = ac(); if (c && c.state === "suspended") c.resume(); },
-      place(koma)   { bamboo(koma != null ? G.POINTS[koma] / 50 : 1); },   
-      receive(koma) { clack(2200, 0.42, 200, koma != null ? G.POINTS[koma] / 50 : 1); },  
-      bury(koma)    { clack(1150, 0.34, 140, koma != null ? G.POINTS[koma] / 50 : 1); },  
-      pass()    { blip(300, 0.05, "sine", 0.07); },   
-      win()     { [587, 659, 784, 988, 1175].forEach((f, i) => setTimeout(() => blip(f, 0.18, "sine", 0.12), i * 88)); }, 
-      yaku()    { const seq = [[784, 0.10], [784, 0.10], [1047, 0.34]]; let t = 0;   
-        seq.forEach(function (p) { setTimeout(function () { blip(p[0], p[1], "square", 0.13); blip(p[0] * 2, p[1] * 0.7, "square", 0.045); }, t * 1000); t += p[1] + 0.03; }); },
-      error()   { blip(190, 0.16, "sawtooth", 0.11); },
-      tick(i)   { blip(520 + i * 28, 0.03, "triangle", 0.05); },   
-      dealTick() { clack(1600, 0.18, 260); },   
+      enable() { resume(); vol(); try { sync(); } catch { /* 音楽は無くても続ける */ } },
+      vol, ok: () => okRun && !!bus,
+      place(koma, seat) { play("attack", {attackClass: SND.classOf(koma), seat, pan: seatPan(seat)}); },   /* 攻め（公開の駒）だけ駒で分ける */
+      receive(koma, seat) { play("receive", {seat, pan: seatPan(seat)}); },   /* 駒は読まない */
+      bury(koma, seat) { play("bury", {seat, pan: seatPan(seat)}); },   /* 駒は読まない（伏せは駒によらず同じ音） */
+      pass(koma, seat) { play("pass", {seat, pan: seatPan(seat)}); },   /* 呼び元は (駒, 席)。駒は読まない */
+      win() { duckEnd(); play("win"); },
+      lose() { duckEnd(); play("lose"); },
+      yaku() { duckEnd(); play("yaku"); },
+      error() { play("error"); },
+      tick(i) { play("tick", {countIndex: i}); },
+      dealTick(seat) { play("deal", {seat, pan: seatPan(seat)}); },
+      ui(correct) { play(correct ? "uiCorrect" : "uiMiss"); },
+      preview(kind, o) { play(kind, Object.assign({}, o || {}, {preview: true})); },   /* §12.2 試聴（設定を ON に書き換えない） */
+      seatPan, sync, pubState, tension, tenNow, _m: M
     };
   })();
    
@@ -18164,8 +18338,10 @@ if (typeof document !== "undefined") (() => {
     attack: [12], receive: [10], bury: [8], pass: [6], yaku: [30, 40, 30, 40, 120]};
   
   (function () {
-    function unlock() {
-      try { sound.enable(); } catch (e) {}
+    function unlock() {   /* v250.18 SE §11.1: 音が OFF の時は AudioContext を作らない。動き出したと分かってから聞くのをやめる */
+      if (!app.cfg.sound) return;
+      try { sound.enable(); } catch { /* 続ける */ }
+      if (!sound.ok()) return;
       ["pointerdown", "keydown", "touchstart", "click"].forEach(function (ev) { document.removeEventListener(ev, unlock, true); });
     }
     ["pointerdown", "keydown", "touchstart", "click"].forEach(function (ev) { document.addEventListener(ev, unlock, true); });
@@ -20945,8 +21121,8 @@ if (typeof document !== "undefined") (() => {
       if (srV === "detail" && !isHuman(seat) && app.cfg.explain && a.why) srMsg += `。${termPlain(a.why)}`;
       announce(srMsg);
     }
-    if (app.cfg.sound) { const _sm = {attack: sound.place, receive: sound.receive, bury: sound.bury, pass: sound.pass}[a.type], _d = pbLandWait(a.type), _k = a.koma;   /* v249.40 PA: 3D の盤面では、音は駒が着いた時に鳴らす */
-      if (_sm) { if (_d > 0) setTimeout(() => { try { _sm(_k); } catch { /* 音は無くても続ける */ } }, _d); else _sm(_k); } }   
+    if (app.cfg.sound) { const _sm = {attack: sound.place, receive: sound.receive, bury: sound.bury, pass: sound.pass}[a.type], _d = pbLandWait(a.type), _k = a.type === "attack" ? a.koma : null;   /* v250.18 SE: 攻め（公開の駒）の外は駒を渡さない */   /* v249.40 PA: 3D の盤面では、音は駒が着いた時に鳴らす */
+      if (_sm) { if (_d > 0) setTimeout(() => { try { _sm(_k, seat); } catch { /* 音は無くても続ける */ } }, _d); else _sm(_k, seat); } }   
     if (isHuman(seat) && a.type === "pass") haptic("pass");
     if (a.type === "pass") floatSeatLabel(seat, "なし", "nashi");   
     if (app.cfg.explain && !isHuman(seat) && a.why) log(`　└ ${termPlain(a.why)}`, false, "ai-note");
@@ -22549,7 +22725,7 @@ if (typeof document !== "undefined") (() => {
     if (app.humanSeat && !res.draw && res.winner) {
       const mine = G.team(res.winner) === G.team(app.humanSeat);
       if (mine) { haptic("win"); if (app.cfg.sound) sound.win(); }
-      else if (app.cfg.sound) sound.error();
+      else if (app.cfg.sound) sound.lose();   /* v250.18 SE: 負けは error でなく lose の音 */
       announce(`${seatDisp(res.winner)}が${res.pts}点で上がり。${mine ? "あなたの勝ちです" : "相手の勝ちです"}`, true);
     } else if (res.draw) {
       announce("引き分けです", true);
@@ -25495,31 +25671,16 @@ if (typeof document !== "undefined") (() => {
     ctx.fillStyle = C.hair; ctx.fillRect(16, 746, VID.W - 32, 6); ctx.fillStyle = C.kin; ctx.fillRect(16, 746, (VID.W - 32) * p, 6);
   }
   /* 動画に入れる駒の音。アプリの効果音（sound）と同じ数字で、録画用の出口 out へ時刻 t に並べる。雑音は自前の数列（Math.random は引かない）。 */
-  function vidSfx(c, out, kind, koma, t) {
-    const w = koma != null ? G.POINTS[koma] / 50 : 1;
-    const wf = {pitchMul: (1150 - 320 * w) / 1050, pitchEndMul: (260 - 120 * w) / 210, gainMul: (0.8 + 0.5 * w) / 1.3, bandMul: (2900 - 500 * w) / 2900};
-    const tone = (type, f0, f1, tf, peak, ta, td, t0) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + tf);
-      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + ta); g.gain.exponentialRampToValueAtTime(0.0001, t0 + td); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + td + 0.02); };
-    const noise = (len, pow, bpF, q, hpF, lvl, dec) => { const n = Math.max(1, Math.floor(c.sampleRate * len)), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0); let s = 0x2545F491;
-      for (let i = 0; i < n; i++) { s = (Math.imul(s, 1664525) + 1013904223) | 0; d[i] = ((s >>> 8) / 8388608 - 1) * Math.pow(1 - i / n, pow); }
-      const src = c.createBufferSource(); src.buffer = buf; const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = bpF; bp.Q.value = q;
-      const ng = c.createGain(); ng.gain.setValueAtTime(lvl, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-      src.connect(bp); if (hpF) { const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = hpF; bp.connect(hp); hp.connect(ng); } else bp.connect(ng);
-      ng.connect(out); src.start(t); src.stop(t + len + 0.03); };
-    if (kind === "attack") { noise(0.025, 3, 2900 * wf.bandMul, 4, 1600, 0.5, 0.018); tone("triangle", 1050 * wf.pitchMul, 210 * wf.pitchEndMul, 0.03, 0.22, 0.001, 0.06, t); tone("sine", 2100 * wf.pitchMul, 430 * wf.pitchEndMul, 0.026, 0.075 * wf.gainMul, 0.001, 0.045, t); }
-    else if (kind === "receive" || kind === "bury") { const b = kind === "receive" ? [2200, 0.42, 200] : [1150, 0.34, 140], lv = b[1] * (1 + (wf.gainMul - 1) * 0.5);
-      noise(0.06, 1, b[0] * (1 + (wf.bandMul - 1) * 0.5), 6, 0, lv * 0.5, 0.05); tone("sine", b[2] * (1 + (wf.pitchMul - 1) * 0.5), 0, 0, lv * 0.2, 0.004, 0.05, t); }
-    else if (kind === "pass") tone("sine", 300, 0, 0, 0.07, 0.005, 0.05, t);
-    else if (kind === "win") [587, 659, 784, 988, 1175].forEach((f, i) => tone("sine", f, 0, 0, 0.12, 0.005, 0.18, t + i * 0.088));
-    else if (kind === "lose") tone("sawtooth", 190, 0, 0, 0.11, 0.005, 0.16, t);
-    else if (kind === "tick") { tone("square", 1900, 0, 0, 0.05, 0.002, 0.03, t); tone("sine", 950, 0, 0, 0.06, 0.002, 0.05, t + 0.012); }   /* v249.31 QZ: 数えのチクタク */
+  function vidSfx(c, out, kind, koma, t, key) {   /* v250.18 SE: 動画・棋譜の再生の音も SND の同じ式（旧の式は残さない）。攻めの外は駒を見ない。tick の時の koma は数え（0〜16） */
+    const e = SND.ev(kind, {attackClass: kind === "attack" ? SND.classOf(koma) : null, countIndex: kind === "tick" && typeof koma === "number" ? koma : 0}); if (!e) return null;
+    try { return SND.render(c, out, e, t, Object.assign(SND.cfgOf(app.cfg), {key: key != null ? key : "v:" + kind + ":" + Math.round(t * 1000), stereoPan: false})); } catch { return null; }   /* v249.31 QZ: 数えのチクタク */
   }
   function vidSfxPlan(c, out, recs, plan, me, a0, so) {   /* v247.27 V6: so = {three, redact}。手の音は駒が着いた時（vidLandMs）・隠した伏せ駒は駒によらず同じ音 */   /* 時間割どおりに、全部の手の音を先に並べる */
     for (const s of plan.seg) { const rec = recs[s.ri], t = a0 + s.t0 / 1000 + 0.08;   /* 絵が変わった少し後に鳴らす（音が絵より先に出ると気付かれやすいので、後ろへ寄せてある） */
-      if (s.q) { for (let j = 0; j < 3; j++) vidSfx(c, out, "tick", null, a0 + (s.t0 + VQUIZ.LEAD + j * 1000) / 1000); continue; } if (s.still) continue;   /* v249.33 AC: 見出し・比べの区切りも鳴らさない */   /* v249.31 QZ: 数えの音（止めた絵の区切りは駒の音を鳴らさない） */
+      if (s.q) { for (let j = 0; j < 3; j++) vidSfx(c, out, "tick", j * 6, a0 + (s.t0 + VQUIZ.LEAD + j * 1000) / 1000, "q:" + s.t0 + ":" + j); continue; } if (s.still) continue;   /* v249.33 AC: 見出し・比べの区切りも鳴らさない */   /* v249.31 QZ: 数えの音（止めた絵の区切りは駒の音を鳴らさない） */
       if (s.kind === "move") { const m = rec.moves[s.upto - 1], a = m.action, hid = !vidVis(s.vv || (so && so.redact)).b[m.seat] && a.type === "bury";
-        vidSfx(c, out, a.type, hid ? null : a.koma, a0 + (s.t0 + vidLandMs(a.type, s.base || s.t1 - s.t0, !!(so && so.three))) / 1000); }   /* v249.6 CM: 着く時刻は base で */
-      else if (s.kind === "end" && rec.result && rec.result.winner && !rec.result.draw) vidSfx(c, out, G.team(rec.result.winner) === G.team(me) ? "win" : "lose", null, t + 0.05); }
+        vidSfx(c, out, a.type, a.type === "attack" && !hid ? a.koma : null, a0 + (s.t0 + vidLandMs(a.type, s.base || s.t1 - s.t0, !!(so && so.three))) / 1000, "m:" + s.t0); }   /* v249.6 CM: 着く時刻は base で */
+      else if (s.kind === "end" && rec.result && rec.result.winner && !rec.result.draw) vidSfx(c, out, G.team(rec.result.winner) === G.team(me) ? "win" : "lose", null, t + 0.05, "e:" + s.t0); }
   }
   /* GIF（GIF89a・256 色・繰り返し）。1 手 1 コマで、前のコマと同じ所は透明にして小さくする。 */
   function vidGifLzw(px, out) {
@@ -27408,8 +27569,8 @@ if (typeof document !== "undefined") (() => {
       const g = ac.createGain(); g.connect(ac.destination); A.g = g;
       const sfxGo = () => { const t0 = P.t, now = ac.currentTime, at = ms => now + (ms - t0) / 1000 / P.rate; if (P.sfx) P.plan.seg.forEach(s => {
         if (s.kind === "move") { const m = P.rec.moves[s.upto - 1], a = m.action, tl = s.t0 + vidLandMs(a.type, s.base || s.t1 - s.t0, P.style === "3d"); if (tl < t0) return;
-          vidSfx(ac, g, a.type, !P.vis.b[m.seat] && a.type === "bury" ? null : a.koma, at(tl)); A.n++; }   /* §9.2: 伏せた席の伏せ駒は駒によらず同じ音 */
-        else if (s.kind === "end" && P.rec.result && P.rec.result.winner && !P.rec.result.draw && s.t0 + 80 >= t0) { vidSfx(ac, g, G.team(P.rec.result.winner) === G.team(P.me) ? "win" : "lose", null, at(s.t0 + 80)); A.n++; } }); };
+          vidSfx(ac, g, a.type, a.type === "attack" ? a.koma : null, at(tl), "m:" + s.t0); A.n++; }   /* §9.2: 伏せた席の伏せ駒は駒によらず同じ音 */
+        else if (s.kind === "end" && P.rec.result && P.rec.result.winner && !P.rec.result.draw && s.t0 + 80 >= t0) { vidSfx(ac, g, G.team(P.rec.result.winner) === G.team(P.me) ? "win" : "lose", null, at(s.t0 + 130), "e:" + s.t0); A.n++; }   /* v250.18 SE: 動画の書き出し（t0＋80＋50 ms）と同じ時刻 */ }); };
       if (P.voice === "pack" && voOk() && P.vis.note === "cm") { A.prep = true; say("声を用意しています…"); voGo(gen, sfxGo); } else sfxGo();
     };
     const sayIt = c => { const vs = vidSayVoices(); if (!vs.length) return;   /* 端末の読み上げ（v249.7 と同じ声の選び方）。過ぎた文は読み直さない */
@@ -29615,6 +29776,8 @@ if (typeof document !== "undefined") (() => {
     ["reduceMotion", "b", null, "s-reducemotion"],
     ["haptics", "b", null, "s-haptics"],
     ["sound", "b", null, "s-sound"],
+    ["sfxProfile", "s", null, "s-sfxprof"], ["jingleStyle", "s", null, "s-jingle"], ["volSfx", "n", null, "s-volsfx"], ["stereoPan", "b", null, "s-span"],
+    ["bgmStyle", "s", null, "s-bgm"], ["ambStyle", "s", null, "s-amb"], ["volBgm", "n", null, "s-volbgm"], ["volAmb", "n", null, "s-volamb"], ["revWet", "n", null, "s-revwet"], ["bgmReactive", "b", null, "s-bgmreact"],
     ["sigEcho", "b", null, "s-sigecho"],
     ["wakeLock", "b", null, "s-wakelock"],
     ["cud", "b", null, "s-cud"],
@@ -33672,6 +33835,15 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.19", d: "2026-12-18", tag: "", tagJa: "安定", t: "対局に音楽と環境音を足しました（既定は OFF）", p: [
+      "調整の効果音の下で、対局中の音楽（間・粋・静）と環境音（海風・雨・夜）を選べるようにしました。どちらも既定は「なし」で、音のファイルは使わずその場で合成します。",
+      "「局面に合わせて音楽を変える」を ON にすると、残りの枚数や点の差など、みんなに見えている事だけで終盤の音楽が少し張りつめます。",
+      "駒の音と音楽に短い響きを付け、その量を変えられるようにしました。アプリが見えなくなった時は音楽と環境音を止め、戻った時に今から鳴らします。"]},
+    {v: "v250.18", d: "2026-12-18", tag: "", tagJa: "安定", t: "効果音を作り直しました", p: [
+      "駒の音を竹の打つ音に作り直し、音色を 4 つ（能登・漆・茶室・前の音）から選べるようにしました。上がりの音も鼓・鈴・拍子木から選べます。",
+      "相手が伏せた時の音が、伏せた駒によって変わっていたのを直しました。伏せ・受け・配りの音は駒によらず同じです。",
+      "2D の盤面では、打った席の向きに合わせて音を左右・奥へ寄せます（設定で切れます）。効果音の大きさを変えられ、試聴のボタンで確かめられます。",
+      "動画と棋譜の再生の駒の音も同じ作りにしました。"]},
     {v: "v250.17", d: "2026-12-18", tag: "", tagJa: "安定", t: "結果の扱いの説明と用語の窓を見直しました", p: [
       "セット対戦の結果と順位表に「端末内で計算した練習・親睦用の結果です。対局結果の真正性を保証するものではありません」と出すようにしました。",
       "用語の説明の窓は、辞書に在る語だけを出すようにしました。",
@@ -34908,7 +35080,22 @@ if (typeof document !== "undefined") (() => {
           <label class="toggle"><input type="checkbox" id="s-haptics" ${app.cfg.haptics ? "checked" : ""}>
             <span>触覚フィードバック（バイブ）<span class="desc">手番・出牌・上がり・エラーで短く振動します（対応端末のみ）。</span></span></label>
           <label class="toggle"><input type="checkbox" id="s-sound" ${app.cfg.sound ? "checked" : ""}>
-            <span>効果音<span class="desc">駒を置く音などを鳴らします（既定OFF・軽量なオシレーター生成）。</span></span></label>
+            <span>効果音<span class="desc">駒を置く音などを鳴らします（既定OFF・その場で合成する音で、音のファイルは使いません）。</span></span></label>
+          <div class="snd-more" role="group" aria-label="効果音のくわしい設定">
+            <label class="snd-row">駒の音色 <select id="s-sfxprof">${[["noto", "能登（明るい竹）"], ["urushi", "漆（低く太い）"], ["chashitsu", "茶室（軽く高い）"], ["legacy", "前の音（くらべる用）"]].map(o => `<option value="${o[0]}" ${SND.cfgOf(app.cfg).sfxProfile === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
+            <label class="snd-row">上がりの音 <select id="s-jingle">${[["tsuzumi", "鼓"], ["suzu", "鈴"], ["hyoshigi", "拍子木"]].map(o => `<option value="${o[0]}" ${SND.cfgOf(app.cfg).jingleStyle === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
+            <label class="snd-row">効果音の大きさ <input type="range" id="s-volsfx" min="0" max="100" step="5" value="${SND.cfgOf(app.cfg).volSfx}" aria-valuetext="${SND.cfgOf(app.cfg).volSfx}"></label>
+            <label class="toggle"><input type="checkbox" id="s-span" ${app.cfg.stereoPan !== false ? "checked" : ""}>
+              <span>席の向きで音を左右に<span class="desc">2D の盤面で、打った席の向き（左・右・奥）に合わせて音を寄せます。3D の盤面では真ん中です（既定ON）。</span></span></label>
+            <label class="snd-row">音楽 <select id="s-bgm">${[["off", "なし"], ["ambient", "間（ゆったり）"], ["iki", "粋（拍のある）"], ["zen", "静（とても静か）"]].map(o => `<option value="${o[0]}" ${SND.cfgOf(app.cfg).bgmStyle === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
+            <label class="snd-row">環境音 <select id="s-amb">${[["off", "なし"], ["sea", "海風"], ["rain", "雨"], ["night", "夜"]].map(o => `<option value="${o[0]}" ${SND.cfgOf(app.cfg).ambStyle === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
+            <label class="snd-row">音楽の大きさ <input type="range" id="s-volbgm" min="0" max="100" step="5" value="${SND.cfgOf(app.cfg).volBgm}" aria-valuetext="${SND.cfgOf(app.cfg).volBgm}"></label>
+            <label class="snd-row">環境音の大きさ <input type="range" id="s-volamb" min="0" max="100" step="5" value="${SND.cfgOf(app.cfg).volAmb}" aria-valuetext="${SND.cfgOf(app.cfg).volAmb}"></label>
+            <label class="snd-row">響き（残響の量） <input type="range" id="s-revwet" min="0" max="35" step="1" value="${SND.cfgOf(app.cfg).revWet}" aria-valuetext="${SND.cfgOf(app.cfg).revWet}%"></label>
+            <label class="toggle"><input type="checkbox" id="s-bgmreact" ${app.cfg.bgmReactive !== false ? "checked" : ""}>
+              <span>局面に合わせて音楽を変える<span class="desc">残りの枚数や点の差など、みんなに見えている事だけで、終盤に音楽を少し張りつめた形にします（既定ON・音楽が「なし」の時は働きません）。</span></span></label>
+            <div class="snd-try"><button class="btn small" type="button" id="s-sndtry">試聴</button><span class="note" id="s-sndtry-n" aria-live="polite"></span></div>
+          </div>
           <label class="toggle"><input type="checkbox" id="s-sigecho" ${app.cfg.sigEcho ? "checked" : ""}>
             <span>合図が通じた瞬間を知らせる<span class="desc">あなたの合図に相方が応えた時、相方の名札を一度だけ静かに光らせます（既定OFF）。判断は代行しません。</span></span></label>
           <label class="toggle"><input type="checkbox" id="s-wakelock" ${app.cfg.wakeLock !== false ? "checked" : ""}>
@@ -34940,6 +35127,14 @@ if (typeof document !== "undefined") (() => {
     { const bb = m.querySelector("#aj-big-btn"), sb = /** @type {HTMLInputElement | null} */ (m.querySelector("#s-bigtext")); if (bb && sb) { bb.addEventListener("click", () => { sb.click(); document.body.classList.toggle("bigtext", !!sb.checked); }); sb.addEventListener("change", () => { bb.setAttribute("aria-pressed", String(!!sb.checked)); }); } }
     { const ab = m.querySelector("#aj-desc-btn"); if (ab) ab.addEventListener("click", () => { const on = !m.classList.contains("aj-full"); m.classList.toggle("aj-full", on); ab.setAttribute("aria-pressed", String(on)); ab.textContent = on ? "説明をたたむ" : "説明を表示"; const h = m.querySelector(".aj-hint"); if (h) h.textContent = on ? "説明を全部出しています" : "説明は 1 行だけ出しています"; }); }
     wireCoachTier("s"); syncCoachTierUI("s"); perfSegWire(m);
+    { const tb = /** @type {HTMLElement|null} */ (m.querySelector("#s-sndtry")), vr = /** @type {HTMLInputElement|null} */ (m.querySelector("#s-volsfx"));   /* v250.18 SE §12.2: 試聴は押した時だけ・その場の選びで鳴らす（保存は閉じる時） */
+      if (vr) vr.oninput = () => { vr.setAttribute("aria-valuetext", vr.value); };
+      ["s-volbgm", "s-volamb", "s-revwet"].forEach(id => { const e = /** @type {HTMLInputElement|null} */ (m.querySelector("#" + id)); if (e) e.oninput = () => { e.setAttribute("aria-valuetext", e.value + (id === "s-revwet" ? "%" : "")); }; });   /* v250.19 SM: 数を読み上げる */
+      if (tb) tb.onclick = () => { try { const sv = {sfxProfile: app.cfg.sfxProfile, jingleStyle: app.cfg.jingleStyle, volSfx: app.cfg.volSfx, stereoPan: app.cfg.stereoPan}, pv = (/** @type {HTMLSelectElement|null} */ (m.querySelector("#s-sfxprof")) || {value: sv.sfxProfile}).value, jv = (/** @type {HTMLSelectElement|null} */ (m.querySelector("#s-jingle")) || {value: sv.jingleStyle}).value;
+        app.cfg.sfxProfile = pv; app.cfg.jingleStyle = jv; app.cfg.volSfx = vr ? +vr.value : sv.volSfx; sound.enable(); sound.vol();
+        sound.preview("attack", {attackClass: "mid"}); setTimeout(() => sound.preview("bury"), 260); setTimeout(() => sound.preview("attack", {attackClass: "king"}), 520); setTimeout(() => sound.preview("win"), 900);
+        Object.assign(app.cfg, sv); setTimeout(() => { try { sound.vol(); } catch { /* 続ける */ } }, 2200);
+        const n = m.querySelector("#s-sndtry-n"); if (n) n.textContent = sound.ok() ? "" : "音を出せませんでした。端末の音量と消音の切り替えを確かめてください。"; } catch { /* 音だけ */ } }; }
     const commitAdjust = () => {   
       const _opBefore = app.cfg.opMode || "tap";   
       const _advBefore = {advice: app.cfg.advice, assistHi: app.cfg.assistHi, readHint: app.cfg.readHint, missGuard: app.cfg.missGuard, hints: app.cfg.hints};   
@@ -34948,7 +35143,8 @@ if (typeof document !== "undefined") (() => {
       app.adviceKey = null; app.readKey = null; app.beliefKey = null; app._lbKey = null;
       app.cfg.coach = detectCoachTier("s");
       syncOpModeClass();
-      if (app.cfg.sound) { sound.enable(); setTimeout(function () { try { sound.place(); } catch (e) {} }, 90); }
+      try { sound.vol(); sound.sync(); } catch { /* 続ける */ }   /* v250.18 SE: 音量だけ合わせる（音色を選んだだけでは鳴らさない・試聴はボタン） */
+      if (app.cfg.sound) { sound.enable(); setTimeout(function () { try { sound.place(); } catch { /* 続ける */ } }, 90); }
       if (app.cfg.wakeLock === false) wakeLockRelease(); else wakeLockAcquire();
       document.body.classList.toggle("cud", app.cfg.cud);
       if (m.querySelector("#s-bigtext")) document.body.classList.toggle("bigtext", !!app.cfg.bigText);
