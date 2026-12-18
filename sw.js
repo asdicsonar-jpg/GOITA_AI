@@ -1,17 +1,19 @@
-// ごいた — Service Worker（Web 公開版 v250.11）
-// index.html sha256 ce54c66ae50ba4686bb9c7462ec9be3f472d36c113a1580ef8512d0f246b192f
+// ごいた — Service Worker（Web 公開版 v250.13）
+// index.html sha256 212d62a174ae1e44dd2ecaf2c199a7f7ba2172d6f03cea06b859ee733e748039
 // t1w.84589aaf8f4a.js sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae
 // gb.0d19fc4a7c99.js sha256 0d19fc4a7c99c67cb96fe68f3716012a74cec377c7445051c23cd02a2657f86b
 
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v250.11+ce54c66ae50b";
+const BUILD = "v250.13+212d62a174ae";
 const CACHE_NAME = PFX + "shell|" + BUILD;
 const ASSET_CACHE = PFX + "assets";
-const INDEX_SHA = "ce54c66ae50ba4686bb9c7462ec9be3f472d36c113a1580ef8512d0f246b192f";
+const INDEX_SHA = "212d62a174ae1e44dd2ecaf2c199a7f7ba2172d6f03cea06b859ee733e748039";
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}, {"u": "gb.0d19fc4a7c99.js", "sha256": "0d19fc4a7c99c67cb96fe68f3716012a74cec377c7445051c23cd02a2657f86b", "bytes": 514044}];
 const LAZY = [{"u": "vo.02c9b7603bca.bin", "sha256": "02c9b7603bca1f54bb3ed45d065c39d6c102e83e9c66c0d66af6659ded126fbe", "bytes": 6882364}];
 const MARK = new URL("__goita_complete__", SCOPE).href;
+const KEEP = new URL("__goita_assets_keep__", SCOPE).href;
+const NAV_MS = 4000;
 const PRECACHE_OPTIONAL = [
   "manifest.json",
   "icons/apple-touch-icon.png",
@@ -81,8 +83,12 @@ self.addEventListener("activate", (event) => {
       }
     }
     const ac = await caches.open(ASSET_CACHE);
-    const keep = new Set(ASSETS.concat(LAZY).map((a) => new URL(a.u, SCOPE).href));
+    const cur = ASSETS.concat(LAZY).map((a) => new URL(a.u, SCOPE).href);
+    let prev = [];
+    try { const m = await ac.match(KEEP); if (m) { const j = await m.json(); if (Array.isArray(j)) prev = j.filter((u) => typeof u === "string"); } } catch (e) {}
+    const keep = new Set(cur.concat(prev, [KEEP]));
     for (const r of await ac.keys()) if (!keep.has(r.url)) await ac.delete(r);
+    await ac.put(KEEP, new Response(JSON.stringify(cur), {headers: {"Content-Type": "application/json"}}));
     await self.clients.claim();
   })());
 });
@@ -113,11 +119,13 @@ self.addEventListener("fetch", (event) => {
       if (await okBody(x.copy, {sha256: INDEX_SHA})) { const c = await shellReady(); if (c) await c.put(SCOPE.href, x.copy); }
       else await self.registration.update();
     }).catch(() => {}));
-    event.respondWith(p.then((x) => x.res).catch(async () => {
+    event.respondWith((async () => {
       const c = await shellReady();
       const hit = c && await c.match(SCOPE.href);
-      return hit || Response.error();
-    }));
+      if (!hit) return p.then((x) => x.res).catch(() => Response.error());
+      const x = await Promise.race([p, new Promise((r) => setTimeout(() => r(null), NAV_MS))]).catch(() => null);
+      return (x && x.res && x.res.ok) ? x.res : hit;
+    })());
     return;
   }
   if (!OPTIONAL_PATHS.has(url.pathname)) return;

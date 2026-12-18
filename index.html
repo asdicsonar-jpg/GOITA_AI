@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-y91JrtCih7N9UceNOP24ECuphS+mqktSUziDHVQQ9jM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-40Os/WfyG8WYvHuufj0w1zE9vBHzA+SMsn6jvUjSBk0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3066,7 +3066,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.11 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.11</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.13 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.13</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -12879,6 +12879,7 @@ const GOITA_ENGINE_REGISTRY = (() => {
     if (m) GOITA_ENGINE_REGISTRY.invokeAll("setPackedSolve", +m[1]);
   } catch (e) {   }
 })();
+const GOITA_EXP_FLAGS = (() => { try { const h = location.hash || "", out = [], re = /[#&](pkdd|miness|oukh6|oukh2|oukh8|shiproto|atkcons|recv8|pkw|pkev|pkbc|pksolve|gw|gwchk|gwt)=([0-9]+)/g; let m; while ((m = re.exec(h))) out.push(m[1] + "=" + m[2]); return out; } catch (e) { return []; } })();
 if (typeof document !== "undefined") (() => {
   const $ = id => document.getElementById(id);
    
@@ -13178,6 +13179,35 @@ if (typeof document !== "undefined") (() => {
     lastErrorName() { return storageTelemetry.lastErrorName; },
   });
   
+  const SAFE_REMOVE_REASONS = Object.freeze(["user-discard", "match-finished", "migrated"]);
+  const SafeStore = Object.freeze({
+    read(key, validator) {
+      const f0 = storageTelemetry.failures;
+      const raw = DATA_STORAGE.getItem(key);
+      if (storageTelemetry.failures !== f0) return {status: "unavailable", value: null, raw: null};
+      if (raw == null) return {status: "missing", value: null, raw: null};
+      let v;
+      try { v = GoitaSec.safeJsonParse(raw); } catch { return {status: "invalid", value: null, raw}; }
+      let good;
+      try { good = !validator || validator(v) === true; } catch { good = false; }
+      return good ? {status: "ok", value: v, raw} : {status: "invalid", value: null, raw};
+    },
+    write(key, value) {
+      let text;
+      try { text = JSON.stringify(value); } catch { text = undefined; }
+      if (typeof text !== "string") return {ok: false, status: "failed", bytes: 0};
+      let bytes;
+      try { bytes = new TextEncoder().encode(text).length; } catch { bytes = 0; }
+      const ok = DATA_STORAGE.setItem(key, text);
+      return {ok, status: ok ? "saved" : "failed", bytes};
+    },
+    remove(key, opt) {
+      const reason = opt && opt.reason;
+      if (!SAFE_REMOVE_REASONS.includes(reason)) return {ok: false, status: "refused", reason: null};
+      const ok = DATA_STORAGE.removeItem(key);
+      return {ok, status: ok ? "removed" : "failed", reason};
+    },
+  });
   const DEV_MODE = (() => { try { return /[#&]dev(?![\w=])/.test(location.hash || ""); } catch (e) { return false; } })();
   
   const FIRST_RUN_DEVICE = (() => {
@@ -13577,6 +13607,36 @@ if (typeof document !== "undefined") (() => {
       if (app._humanSeatBeforeReview !== undefined) app._humanSeatBeforeReview = app.humanSeat;   
     }
   }
+  const _saveWarn = new Map();
+  function saveWarnSet(kind, ok, msg) {
+    const prev = _saveWarn.get(kind) !== false; _saveWarn.set(kind, !!ok);
+    if (ok || !prev) return;
+    try { toast(msg); } catch { /* 続ける */ }
+  }
+  const MATCH_HELD_KEY = "goita_match_v1_held";
+  let _mLast = null, _mTake = false, _carReadOk = false;
+  function matchSaveShapeOk(d) { return !!d && typeof d === "object" && d.v === 1 && !!d.humanSeat && !!d.tiers && !!d.scores; }
+  function matchKeyOf(d) { return String(d && d.matchNo) + ":" + ((d && Number.isSafeInteger(d.matchSeed)) ? d.matchSeed : "x"); }
+  function matchRevOf(d) { return (d && Number.isSafeInteger(d.rev) && d.rev >= 0) ? d.rev : 0; }
+  function matchRevState() {
+    if (_mTake) return "free";
+    const cur = SafeStore.read(MATCH_STORAGE_KEY, matchSaveShapeOk);
+    if (cur.status === "invalid" && typeof cur.raw === "string" && cur.raw.length <= 400000) DATA_STORAGE.setItem(MATCH_HELD_KEY, cur.raw);
+    if (cur.status !== "ok") return "free";
+    return (_mLast && matchKeyOf(cur.value) === _mLast.key && matchRevOf(cur.value) === _mLast.rev) ? "mine" : "conflict";
+  }
+  function dealIdOf(rec) {
+    const seed = (rec && Number.isSafeInteger(rec.matchSeed)) ? rec.matchSeed : app.matchSeed;
+    const seq = (rec && Number.isSafeInteger(rec.dealSeq)) ? rec.dealSeq : app.dealSeq;
+    return [app.matchNo, Number.isSafeInteger(seed) ? seed : "x", rec ? rec.gameNo : app.gameNo, Number.isSafeInteger(seq) ? seq : "x", rec ? (recIdOf(rec) || "r") : "y"].join(":");
+  }
+  function dealDerivedDone(rec) {
+    if (!rec || rec.practice) return false;
+    try { careerMergeForeign(); } catch { /* 続ける */ }
+    const id = recIdOf(rec);
+    if (!id) return false;
+    return _recGone.has(id) || app.matchRecs.some(r => r !== rec && recIdOf(r) === id) || app.importedRecs.some(r => r !== rec && recIdOf(r) === id);
+  }
   function saveMatchProgress(phase) {
     if (!matchSaveAllowed()) return;
     try {
@@ -13592,11 +13652,25 @@ if (typeof document !== "undefined") (() => {
       if (phase === "live" && app.rec) data.rec = app.rec;   
       if (app._matchUndone) data.undone = true;   
       if (app._tourWinRecorded) data.tw = true;   
-      if (DATA_STORAGE.setItem(MATCH_STORAGE_KEY, JSON.stringify(data))) _midSaved = {at: data.savedAt, no: data.matchNo, mid: midCur()};   
-    } catch (e) {   }
+      if (matchRevState() === "conflict") { saveWarnSet("match-rev", false, "別の画面（タブ）でこの対局の保存が進みました。この画面の続きは保存しません。"); return; }
+      data.rev = ((_mLast && _mLast.key === matchKeyOf(data)) ? _mLast.rev : 0) + 1;
+      if (typeof app._doneDeal === "string") data.doneDeal = app._doneDeal;
+      const _ok = SafeStore.write(MATCH_STORAGE_KEY, data).ok;
+      if (_ok) { _mLast = {key: matchKeyOf(data), rev: data.rev}; _mTake = false; saveWarnSet("match-rev", true, ""); }
+      if (_ok) _midSaved = {at: data.savedAt, no: data.matchNo, mid: midCur()};
+      saveWarnSet("match", _ok, "対局の続きを端末に保存できませんでした。前に保存した所までは残っています。");
+    } catch (e) { saveWarnSet("match", false, "対局の続きを端末に保存できませんでした。前に保存した所までは残っています。"); }
   }
-  function deleteMatchProgress() {
-    DATA_STORAGE.removeItem(MATCH_STORAGE_KEY);
+  function deleteMatchProgress(reason) {
+    if (reason === "match-finished" && matchRevState() === "conflict") return false;
+    if (reason === "user-discard") {
+      const cur = SafeStore.read(MATCH_STORAGE_KEY, matchSaveShapeOk);
+      if (cur.status === "invalid" && typeof cur.raw === "string" && cur.raw.length <= 400000) DATA_STORAGE.setItem(MATCH_HELD_KEY, cur.raw);
+      _mTake = true;
+    }
+    const r = SafeStore.remove(MATCH_STORAGE_KEY, {reason});
+    if (r.ok) _mLast = null;
+    return r.ok;
   }
   function loadMatchProgress() {
     try {
@@ -13640,7 +13714,7 @@ if (typeof document !== "undefined") (() => {
         `<button class="btn" id="rd-go">破棄する</button></div>`);
       const go = m.querySelector("#rd-go"), cancel = m.querySelector("#rd-cancel");
       cancel.onclick = closeModal;
-      go.onclick = () => { closeModal(); deleteMatchProgress(); afterDiscard(); };
+      go.onclick = () => { closeModal(); deleteMatchProgress("user-discard"); afterDiscard(); };
       requestAnimationFrame(() => { if (cancel.isConnected && $("ov-modal").classList.contains("show")) { try { cancel.focus({preventScroll: true}); } catch (e) { cancel.focus(); } } });
     };   
   }
@@ -13659,12 +13733,56 @@ if (typeof document !== "undefined") (() => {
     for (let i = 0; i < seq; i++) G.dealOnce(app.rng);
     return true;
   }
+  function resumeOverResult(rec) {
+    const n = rec && Array.isArray(rec.moves) ? rec.moves.length : 0;
+    if (n < 1) return null;
+    const st1 = rebuildState(rec, n - 1);
+    if (!st1 || st1.phase === "over") return null;
+    const mv = rec.moves[n - 1];
+    if (!mv || !mv.action) return null;
+    const ev = G.advance(st1, mv.action);
+    return (ev && ev.gameOver && st1.phase === "over") ? ev.gameOver : null;
+  }
+  function resumeAfterFinishedHand(d, rec) {
+    const go = resumeOverResult(rec);
+    if (!go) return false;
+    const sb = rec.scoresBefore;
+    if (!Number.isFinite(d.scores.NS) || !Number.isFinite(d.scores.EW)) return false;
+    if (sb && (sb.NS !== d.scores.NS || sb.EW !== d.scores.EW)) return false;
+    const sc = {NS: d.scores.NS, EW: d.scores.EW};
+    if (!go.draw) {
+      if (!G.SEATS.includes(go.winner) || !Number.isFinite(go.pts)) return false;
+      sc[G.team(go.winner)] += go.pts;
+    }
+    app.scores = sc;
+    app.parent = go.draw ? (go.nextParent || d.parent) : go.winner;
+    app.rec = null; app._matchWin = null;
+    app.matchFlow = [{kind: "resume", g: d.gameNo, NS: sc.NS, EW: sc.EW}];
+    renderScores();
+    log(`―― 前回のつづき（第${d.gameNo}局は${go.draw ? "流局" : seatDisp(go.winner) + "の上がり " + go.pts + "点"}で終わっていました）――`, true);
+    app._doneDeal = dealIdOf(rec);
+    if (sc.NS >= app.cfg.target || sc.EW >= app.cfg.target) {
+      if (tourWinAtOver() !== false) deleteMatchProgress("match-finished");
+      actionbar("", [{label: "結果を見る", primary: true, fn: showMatchEnd}]);
+    } else {
+      saveMatchProgress("between");
+      startGame();
+    }
+    return true;
+  }
   function resumeSavedMatch(d) {
+    { const cur = SafeStore.read(MATCH_STORAGE_KEY, matchSaveShapeOk);
+      if (cur.status !== "unavailable" && (cur.status !== "ok" || cur.value.savedAt !== d.savedAt || matchRevOf(cur.value) !== matchRevOf(d) || matchKeyOf(cur.value) !== matchKeyOf(d))) {
+        try { toast("保存された対局が別の画面で変わりました。もう一度選んでください。"); } catch { /* 続ける */ }
+        try { initMatchResumeUI(); } catch { /* 続ける */ }
+        return;
+      }
+      _mLast = {key: matchKeyOf(d), rev: matchRevOf(d)}; _mTake = false;
+      app._doneDeal = typeof d.doneDeal === "string" ? d.doneDeal : null; }
     app.daily = null;   
     const fail = () => {
-      deleteMatchProgress();
-      const panel = $("resume-panel"); if (panel) panel.style.display = "none";
-      try { toast("保存された対局の復帰に失敗しました。あらためて対局をはじめてください。"); } catch (e) {}
+      try { stopToSetup(); } catch { /* 続ける */ }
+      try { toast("対局を再開できませんでした。保存は消していません（いらない時は「破棄」を選べます）。"); } catch { /* 続ける */ }
     };
     try {
       app.tiers = d.tiers; app.humanSeat = d.humanSeat;
@@ -13697,7 +13815,8 @@ if (typeof document !== "undefined") (() => {
         const rec = sanitizeImportedRec(d.rec, {imported: false, preserveLive: true});
         restoreMatchRng(d);   
         const st = rebuildState(rec, rec.moves.length);
-        if (!st || st.phase === "over") { fail(); return; }   
+        if (!st) { fail(); return; }
+        if (st.phase === "over") { if (!resumeAfterFinishedHand(d, rec)) fail(); return; }   
         app.st = st;
         app.rec = rec; recLiveRegister(rec);   
         app._scAtStart = {...app.cfg};   
@@ -13987,6 +14106,11 @@ if (typeof document !== "undefined") (() => {
   }
   function saveCareerToStorage() {
     try { careerMergeForeign(); } catch { /* 読めない時は今のメモリのまま書く */ }   /* v249.1 MT: 別のタブが足した局を消さない */
+    if (!_carReadOk) {
+      const _cs = SafeStore.read(CAREER_STORAGE_KEY, x => !!x && typeof x === "object" && x.version === 1);
+      if (_cs.status === "unavailable" || (_cs.status === "invalid" && !(typeof _cs.raw === "string" && DATA_STORAGE.setItem(CAREER_STORAGE_KEY + "_held", _cs.raw)))) { careerSaveSet("error"); return false; }
+      _carReadOk = true;
+    }
     const trimmedCareer = app.career.length > CAREER_MAX_GAMES
       ? app.career.slice(app.career.length - CAREER_MAX_GAMES) : app.career;
     const baseData = {version: 1, savedAt: new Date().toISOString(),
@@ -14245,7 +14369,10 @@ if (typeof document !== "undefined") (() => {
     } catch (e) { return {v: 1, pins: []}; }
   }
   function pastSave(store) {
-    DATA_STORAGE.setItem(PAST_STORAGE_KEY, JSON.stringify(store)); 
+    let ok;
+    try { ok = DATA_STORAGE.setItem(PAST_STORAGE_KEY, JSON.stringify(store)); } catch (e) { ok = false; }
+    saveWarnSet("past", ok, "「過去の自分」の場面を端末に保存できませんでした。前に保存した分は消えていません。");
+    return ok; 
   }
   
   function pastMaybeAdd(rec) {
@@ -14367,13 +14494,19 @@ if (typeof document !== "undefined") (() => {
         }
         w = new Worker(url); sent = 0; diag.spawn++;
         w.onmessage = onMsg;
-        w.onerror = ev => { try { ev.preventDefault(); } catch (e) {} diag.error++; broken = true; const j = job; kill(); if (j && j.live()) j.cb(POLICY0.call(G, j.st, j.seat, j.opts)); else if (j && j.drop) j.drop(); };
+        w.onerror = ev => { try { ev.preventDefault(); } catch (e) {} diag.error++; broken = true; const j = job; kill(); if (j && j.live()) j.cb(light(j.st, j.seat, j.opts)); else if (j && j.drop) j.drop(); };
       } catch (e) { broken = true; w = null; }
+    }
+    let lightNoted = false;
+    function light(st, seat, opts) {
+      diag.light = (diag.light || 0) + 1;
+      if (!lightNoted) { lightNoted = true; try { toast("この端末では AI の読みを別の糸で動かせないため、考えを軽くしています"); } catch { /* 続ける */ } }
+      return POLICY0.call(G, st, seat, Object.assign({}, opts, {mc: false}));
     }
     function onMsg(e) {
       const m = e.data; if (!m || !job || m.id !== job.id) return;
       const j = job; clearTimeout(j.timer); job = null;
-      if (!m.ok) { diag.error++; if (++errs >= 3) { broken = true; kill(); } if (j.live()) j.cb(POLICY0.call(G, j.st, j.seat, j.opts)); else if (j.drop) j.drop(); return; }
+      if (!m.ok) { diag.error++; if (++errs >= 3) { broken = true; kill(); } if (j.live()) j.cb(light(j.st, j.seat, j.opts)); else if (j.drop) j.drop(); return; }
       if (!j.live()) { diag.stale++; if (j.drop) j.drop(); return; }   /* 番が変わった・止めた・振り返りを開いた: 局面に書かず手も打たない（戻った時の step() で決め直す） */
       for (const k in m.ch) j.st[k] = m.ch[k];
       for (const k of m.del) delete j.st[k];
@@ -14392,15 +14525,15 @@ if (typeof document !== "undefined") (() => {
       const _fT0 = perfNow(); const _fa = POLICY0.call(G, j.st, j.seat, Object.assign({}, j.opts, {mc: false})); recordPerfSeg(j.seat, {src: "gwfb"}, perfNow() - _fT0);
       j.cb(_fa);
     }
-    function usable(eng, o) { return ON && !broken && typeof Worker === "function" && eng === G && G.policyAction === POLICY0 && !!(o && o.mc && !o.naive); }
+    function usable(eng, o) { return ON && eng === G && G.policyAction === POLICY0 && !!(o && o.mc && !o.naive); }
     function decide(st, seat, opts, cb, live, drop) {
       if (job) kill();
       if (!w) spawn();
-      if (!w) { cb(POLICY0.call(G, st, seat, opts)); return; }
+      if (!w) { cb(light(st, seat, opts)); return; }
       const lg = GOITA_ENGINE_REGISTRY.standardSetLog(), id = ++seq;
       let pre = null;
       try { if (CHK) pre = structuredClone(st); w.postMessage({id, st, seat, opts, log: lg.slice(sent)}); }
-      catch (e) { diag.cloneFail++; broken = true; kill(); cb(POLICY0.call(G, st, seat, opts)); return; }
+      catch (e) { diag.cloneFail++; broken = true; kill(); cb(light(st, seat, opts)); return; }
       sent = lg.length; diag.sent++;
       job = {id, st, seat, opts, cb, live, drop, pre, timer: setTimeout(onTimeout, TMAX)};
     }
@@ -14768,7 +14901,8 @@ if (typeof document !== "undefined") (() => {
     if (G.SEATS.some(s => vaCnt(p.full.hands[s], "し") > 4)) return "しが 5 枚の席がある配りはセットに使えません";
     return null;
   }
-  function dupSave(key, v) { try { if (v == null) DATA_STORAGE.removeItem(key); else DATA_STORAGE.setItem(key, JSON.stringify(v)); } catch { /* 続ける */ } }
+  function dupSave(key, v) { const ok = !!dupSaveRaw(key, v); saveWarnSet("dup:" + key, ok, "セット対戦の記録を端末に保存できませんでした。前に保存した分は消えていません。"); return ok; }
+  function dupSaveRaw(key, v) { try { return v == null ? DATA_STORAGE.removeItem(key) : DATA_STORAGE.setItem(key, JSON.stringify(v)); } catch { /* 続ける */ } }
   /* ---- 基準を計算する（配る人・この端末） ---- */
   function dupRefAll(doc, onProg, onDone) {   /* 局を順に DUPW で。中止は返す関数で */
     let g = 0, stop = false; const out = [];
@@ -15131,6 +15265,21 @@ if (typeof document !== "undefined") (() => {
     return rows;
   }
   let _dupCamStream = null;
+  const QR_SCAN = {LONG: 800, MS: 200};
+  function qrScanFrame(video, cv, ctx, st) {
+    const now = performance.now(); if (now - st.t < QR_SCAN.MS) return null; st.t = now;
+    const w = video.videoWidth, h = video.videoHeight; if (!w || !h) return null;
+    const k = Math.min(1, QR_SCAN.LONG / Math.max(w, h)), cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    ctx.drawImage(video, 0, 0, cw, ch);
+    const im = ctx.getImageData(0, 0, cw, ch); return jsQR(im.data, im.width, im.height, {inversionAttempts: "dontInvert"});
+  }
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch { /* 続ける */ } }, 1500);
+  }
   function dupCamStop() { if (_dupCamStream) { try { _dupCamStream.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } _dupCamStream = null; } }
   function dupRankModal(doc) {
     const S0 = app.dupSet;
@@ -15183,26 +15332,31 @@ if (typeof document !== "undefined") (() => {
     };
     q("#rk-clear").onclick = () => { if (!app._dupRank) return; const all = dupLoad(DUP_RANK_KEY) || {}; delete all[doc.sid + ":" + doc.seed]; dupSave(DUP_RANK_KEY, all); paint(); };
     q("#rk-copy").onclick = () => { const rows = app._dupRankRows || []; dupCopy(rows.map(r => r.rank + "位 " + dupRkName(r.e) + " " + (r.diff != null ? r.diff : r.sum) + (r.mp != null ? " MP " + r.mp.toFixed(1) + "%" : "") + (r.e.assisted ? " 助言あり" : "")).join("\n"), "表の文をコピーしました"); };
+    let rkShut = false, rkBusy = false;
     q("#rk-close").onclick = () => { dupCamStop(); closeModal(); };
     q("#rk-cam").onclick = async () => {   /* 読み取りの窓を開いたまま、何人分も続けて読む */
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("このブラウザはカメラ読み取りに対応していません"); return; }
+      if (rkBusy) return;
       if (_dupCamStream) { dupCamStop(); q("#rk-camwrap").style.display = "none"; q("#rk-cam").textContent = "カメラで続けて読む"; return; }
-      try { _dupCamStream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}); } catch { toast("カメラを起動できませんでした"); return; }
+      let cam; rkBusy = true;
+      try { cam = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}); } catch { rkBusy = false; if (!rkShut) toast("カメラを起動できませんでした"); return; }
+      rkBusy = false;
+      if (rkShut) { try { cam.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } return; }
+      _dupCamStream = cam;
       q("#rk-camwrap").style.display = ""; q("#rk-cam").textContent = "カメラを止める";
       const video = q("#rk-video"); video.srcObject = _dupCamStream; try { await video.play(); } catch { /* 続ける */ }
-      const cv = document.createElement("canvas"), ctx = cv.getContext("2d", {willReadFrequently: true}); let lastTxt = "";
+      const cv = document.createElement("canvas"), ctx = cv.getContext("2d", {willReadFrequently: true}); let lastTxt = ""; const qst = {t: -1e9};
       const tick = () => {
-        if (!_dupCamStream) return;
+        if (!_dupCamStream || rkShut) return;
         if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          cv.width = video.videoWidth; cv.height = video.videoHeight; ctx.drawImage(video, 0, 0, cv.width, cv.height);
-          const im = ctx.getImageData(0, 0, cv.width, cv.height), r = jsQR(im.data, im.width, im.height, {inversionAttempts: "dontInvert"});
+          const r = qrScanFrame(video, cv, ctx, qst);
           if (r && r.data && r.data !== lastTxt) { lastTxt = r.data; const k = addOne(r.data); paint(); q("#rk-status").textContent = (k === "ok" ? "読み取りました。" : k === "other" ? "別のセットの結果です。" : "読めない QR です。") + q("#rk-status").textContent; }
         }
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
-    _modalOnClose = dupCamStop;
+    _modalOnClose = () => { rkShut = true; dupCamStop(); };
     { const nm = q(".dup-rkname"); if (nm) nm.textContent = doc ? "セット: " + (doc.name ? doc.name : "名前なし") + "・" + doc.n + "局" + (doc.ref ? "" : "（基準が無いので点の合計で並べます）") : ""; }   /* v244.8 SM: どのセットの表か */
     paint();
   }
@@ -15747,8 +15901,8 @@ if (typeof document !== "undefined") (() => {
     if (!doc) return;
     for (const n of doc.nodes) if (!n.u) n.u = rsUid();
     const o = {schema: RS_SCHEMA, schemaVersion: 1, app: (typeof APP_CHANGELOG !== "undefined" && APP_CHANGELOG[0] && APP_CHANGELOG[0].v) || "", rules: KF_RULES, exported: new Date().toISOString(), note: "全員の手駒と伏せを含む検討データです", rec: rsRecCopy(doc.rec), ...rsPack(doc)};
-    const blob = new Blob([JSON.stringify(o, null, 1)], {type: "application/json"}), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "goita_study_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json"; a.click(); URL.revokeObjectURL(a.href);
+    const blob = new Blob([JSON.stringify(o, null, 1)], {type: "application/json"});
+    downloadBlob(blob, "goita_study_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json");
     return o;
   }
   function rsCheck(o) {   /* 読み込む JSON の確かめ → 理由の文か null */
@@ -18287,6 +18441,15 @@ if (typeof document !== "undefined") (() => {
     }
     return out;
   }
+  function expFlagsNote() {
+    if (!GOITA_EXP_FLAGS.length || document.getElementById("exp-flags")) return;
+    const d = document.createElement("div"); d.id = "exp-flags"; d.setAttribute("role", "status");
+    d.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:9000;padding:8px 10px;border-radius:8px;background:#5a3b00;color:#fff;font-size:13px;line-height:1.5;display:flex;gap:8px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)";
+    const t = document.createElement("span"); t.style.flex = "1";
+    t.textContent = "実験の設定で動いています（" + GOITA_EXP_FLAGS.join("・") + "）。AI の動きがふつうと違うことがあります。URL の # から後ろを消して開き直すと元に戻ります。";
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.textContent = "閉じる"; b.onclick = () => d.remove();
+    d.append(t, b); document.body.appendChild(d);
+  }
   function showGlossaryPopover(term, anchorEl) {
     const def = GLOSSARY[term]; if (!def) return;
     let pop = document.getElementById("gl-popover");
@@ -18296,7 +18459,7 @@ if (typeof document !== "undefined") (() => {
       pop.setAttribute("role", "tooltip");
       document.body.appendChild(pop);
     }
-    pop.innerHTML = '<b>' + term + '</b><span>' + def + '</span>';
+    { const bt = document.createElement("b"), sp = document.createElement("span"); bt.textContent = term; sp.textContent = def; pop.replaceChildren(bt, sp); }
     const r = anchorEl.getBoundingClientRect();
     pop.style.left = Math.max(6, Math.min(window.innerWidth - 6, r.left)) + "px";
     pop.style.top = (r.bottom + 6) + "px";
@@ -18305,6 +18468,7 @@ if (typeof document !== "undefined") (() => {
     requestAnimationFrame(() => {
       const pr = pop.getBoundingClientRect();
       if (pr.right > window.innerWidth - 4) pop.style.left = Math.max(6, window.innerWidth - pr.width - 4) + "px";
+      if (pr.bottom > window.innerHeight - 4) pop.style.top = Math.max(6, r.top - pr.height - 6) + "px";
     });
   }
   function hideGlossaryPopover() {
@@ -20190,7 +20354,7 @@ if (typeof document !== "undefined") (() => {
         device: {userAgent: navigator.userAgent || "", platform: navigator.platform || "", language: navigator.language || ""}};
       const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + "\n"], {type: "application/json"}));
       const a = document.createElement("a"); a.href = url; a.download = `goita-a11y-${APP_CHANGELOG[0].v}-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 0);
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
     };
     m.querySelector("#a11y-close").onclick = closeModal;
     _modalOnClose = clearSrTimers;
@@ -20198,7 +20362,8 @@ if (typeof document !== "undefined") (() => {
   }
   $("btn-a11y-audit-setup").addEventListener("click", () => openA11yDeviceAudit(A11Y_AUDIT.measure($("setup-screen"))));
   $("btn-a11y-audit").addEventListener("click", () => openA11yDeviceAudit(A11Y_AUDIT.measure($("main-screen"))));
-  if (!DEV_MODE) { $("btn-a11y-audit-setup").hidden = true; $("btn-a11y-audit").hidden = true; }   
+  if (!DEV_MODE) { $("btn-a11y-audit-setup").hidden = true; $("btn-a11y-audit").hidden = true; }
+  expFlagsNote();   
    
    
 
@@ -20455,7 +20620,8 @@ if (typeof document !== "undefined") (() => {
       <div class="row"><a class="btn primary" id="rx-dl" href="${url}" download="${fn}">JSONをダウンロード</a>
         <button class="btn" id="rx-close">閉じる</button></div>
       <p class="note">ログはA/B符号のみ。鍵(A=現行 / B=honest)は別管理し、解析時に開鍵。</p>`);
-    $("rx-close").addEventListener("click", () => { URL.revokeObjectURL(url); closeModal(); });
+    _modalOnClose = () => setTimeout(() => { try { URL.revokeObjectURL(url); } catch { /* 続ける */ } }, 1500);
+    $("rx-close").addEventListener("click", () => closeModal());
   }
   
   (function initResearchBtn() {
@@ -21911,7 +22077,9 @@ if (typeof document !== "undefined") (() => {
     status(`配りの手役: ${sp.reason}。`);
     app.parent = sp.seat;
     const over = !!sp.matchWin || app.scores.NS >= app.cfg.target || app.scores.EW >= app.cfg.target;
-    if (matchSaveAllowed()) { if (over) deleteMatchProgress(); else saveMatchProgress("between"); }   /* v250.11 GR G03: 手役の後も onGameOver と同じ保存の段を通す */
+    app._doneDeal = dealIdOf(null);
+    const _twOk = over ? tourWinAtOver() !== false : true;
+    if (matchSaveAllowed()) { if (over) { if (_twOk) deleteMatchProgress("match-finished"); } else saveMatchProgress("between"); }   /* v250.11 GR G03: 手役の後も onGameOver と同じ保存の段を通す */
     if (over) {
       actionbar("", [{label: "結果を見る", primary: true, fn: showMatchEnd}]);
     } else if (!app.humanSeat) {
@@ -22289,7 +22457,7 @@ if (typeof document !== "undefined") (() => {
     
     if (app.humanSeat && !(app.research && app.research.active)) {
       computeCoach(app.rec); computeSignals(app.rec);
-      const _rep = !!app.rec.dailyReplay;   
+      const _dupD = dealDerivedDone(app.rec); const _rep = !!app.rec.dailyReplay || _dupD; app._doneDeal = dealIdOf(app.rec);   
       if (!_rep) { auditConvTrust(app.rec); auditOppProfile(app.rec); auditTblConformity(app.rec); sampleLearnTelemetry(); }   
       const cs = coachSummary(app.rec);
       app.rec.matchNo = app.matchNo;
@@ -22311,7 +22479,7 @@ if (typeof document !== "undefined") (() => {
         if (!_rep) app.career.push({matchNo: app.matchNo, g: app.gameNo, hinted: !!app.rec.hinted, sc: app.rec.sc, cfv: app.rec.cfv, ...cs, ...(app.rec.undone ? {undone: true} : {})});   
         if (!_rep) _midOf.set(app.career[app.career.length - 1], midCur());   
         if (!_rep) gradOnGameFinished(cs);   
-        else { const _g = gradLoad(); if (gradInTrial(_g)) { try { toast("今日の一局の2回目以降は、卒業の試しに数えません"); } catch (e) {} } }   
+        else if (!_dupD) { const _g = gradLoad(); if (gradInTrial(_g)) { try { toast("今日の一局の2回目以降は、卒業の試しに数えません"); } catch (e) {} } }   
         const line = `コーチ集計: AI一致 ${cs.agree}/${cs.h} ・読み切り逃し ${cs.miss}` +
           (cs.hasty ? `（うち早打ち${cs.hasty}）` : "") +
           (cs.avgT != null ? ` ・平均思考 ${cs.avgT.toFixed(1)}秒` : "");
@@ -22398,7 +22566,7 @@ if (typeof document !== "undefined") (() => {
     }
     status(`${seatDisp(res.winner)}が${res.pts}点で上がり。伏せ駒を公開中。`);
     app.parent = res.winner;
-    if (over) deleteMatchProgress(); else saveMatchProgress("between");   
+    if (over) { if (tourWinAtOver() !== false) deleteMatchProgress("match-finished"); } else saveMatchProgress("between");   
     const reviewBtn = {label: "振り返り", fn: openReview};
     const shareBtn = {label: "この局を共有", fn: () => shareGame(app.lastRec)};
     const kmBtn = km ? [km.btn] : [];
@@ -22584,6 +22752,17 @@ if (typeof document !== "undefined") (() => {
     const any = f.some(r => r.rec);
     return `<p class="mf-h" id="mf-h">局ごとの点（右は ${escapeHtml(teamDisp("NS"))}–${escapeHtml(teamDisp("EW"))} の合計）${any ? "。押すとその局を振り返ります" : ""}</p><ul class="mf-list" id="mf-list" aria-labelledby="mf-h">${rows}</ul>`;
   }
+  function tourWinAtOver() {
+    if (app.daily || app._tourWinRecorded || app._matchUndone || !app.humanSeat) return;
+    if (!TOURWIN_TIERS.includes(app.tiers.W) || !TOURWIN_TIERS.includes(app.tiers.E) || !(app.cfg.target >= 150)) return;
+    const mw = (app._matchWin && app._matchWin.NS === app.scores.NS && app._matchWin.EW === app.scores.EW) ? app._matchWin.team : null;
+    if (!mw && !(app.scores.NS >= app.cfg.target || app.scores.EW >= app.cfg.target)) return;
+    const nsWin = mw ? mw === "NS" : app.scores.NS >= app.cfg.target;
+    const key = (Number.isSafeInteger(app.matchNo) && Number.isSafeInteger(app.matchSeed)) ? app.matchNo + ":" + app.matchSeed : null;
+    const _twOk = tourWinRecord(nsWin === (G.team(app.humanSeat) === "NS"), key) !== false;
+    if (_twOk) app._tourWinRecorded = true;
+    return _twOk;
+  }
   function showMatchEnd() {
     if (app.daily) return;   
     
@@ -22619,10 +22798,7 @@ if (typeof document !== "undefined") (() => {
     
     
     
-    if (!app._tourWinRecorded && !app._matchUndone && app.humanSeat && TOURWIN_TIERS.includes(app.tiers.W) && TOURWIN_TIERS.includes(app.tiers.E) && app.cfg.target >= 150) {
-      tourWinRecord(!!youWin);   
-      app._tourWinRecorded = true;
-    }
+    if (!app._tourWinRecorded) tourWinAtOver();
     const winTeam = nsWin ? "NS" : "EW";   
     const nsW = nsWin ? " me-w" : "", ewW = nsWin ? "" : " me-w";   /* v246.1 ME: 勝負の終わりの窓を成績・振り返りの形に（最終得点を大きな数 2 つ・釦を 3 段・コーチの数は局ごとの行へ。文と id は前のまま） */
     const meMiss = allMisses().length;
@@ -22658,11 +22834,7 @@ if (typeof document !== "undefined") (() => {
   function downloadKifu() {
     if (kifuLocked()) { try { toast("局の途中は棋譜を書き出せません（局が終わると書き出せます）"); } catch (e) {} syncKifuBtn(); return; }   
     const blob = new Blob([app.kifuLines.join("\n")], {type: "text/plain"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `goita_kifu_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.txt`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadBlob(blob, `goita_kifu_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.txt`);
   }
 
    
@@ -25577,7 +25749,7 @@ if (typeof document !== "undefined") (() => {
     V3.ok = false;
     try {
       const cv = V3.cv || document.createElement("canvas"); if (!V3.cv) { cv.width = 8; cv.height = 8; V3.cv = cv; vid3dWatch(cv); }
-      const gl = cv.getContext("webgl2", {antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false}); if (!gl) { V3.diag.err = "webgl2 なし"; return false; }
+      const gl = cv.getContext("webgl2", {antialias: true, preserveDrawingBuffer: false, premultipliedAlpha: false}); if (!gl) { V3.diag.err = "webgl2 なし"; return false; }
       V3.gl = gl; V3.resources = [];
       const sh = (t, s) => { const o = vid3dRes("shader", gl.createShader(t), "core"); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) || "shader"); return o; };
       const pg = vid3dRes("program", gl.createProgram(), "core");
@@ -27731,9 +27903,12 @@ if (typeof document !== "undefined") (() => {
         busy = true; stop = false; go.disabled = true; a.disabled = true; b.disabled = true; st.style.display = ""; st.onclick = () => { stop = true; };
         try { vd.pause(); } catch { /* 続ける */ }
         const src0 = vidLive.blob;   /* 窓を閉じたら切り出しも止める。その間に録画を捨てた・新しく録り始めた時は、結果を使わない */
-        const r = await vidLiveTrim(src0, r0[0], r0[1], f => { nt.textContent = "切り出し中 " + Math.round(f * 100) + "%（" + mm(r0[1] - r0[0]) + " の区間）"; }, () => stop || !document.body.contains(go));
+        let hid = !!document.hidden; const onVis = () => { if (document.hidden) hid = true; }; document.addEventListener("visibilitychange", onVis);
+        nt.textContent = "切り出し中は、このタブを開いたままお待ちください。";
+        const r = await vidLiveTrim(src0, r0[0], r0[1], f => { nt.textContent = "切り出し中 " + Math.round(f * 100) + "%（" + mm(r0[1] - r0[0]) + " の区間）・このタブを開いたままお待ちください"; }, () => stop || hid || !document.body.contains(go));
+        document.removeEventListener("visibilitychange", onVis);
         busy = false; if (vidLive.blob !== src0 || vidLive.mr) return;
-        if (!r) { go.disabled = false; a.disabled = false; b.disabled = false; st.style.display = "none"; nt.textContent = stop ? "切り出しをやめました。録画はそのままです。" : "切り出せませんでした。録画はそのままです。"; return; }
+        if (!r) { go.disabled = false; a.disabled = false; b.disabled = false; st.style.display = "none"; nt.textContent = stop ? "切り出しをやめました。録画はそのままです。" : hid ? "ほかのタブや画面に移ったので、切り出しを止めました。録画はそのままです。このタブを開いたまま、もう一度お試しください。" : "切り出せませんでした。録画はそのままです。"; return; }
         if (vidLive.url) URL.revokeObjectURL(vidLive.url);
         vidLive.blob = r.blob; vidLive.url = URL.createObjectURL(r.blob); vidLive.dur = r.dur; vidLive.fname = "goita_play_" + vidStamp() + "_cut" + (r.mp4 ? ".mp4" : ".webm");
         const msg = "前後を切りました（長さ " + mm(Math.round(r.dur / 1000)) + "）";
@@ -28024,14 +28199,11 @@ if (typeof document !== "undefined") (() => {
       video.srcObject = _qrScanStream;
       try { await video.play(); } catch (e) {}
       const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const ctx = canvas.getContext("2d", { willReadFrequently: true }), qst = {t: -1e9};
       const tick = () => {
         if (!_qrScanStream || qsShut) return;
         if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const result = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: "dontInvert" });
+          const result = qrScanFrame(video, canvas, ctx, qst);
           if (result && result.data) { closeQrScan(); loadFromSharedText(result.data); return; }
         }
         requestAnimationFrame(tick);
@@ -29166,7 +29338,8 @@ if (typeof document !== "undefined") (() => {
     const dp = (opts && opts.daily) ? dailyPick(today()) : null;   
     if (opts && opts.daily && !dp) { try { toast("今日の一局を用意できませんでした"); } catch (e) {} stopToSetup(); return; }
     cancelAppTimer();
-    if (!dp) deleteMatchProgress();   
+    if (!dp) deleteMatchProgress("user-discard");
+    app._doneDeal = null;   
     closeReview();
     app.scores = {NS: 0, EW: 0};
     app.matchOver = false; app.stopped = false; app._fromSetup = false;   
@@ -31259,11 +31432,7 @@ if (typeof document !== "undefined") (() => {
       missGames: [...app.matchRecs, ...app.importedRecs].filter(r => (r.misses || []).length).map(slim),
       allGames: [...app.matchRecs, ...app.importedRecs].map(slim)}; 
     const blob = new Blob([JSON.stringify(data)], {type: "application/json"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `goita_seiseki_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadBlob(blob, `goita_seiseki_${new Date().toISOString().slice(0, 10)}.json`);
     try { saveCareerToStorage(); } catch (e) {}   
   }
   
@@ -32364,15 +32533,21 @@ if (typeof document !== "undefined") (() => {
       if (!raw) return {v: 1, wins: 0, losses: 0};
       const d = GoitaSec.safeJsonParse(raw);
       if (!d || typeof d !== "object" || d.v !== 1) return {v: 1, wins: 0, losses: 0};
-      return {v: 1, wins: d.wins || 0, losses: d.losses || 0};
+      return {v: 1, wins: d.wins || 0, losses: d.losses || 0, ...((typeof d.last === "string" && d.last.length <= 40) ? {last: d.last} : {})};
     } catch (e) { return {v: 1, wins: 0, losses: 0}; }
   }
-  function tourWinRecord(youWin) {
+  function tourWinRecord(youWin, key) {
     try {
+      const st = SafeStore.read(TOURWIN_STORAGE_KEY, x => !!x && typeof x === "object" && x.v === 1);
+      if (st.status === "unavailable" || (st.status === "invalid" && !(typeof st.raw === "string" && DATA_STORAGE.setItem(TOURWIN_STORAGE_KEY + "_held", st.raw)))) { saveWarnSet("tourwin", false, "大会の勝ち数を端末に保存できませんでした。次に開いた時にもう一度書きます。"); return false; }
       const d = tourWinLoad();
+      if (key && d.last === key) return true;
       if (youWin) d.wins++; else d.losses++;
-      DATA_STORAGE.setItem(TOURWIN_STORAGE_KEY, JSON.stringify(d));
-    } catch (e) {   }
+      if (key) d.last = key; else delete d.last;
+      const ok = DATA_STORAGE.setItem(TOURWIN_STORAGE_KEY, JSON.stringify(d));
+      saveWarnSet("tourwin", ok, "大会の勝ち数を端末に保存できませんでした。次に開いた時にもう一度書きます。");
+      return ok;
+    } catch { return false; }
   }
   function readinessChecklistHtml() {
     const remain = SCAFFOLDS.filter(sf => scafOn(sf)).length;   
@@ -33386,6 +33561,19 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.13", d: "2026-12-18", tag: "", tagJa: "安定", t: "対局の保存をより確かにしました", p: [
+      "同じ対局を 2 つの画面（タブ）で開いた時に、古い方の画面が新しい保存を上書きしないようにしました（お知らせを出します）。",
+      "読めなくなった対局の保存を、開いただけでは消さないようにしました。新しく試合を始める時も、読めない保存は別の場所に写して残します。",
+      "大会の勝ち負けが端末に保存できなかった時はお知らせし、次に開いた時にもう一度書くようにしました。",
+      "保存の途中で閉じた局をやり直しても、棋譜と成績が二重にならないようにしました。端末の成績が読めない時は、上書きせずにお知らせします。"]},
+    {v: "v250.12", d: "2026-12-18", tag: "", tagJa: "安定", t: "保存・カメラ・オフラインの安定性を直しました", p: [
+      "対局の続きや「過去の自分」・セット対戦の記録が端末に保存できなかった時に、お知らせするようにしました（前に保存した分は残ります）。",
+      "保存した対局を再開できなかった時に、保存を消さないようにしました。局が終わった所で止まっていた保存は、次の局から続けられます。",
+      "勝負が決まった時に大会の勝ち負けを記録するようにしました（結果の窓を開く前に閉じても記録が残ります）。",
+      "順位の表のカメラを、窓を閉じた時に必ず止めるようにしました。QR の読み取りを間引いて、端末の負担を減らしました。",
+      "回線が弱い時やサイトが一時的にエラーを返す時も、保存したアプリから 4 秒ほどで開くようにしました。更新の直後も、開いていた画面の声のパックを 1 世代残します。",
+      "棋譜・成績・検討の書き出しで、ファイルが空になる事がある書き方を直しました。用語の説明が画面の下で切れないようにしました。録画の切り出し中にほかのタブへ移った時は、止めて訳をお知らせします。",
+      "Worker を使えない端末では、AI の考えを軽くして画面が固まらないようにしました。"]},
     {v: "v250.11", d: "2026-12-18", tag: "", tagJa: "保存", t: "保存と採点の信頼性を直しました", p: [
       "復習の記録が端末に保存できなかった時に、前に保存した記録まで消える事がありました。前の記録は残し、保存できなかった事をお知らせします。",
       "中断した対局を、7 日たっても消さないようにしました。再開の札に「N日前の対局」と目標点を出し、再開した時は保存した時の目標点で続けます。",
