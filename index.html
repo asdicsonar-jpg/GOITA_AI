@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-uIeJImueclj6/WhQgZhljPDUaGtGM2DxOHRQkIaPCQk=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-pR7bGwEf4VbqFYj4PHygd2WrsTEBwhmgwmbi/m6JAqU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3073,7 +3073,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.20 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.20</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.21 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.21</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -18029,7 +18029,7 @@ if (typeof document !== "undefined") (() => {
       chashitsu: {cF: 3900, q: 4.5, cG: 0.38, cav: 1240, bF: 210, bG: 0.16, dec: 0.050}};
     const MUL = {bury: [0.72, 0.62, 0.85], receive: [1.08, 0.92, 0.85], light: [1.15, 0.88, 0.90], mid: [0.96, 1.08, 1.05], king: [0.90, 1.22, 1.25]};
     const TRIM = {sfx: 0.5, ui: 0.7};   /* 出口のトリム（§5.3 の 0.25 から、前の音と同じ大きさに合わせて測って決めた値。v2.1 §5.3） */
-    const ENUM = {sfxProfile: ["noto", "urushi", "chashitsu", "legacy"], jingleStyle: ["tsuzumi", "suzu", "hyoshigi"], uiSoundStyle: ["koto", "mokkin", "minimal"], bgmStyle: ["off", "ambient", "iki", "zen"], ambStyle: ["off", "sea", "rain", "night"]};
+    const ENUM = {sfxProfile: ["noto", "urushi", "chashitsu", "legacy"], jingleStyle: ["tsuzumi", "suzu", "hyoshigi"], uiSoundStyle: ["koto", "mokkin", "minimal"], bgmStyle: ["off", "ambient", "iki", "zen"], ambStyle: ["off"]};
     const DEF = {sfxProfile: "noto", jingleStyle: "tsuzumi", uiSoundStyle: "koto", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true};
     const SEAT_POS = {front: [0, 14000, 1], left: [-0.55, 7200, 0.88], right: [0.55, 7200, 0.88], back: [0, 4200, 0.72]};
     function mulberry32(a) { return function () { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -29777,7 +29777,7 @@ if (typeof document !== "undefined") (() => {
     ["haptics", "b", null, "s-haptics"],
     ["sound", "b", null, "s-sound"],
     ["sfxProfile", "s", null, "s-sfxprof"], ["jingleStyle", "s", null, "s-jingle"], ["volSfx", "n", null, "s-volsfx"], ["stereoPan", "b", null, "s-span"],
-    ["bgmStyle", "s", null, "s-bgm"], ["ambStyle", "s", null, "s-amb"], ["volBgm", "n", null, "s-volbgm"], ["volAmb", "n", null, "s-volamb"], ["revWet", "n", null, "s-revwet"], ["bgmReactive", "b", null, "s-bgmreact"],
+    ["bgmStyle", "s", null, "s-bgm"], ["volBgm", "n", null, "s-volbgm"], ["revWet", "n", null, "s-revwet"], ["bgmReactive", "b", null, "s-bgmreact"],
     ["sigEcho", "b", null, "s-sigecho"],
     ["wakeLock", "b", null, "s-wakelock"],
     ["cud", "b", null, "s-cud"],
@@ -33835,6 +33835,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.21", d: "2026-12-19", tag: "", tagJa: "安定", t: "環境音をやめました", p: [
+      "調整の音の欄から、環境音（海風・雨・夜）とその大きさをなくしました。前に選んでいた場合も鳴りません。",
+      "音楽・効果音・響きはそのままです。"]},
     {v: "v250.20", d: "2026-12-19", tag: "", tagJa: "安定", t: "音楽の低い音が鳴り続けないようにしました", p: [
       "対局中の音楽（間・粋・静）で、低い音がずっと鳴り続けていたのをやめました。",
       "終盤に張りつめる時は、短く消える音を少しだけ足します。"]},
@@ -35091,9 +35094,7 @@ if (typeof document !== "undefined") (() => {
             <label class="toggle"><input type="checkbox" id="s-span" ${app.cfg.stereoPan !== false ? "checked" : ""}>
               <span>席の向きで音を左右に<span class="desc">2D の盤面で、打った席の向き（左・右・奥）に合わせて音を寄せます。3D の盤面では真ん中です（既定ON）。</span></span></label>
             <label class="snd-row">音楽 <select id="s-bgm">${[["off", "なし"], ["ambient", "間（ゆったり）"], ["iki", "粋（拍のある）"], ["zen", "静（とても静か）"]].map(o => `<option value="${o[0]}" ${SND.cfgOf(app.cfg).bgmStyle === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
-            <label class="snd-row">環境音 <select id="s-amb">${[["off", "なし"], ["sea", "海風"], ["rain", "雨"], ["night", "夜"]].map(o => `<option value="${o[0]}" ${SND.cfgOf(app.cfg).ambStyle === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
             <label class="snd-row">音楽の大きさ <input type="range" id="s-volbgm" min="0" max="100" step="5" value="${SND.cfgOf(app.cfg).volBgm}" aria-valuetext="${SND.cfgOf(app.cfg).volBgm}"></label>
-            <label class="snd-row">環境音の大きさ <input type="range" id="s-volamb" min="0" max="100" step="5" value="${SND.cfgOf(app.cfg).volAmb}" aria-valuetext="${SND.cfgOf(app.cfg).volAmb}"></label>
             <label class="snd-row">響き（残響の量） <input type="range" id="s-revwet" min="0" max="35" step="1" value="${SND.cfgOf(app.cfg).revWet}" aria-valuetext="${SND.cfgOf(app.cfg).revWet}%"></label>
             <label class="toggle"><input type="checkbox" id="s-bgmreact" ${app.cfg.bgmReactive !== false ? "checked" : ""}>
               <span>局面に合わせて音楽を変える<span class="desc">残りの枚数や点の差など、みんなに見えている事だけで、終盤に音楽を少し張りつめた形にします（既定ON・音楽が「なし」の時は働きません）。</span></span></label>
@@ -35132,7 +35133,7 @@ if (typeof document !== "undefined") (() => {
     wireCoachTier("s"); syncCoachTierUI("s"); perfSegWire(m);
     { const tb = /** @type {HTMLElement|null} */ (m.querySelector("#s-sndtry")), vr = /** @type {HTMLInputElement|null} */ (m.querySelector("#s-volsfx"));   /* v250.18 SE §12.2: 試聴は押した時だけ・その場の選びで鳴らす（保存は閉じる時） */
       if (vr) vr.oninput = () => { vr.setAttribute("aria-valuetext", vr.value); };
-      ["s-volbgm", "s-volamb", "s-revwet"].forEach(id => { const e = /** @type {HTMLInputElement|null} */ (m.querySelector("#" + id)); if (e) e.oninput = () => { e.setAttribute("aria-valuetext", e.value + (id === "s-revwet" ? "%" : "")); }; });   /* v250.19 SM: 数を読み上げる */
+      ["s-volbgm", "s-revwet"].forEach(id => { const e = /** @type {HTMLInputElement|null} */ (m.querySelector("#" + id)); if (e) e.oninput = () => { e.setAttribute("aria-valuetext", e.value + (id === "s-revwet" ? "%" : "")); }; });   /* v250.19 SM: 数を読み上げる */
       if (tb) tb.onclick = () => { try { const sv = {sfxProfile: app.cfg.sfxProfile, jingleStyle: app.cfg.jingleStyle, volSfx: app.cfg.volSfx, stereoPan: app.cfg.stereoPan}, pv = (/** @type {HTMLSelectElement|null} */ (m.querySelector("#s-sfxprof")) || {value: sv.sfxProfile}).value, jv = (/** @type {HTMLSelectElement|null} */ (m.querySelector("#s-jingle")) || {value: sv.jingleStyle}).value;
         app.cfg.sfxProfile = pv; app.cfg.jingleStyle = jv; app.cfg.volSfx = vr ? +vr.value : sv.volSfx; sound.enable(); sound.vol();
         sound.preview("attack", {attackClass: "mid"}); setTimeout(() => sound.preview("bury"), 260); setTimeout(() => sound.preview("attack", {attackClass: "king"}), 520); setTimeout(() => sound.preview("win"), 900);
