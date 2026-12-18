@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-eZisBvxx0Meh0bKCCYsgEUio4V6MJllW5qpWbu3QnAM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-jmZ0gJX1rsH0WJeLC9hx5qPESqpShyxAhPe0WvvSDOU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3065,7 +3065,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.9 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.9</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.10 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.10</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -24825,13 +24825,13 @@ if (typeof document !== "undefined") (() => {
     ctx.fillText(VVO.CREDIT, w / 2, cy, mw); ctx.fillText(VTC.CREDIT, w / 2, cy + cs * 1.4, mw);
     return R;
   }
-  function vidTcCompose(ctx, w, h, C, T, t, s, mode, card) {
+  function vidTcCompose(ctx, w, h, C, T, t, s, mode, card, calm) {
     if (!T || !VTC.img || mode === "off") { vidVoCredit(ctx, w, h); return null; }
     if (card || (s && (s.q || s.hdr || s.sum))) { VTC.diag.full++; vidVoCredit(ctx, w, h); return null; }
     if (!VTC.sc) { VTC.sc = document.createElement("canvas"); VTC.sx = VTC.sc.getContext("2d"); }
     if (VTC.sc.width !== w || VTC.sc.height !== h) { VTC.sc.width = w; VTC.sc.height = h; }
     VTC.sx.setTransform(1, 0, 0, 1, 0, 0); VTC.sx.globalAlpha = 1; VTC.sx.drawImage(ctx.canvas, 0, 0, w, h, 0, 0, w, h);
-    const st = vidTcSample(T, t, mode, !!(app.cfg && app.cfg.reduceMotion));
+    const st = vidTcSample(T, t, mode, calm == null ? _flipReduced() : !!calm);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     const R = vidTcRects(w, h), c = R.content;
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
@@ -26667,7 +26667,7 @@ if (typeof document !== "undefined") (() => {
       if (o.hud) vidHud(ctx, w, h, C, recs[s.ri], s, o, t - s.t0);   /* v249.32 HD */
       if (s.q || s.ans || s.hdr || s.sum || s.ai) vidQuizDraw(ctx, w, h, C, s, t - s.t0);   /* v249.31 QZ */
       if (o.card && t < VCARD.MS) vidCard(ctx, w, h, C, o.card, t);   /* v249.29 TC */
-      if (o.vo) vidTcCompose(ctx, w, h, C, o.tc || null, t, s, o.tcMode || "off", !!(o.card && t < VCARD.MS));   /* v249.10 VV */
+      if (o.vo) vidTcCompose(ctx, w, h, C, o.tc || null, t, s, o.tcMode || "off", !!(o.card && t < VCARD.MS), !!o.calm);   /* v249.10 VV */
       const fr = new VideoFrame(cv, {timestamp: Math.round(f * fus), duration: Math.round(fus)});
       try { ve.encode(fr, {keyFrame: f % GOP === 0}); } finally { fr.close(); }
       while (ve.encodeQueueSize > 4 && !err) await new Promise(r => setTimeout(r, 4));
@@ -26868,7 +26868,7 @@ if (typeof document !== "undefined") (() => {
   /* v249.22 SP: 棋譜プレイヤー（観戦の操作の整理・設計書 v1.1 §5〜§7・§11 の段階 A）。終わった局の記録を、動画と同じ時間割（vidPlan）と 1 コマの描き方（vid2dTick）で、
      1 つの論理時刻 t（ms）から描く。再生中だけ実時間の差に速さを掛けて t を進める（描いた回数で手を進めない）。開いた時は止まっている。
      手送りは 1 アクション＝1 手。確定点 k（k 手を当て終えた所）と「第 j 手の区切りの中」を分けて持つ（§6.3）。動画の書き出し（showVideoModal）とは別で、棋譜・成績・学習・対局には触れない。 */
-  const SP = {RATES: [0.5, 1, 1.5, 2], DT_MAX: 250};
+  const SP = {RATES: [0.5, 1, 1.5, 2], DT_MAX: 250, WAKE_MS: 1500};
   let _spMem = null, _spCur = null;   /* _spMem: 同じ棋譜を開き直した時の位置と表示（ページを開いている間だけ）・_spCur: 開いているプレイヤー */
   function spSeatOf(rec) { return rec && G.SEATS.includes(rec.humanSeat) ? rec.humanSeat : null; }
   function spVisInit(rec) {   /* §9.1: 記録に自分の席があればその席だけ公開・無ければ全員隠す。全公開は自分で選ぶ。終局後の公開と // の字幕は既定で切 */
@@ -26946,7 +26946,7 @@ if (typeof document !== "undefined") (() => {
     _spCur = P;
     const say = t => { const e = q("#sp-live"); if (e) e.textContent = t; };
     const segOf = () => P.plan.seg[spSegAt(P.plan, P.t)];
-    const spTcOn = () => P.tc !== "off" && P.style === "3d" && P.voice === "pack" && P.rate === 1 && P.vis.note === "cm" && !!VVO.hd;
+    const spTcOn = () => P.tc !== "off" && P.style === "3d" && P.voice === "pack" && P.rate === 1 && P.vis.note === "cm" && !!VVO.hd && !P.aud.mute;
     const spTcPrep = () => { const plan = P.plan; if (P.tcT || P.tcBusy === plan) return; P.tcBusy = plan;
       vidVoPrep(plan).then(() => vidTcLoad()).then(ok => { if (P.dead || plan !== P.plan) return; P.tcT = ok ? vidTcPrepare(plan) : null; if (P.tcT && !P.playing) draw(); }, () => {}); };
     const draw = () => {
@@ -26984,7 +26984,10 @@ if (typeof document !== "undefined") (() => {
     const pause = () => { if (!P.playing) return; P.playing = false; P.rev++; stopClock(); if (P.onPause) P.onPause(); ui(); };
     const tick = now => {
       P.raf = 0; if (!P.playing || P.dead) return;
-      { const an = P.aud.an; if (an && P.ac && P.ac.state === "running" && P.rate === 1) P.t = Math.max(P.t, an.t + (P.ac.currentTime - an.ac) * 1000); else P.t += Math.max(0, Math.min(SP.DT_MAX, now - P.last)) * P.rate; } P.last = now;   /* 止まっていた間の時間を一度に進めない */
+      { const A = P.aud, an = A.an;
+        if (A.prep) { P.last = now; P.raf = requestAnimationFrame(tick); return; }
+        if (an && P.rate === 1) { if (P.ac && P.ac.state === "running") P.t = Math.max(an.t, an.t + (P.ac.currentTime - an.ac) * 1000); else { pause(); draw(); say("音が止まったので、再生を止めました。「再生」を押すと、同じ所から続きます。"); return; } }
+        else P.t += Math.max(0, Math.min(SP.DT_MAX, now - P.last)) * P.rate; } P.last = now;   /* 止まっていた間の時間を一度に進めない */
       if (P.t >= P.plan.total) { P.t = P.plan.total; P.playing = false; P.rev++; draw(); if (P.onPause) P.onPause();
         if (P.cont && P.ri < P.recs.length - 1) { setGame(P.ri + 1); play(); return; }
         say("局の終わりです。"); ui(); return; }
@@ -27076,28 +27079,32 @@ if (typeof document !== "undefined") (() => {
         : P.voice === "pack" ? (VVO.hd ? "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。" : VVO.bad || !scHttp ? "声のデータを読めなかったので、字幕だけです。" : "声のデータを読み込んでいます（約 7 MB・初めの 1 回だけ）…")
         : vidSayVoices().length ? "端末の読み上げは、この画面で聞くための物です（動画には入りません）。" : "この端末には日本語の読み上げの声がありません（字幕だけです）。";
     }
-    const audStop = () => { const A = P.aud; A.gen++; A.an = null; A.src.forEach(x => { try { x.stop(); x.disconnect(); } catch { A.gen += 0; } }); A.src = []; if (A.g) { try { A.g.disconnect(); } catch { /* 外れていても続ける */ } A.g = null; } A.n = 0; A.vo = 0;
+    const audStop = () => { const A = P.aud; A.gen++; A.an = null; A.prep = false; A.mute = false; A.src.forEach(x => { try { x.stop(); x.disconnect(); } catch { A.gen += 0; } }); A.src = []; if (A.g) { try { A.g.disconnect(); } catch { /* 外れていても続ける */ } A.g = null; } A.n = 0; A.vo = 0;
       if (P.voice === "say") { try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch { /* 声の口が無い端末 */ } } };
-    const voGo = gen => {   /* 声のパックを今の位置から並べる。途中の部品は止めた所から鳴らす */
+    const voGo = (gen, sfxGo) => {   /* 声のパックを今の位置から並べる。途中の部品は止めた所から鳴らす */
       const A = P.aud;
-      return Promise.resolve(VVO.hd || vidVoLoad()).then(() => vidVoPrep(P.plan)).then(() => {
+      const wake = () => { const ac = P.ac; return !ac || ac.state === "running" ? 0 : Promise.race([Promise.resolve().then(() => ac.resume()).catch(() => 0), new Promise(r => setTimeout(r, SP.WAKE_MS))]); };
+      const open = msg => { A.prep = false; P.last = performance.now(); say(msg); if (sfxGo) sfxGo(); };
+      return Promise.resolve(VVO.hd || vidVoLoad()).then(() => { if (!P.dead && gen === A.gen && P.playing && VVO.hd && !vidVoJobs(P.plan).length) { replan(); draw(); ui(); } return vidVoPrep(P.plan); }).then(wake).then(() => {
         if (P.dead || gen !== A.gen || !P.playing || !A.g || !voOk() || P.voice !== "pack") return "stale";
+        if (P.ac.state !== "running") { A.mute = true; open("この端末では今は音を出せないので、声なしで再生します。"); return "mute"; }
+        open("");
         const ac = P.ac, now = ac.currentTime, t = P.t; let n = 0;
         vidVoJobs(P.plan).forEach(j => { const ab = VVO.dec.get((j.w ? "b" : "a") + j.k); if (!ab || j.t + ab.duration * 1000 <= t) return;
           const src = ac.createBufferSource(), gg = ac.createGain(); gg.gain.value = VVO.GAIN; src.buffer = ab; src.connect(gg); gg.connect(A.g);
           if (j.t >= t) src.start(now + (j.t - t) / 1000); else src.start(now, (t - j.t) / 1000); A.src.push(src); n++; });
-        A.vo = n; A.an = n ? {ac: now, t} : null; return "ok"; }, () => { voNote(); return "fail"; });
+        A.vo = n; A.an = n ? {ac: now, t} : null; return "ok"; }, () => { if (!P.dead && gen === A.gen && P.playing) { A.mute = true; open("声のデータを読めなかったので、声なしで再生します。"); } voNote(); return "fail"; });
     };
     const audStart = () => {
       audStop(); const A = P.aud, gen = A.gen, t0 = P.t; A.sayLast = t0;
       if (!P.ac) { try { const AC = window.AudioContext || /** @type {any} */ (window).webkitAudioContext; P.ac = AC ? new AC() : null; } catch { P.ac = null; } }
-      const ac = P.ac; if (!ac) return; if (ac.state === "suspended") { try { ac.resume(); } catch { /* 続ける */ } }
-      const g = ac.createGain(); g.connect(ac.destination); A.g = g; const now = ac.currentTime, at = ms => now + (ms - t0) / 1000 / P.rate;
-      if (P.sfx) P.plan.seg.forEach(s => {
+      const ac = P.ac; if (!ac) return; if (ac.state === "suspended") { try { const pr = ac.resume(); if (pr && pr.catch) pr.catch(() => 0); } catch { /* 続ける */ } }
+      const g = ac.createGain(); g.connect(ac.destination); A.g = g;
+      const sfxGo = () => { const t0 = P.t, now = ac.currentTime, at = ms => now + (ms - t0) / 1000 / P.rate; if (P.sfx) P.plan.seg.forEach(s => {
         if (s.kind === "move") { const m = P.rec.moves[s.upto - 1], a = m.action, tl = s.t0 + vidLandMs(a.type, s.base || s.t1 - s.t0, P.style === "3d"); if (tl < t0) return;
           vidSfx(ac, g, a.type, !P.vis.b[m.seat] && a.type === "bury" ? null : a.koma, at(tl)); A.n++; }   /* §9.2: 伏せた席の伏せ駒は駒によらず同じ音 */
-        else if (s.kind === "end" && P.rec.result && P.rec.result.winner && !P.rec.result.draw && s.t0 + 80 >= t0) { vidSfx(ac, g, G.team(P.rec.result.winner) === G.team(P.me) ? "win" : "lose", null, at(s.t0 + 80)); A.n++; } });
-      if (P.voice === "pack" && voOk() && P.vis.note === "cm") voGo(gen);
+        else if (s.kind === "end" && P.rec.result && P.rec.result.winner && !P.rec.result.draw && s.t0 + 80 >= t0) { vidSfx(ac, g, G.team(P.rec.result.winner) === G.team(P.me) ? "win" : "lose", null, at(s.t0 + 80)); A.n++; } }); };
+      if (P.voice === "pack" && voOk() && P.vis.note === "cm") { A.prep = true; say("声を用意しています…"); voGo(gen, sfxGo); } else sfxGo();
     };
     const sayIt = c => { const vs = vidSayVoices(); if (!vs.length) return;   /* 端末の読み上げ（v249.7 と同じ声の選び方）。過ぎた文は読み直さない */
       try { const m = vidSayMain(), o = vs.filter(x => x !== m), u = new SpeechSynthesisUtterance(vidSayText(c.x)), v = c.w === 1 && o.length && !vidSaySel ? o[0] : m;
@@ -27279,14 +27286,13 @@ if (typeof document !== "undefined") (() => {
     const chOn = () => !!(q("#vm-ch") && q("#vm-ch").value === "1"), chRow = () => show("#vm-chrow", !isGif() && !!q("#vm-style") && q("#vm-style").value === "3d");   /* v249.4 FG: 人形の入切は立体の動画だけ */
     const voOk = () => !isGif() && q("#vm-mode").value === "cm" && !!VVO.hd && !(mp4ok && !mp4ok.a);   /* v249.10 VV: 声を入れられる時（AAC を作れない MP4 は段 A のまま） */
     const voOn = () => voOk() && !!(inp("vm-vo") || {}).checked;
-    let tcT = null;
     const pvTcM = {key: "", T: null, busy: ""};
     const tcMode = () => { const e = q("#vm-tc"); return e && !e.disabled ? vidTcModeOf(e.value) : "off"; };
-    const tcNote = () => { const e = q("#vm-tc"), n = q("#vm-tcnote"); if (!e || !n) return; const three = !!q("#vm-style") && q("#vm-style").value === "3d", on = three && voOn() && !VTC.bad; e.disabled = !on;
-      n.textContent = VTC.bad ? "立ち絵の絵を読めなかったので、出せません。" : !three ? "描き方が「立体（3D）」の時だけ出せます。" : !voOn() ? "声を動画に入れる時だけ出せます。" : vidTcModeOf(e.value) === "off" ? "" : "画面の下を立ち絵の帯に使うので、盤面は少し小さくなります。動画に「" + VTC.CREDIT + "」と出ます。"; };
-    const tcPrep = (plan, style) => { tcT = null; if (tcMode() === "off" || style !== "3d") return 0; return vidTcLoad().then(ok => { tcT = ok ? vidTcPrepare(plan) : null; return 0; }); };
+    const tcNote = () => { const e = q("#vm-tc"), n = q("#vm-tcnote"); if (!e || !n) return; const three = !!q("#vm-style") && q("#vm-style").value === "3d", vol = mixOf().v > 0, on = three && voOn() && !VTC.bad && vol; e.disabled = !on;
+      n.textContent = VTC.bad ? "立ち絵の絵を読めなかったので、出せません。" : !three ? "描き方が「立体（3D）」の時だけ出せます。" : !voOn() ? "声を動画に入れる時だけ出せます。" : !vol ? "実況の音量が 0 なので、立ち絵は出しません（選んだ設定は残ります）。" : vidTcModeOf(e.value) === "off" ? "" : "画面の下を立ち絵の帯に使うので、盤面は少し小さくなります。動画に「" + VTC.CREDIT + "」と出ます。"; };
+    const tcPrep = (plan, style) => tcMode() === "off" || style !== "3d" ? Promise.resolve(null) : vidTcLoad().then(ok => (ok ? vidTcPrepare(plan) : null));
     const pvTc = plan => { if (tcMode() === "off") return null; const k = vidTcKey(plan); if (pvTcM.key === k) return pvTcM.T; if (pvTcM.busy === k) return null; pvTcM.busy = k;
-      vidVoPrep(plan).then(() => vidTcLoad()).then(ok => { pvTcM.key = k; pvTcM.T = ok ? vidTcPrepare(plan) : null; pvTcM.busy = ""; if (!dead) vmPvSoon(); }, () => { pvTcM.key = k; pvTcM.T = null; pvTcM.busy = ""; });
+      vidVoPrep(plan).then(() => vidTcLoad()).then(ok => { if (pvTcM.busy !== k) return; pvTcM.key = k; pvTcM.T = ok ? vidTcPrepare(plan) : null; pvTcM.busy = ""; if (!dead) vmPvSoon(); }, () => { if (pvTcM.busy !== k) return; pvTcM.key = k; pvTcM.T = null; pvTcM.busy = ""; });
       return null; };
     const mixOf = () => { const r1 = q("#vm-vvol"), r2 = q("#vm-svol"); return {v: r1 ? Math.max(0, Math.min(1.5, +r1.value / 100)) : 1, s: r2 ? Math.max(0, Math.min(1.5, +r2.value / 100)) : 0.8}; };   /* v249.28 MX */
     const vmFrom = () => { const r = q("#vm-range"); return one && r ? vidFromOf(one, r.value, pre && pre.here) : 0; };   /* v249.29 SC */
@@ -27302,7 +27308,7 @@ if (typeof document !== "undefined") (() => {
       vmPvSoon();   /* v249.30 PV */   /* v249.10 VV: 実況と解説を選んだら声のパックを読む */
       if (q("#vm-mode").value === "cm" && !isGif() && !VVO.hd && !VVO.p && !VVO.bad) { if (/^https?:$/.test(location.protocol)) vidVoLoad().then(() => { if (!dead) est(); }, () => { if (!dead) est(); }); else { VVO.bad = true; est(); } } };   /* v243.5 LN */
     { const vb = inp("vm-vo"); if (vb) vb.addEventListener("change", est); }
-    { const te = q("#vm-tc"), sy = q("#vm-style"); if (te) te.addEventListener("change", () => { tcNote(); vmPvSoon(); }); if (sy) sy.addEventListener("change", tcNote); }   /* v249.10 VV */
+    { const te = q("#vm-tc"), sy = q("#vm-style"), vv = q("#vm-vvol"); if (te) te.addEventListener("change", () => { tcNote(); vmPvSoon(); }); if (sy) sy.addEventListener("change", tcNote); if (vv) vv.addEventListener("input", () => { tcNote(); vmPvSoon(); }); }   /* v249.10 VV */
     q("#vm-speed").onchange = est; q("#vm-mode").addEventListener("change", est); q("#vm-vis").addEventListener("change", est); q("#vm-view").addEventListener("change", est); q("#vm-kind").onchange = () => { est(); show("#vm-asprow", !isGif()); show("#vm-fpsrow", !isGif()); show("#vm-stylerow", !isGif()); show("#vm-mixrow", !isGif()); chRow(); };
     { const dnRow = () => show("#vm-densrow", q("#vm-mode").value === "cm"); q("#vm-mode").addEventListener("change", dnRow); dnRow(); const dn = q("#vm-dens"); if (dn) dn.addEventListener("change", est); }   /* v249.28 DN */
     let vmPvT = 0, pvK2 = null;   /* v249.30 PV: 下見はまとめて 1 度（設定を続けて変えた時） */
@@ -27312,15 +27318,15 @@ if (typeof document !== "undefined") (() => {
     const xfixPaint = () => { const over = !isGif() && pvPlan().total > VID.X_MAX, cmOn = q("#vm-mode").value === "cm", rg = q("#vm-range");
       show("#vm-xfix", over); show("#vm-xlate", over && !!rg && rg.value === "all"); show("#vm-xcine", over && cmOn && (q("#vm-dens") || {}).value !== "cine"); show("#vm-xfast", over && q("#vm-speed").value !== "fast"); };
     const pvPaint = () => { const bx = q("#vm-pvbox"), cv = q("#vm-pv"), sl = q("#vm-pvk"); if (!bx || !cv || !sl || !bx.open) return;
-      const v = visOf(), plan = pvPlan(), sg = plan.seg; sl.max = String(sg.length - 1); const i = Math.max(0, Math.min(sg.length - 1, +sl.value || 0)), s = sg[i], tt = s.t1 - 1;
+      const v = visOf(), plan = pvPlan(), sg = plan.seg; sl.max = String(sg.length - 1); const i = Math.max(0, Math.min(sg.length - 1, +sl.value || 0)), s = sg[i], tcP = !isGif() && voOn() && tcMode() !== "off" && !!s.vo && !(s.q || s.hdr || s.sum), tt = tcP ? Math.min(s.t1 - 1, s.t0 + s.vo.a0 + Math.min(400, (s.vo.ms || 0) / 2)) : s.t1 - 1;
       const lay = vidLayout(isGif() ? "x" : (q("#vm-asp") || {}).value || "x"); if (cv.width !== lay.w || cv.height !== lay.h || !pvK2) { cv.width = lay.w; cv.height = lay.h; pvK2 = vid2dKeep(lay.w, lay.h); }
       const ctx = cv.getContext("2d"), C = vidColors(), three = !isGif() && !!q("#vm-style") && q("#vm-style").value === "3d" && vid3dInit(); let how = three ? "立体" : "平面";
       if (three) { try { vid3dPaint(ctx, C, lay, recs, s, {me, redact: v, ch: chOn(), cam: vmCam, noAuto: vmNoAuto}, tt - s.t0, s.base || s.t1 - s.t0, Math.min(1, tt / plan.total)); } catch { how = "平面（立体で描けなかった）"; pvK2.si = -1; vid2dTick(ctx, C, lay, recs, s, {me, redact: v}, pvK2, i, tt, plan.total); } }
       else { pvK2.si = -1; vid2dTick(ctx, C, lay, recs, s, {me, redact: v}, pvK2, i, tt, plan.total); }
-      if (hudOn()) vidHud(ctx, lay.w, lay.h, C, recs[s.ri], s, {me, redact: v}, 0);   /* v249.32 HD */
+      if (hudOn()) vidHud(ctx, lay.w, lay.h, C, recs[s.ri], s, {me, redact: v}, tcP ? tt - s.t0 : 0);   /* v249.32 HD */
       if (s.q || s.ans || s.hdr || s.sum || s.ai) vidQuizDraw(ctx, lay.w, lay.h, C, s, s.q ? VQUIZ.LEAD + 200 : 0);   /* v249.31 QZ: 下見は「3」の所 */
       const card = !isGif() && i === 0 && !!(inp("vm-card") || {}).checked; if (card) vidCard(ctx, lay.w, lay.h, C, vidCardOf(recs, me, vidVis(v), vmFrom()), 0);
-      if (!isGif() && voOn()) { vidTcCompose(ctx, lay.w, lay.h, C, three && how === "立体" ? pvTc(plan) : null, s.vo ? s.t0 + s.vo.a0 + Math.min(400, (s.vo.ms || 0) / 2) : tt, s, tcMode(), card); if (three && pvTcM.busy) how += "・立ち絵を準備中"; }
+      if (!isGif() && voOn()) { vidTcCompose(ctx, lay.w, lay.h, C, three && how === "立体" ? pvTc(plan) : null, tt, s, tcMode(), card); if (three && pvTcM.busy) how += "・立ち絵を準備中"; else if (tcP) how += "・声の出ている所"; }
       const r = recs[s.ri], wh = s.kind === "intro" ? (s.from ? "第" + s.from + "手のあと" : "配られた所") + (card ? "（タイトルカード）" : "") : s.kind === "end" ? "結果" : s.q ? "第" + (s.q.k + 1) + "手の問い（3 秒数える）" : "第" + s.upto + "手";
       const t = q("#vm-pvt"); if (t) t.textContent = (recs.length > 1 ? "第" + (r.gameNo || 1) + "局の" : "") + wh + "・" + mmss(s.t0) + "／" + mmss(plan.total) + "・" + how; };
     const cueLab = (ri, kind, upto) => (recs.length > 1 ? "第" + (recs[ri].gameNo || 1) + "局 " : "") + (kind === "intro" ? "始め" : kind === "end" ? "結果" : "第" + upto + "手");
@@ -27403,26 +27409,27 @@ if (typeof document !== "undefined") (() => {
       const wantSnd = !!(q("#vm-snd") && q("#vm-snd").checked), my0 = job;
       busy = true; stat("動画を作る用意をしています…");
       const lay = vidLayout(q("#vm-asp") ? q("#vm-asp").value : "x"), fps = q("#vm-fps") && q("#vm-fps").value === "60" ? 60 : VID.FPS, style = q("#vm-style") && q("#vm-style").value === "3d" && vid3dInit() ? "3d" : "2d";   /* v247.23 VB */
-      Promise.all([cfgP, style === "3d" ? vid3dChLoad() : null, vo ? vidVoPrep(plan).then(() => tcPrep(plan, style), () => 0) : null]).then(r => r[0]).then(c => (c && (lay.asp !== "x" || fps !== VID.FPS) ? vidMp4Cfg(true, lay.w, lay.h, fps).catch(() => null) : c)).then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan, lay, fps, style, vo); else rtGo(wantSnd, redact, plan, C, lay, style, vo); });   /* v243.2 MP4 */
+      const tj = {T: null, mode: tcMode(), calm: _flipReduced(), v: mixOf().v};
+      Promise.all([cfgP, style === "3d" ? vid3dChLoad() : null, vo ? vidVoPrep(plan).then(() => tcPrep(plan, style)).catch(() => null) : null]).then(r => { tj.T = r[2] || null; return r[0]; }).then(c => (c && (lay.asp !== "x" || fps !== VID.FPS) ? vidMp4Cfg(true, lay.w, lay.h, fps).catch(() => null) : c)).then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan, lay, fps, style, vo, tj); else rtGo(wantSnd, redact, plan, C, lay, style, vo, tj); });   /* v243.2 MP4 */
     };
     /* v243.2 MP4: WebCodecs で 1 コマずつ作り、普通の MP4（H.264・AAC）に詰める。再生より短く済む */
-    const mp4Go = (c, wantSnd, redact, plan, lay, fps, style, vo) => {
+    const mp4Go = (c, wantSnd, redact, plan, lay, fps, style, vo, tj) => {
       const cv = q("#vm-cv"), my = job, cfg = {v: c.v, a: wantSnd || vo ? c.a : null};
       cv.width = c.v.width; cv.height = c.v.height; show("#vm-cv", true); busy = true;
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (my === job && busy) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       stat("動画を作っています…");
-      vidMp4(recs, plan, {me, redact, cv, cfg, lay, fps, style, ch: style === "3d" && chOn(), cam: vmCam, noAuto: vmNoAuto, sfx: wantSnd, vo: !!(vo && cfg.a), mix: mixOf(), hud: hudOn(), card: vmCard, tc: vo && cfg.a && style === "3d" && mixOf().v > 0 ? tcT : null, tcMode: tcMode(), dead: () => dead || my !== job}, p => { const bar = q("#vm-bar"); if (bar && my === job) bar.value = p; })
+      vidMp4(recs, plan, {me, redact, cv, cfg, lay, fps, style, ch: style === "3d" && chOn(), cam: vmCam, noAuto: vmNoAuto, sfx: wantSnd, vo: !!(vo && cfg.a), mix: mixOf(), hud: hudOn(), card: vmCard, tc: vo && cfg.a && style === "3d" && tj && tj.v > 0 ? tj.T : null, tcMode: tj ? tj.mode : "off", calm: !!(tj && tj.calm), dead: () => dead || my !== job}, p => { const bar = q("#vm-bar"); if (bar && my === job) bar.value = p; })
         .then(r => { if (r && my === job && vo && !r.snd) sayCues = vidSayCues(recs, plan); if (r && my === job) done(r.blob, "video/mp4", (vo && r.snd ? VVO.NOTE : "") + (cfg.a ? "X などにそのまま上げられる形（H.264・AAC）です。" : wantSnd ? "このブラウザでは駒の音を入れられないので、音なしの MP4（H.264）です。" : "X などにそのまま上げられる形（H.264）です。")); },
           () => { if (my !== job) return; mp4ok = null; cfgP = Promise.resolve(null); backToOpt("この端末では MP4 を作れませんでした。もう一度「作る」を押すと、別の作り方（再生と同じだけ時間が掛かります）で作ります。"); });
     };
     /* v243.1 の作り方: 録画の機能（MediaRecorder）で、再生と同じ時間を掛けて録る。WebCodecs が無いブラウザで使う */
-    const rtGo = (wantSnd, redact, plan, C, lay, style, vo) => {
+    const rtGo = (wantSnd, redact, plan, C, lay, style, vo, tj) => {
       lay = lay || vidLayout("x");   /* v247.23 VB: 形は選べる・コマは 30 */
       const cv = q("#vm-cv"), pw = lay.w, phh = lay.h;
       cv.width = pw; cv.height = phh; const ctx = cv.getContext("2d");
       const k2 = vid2dKeep(pw, phh);   /* v247.27 V6 */
       let adest = null;
-      if (wantSnd || vo) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") actx.resume(); } catch { actx = null; adest = null; } }
+      if (wantSnd || vo) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") { const pr = actx.resume(); if (pr && pr.catch) pr.catch(() => 0); } } catch { actx = null; adest = null; } }
       if (vo && !adest) sayCues = vidSayCues(recs, plan);   /* v249.10 VV: 声を録れない時は段 A に戻す */
       const mime = vidMime(!!adest), chunks = [];
       try { stream = cv.captureStream(VID.FPS); if (adest) adest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
@@ -27436,11 +27443,11 @@ if (typeof document !== "undefined") (() => {
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (mr === mr0) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       show("#vm-cv", true);
       stat("作っています…（約 " + Math.round(plan.total / 1000) + " 秒）");
-      let si = -1, tcA0 = null, tcRan = false; const T0 = performance.now();
+      let si = -1, tcA0 = null, tcRan = false; const T0 = performance.now(), tcJ = (tj && tj.T) || null, tcM = tj ? tj.mode : "off", tcCalm = !!(tj && tj.calm), sync = !!vo && !!adest && !!tcJ && style === "3d" && tcM !== "off" && !!tj && tj.v > 0;
       const tick = () => {
         if (!cv.isConnected) { cleanup(); return; }   /* 窓がほかの窓に替わった時 */
-        if (tcA0 != null) { if (actx.state === "running") tcRan = true; else if (tcRan || performance.now() - T0 > 3000) { backToOpt("音の再生が止まったので、動画を作るのを止めました。もう一度「作る」を押してください。"); return; } }
-        const t = tcA0 != null ? Math.max(0, (actx.currentTime - tcA0) * 1000) : performance.now() - T0;
+        if (sync) { if (tcA0 != null && actx.state === "running") tcRan = true; else if (tcRan || performance.now() - T0 > 3000) { backToOpt("音の再生が止まったので、動画を作るのを止めました。もう一度「作る」を押してください。"); return; } }
+        const t = sync ? (tcA0 != null ? Math.max(0, (actx.currentTime - tcA0) * 1000) : 0) : performance.now() - T0;
         if (t >= plan.total) { if (timer) { clearInterval(timer); timer = null; } try { mr.stop(); } catch (e) { backToOpt("動画を作る途中で止まりました。"); } return; }
         let i = Math.max(si, 0); while (i < plan.seg.length - 1 && t >= plan.seg[i].t1) i++;
         const s = plan.seg[i];
@@ -27449,19 +27456,19 @@ if (typeof document !== "undefined") (() => {
           if (hudOn()) vidHud(ctx, pw, phh, C, recs[s.ri], s, {me, redact}, t - s.t0);   /* v249.32 HD */
           if (s.q || s.ans || s.hdr || s.sum || s.ai) vidQuizDraw(ctx, pw, phh, C, s, t - s.t0);   /* v249.31 QZ */
           if (vmCard && t < VCARD.MS) vidCard(ctx, pw, phh, C, vmCard, t);   /* v249.29 TC */
-          if (vo && adest) vidTcCompose(ctx, pw, phh, C, tcA0 != null ? tcT : null, t, s, tcMode(), !!(vmCard && t < VCARD.MS));   /* v249.10 VV */
+          if (vo && adest) vidTcCompose(ctx, pw, phh, C, sync ? tcJ : null, t, s, tcM, !!(vmCard && t < VCARD.MS), tcCalm);   /* v249.10 VV */
           const bar3 = q("#vm-bar"); if (bar3) bar3.value = p3; return; }
         si = i; const p = Math.min(1, t / plan.total);
         try { vid2dTick(ctx, C, lay, recs, s, {me, redact}, k2, i, t, plan.total); } catch (e) { backToOpt("この記録からは動画を作れませんでした。"); return; }
         if (hudOn()) vidHud(ctx, pw, phh, C, recs[s.ri], s, {me, redact}, t - s.t0);   /* v249.32 HD */
         if (s.q || s.ans || s.hdr || s.sum || s.ai) vidQuizDraw(ctx, pw, phh, C, s, t - s.t0);   /* v249.31 QZ */
         if (vmCard && t < VCARD.MS) vidCard(ctx, pw, phh, C, vmCard, t);   /* v249.29 TC */
-        if (vo && adest) vidTcCompose(ctx, pw, phh, C, tcA0 != null ? tcT : null, t, s, tcMode(), !!(vmCard && t < VCARD.MS));   /* v249.10 VV */   /* v247.27 V6 */   /* v247.22 VA */
+        if (vo && adest) vidTcCompose(ctx, pw, phh, C, sync ? tcJ : null, t, s, tcM, !!(vmCard && t < VCARD.MS), tcCalm);   /* v249.10 VV */   /* v247.27 V6 */   /* v247.22 VA */
         const bar = q("#vm-bar"); if (bar) bar.value = p;
       };
       tick(); if (!mr) return;   /* 最初の 1 コマが描けなかった時は、tick の中で止めてある */
       try { mr.start(); } catch (e) { backToOpt("このブラウザでは動画を作れませんでした。形を GIF にすると作れます。"); return; }
-      if (adest) { try { const sync = !!vo && !!tcT && style === "3d" && mixOf().v > 0, a0 = actx.currentTime + (sync ? 0.1 : 0); const bus = vidMixBus(actx, adest, plan, a0, mixOf(), !!vo && wantSnd); if (wantSnd) vidSfxPlan(actx, bus.s, recs, plan, me, a0, {three: style === "3d", redact}); if (vo) vidVoMix(actx, bus.v, plan, a0); if (sync) tcA0 = a0; }   /* v249.28 MX */ catch { /* 音を出せない端末は音なしで録る */ } }
+      if (adest) { try { const a0 = actx.currentTime + (sync ? 0.1 : 0); const bus = vidMixBus(actx, adest, plan, a0, mixOf(), !!vo && wantSnd); if (wantSnd) vidSfxPlan(actx, bus.s, recs, plan, me, a0, {three: style === "3d", redact}); if (vo) vidVoMix(actx, bus.v, plan, a0); if (sync) tcA0 = a0; }   /* v249.28 MX */ catch { /* 音を出せない端末は音なしで録る */ } }
       timer = setInterval(tick, Math.round(1000 / VID.FPS));
     };
     q("#vm-start").onclick = start;
@@ -33282,6 +33289,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.10", d: "2026-12-18", tag: "", tagJa: "動画", t: "立ち絵と声のずれを直しました", p: [
+      "棋譜の再生で声のパックを使う時、声の用意が済んでから始まるようにしました（始めの声が飛ばなくなります）。途中で音が止まった時は再生も止まり、「再生」で同じ所から続けられます。",
+      "動画の下見と、作った動画で、立ち絵の出方が同じになるようにしました。実況の音量が 0 の時は、下見でも立ち絵を出しません。下見は声の出ている所の画面を見せます。",
+      "作るのを止めてすぐ別の動画を作った時に、前の動画の口の動きが混ざる事が無いようにしました。",
+      "端末の「動きを減らす」設定でも、立ち絵のまばたきと揺れを止めます（口は動きます）。"]},
     {v: "v250.9", d: "2026-12-17", tag: "", tagJa: "動画", t: "3D の動画と棋譜の再生に、実況と解説の立ち絵を出せるようになりました", p: [
       "立体（3D）の動画に声を入れる時、「実況キャラクター（立ち絵）」で、ずんだもん（実況）と四国めたん（解説）の立ち絵を画面の下に出せます。声に合わせて口が動き、まばたきもします。",
       "「話者だけ」は話している人だけ、「2人とも」はいつも 2 人が出ます。既定は「なし」で、今までと同じ動画になります。",
@@ -33425,6 +33437,7 @@ if (typeof document !== "undefined") (() => {
     {v: "v249.10", d: "2026-12-14", tag: "", tagJa: "動画", t: "実況と解説の声（ずんだもん・四国めたん）を動画に入れられるようにしました", p: [
       "動画の説明で「実況と解説」を選ぶと、実況をずんだもん、解説を四国めたんの声で読んだ動画を作ります（VOICEVOX の声・初めの 1 回だけ約 4 MB を読み込みます）。",
       "声の長さに合わせて、1 手ごとの間を決めます。駒の音を切っても声だけ入れられます。動画の右下に「VOICEVOX:ずんだもん・四国めたん」と出ます。",
+      "立ち絵は、実況の音量が 0 の時と、動きを減らす設定の時（まばたきと揺れを止めます）で出方が変わります。棋譜の再生は、声の用意が済んでから始まり、音が止まると再生も止まります。",
       "立体（3D）で声を入れる時は、「実況キャラクター」でずんだもんと四国めたんの立ち絵を画面の下に出せます。声に合わせて口が動き、動画に「立ち絵：坂本アヒル」と出ます（絵は坂本アヒルさんのフリー立ち絵素材です）。"]},
     {v: "v249.9", d: "2026-12-14", tag: "", tagJa: "動画", t: "iPhone で実況の読み上げが聞こえない件を直し、読む声を選べるようにしました", p: [
       "読み上げを入れた時に、端末が消音（マナーモード）でも読み上げが鳴るように、音の種類を「再生」に切り替えます。切ると元に戻ります。",
