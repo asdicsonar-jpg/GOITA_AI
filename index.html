@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-MG2JZ0gju1XeOKibKR6B43BoRsY69Du1hv1pnECLPFo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-uIeJImueclj6/WhQgZhljPDUaGtGM2DxOHRQkIaPCQk=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3073,7 +3073,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.19 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.19</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.20 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.20</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -18233,12 +18233,12 @@ if (typeof document !== "undefined") (() => {
       const V = SND.note(c, M.bgmIn, type, f, t, dur, peak * BGM_TRIM, a); V.gen = M.gen; M.voices.push(V); M.nNote++; }
     function stepSec(ten) { const s = STY[M.style]; return s ? s.st[ten] : 1; }
     function playStep(t, i) {
-      const ten = i % 8 === 0 ? tenNow() : M.ten, sc = ten === 2 ? SCALE.tense : SCALE.calm, r = SND.rng(M.seedM + ":" + i, "bgm"), sp = stepSec(ten);
+      const ten = i % 8 === 0 ? tenNow() : M.ten, sc = ten === 2 ? SCALE.tense : SCALE.calm, r = SND.rng(M.seedM + ":" + i, "bgm");
       if (M.style === "ambient") { if (r() < STY.ambient.p[ten]) note(t, "triangle", sc[Math.floor(r() * 6) % 6], 1.35, 0.16, 0.008); }
       else if (M.style === "iki") { note(t, "triangle", sc[IKI[i % 8]], 0.42, 0.15, 0.008); if (ten > 0 && i % 2 === 0) { const c = ctx; if (c) { const V = SND.wood(c, M.bgmIn, t, 2400, 5, 0.07, 0.025); V.gen = M.gen; M.voices.push(V); } } }
       else if (M.style === "zen") { if (i % 2 === 0) note(t, "sine", sc[Math.floor(r() * 6) % 6], 2.2, 0.11, 0.008); }
-      if (i % 4 === 0) { const d = sp * 3.8, a = Math.min(0.2 + 0.05, d * 0.25);   /* ドローン（D 146.83・late は 220 を控えめに重ねる・入りと抜けは 200 ms 以上か長さの 25%） */
-        note(t, "sine", 146.83, d, ten === 2 ? 0.14 : 0.10, a); if (ten === 2) note(t, "sine", 220, d, 0.05, a); }
+      if (ten === 2 && i % 8 === 4) {   /* v250.20 SD: 低いドローン（D 146.83 の鳴り続ける音）は「ブーと鳴り続けて不快」の声でやめた。終盤（late）だけ 8 歩に 1 度、220 Hz の短く消える音を小さく足す（鳴り続けない） */
+        note(t, "triangle", 220, 0.9, 0.05, 0.02); }
     }
     function tick() {   /* 25 ms ごと・100 ms 先まで予約。遅れて過ぎた歩は捨てる（まとめて鳴らさない） */
       const c = ctx; if (!c || M.style === "off") return; const now = c.currentTime;
@@ -33835,6 +33835,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.20", d: "2026-12-19", tag: "", tagJa: "安定", t: "音楽の低い音が鳴り続けないようにしました", p: [
+      "対局中の音楽（間・粋・静）で、低い音がずっと鳴り続けていたのをやめました。",
+      "終盤に張りつめる時は、短く消える音を少しだけ足します。"]},
     {v: "v250.19", d: "2026-12-18", tag: "", tagJa: "安定", t: "対局に音楽と環境音を足しました（既定は OFF）", p: [
       "調整の効果音の下で、対局中の音楽（間・粋・静）と環境音（海風・雨・夜）を選べるようにしました。どちらも既定は「なし」で、音のファイルは使わずその場で合成します。",
       "「局面に合わせて音楽を変える」を ON にすると、残りの枚数や点の差など、みんなに見えている事だけで終盤の音楽が少し張りつめます。",
