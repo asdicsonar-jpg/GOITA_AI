@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Kg/hN0j1334qpvJzvyJnpUsYuYA+IKBDs08J6bE79nU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-G8zoAt2DDKlDUCBdO3tI+gQFxmgYKQkVQy1eam4LcGA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -908,7 +908,7 @@ body.reviewing #kiriko-fire{display:none!important}
 .koma.k-kyo{color:#a8301a}   /* v248.2 KS: 3.3:1 → 4.7:1 以上 */
 @media (forced-colors:active){.koma.k-ou,.koma.k-kyo{color:CanvasText}}
 /* v248.2 KS: 本物風の竹駒（調整 ③「駒の見た目」）。割った竹をカンナで平らにし皮を削いだ面＝縦の繊維と維管束の点・油の艶、
-   字は彫って墨（香は朱）を入れた形＝上の縁に影・下の縁に光、縁は面取り。裏は竹の皮の面（艶と節）。高コントラストのテーマでは使わない。
+   字は彫って墨（香は朱）を入れた形＝上の縁に影・下の縁に光、縁は面取り。裏は竹の皮の面（艶。v250.23 KB から節の横線は描かない）。高コントラストのテーマでは使わない。
    :where で詳しさを下げてある（攻めた駒の赤・伏せ駒の印などの決まりはそのまま勝つ）。 */
 :where(body.koma-real:not(.theme-hc)) .koma{
   background:var(--koma-rim-r) center/100% 100% no-repeat,
@@ -927,14 +927,11 @@ body.reviewing #kiriko-fire{display:none!important}
 :where(body.koma-real:not(.theme-hc)) .koma.k-kyo{color:#8e2414}
 :where(body.koma-real:not(.theme-hc)) .koma.back,:where(body.koma-real:not(.theme-hc)) .fkoma.bury-hidden{
   background:var(--koma-rim-rb) center/100% 100% no-repeat,
-    linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(40,28,6,.5) 48.5%,rgba(255,236,170,.42) 51%,rgba(0,0,0,0) 54%) 0 30%/100% 200% no-repeat,
     linear-gradient(90deg,rgba(255,255,255,0) 30%,rgba(255,250,215,.32) 45%,rgba(255,255,255,0) 58%),
     repeating-linear-gradient(90deg,rgba(50,36,6,.12) 0 1px,rgba(0,0,0,0) 1px 5px),
     linear-gradient(90deg,#74561e,#a8873c 35%,#bb9c50 50%,#93742f 75%,#62481a);
   color:transparent;text-shadow:none}
 :where(body.koma-real:not(.theme-hc)) .fkoma.bury-hidden{color:rgba(255,240,200,.55)}
-:where(body.koma-real:not(.theme-hc)) .koma.back:nth-child(3n+2),:where(body.koma-real:not(.theme-hc)) .fkoma-pos:nth-child(3n+2) .fkoma.bury-hidden{background-position:center,0 75%,0 0,0 0,0 0}
-:where(body.koma-real:not(.theme-hc)) .koma.back:nth-child(3n),:where(body.koma-real:not(.theme-hc)) .fkoma-pos:nth-child(3n) .fkoma.bury-hidden{background-position:center,0 0,0 0,0 0,0 0}
 /* v248.3 KV: 麻雀牌風（body.koma-mj）・その字をドット絵に（body.koma-mj.koma-dot）・変体字の竹駒（body.koma-real.koma-hen）。
    字の絵 --kg-* は JS（komaGlyApply）が入れる。字の元: ドット＝DotGothic16、変体＝Noto Serif Hentaigana と Noto Serif SC（どれも OFL）。高コントラストのテーマでは使わない。 */
 :where(body.koma-mj:not(.theme-hc)) .koma{
@@ -3073,7 +3070,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.22 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.22</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.23 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.23</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -25962,7 +25959,7 @@ if (typeof document !== "undefined") (() => {
   function komaSty() { const s = app.cfg && app.cfg.komaStyle; return s === "real" || s === "mj" || s === "dot" || s === "hen" ? s : "clear"; }   /* v248.3 KV: 麻雀牌風＝mj・その字をドット絵に＝dot・変体字の竹駒＝hen */   /* v248.2 KS: 駒の見た目（見やすい＝clear・本物風＝real） */
   function vid3dPieceLayers(sty, q) { const S = q === "lite" ? 1 : 2; return {cv: vid3dAtlas(sty, S), w: 128 * S, h: 160 * S}; }
   function vid3dAtlas(sty, S) {   /* 字の絵: 3×3 の升（1 升 128×160）。駒の先が升の上 */
-    /* v248.2 KS: 見やすい（縁・濃い字・香は朱・王は金茶）と本物風（繊維・維管束・面取り・彫った字・裏は皮と節）。sty は komaSty() */
+    /* v248.2 KS: 見やすい（縁・濃い字・香は朱・王は金茶）と本物風（繊維・維管束・面取り・彫った字・裏は皮。v250.23 KB から節の横線なし）。sty は komaSty() */
     S = S || 1; const cv = document.createElement("canvas"); cv.width = 384 * S; cv.height = 640 * S; const c = cv.getContext("2d"); c.setTransform(S, 0, 0, S, 0, 0);
     let sd = 0x2545f491; const rnd = () => { sd = (Math.imul(sd ^ (sd >>> 15), 2246822519) + 0x6d2b79f5) | 0; return ((sd >>> 8) & 0xffff) / 65536; };   /* 決まった乱数（毎回同じ絵） */
     const PG = [[0.5, 0], [0.84, 0.24], [0.9, 1], [0.1, 1], [0.16, 0.24]];   /* 駒の形を升の中の座標で（先が上） */
@@ -25982,7 +25979,7 @@ if (typeof document !== "undefined") (() => {
       } else if (real) {
         c.fillStyle = lin(x, y, x + 128, y, [[0, "#74561e"], [0.35, "#a8873c"], [0.5, "#bb9c50"], [0.75, "#93742f"], [1, "#62481a"]]); c.fillRect(x, y, 128, 160);
         for (let j = 0; j < 30; j++) { const fx = x + rnd() * 128; c.strokeStyle = "rgba(40,30,6," + (0.05 + rnd() * 0.1) + ")"; c.lineWidth = 0.6 + rnd(); c.beginPath(); c.moveTo(fx, y); c.lineTo(fx, y + 160); c.stroke(); }
-        c.fillStyle = lin(x, y + 84, x, y + 100, [[0, "rgba(40,28,6,0)"], [0.45, "rgba(40,28,6,.55)"], [0.6, "rgba(255,236,170,.45)"], [1, "rgba(255,236,170,0)"]]); c.fillRect(x, y + 84, 128, 16);   /* 節 */
+        /* v250.23 KB: ここで描いていた節の横の帯はやめた（Sonar 2026-12-19） */   /* 節 */
         c.fillStyle = lin(x, y, x + 128, y, [[0.3, "rgba(255,250,220,0)"], [0.45, "rgba(255,250,220,.25)"], [0.55, "rgba(255,250,220,0)"]]); c.fillRect(x, y, 128, 160);
       } else {
         c.fillStyle = lin(x, y, x + 128, y + 160, [[0, k ? "#faefd2" : "#6a6432"], [1, k ? "#e8d29e" : "#47431f"]]); c.fillRect(x, y, 128, 160);
@@ -33835,6 +33832,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.23", d: "2026-12-19", tag: "", tagJa: "見た目", t: "本物風の竹駒の裏の横線を消しました", p: [
+      "駒の見た目を「本物風」にした時、駒の裏に出ていた横向きの太い線（竹の節）を消しました。",
+      "試合の画面と 3D の動画の両方で、裏は竹の皮の色と艶だけになります。"]},
     {v: "v250.22", d: "2026-12-19", tag: "", tagJa: "動画", t: "実況の「つる」の言い方を直しました", p: [
       "勝利まであと10点になった時の実況を「いわゆるつるです」から「つっています」「つりました」のように、文に合わせた言い方にしました。",
       "声のデータもその文に合わせて作り直したので、次に声を使う時に 1 回だけ読み込み直します。"]},
@@ -35027,7 +35027,7 @@ if (typeof document !== "undefined") (() => {
               <option value="std" ${vid3dQuality() === "std" ? "selected" : ""}>標準</option>
               <option value="lite" ${vid3dQuality() === "lite" ? "selected" : ""}>軽量</option>
             </select></span></label>
-          <label class="toggle"><span>駒の見た目<span class="desc">見やすい（既定）＝字を濃く大きく・縁を付けて、小さな画面でも見分けやすく。本物風＝竹の繊維と節・彫って墨を入れた字・面取りを再現。麻雀牌風＝白い牌に色の字。ドット絵＝麻雀牌風の字を点で。変体字＝本物風の竹駒の字を変体仮名・変体漢字に。試合の画面と3Dの動画に効きます。</span>
+          <label class="toggle"><span>駒の見た目<span class="desc">見やすい（既定）＝字を濃く大きく・縁を付けて、小さな画面でも見分けやすく。本物風＝竹の繊維・彫って墨を入れた字・面取りを再現。麻雀牌風＝白い牌に色の字。ドット絵＝麻雀牌風の字を点で。変体字＝本物風の竹駒の字を変体仮名・変体漢字に。試合の画面と3Dの動画に効きます。</span>
             <select id="s-komastyle" style="margin-top:4px">
               <option value="clear" ${komaSty() === "clear" ? "selected" : ""}>見やすい</option>
               <option value="real" ${komaSty() === "real" ? "selected" : ""}>本物風</option>
