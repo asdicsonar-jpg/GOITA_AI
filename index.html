@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-pR7bGwEf4VbqFYj4PHygd2WrsTEBwhmgwmbi/m6JAqU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Kg/hN0j1334qpvJzvyJnpUsYuYA+IKBDs08J6bE79nU=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3073,7 +3073,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.21 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.21</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.22 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.22</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -24968,7 +24968,7 @@ if (typeof document !== "undefined") (() => {
     const head = gh.length ? {ty: "GOSHI", pr: 75, a: nc(gh[0]) + "手役の五しの宣言です。", b: "相方と相談して、続けるか配り直すかを決めます。"}
       : need && need.includes(10) ? (t => {
         const my = t === 0, tn = my ? "あなた組" : "相手組";
-        return {ty: "TSURU", pr: 72, a: pick(0, "ts", [tn + "はあと10点、いわゆるつるです。", tn + "、勝利まであと10点のつるに到達しました。"]),
+        return {ty: "TSURU", pr: 72, a: pick(0, "ts", [tn + "はあと10点、つっています。", tn + "はつりました。勝利まであと10点です。"]),
           b: pick(0, "tsb", ["どの駒で上がっても勝ちですが、つるとなかなか勝てないとも言われる勝負所です。", (my ? "相手組" : "あなた組") + "としては、何としてもこの局を止めたいところです。"])}; })(need.indexOf(10))
       : need && need.some(x => x > 10 && x <= 50) ? (t => {
         const my = t === 0, tn = my ? "あなた組" : "相手組", r = need[t];
@@ -25117,7 +25117,7 @@ if (typeof document !== "undefined") (() => {
       if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch { note("この端末では読み上げを使えませんでした。"); }
   }
   /* v249.10 VV: 段 B の声（VOICEVOX:ずんだもん・四国めたん）。字幕の文の部品を前もって作った MP3 のパック（vo.<sha12>.bin）を読み、時間割と MP4 の音に使う */
-  const VVO = {URL: "vo.02c9b7603bca.bin", BYTES: 6882364, SHA256: "02c9b7603bca1f54bb3ed45d065c39d6c102e83e9c66c0d66af6659ded126fbe", MAX_HEAD: 1048576, CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
+  const VVO = {URL: "vo.eb891424e621.bin", BYTES: 6892036, SHA256: "eb891424e62173f0743cc7028ab3646ef3587c179682c76fc5b247953271bf27", MAX_HEAD: 1048576, CREDIT: "VOICEVOX:ずんだもん・四国めたん", GAP: 120, GAPB: 250, GAIN: 1.2, p: null, hd: null, buf: null, off: 0, bad: false, dec: new Map(),
     NOTE: "声は VOICEVOX のずんだもん（実況）と四国めたん（解説）です。動画を上げる時は、説明にも「VOICEVOX:ずんだもん・四国めたん」と書いてください。"};
   function vidVoLoad() {   /* パックを 1 度だけ読む。頭は "GVO1"・u32（頭の JSON の長さ）・JSON {credit, a: {文: [位置, 長さ, ms]}, b: {…}}・MP3 を並べた物 */
     if (!VVO.p) VVO.p = fetch(VVO.URL).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("vo " + r.status)))).then(async b => {
@@ -33835,6 +33835,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.22", d: "2026-12-19", tag: "", tagJa: "動画", t: "実況の「つる」の言い方を直しました", p: [
+      "勝利まであと10点になった時の実況を「いわゆるつるです」から「つっています」「つりました」のように、文に合わせた言い方にしました。",
+      "声のデータもその文に合わせて作り直したので、次に声を使う時に 1 回だけ読み込み直します。"]},
     {v: "v250.21", d: "2026-12-19", tag: "", tagJa: "安定", t: "環境音をやめました", p: [
       "調整の音の欄から、環境音（海風・雨・夜）とその大きさをなくしました。前に選んでいた場合も鳴りません。",
       "音楽・効果音・響きはそのままです。"]},
