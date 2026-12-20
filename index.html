@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-G8zoAt2DDKlDUCBdO3tI+gQFxmgYKQkVQy1eam4LcGA=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-XHS8gzJ07jDokusGxIU/rAJEvgAWeahL0HNnx/Vdhk0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -2687,30 +2687,76 @@ body.theme-kinari #review>#rv-graph+#rv-seek-row{background:rgba(60,48,24,.05)}
 .rv-step:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
 .rv-step-b{position:absolute;top:3px;right:6px;font-size:.62rem;color:var(--kin)}
 .rv-step-b:empty{display:none}
+/* v250.24 RU: ① の見出しを 1 行に（「対局へ戻る」を右へ）。3 ステップのタブは下の枠とつないだ形（丸番号・通過の ✓・→）。学習ハブの .lh-tabs は前の .rv-step のまま */
+#review:is(.rv-s1,.rv-s2) .rv-head{gap:6px}
+#review:is(.rv-s1,.rv-s2) .rv-head .sp{flex:1 1 auto;height:auto;min-width:4px}
+#review:is(.rv-s1,.rv-s2) #rv-open-tag{font-size:.74rem;padding:2px 7px}
+#rv-steps{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);gap:0;align-items:end;margin-bottom:-8px;position:relative;z-index:2}
+#rv-steps .rv-step{min-height:50px;gap:2px;padding:6px 3px 7px;border:1px solid var(--hair2);border-bottom-color:transparent;border-radius:11px 11px 0 0;background:var(--ink0);color:var(--gin)}
+#rv-steps .rv-step:hover:not([aria-selected="true"]){background:var(--ink1);color:var(--kinari)}
+#rv-steps .rv-step[aria-selected="true"]{background:var(--ink2);color:var(--kinari);border-color:var(--kin);border-bottom-color:var(--ink2);box-shadow:inset 0 3px 0 var(--kin);margin-bottom:-1px;padding-bottom:8px;z-index:2}
+#rv-steps .rv-step:focus-visible{outline-offset:-5px}
+#rv-steps .rv-step-row{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%}
+#rv-steps .rv-step-num{width:18px;height:18px;border-radius:999px;flex:none;display:inline-grid;place-items:center;font-size:.66rem;font-weight:700;line-height:1;border:1px solid var(--hair2);color:var(--gin)}
+#rv-steps .rv-step[aria-selected="true"] .rv-step-num{border-color:var(--kin);background:var(--kin);color:#14110b}
+#rv-steps .rv-step.passed .rv-step-num{border-color:var(--aoi);background:var(--aoi-tint);color:var(--aoi)}
+#rv-steps .rv-step-t{font-size:.82rem;font-weight:700;white-space:nowrap;color:inherit}
+#rv-steps .rv-step-sub{font-size:.64rem;font-weight:700;white-space:nowrap;color:var(--gin);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#rv-steps .rv-step[aria-selected="true"] .rv-step-sub,#rv-steps .rv-step-sub.alert{color:var(--kin)}
+#rv-steps .rv-step-sub.ok{color:var(--aoi)}
+.rv-step-arrow{align-self:center;text-align:center;font-size:.8rem;font-weight:700;color:var(--gin);user-select:none;padding-bottom:4px}
+.rv-step-arrow.done{color:var(--kin)}
+#review.rv-new:is(.rv-s1,.rv-s2) :is(#rv-s1,#rv-s2),#review.rv-new.rv-s3>#rv-labbar{background:var(--ink2);border:1px solid var(--kin);border-radius:0 0 12px 12px;padding:10px;position:relative;z-index:1}
+#review.rv-new.rv-s3>#rv-labbar{padding:8px}
 #review:is(.rv-s1,.rv-s2)>:not(.rv-head):not(#rv-steps):not(#rv-s1):not(#rv-s2){display:none!important}
 #review:is(.rv-s1,.rv-s2) .rv-head>:not(#rv-title):not(#rv-open-tag):not(#rv-close):not(.sp){display:none!important}
 #review.rv-new.rv-s3:not(.rv-set) .rv-head>:is(label,#rv-clarity,#rv-share,#rv-report){display:none!important}
 #review.rv-new.rv-s3:not(.rv-set)>#rv-legend{display:none}
 #review.rv-new.rv-s3[data-sub="all"]>#rv-worst,#review.rv-new.rv-s3[data-sub="worst"]>#rv-list{display:none}
 #rv-s1,#rv-s2{display:flex;flex-direction:column;gap:9px;flex:0 0 auto}
-.rv-ban{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--hair2);border-radius:12px;background:var(--ink2)}
-.rv-ban.rv-win{border-color:var(--aoi);background:var(--aoi-tint)}
-.rv-ban-t{font-size:1rem;color:var(--kinari)}
-.rv-ban-s{font-size:.8rem;color:var(--gin)}
-.rv-ban-m{font-size:.74rem;color:var(--gin)}
-.rv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.rv-kpi{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--hair2);border-radius:10px;background:var(--ink2);min-width:0}
-.rv-kpi-l,.rv-kpi-s{font-size:.64rem;color:var(--gin);line-height:1.35}
-.rv-kpi-v{font-size:.95rem;color:var(--kinari);line-height:1.25}
-.rv-kpi.acc{box-shadow:inset 0 2px 0 var(--kin)}
-.rv-kpi.luck.good,.rv-kpi.sync{box-shadow:inset 0 2px 0 var(--aoi)}
-.rv-kpi.luck.bad{box-shadow:inset 0 2px 0 var(--shu)}
+.rv-ban{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--hair2);border-left:4px solid var(--gin);border-radius:11px;background:var(--ink1)}
+.rv-ban.rv-win{border-color:var(--aoi);border-left-color:var(--aoi);background:var(--aoi-tint)}
+.rv-ban.rv-lose{border-color:rgba(224,85,58,.45);border-left-color:var(--shu);background:var(--shu-tint)}
+body.theme-kinari .rv-ban.rv-lose{border-color:rgba(181,60,38,.45)}
+.rv-ban-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rv-ban-t{font-size:1.04rem;color:var(--kinari)}
+.rv-ban-score{font-size:.84rem;font-weight:700;color:var(--kinari);font-variant-numeric:tabular-nums}
+.rv-ban-s{font-size:.78rem;color:var(--gin);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rv-dbl-tag{font-size:.68rem;font-weight:700;color:var(--kin);border:1px solid var(--kin);background:var(--kin-tint);padding:0 7px;border-radius:999px}
+.rv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.rv-kpi{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--hair2);border-radius:10px;background:var(--ink1);min-width:0}
+.rv-kpi-l,.rv-kpi-s{font-size:.72rem;color:var(--gin);line-height:1.35;font-variant-numeric:tabular-nums}
+.rv-kpi-l{font-weight:700}
+.rv-kpi-vrow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.rv-kpi-v{font-size:1.22rem;color:var(--kinari);line-height:1.15;font-variant-numeric:tabular-nums}
+.rv-rank-pill{font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--kin);color:var(--kin);background:var(--kin-tint)}
+.rv-kpi.acc{box-shadow:inset 0 3px 0 var(--kin)}
+.rv-kpi.luck.good,.rv-kpi.sync{box-shadow:inset 0 3px 0 var(--aoi)}
+.rv-kpi.luck.bad{box-shadow:inset 0 3px 0 var(--shu)}
+@media (max-width:420px){.rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-kpis>.rv-kpi:first-child{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px}.rv-kpis>.rv-kpi:first-child .rv-kpi-s{flex:1 1 100%}}
 .rv-line{margin:0;font-size:.82rem;color:var(--kinari);line-height:1.6}
-.rv-nice{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:10px 12px;border:1px solid var(--aoi);border-radius:12px;background:var(--aoi-tint)}
-.rv-nice-h{font-size:.7rem;color:var(--aoi)}
-.rv-nice-t{font-size:.9rem;color:var(--kinari)}
-.rv-nice-w{font-size:.76rem;color:var(--gin)}
+.rv-coach{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border:1px solid var(--hair2);border-left:3px solid var(--kin);border-radius:10px;background:var(--kin-tint)}
+.rv-coach-h{font-size:.7rem;font-weight:700;color:var(--kin);letter-spacing:.05em}
+.rv-coach .rv-line{font-size:.86rem;line-height:1.55}
+.rv-issues{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 11px;border:1px solid var(--hair2);border-radius:10px;background:var(--ink1);font-size:.76rem}
+.rv-issues-lbl{font-weight:700;color:var(--kinari)}
+.rv-issues-tags{display:flex;flex-wrap:wrap;gap:5px}
+.rv-itag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--hair2);color:var(--gin)}
+.rv-itag.solver{border-color:var(--shu);color:var(--shu);background:var(--shu-tint)}
+.rv-itag.lens{border-color:var(--kin);color:var(--kin);background:var(--kin-tint)}
+.rv-itag.ok{border-color:var(--aoi);color:var(--aoi);background:var(--aoi-tint)}
+.rv-nice{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:10px 12px;border:1px solid var(--hair2);border-left:3px solid var(--aoi);border-radius:10px;background:var(--ink1)}
+.rv-nice-h{font-size:.72rem;font-weight:700;color:var(--aoi)}
+.rv-nice-t{font-size:.92rem;color:var(--kinari)}
+.rv-nice-w{font-size:.78rem;color:var(--gin)}
+.rv-nice-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .rv-nice .btn{min-height:44px}
+body.bigtext #rv-steps .rv-step-t{font-size:.9rem}
+body.bigtext #rv-steps .rv-step-sub{font-size:.72rem}
+body.bigtext #rv-s1 :is(.rv-kpi-l,.rv-kpi-s,.rv-coach-h,.rv-itag,.rv-issues,.rv-nice-h){font-size:.84rem}
+body.bigtext #rv-s1 .rv-kpi-v{font-size:1.36rem}
+body.bigtext #rv-s1 :is(.rv-line,.rv-ban-s,.rv-nice-w){font-size:.94rem}
+body.bigtext #rv-s1 :is(.rv-ban-t,.rv-nice-t){font-size:1.14rem}
 .rv-cta{display:flex;flex-direction:column;gap:6px}
 .rv-cta .btn{min-height:48px;width:100%}
 .rv2-prog{font-size:.72rem;color:var(--gin)}
@@ -2823,7 +2869,7 @@ button.lh-crow:focus-visible,.lh-vol:focus-visible,.lh-card:focus-visible{outlin
 .lh-card b{font-size:.84rem}
 .lh-card:disabled{opacity:.55}
 @media (forced-colors:active){.lh-hero,.lh-sec,.lh-rec,.lh-q,.lh-board,.lh-chip,.lh-bar{border:1px solid CanvasText}.lh-bar>i{background:Highlight}button.lh-crow.on{border-color:Highlight}}
-@media (forced-colors:active){.rv-step,.rv-kpi,.rv-ban,.rv-nice,.rv2-ch,.rv-done,.rv2-lock{border:1px solid CanvasText}.rv-step[aria-selected="true"],.rv2-ch.picked,#rv-labbar .btn[aria-pressed="true"]{border-color:Highlight}}
+@media (forced-colors:active){.rv-step,.rv-kpi,.rv-ban,.rv-nice,.rv2-ch,.rv-done,.rv2-lock,.rv-coach,.rv-issues,.rv-itag,.rv-rank-pill,.rv-dbl-tag,#review.rv-new :is(#rv-s1,#rv-s2,#rv-labbar){border:1px solid CanvasText}#rv-steps .rv-step[aria-selected="true"]{border-width:2px}.rv-step[aria-selected="true"],.rv2-ch.picked,#rv-labbar .btn[aria-pressed="true"]{border-color:Highlight}}
 body:not(.theme-hc) #rv-lesson:has(#rv-lesson-actions:not([hidden])){border-color:var(--shu);background:rgba(120,40,28,.22)}
 body.theme-kinari #rv-lesson:has(#rv-lesson-actions:not([hidden])){background:rgba(170,56,36,.07)}
 #rv-lesson .rv-lesson-head{justify-content:space-between}
@@ -3070,7 +3116,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.23 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.23</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.24 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.24</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -3417,9 +3463,11 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
       <button class="btn small" id="rv-share">局面を共有</button>
       <button class="btn small" id="rv-close">対局へ戻る</button></div>
     <div id="rv-steps" role="tablist" aria-label="振り返りの 3 ステップ" hidden>
-      <button type="button" role="tab" class="rv-step" id="rv-step1" data-rvs="1" aria-selected="false" aria-controls="rv-s1" tabindex="-1"><span class="rv-step-n">STEP 1</span><span class="rv-step-t">サマリー</span></button>
-      <button type="button" role="tab" class="rv-step" id="rv-step2" data-rvs="2" aria-selected="false" aria-controls="rv-s2" tabindex="-1"><span class="rv-step-n">STEP 2</span><span class="rv-step-t">分岐点</span><span class="rv-step-b" id="rv-step2-badge"></span></button>
-      <button type="button" role="tab" class="rv-step" id="rv-step3" data-rvs="3" aria-selected="false" aria-controls="rv-list" tabindex="-1"><span class="rv-step-n">STEP 3</span><span class="rv-step-t">詳細ラボ</span></button>
+      <button type="button" role="tab" class="rv-step" id="rv-step1" data-rvs="1" aria-selected="false" aria-controls="rv-s1" tabindex="-1"><span class="rv-step-row"><span class="rv-step-num" id="rv-step1-num" aria-hidden="true">1</span><span class="rv-step-t">サマリー</span></span><span class="rv-step-sub">結果を確認</span></button>
+      <span class="rv-step-arrow" id="rv-arr-12" aria-hidden="true">→</span>
+      <button type="button" role="tab" class="rv-step" id="rv-step2" data-rvs="2" aria-selected="false" aria-controls="rv-s2" tabindex="-1"><span class="rv-step-row"><span class="rv-step-num" id="rv-step2-num" aria-hidden="true">2</span><span class="rv-step-t">分岐点</span></span><span class="rv-step-sub" id="rv-step2-badge"></span></button>
+      <span class="rv-step-arrow" id="rv-arr-23" aria-hidden="true">→</span>
+      <button type="button" role="tab" class="rv-step" id="rv-step3" data-rvs="3" aria-selected="false" aria-controls="rv-list" tabindex="-1"><span class="rv-step-row"><span class="rv-step-num" id="rv-step3-num" aria-hidden="true">3</span><span class="rv-step-t">詳細ラボ</span></span><span class="rv-step-sub">棋譜の全部</span></button>
     </div>
     <section id="rv-s1" role="tabpanel" aria-labelledby="rv-step1" hidden></section>
     <section id="rv-s2" role="tabpanel" aria-labelledby="rv-step2" hidden></section>
@@ -28593,21 +28641,20 @@ if (typeof document !== "undefined") (() => {
       if (typeof v === "number" && isFinite(v)) eq0 = G.team(ref) === myT ? v : 1 - v;
     } catch { eq0 = null; }
     const luckTier = eq0 == null ? null : eq0 >= 0.57 ? "good" : eq0 < 0.43 ? "bad" : "even";
-    let sn = 0, sa = 0, nice = null, niceRank = 9, niceScore = -1, first = -1;
+    let sn = 0, sa = 0, nice = null, niceRank = 9, niceScore = -1, ms = 0, ml = 0;
     for (let i = 0; i < N; i++) {
       if (!rvMine(rec, me, i)) continue;
       const mv = rec.moves[i]; if (mv.forced) continue;
-      if (first < 0) first = i;
       if (!mv.cf) continue;
       if (rvPartnerCtx(rec, me, i)) { sn++; if (mv.cf.agree) sa++; }
-      if (!mv.cf.agree) continue;
+      if (!mv.cf.agree) { if (mv.cf.src === "solver") ms++; else ml++; continue; }
       let rank = 3, score = 0, why = "AI と同じ判断でした。";
       if (mv.cf.src === "solver") { rank = 1; score = solverProofScore(mv); why = "上がりまでの読み切りの手順を保ちました。"; }
       else { const n = rvCandN(rec, i);
         if (n >= 3) { rank = 2; score = n; why = "選べる手が " + n + " 通りある中で、AI と同じ手を選びました。"; } }
       if (rank < niceRank || (rank === niceRank && score > niceScore)) { niceRank = rank; niceScore = score; nice = {i, why}; }
     }
-    if (!nice && first >= 0) nice = {i: first, why: "落ち着いた出だしでした。ここから形を作っています。"};
+    /* v250.24 RU: AI と同じ手が 1 つも無い局はナイスプレーを出さない（前は初手を出していた） */
     const syncRate = sn ? Math.round(100 * sa / sn) : null;
     let outcome = "none", pts = 0;
     if (res && res.draw) outcome = "draw"; else if (res && res.winner) { outcome = G.team(res.winner) === myT ? "win" : "lose"; pts = res.pts || 0; }
@@ -28621,7 +28668,9 @@ if (typeof document !== "undefined") (() => {
     else if (luckTier === "good") line = "配りは有利でした。取りこぼした 1 手を分岐点で確かめましょう。";
     else if (accuracy >= 85) line = "互角の配りで、AI とほぼ同じ判断を続けられました。";
     else line = "互角の配りでした。判断が分かれた手を、分岐点で解き直してみましょう。";
-    return {accuracy, rank: rvRank(accuracy), eq0, luckTier, syncRate, syncN: sn, nicePlay: nice, coachLine: line, outcome, pts, mine, theirs, kv, moves: N, agree: cs.agree, h: cs.h};
+    const won = res && !res.draw && res.winner ? res : null;
+    return {accuracy, rank: rvRank(accuracy), eq0, luckTier, syncRate, syncN: sn, syncOk: sa, nicePlay: nice, coachLine: line, outcome, pts, mine, theirs, kv, moves: N, agree: cs.agree, h: cs.h,
+      winner: won ? won.winner : null, winKoma: won ? (won.koma || null) : null, dbl: !!(won && won.dbl), missSolver: ms, missLens: ml};
   }
   function rvHash(a, b) { let h = (Math.imul((a | 0) + 17, 2654435761) ^ Math.imul((b | 0) + 3, 40503)) >>> 0; h ^= h >>> 13; h = Math.imul(h, 2246822519) >>> 0; return (h ^ (h >>> 16)) >>> 0; }
   function rvChoices(rec, i, mv) {
@@ -28698,40 +28747,62 @@ if (typeof document !== "undefined") (() => {
     nav.hidden = !(S.hum && S.summary);
     const left = rvLeft();
     nav.querySelectorAll("[data-rvs]").forEach(b0 => { const b = /** @type {any} */ (b0), on = +b.getAttribute("data-rvs") === S.step; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
-    { const bd = $("rv-step2-badge"); if (bd) bd.textContent = !S.challenges.length ? "✓" : left ? left + "問" : "✓"; }
+    { const bd = $("rv-step2-badge"), n = S.challenges.length; if (bd) { bd.textContent = !n ? "✓ なし" : left ? "残り" + left + "問" : "✓ 完了"; bd.classList.toggle("alert", !!n && left > 0); bd.classList.toggle("ok", !n || !left); }
+      const pass = {1: S.step > 1, 2: S.step !== 2 && (!n || !left)};
+      [1, 2].forEach(k => { const b = $("rv-step" + k), nm = $("rv-step" + k + "-num"); if (b) b.classList.toggle("passed", pass[k]); if (nm) nm.textContent = pass[k] ? "✓" : String(k); });
+      const a1 = $("rv-arr-12"), a2 = $("rv-arr-23"); if (a1) a1.classList.toggle("done", S.step >= 2); if (a2) a2.classList.toggle("done", S.step >= 3); }
     { const tag = $("rv-open-tag"); if (tag) { tag.textContent = S.handMode === "closed" ? "伏せ駒（実戦と同じ情報）" : (neo ? "全員の手駒を公開中（参考）" : "全員の手駒を表示中"); tag.classList.toggle("rv-closed", S.handMode === "closed"); } }
     const s1 = $("rv-s1"), s2 = $("rv-s2"), lb = $("rv-labbar");
     if (s1) s1.hidden = S.step !== 1; if (s2) s2.hidden = S.step !== 2; if (lb) lb.hidden = !(S.step === 3 && neo);
     if (S.step === 1) rvRender1(); else if (S.step === 2) rvRender2(); else rvRenderLab();
   }
-  function rvKpi(label, big, sub, cls) { const d = rvEl("div", "rv-kpi" + (cls ? " " + cls : "")); d.appendChild(rvEl("span", "rv-kpi-l", label)); d.appendChild(rvEl("b", "rv-kpi-v", big)); d.appendChild(rvEl("span", "rv-kpi-s", sub)); return d; }
+  function rvKpi(label, big, sub, cls, pill) {
+    const d = rvEl("div", "rv-kpi" + (cls ? " " + cls : "")), v = rvEl("span", "rv-kpi-vrow");
+    d.appendChild(rvEl("span", "rv-kpi-l", label)); v.appendChild(rvEl("b", "rv-kpi-v", big)); if (pill) v.appendChild(rvEl("span", "rv-rank-pill", pill));
+    d.appendChild(v); d.appendChild(rvEl("span", "rv-kpi-s", sub)); return d;
+  }
+  /* v250.24 RU: ① を見直した（帯に上がった席・駒・同駒上がり・点・手数／指標の字を大きく／総評の札／AI と分かれた手の内訳／ナイスプレーは盤だけ動かすか ③ で開くか／主の釦に問の数から出した目安の秒）。
+     伏せ駒の決まりは前と同じ（① の間は S.handMode === "closed"。盤だけ動かす時も同じ） */
   function rvRender1() {
     const S = app._rvState, host = $("rv-s1"), m = S && S.summary; if (!host || !m) return;
     host.textContent = "";
-    const ban = rvEl("div", "rv-ban rv-" + m.outcome);
-    ban.appendChild(rvEl("b", "rv-ban-t", m.outcome === "win" ? "あなたの組の勝ち" : m.outcome === "lose" ? "相手の組の勝ち" : m.outcome === "draw" ? "流局" : "途中まで"));
-    ban.appendChild(rvEl("span", "rv-ban-s", (m.kv ? "" : m.mine + " − " + m.theirs + "　") + (m.pts ? m.pts + " 点の上がり・" : "") + m.moves + " 手"));
-    ban.appendChild(rvEl("span", "rv-ban-m", m.outcome === "win" ? "勝った局にも、次に生かせる 1 手があります。" : m.outcome === "lose" ? "結果と、判断の良し悪しは別です。落ち着いて見直しましょう。" : "結果と、判断の良し悪しは別です。"));
-    host.appendChild(ban);
+    const ban = rvEl("div", "rv-ban rv-" + m.outcome), top = rvEl("div", "rv-ban-top"), sub = rvEl("span", "rv-ban-s");
+    top.appendChild(rvEl("b", "rv-ban-t", m.outcome === "win" ? "あなたの組の勝ち" : m.outcome === "lose" ? "相手の組の勝ち" : m.outcome === "draw" ? "流局" : "途中まで"));
+    if (!m.kv) top.appendChild(rvEl("span", "rv-ban-score", m.mine + " − " + m.theirs));
+    ban.appendChild(top);
+    if (m.winner) sub.appendChild(rvEl("span", "rv-ban-who", seatDispFor(S.me, m.winner) + "が" + (m.winKoma ? "「" + m.winKoma + "」で" : "") + "上がり（+" + m.pts + "点）"));
+    if (m.dbl) sub.appendChild(rvEl("span", "rv-dbl-tag", "同駒上がり 2倍"));
+    sub.appendChild(rvEl("span", "rv-ban-n", "全 " + m.moves + " 手"));
+    ban.appendChild(sub); host.appendChild(ban);
     const grid = rvEl("div", "rv-kpis"); grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "この局の 3 つの指標");
-    grid.appendChild(rvKpi("判断精度（実戦情報）", m.accuracy == null ? "―" : m.accuracy + "点 " + m.rank, m.accuracy == null ? "比べられる手なし" : "AI と一致 " + m.agree + " / " + m.h + " 手", "acc"));
-    grid.appendChild(rvKpi("配り運", m.luckTier === "good" ? "有利な配り" : m.luckTier === "bad" ? "苦しい配り" : m.luckTier === "even" ? "互角の配り" : "―", m.eq0 == null ? "測れませんでした" : "はじめの見込み " + Math.round(m.eq0 * 100) + "%", "luck " + (m.luckTier || "")));
-    grid.appendChild(rvKpi("相方シンクロ", m.syncRate == null ? "―" : m.syncRate + "%", m.syncRate == null ? "該当局面なし" : "相方の攻めへの応じ " + m.syncN + " 手", "sync"));
+    grid.appendChild(rvKpi("判断精度", m.accuracy == null ? "―" : m.accuracy + "点", m.accuracy == null ? "比べられる手なし" : "当時の情報で AI と一致 " + m.agree + " / " + m.h + " 手", "acc", m.accuracy == null ? null : m.rank));
+    grid.appendChild(rvKpi("配り運", m.luckTier === "good" ? "有利" : m.luckTier === "bad" ? "苦しい" : m.luckTier === "even" ? "互角" : "―", m.eq0 == null ? "測れませんでした" : "配った時の見込み " + Math.round(m.eq0 * 100) + "%", "luck " + (m.luckTier || "")));
+    if (m.syncN > 0) grid.appendChild(rvKpi("相方シンクロ", m.syncRate + "%", "相方の攻めへの応じ " + m.syncOk + " / " + m.syncN + " 手", "sync"));
+    else grid.appendChild(rvKpi("分岐点", S.challenges.length + "問", "相方の攻めの場面なし", "brn"));
     host.appendChild(grid);
-    host.appendChild(rvEl("p", "rv-line", m.coachLine));
+    const coach = rvEl("div", "rv-coach"); coach.appendChild(rvEl("span", "rv-coach-h", "コーチの総評")); coach.appendChild(rvEl("p", "rv-line", m.coachLine)); host.appendChild(coach);
+    if (m.accuracy != null) {
+      const is = rvEl("div", "rv-issues"), tags = rvEl("span", "rv-issues-tags");
+      is.appendChild(rvEl("span", "rv-issues-lbl", "AI と分かれた手"));
+      if (!m.missSolver && !m.missLens) tags.appendChild(rvEl("span", "rv-itag ok", "✓ なし"));
+      if (m.missSolver) tags.appendChild(rvEl("span", "rv-itag solver", "読み切りを逃した " + m.missSolver + " 手"));
+      if (m.missLens) tags.appendChild(rvEl("span", "rv-itag lens", "判断の違い " + m.missLens + " 手"));
+      is.appendChild(tags); host.appendChild(is);
+    }
     if (m.nicePlay) {
-      const mv = S.rec.moves[m.nicePlay.i], card = rvEl("div", "rv-nice");
+      const i = m.nicePlay.i, mv = S.rec.moves[i], card = rvEl("div", "rv-nice"), acts = rvEl("div", "rv-nice-acts");
       card.appendChild(rvEl("span", "rv-nice-h", "★ この局のナイスプレー"));
-      card.appendChild(rvEl("b", "rv-nice-t", "第" + (m.nicePlay.i + 1) + "手　" + reviewLessonMoveText(mv.action)));
+      card.appendChild(rvEl("b", "rv-nice-t", "第" + (i + 1) + "手　" + reviewLessonMoveText(mv.action)));
       card.appendChild(rvEl("span", "rv-nice-w", m.nicePlay.why));
-      const b = rvBtn("btn small", "この場面を見る", () => rvGo(3, {idx: m.nicePlay.i, focus: true})); b.id = "rv-nice-go"; card.appendChild(b);
-      host.appendChild(card);
+      const p = rvBtn("btn small", "盤をこの手の前へ", () => { if (!app.review || S.step !== 1) return; app.review = {idx: i, pre: true}; renderAll(); }); p.id = "rv-nice-prev"; acts.appendChild(p);
+      const b = rvBtn("btn small", "③ 詳細ラボで開く", () => rvGo(3, {idx: i, focus: true})); b.id = "rv-nice-go"; acts.appendChild(b);
+      card.appendChild(acts); host.appendChild(card);
     }
     const left = rvLeft(), n = S.challenges.length, row = rvEl("div", "rv-cta");
-    const main = n && left ? rvBtn("btn primary", "分岐点を解き直す（約60秒・残り" + left + "問）", () => rvGo(2, {q: S.challenges.findIndex(q => S.answers[q.id] == null), focus: true}))
-      : rvBtn("btn primary", n ? "分岐点は全部解きました。詳細ラボを見る" : "AI と分かれた手はありませんでした。詳細ラボを見る", () => rvGo(3, {focus: true}));
+    const main = n && left ? rvBtn("btn primary", "② 分岐点を解き直す（残り" + left + "問・約" + left * 20 + "秒） →", () => rvGo(2, {q: S.challenges.findIndex(q => S.answers[q.id] == null), focus: true}))
+      : rvBtn("btn primary", (n ? "分岐点は全部解きました。" : "AI と分かれた手はありませんでした。") + "③ 詳細ラボを見る →", () => rvGo(3, {focus: true}));
     main.id = "rv-cta-main"; row.appendChild(main);
-    if (n && left) { const sub = rvBtn("btn", "すぐ詳細ラボ（棋譜の全部）を見る", () => rvGo(3, {focus: true})); sub.id = "rv-cta-sub"; row.appendChild(sub); }
+    if (n && left) { const s2 = rvBtn("btn", "すぐ ③ 詳細ラボ（棋譜の全部）を見る", () => rvGo(3, {focus: true})); s2.id = "rv-cta-sub"; row.appendChild(s2); }
     host.appendChild(row);
   }
   function rvActHint(a) { return a.type === "pass" ? "受けずに様子を見る" : a.type === "receive" ? "この駒で受けて手番を取る" : a.type === "bury" ? "この駒を伏せて出る" : "この駒で攻める"; }
@@ -33832,6 +33903,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.24", d: "2026-12-20", tag: "", tagJa: "見た目", t: "振り返りのサマリーとタブを見やすくしました", p: [
+      "振り返りの 3 つのタブ（サマリー・分岐点・詳細ラボ）を下の枠とつなげ、番号と → で順に進むことが分かるようにしました。済んだ所には ✓ が付きます。",
+      "サマリーの帯に、誰がどの駒で上がったか（同駒上がりの 2 倍も）を出し、3 つの指標の字を大きくしました。AI と分かれた手の内訳と、分岐点の目安の時間も出ます。",
+      "AI と同じ手が 1 つも無かった局では、ナイスプレーを出さないようにしました。"]},
     {v: "v250.23", d: "2026-12-19", tag: "", tagJa: "見た目", t: "本物風の竹駒の裏の横線を消しました", p: [
       "駒の見た目を「本物風」にした時、駒の裏に出ていた横向きの太い線（竹の節）を消しました。",
       "試合の画面と 3D の動画の両方で、裏は竹の皮の色と艶だけになります。"]},
