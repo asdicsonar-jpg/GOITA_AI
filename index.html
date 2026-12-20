@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-XHS8gzJ07jDokusGxIU/rAJEvgAWeahL0HNnx/Vdhk0=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-IessVsIv/jgoHyoRi/klP12WNLVZ0K5N6+mKzX8maVo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -834,6 +834,10 @@ body.cud .pcard .phist .pc.e::before{content:"◆";margin-right:2px;font-size:.7
 #yaku-splash .ys-flags{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #yaku-splash .ys-flag{position:absolute;transform-origin:50% 0;animation:ysFlagDrop .6s ease-out both, ysFlagWave 2.6s var(--ease-soft) .6s infinite}
 #yaku-splash .ys-flag svg{display:block;width:100%;height:auto}
+/* v250.28 UD: 布を WebGL で描く時（.gl）は、SVG の布（地と中身）を隠し、旗全体の skewX の揺れをやめる（布そのものが波打つ）。竿・笹・日の丸は SVG のまま */
+#yaku-splash .ys-flag .tb-gl{position:absolute;pointer-events:none}
+#yaku-splash .ys-flag.gl{animation:ysFlagDrop .6s ease-out both}
+#yaku-splash .ys-flag.gl .tb-cloth,#yaku-splash .ys-flag.gl svg > g[clip-path]{visibility:hidden}
 @keyframes ysFlagDrop{0%{transform:translateY(-60%);opacity:0}100%{transform:translateY(0);opacity:1}}
 @keyframes ysFlagWave{0%,100%{transform:skewX(-4deg) scaleY(.97)}50%{transform:skewX(4deg) scaleY(1.03)}}
  
@@ -2380,15 +2384,15 @@ body.noto #wincut.show .wc-label{animation:wcFude .62s cubic-bezier(.2,.9,.3,1.2
 @keyframes kfEmberIn{0%{opacity:0}100%{opacity:.95}}
 @keyframes kfEmberHold{0%,100%{opacity:.95}50%{opacity:.72}}
  
-#kiriko-fire .kf-blaze{position:absolute;left:0;right:0;bottom:0;height:82%;mix-blend-mode:screen;
+#kiriko-fire .kf-blaze{position:absolute;left:0;right:0;bottom:0;height:46%;mix-blend-mode:screen;   /* v250.25 UF: 画面の下の全体でなく松明の周りだけ */
   background:
-    radial-gradient(90% 130% at var(--bx,50%) 116%, rgba(255,222,130,.95) 0%, rgba(248,138,56,.72) 26%, rgba(220,60,28,.44) 50%, rgba(150,30,14,.18) 70%, transparent 84%),
+    radial-gradient(42% 120% at var(--bx,50%) 116%, rgba(255,222,130,.6) 0%, rgba(248,138,56,.42) 26%, rgba(220,60,28,.2) 50%, rgba(150,30,14,.06) 70%, transparent 84%),
     radial-gradient(135% 112% at var(--bx,50%) 130%, rgba(255,162,66,.55) 0%, transparent 72%);
   animation:kfBlaze 2.7s ease-out forwards}
 @keyframes kfBlaze{0%{opacity:0;transform:translateY(24%)}12%{opacity:1;transform:translateY(0)}26%{opacity:.82}36%{opacity:1}48%{opacity:.78}60%{opacity:1}74%{opacity:.9}100%{opacity:0}}
  
 #kiriko-fire .kf-heat{position:absolute;inset:0;mix-blend-mode:screen;
-  background:radial-gradient(135% 105% at 50% 100%, rgba(242,112,60,.46), rgba(224,85,58,.16) 46%, transparent 70%);
+  background:radial-gradient(135% 105% at 50% 100%, rgba(242,112,60,.2), rgba(224,85,58,.06) 46%, transparent 70%);
   animation:kfHeat 2.7s ease-out forwards}
 @keyframes kfHeat{0%{opacity:0}12%{opacity:1}44%{opacity:.5}70%{opacity:.7}100%{opacity:0}}
  
@@ -2408,7 +2412,7 @@ body.noto #wincut.show .wc-label{animation:wcFude .62s cubic-bezier(.2,.9,.3,1.2
   100%{opacity:0;transform:translateY(-6%) scaleY(calc(.7*var(--fsc,1))) skewX(0)}}
  
 #kiriko-fire .kf-kiriko{position:absolute;bottom:1%;transform-origin:50% 100%;
-  filter:drop-shadow(0 0 18px rgba(255,172,72,.82)) drop-shadow(0 0 42px rgba(224,85,58,.52))}
+  filter:drop-shadow(0 0 8px rgba(255,214,150,.32))}   /* v250.25 UF: 木を光らせない（前は 18px と 42px の橙の光をキリコ全体に） */
 #kiriko-fire .kf-kiriko svg{display:block;width:100%;height:auto}
  
 
@@ -2426,6 +2430,23 @@ body.noto #wincut.show .wc-label{animation:wcFude .62s cubic-bezier(.2,.9,.3,1.2
 #kiriko-fire .kf-kiriko.k-l2{left:6%;width:min(118px,22vw);margin-left:calc(min(118px,22vw) / -2);z-index:2;opacity:.78;bottom:3%;animation:kfRiseSide 2.7s ease-out forwards;animation-delay:.12s}
 #kiriko-fire .kf-kiriko.k-r2{left:94%;width:min(118px,22vw);margin-left:calc(min(118px,22vw) / -2);z-index:2;opacity:.78;bottom:3%;animation:kfRiseSide 2.7s ease-out forwards;animation-delay:.18s}
 #kiriko-fire .kf-kiriko.k-l3{left:1%;width:min(93px,17.85vw);margin-left:calc(min(93px,17.85vw) / -2);z-index:1;opacity:.66;bottom:4%;animation:kfRiseSide 2.7s ease-out forwards;animation-delay:.24s}
+/* v250.26 UK: 飛角の上がり（40 点）は中景の 2 基（端で切れない所に）。王の上がり（50 点）は手前に 1 基を大きく */
+#kiriko-fire .kf-kiriko.k-m{width:min(130px,23vw);margin-left:calc(min(130px,23vw) / -2);z-index:2;bottom:3%;animation:kfRiseSide 2.7s ease-out forwards}
+#kiriko-fire .kf-kiriko.k-ml{left:20%}
+#kiriko-fire .kf-kiriko.k-mr{left:80%;animation-delay:.06s}
+#kiriko-fire .kf-kiriko.k-c{left:44%;width:min(230px,40vw);margin-left:calc(min(230px,40vw) / -2);z-index:3;animation:kfRiseSide 2.7s ease-out forwards}
+#kiriko-fire .kf-scene{position:absolute;inset:0;transform-origin:15% 100%}
+#kiriko-fire.show .kf-scene.kf-z-in{animation:kfZoomIn 2.4s var(--ease-soft) .3s forwards}
+#kiriko-fire .kf-scene.kf-z-out{transform-origin:50% 100%}
+#kiriko-fire.show .kf-scene.kf-z-out{animation:kfZoomOut 2.6s var(--ease-soft) forwards}
+@keyframes kfZoomIn{0%{transform:scale(1)}100%{transform:scale(1.05)}}
+@keyframes kfZoomOut{0%{transform:scale(1.04)}100%{transform:scale(1)}}
+#kiriko-fire .kf-far{position:absolute;left:0;right:0;bottom:24%;height:0;z-index:0}
+#kiriko-fire .kf-far i{position:absolute;bottom:0;width:6px;height:9px;margin-left:-3px;border-radius:2px;background:#ffe9b8;
+  box-shadow:0 0 8px 3px rgba(255,200,110,.5);opacity:0;animation:kfFar 2.7s ease-out forwards}
+#kiriko-fire.show.hold .kf-far i{animation:kfFarHold 1.2s ease-out forwards}
+@keyframes kfFar{0%{opacity:0}20%{opacity:.8}70%{opacity:.8}100%{opacity:0}}
+@keyframes kfFarHold{0%{opacity:0}100%{opacity:.8}}
 #kiriko-fire .kf-kiriko.k-r3{left:99%;width:min(93px,17.85vw);margin-left:calc(min(93px,17.85vw) / -2);z-index:1;opacity:.66;bottom:4%;animation:kfRiseSide 2.7s ease-out forwards;animation-delay:.30s}
  
 #kiriko-fire .kf-taimatsu{position:absolute;bottom:0;transform:translateX(-50%);transform-origin:50% 100%;
@@ -2452,9 +2473,8 @@ body.noto #wincut.show .wc-label{animation:wcFude .62s cubic-bezier(.2,.9,.3,1.2
   stroke:#171310;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}
  
 #kiriko-fire .kf-hira{transform-box:fill-box;transform-origin:50% 0%}
-#kiriko-fire .kf-hira1{animation:kfHiraA 1.1s var(--ease-soft) infinite}
-#kiriko-fire .kf-hira2{animation:kfHiraB 1.3s var(--ease-soft) infinite}
-#kiriko-fire .kf-hira3{animation:kfHiraA 1.7s var(--ease-soft) infinite}
+/* v250.26 UK: 平提灯は本体の揺れに遅れて振れる（JS が --hk を書く）。前は本体と関わりのない CSS の振り子だった */
+#kiriko-fire .kf-hira1,#kiriko-fire .kf-hira2,#kiriko-fire .kf-hira3{transform:rotate(var(--hk,0deg))}
 @keyframes kfHiraA{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 @keyframes kfHiraB{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-6deg)}}
  
@@ -2480,6 +2500,11 @@ body.noto #wincut.show .wc-label{animation:wcFude .62s cubic-bezier(.2,.9,.3,1.2
  
 
 
+/* v250.25 UF: 押すまで残る時の静まり（2.4 秒から）。光と炎のゆらぎを弱め、平提灯の揺れを止める */
+#kiriko-fire.show.hold.calm .kf-blaze,#kiriko-fire.show.hold.calm .kf-heat{animation:none;opacity:.32;transition:opacity .8s ease}
+#kiriko-fire.show.hold.calm .kf-emberflame{animation:none;opacity:.8}
+#kiriko-fire.show.hold.calm .kf-lit{animation:none;opacity:.7}
+#kiriko-fire.calm .kf-hira1,#kiriko-fire.calm .kf-hira2,#kiriko-fire.calm .kf-hira3{animation:none}
 #kiriko-fire .kf-koe{position:absolute;z-index:6;opacity:0;white-space:nowrap;
   transform:translate(-50%,10px) scale(var(--ksc,1));
   font-family:'Yuji Boku','Yuji Syuku',var(--serif);font-size:min(26px,5.6vw);color:#ffe1a0;
@@ -2492,6 +2517,10 @@ body.noto #wincut.show .wc-label{animation:wcFude .62s cubic-bezier(.2,.9,.3,1.2
   70%{opacity:.85}
   100%{opacity:0;transform:translate(-50%,-34px) scale(var(--ksc,1))}}
  
+/* v250.27 UC: 火の粉の Canvas（1 枚）。前の .kf-ember の div と同じ重なり（z 84）。下の .kf-ember の規則は前の版の名残で、今は使わない */
+#kf-ember-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:84;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#kf-ember-cv{display:none!important}}
+body.rm #kf-ember-cv,body.reviewing #kf-ember-cv{display:none!important}
 .kf-ember{position:fixed;z-index:84;pointer-events:none;border-radius:50%;
   background:radial-gradient(circle at 45% 35%, #fff7da, #ffb44c 52%, rgba(224,85,58,0) 80%);
   box-shadow:0 0 8px 2px rgba(255,162,66,.85);animation:kfEmberFly var(--dur,1.8s) ease-out forwards}
@@ -3116,7 +3145,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.24 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.24</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.29 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.29</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -21807,7 +21836,8 @@ if (typeof document !== "undefined") (() => {
   
   
   
-  function tairyobataSVG(variant){
+  function tairyobataSVG(variant, uid){
+    const cid = "tbClip" + (uid == null ? 0 : uid);   /* v250.25 UF: 旗が 2 枚の時に clipPath の id が重ならないように */
     const v = variant % 4;
     const V = [
       {bg: "#b2392a", bg2: "#8f2a1e", fg: "#fffdf2", stroke: "#5a160e", text: "大漁",
@@ -21863,12 +21893,12 @@ if (typeof document !== "undefined") (() => {
       ? chars.map((c, i) => `<text x="${74 + i * 44}" y="60" class="tb-ch">${c}</text>`).join("")
       : `<text x="${v === 2 ? 34 : 112}" y="${v === 2 ? 64 : 60}" class="tb-ch">${chars[0]}</text>`;
     const fontAttrs = `font-family="'Yuji Boku','Yuji Syuku',var(--serif)" font-weight="700" font-size="${fontSize}" text-anchor="middle"`;
-    const textG = `<g fill="none" stroke="#fffdf2" stroke-width="7" stroke-linejoin="round" ${fontAttrs}>${glyphs}</g>`
+    const textG = `<g fill="none" stroke="#fffdf2" stroke-width="3.5" stroke-opacity=".55" stroke-linejoin="round" ${fontAttrs}>${glyphs}</g>`
       + `<g fill="${V.fg}" stroke="${V.stroke}" stroke-width="3" paint-order="stroke fill" ${fontAttrs}>${glyphs}</g>`;
     
     const name = `<text class="tb-name" x="80" y="90" font-family="'Yuji Boku','Yuji Syuku',var(--serif)" font-weight="700"`
       + ` font-size="10" fill="${V.fg}" stroke="${V.stroke}" stroke-width="1.4" paint-order="stroke fill" text-anchor="middle">ごいた丸</text>`;
-    const donor = `<text class="tb-donor" x="80" y="12" font-family="var(--serif)" font-size="5.8" fill="${V.fg}" opacity=".85" text-anchor="middle">贈 能登ごいた保存会金沢支部</text>`;
+    const donor = "";   /* v250.25 UF: 実在の団体の寄贈の文は関わりを確かめられないので出さない（「ごいた丸」は架空の船名として残す） */
     
     const pole = `<rect class="tb-pole" x="4" y="-34" width="5" height="144" rx="1.5" fill="#6b8e4e"/>`
       + [-24, -4, 16, 36, 56, 76, 96].map(y => `<line class="tb-pole" x1="4" y1="${y}" x2="9" y2="${y}" stroke="#3f5a2c" stroke-width="1"/>`).join("");
@@ -21880,12 +21910,109 @@ if (typeof document !== "undefined") (() => {
     const hinomaru = `<rect class="tb-hinomaru" x="10" y="-20" width="20" height="14" fill="#fffdf2" stroke="#c9c2ae" stroke-width=".6"/>`
       + `<circle class="tb-hinomaru" cx="20" cy="-13" r="4.2" fill="#c8302a"/>`;
     return `<svg viewBox="0 -38 156 150" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">`
-      + `<defs><clipPath id="tbClip"><path d="${clothPath}"/></clipPath></defs>`
+      + `<defs><clipPath id="${cid}"><path d="${clothPath}"/></clipPath></defs>`
       + pole + sasa + hinomaru
       + [12, 46, 80].map(y => `<rect x="7" y="${y}" width="6" height="7" rx="1.5" fill="#8a6a3a"/>`).join("") 
       + cloth
-      + `<g clip-path="url(#tbClip)">` + bands + sun + wave + tai + folds + textG + name + donor + `</g>`
+      + `<g clip-path="url(#${cid})">` + bands + sun + wave + tai + folds + textG + name + donor + `</g>`
       + `</svg>`;
+  }
+  /* v250.28 UD: 大漁旗の布を WebGL の格子で揺らす（改善案 4.6）。竿・笹・日の丸・乳（ち）は SVG のまま、布（地・帯・日の出・波・鯛・字）だけを
+     テクスチャにして、竿側を止め先ほど大きく波打たせる。陰は波の傾きから。字は文書の書体（Web フォント）で Canvas2D に描く（SVG を画像にすると Web フォントが使えないため）。
+     WebGL2/1 が無い・画像にできない・例外の時は、今の SVG のまま（印 .gl を付けない）。旗の窓が閉じたら回しを止め、文脈を手放す。 */
+  function tbClothGL(flag, idx){
+    var rec = {ok: false, why: "", frames: 0, texts: 0, font: "", stopped: false};
+    (app._tbGL = app._tbGL || [])[idx] = rec;
+    try {
+      if ((app.cfg && app.cfg.reduceMotion) || matchMedia("(prefers-reduced-motion:reduce)").matches) { rec.why = "reduce"; return; }
+      var svg = flag.querySelector("svg"), splash = document.getElementById("yaku-splash");
+      if (!svg) { rec.why = "svg なし"; return; }
+      var VB = {x: -2, y: -10, w: 164, h: 122};   /* 布（x 10〜156・y 2〜100）に波の余白を足した範囲（viewBox の単位） */
+      var cv = document.createElement("canvas"); cv.className = "tb-gl"; cv.setAttribute("aria-hidden", "true");
+      cv.style.left = ((VB.x - 0) / 156 * 100) + "%"; cv.style.top = ((VB.y + 38) / 150 * 100) + "%";
+      cv.style.width = (VB.w / 156 * 100) + "%"; cv.style.height = (VB.h / 150 * 100) + "%";
+      var gl = cv.getContext("webgl2", {premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true}) || cv.getContext("webgl", {premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true});
+      if (!gl) { rec.why = "webgl なし"; return; }
+      /* テクスチャ: 布の部分だけの SVG（字・明暗の帯を除く）を画像にし、字は Canvas2D で上から描く */
+      var cl = svg.cloneNode(true);
+      Array.prototype.forEach.call(cl.querySelectorAll(".tb-pole,.tb-sasa,.tb-hinomaru,.tb-fold,text"), function(e){ e.remove(); });
+      Array.prototype.forEach.call(cl.querySelectorAll("rect[rx='1.5'][fill='#8a6a3a']"), function(e){ e.remove(); });
+      var TW = 512, TH = Math.round(TW * 102 / 146);
+      cl.setAttribute("viewBox", "10 0 146 102"); cl.setAttribute("width", TW); cl.setAttribute("height", TH); cl.setAttribute("preserveAspectRatio", "none");
+      var url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+      var texts = Array.prototype.map.call(svg.querySelectorAll("text"), function(t){
+        var cs = getComputedStyle(t);
+        return {s: t.textContent, x: +t.getAttribute("x"), y: +t.getAttribute("y"), size: parseFloat(cs.fontSize), weight: cs.fontWeight, family: cs.fontFamily,
+          fill: cs.fill, stroke: cs.stroke, sw: parseFloat(cs.strokeWidth) || 0, so: parseFloat(cs.strokeOpacity), sf: /^stroke/.test(cs.paintOrder), join: cs.strokeLinejoin};
+      });
+      var clothD = (svg.querySelector(".tb-cloth") || {}).getAttribute ? svg.querySelector(".tb-cloth").getAttribute("d") : "";
+      var img = new Image();
+      img.onerror = function(){ rec.why = "画像にできない"; };
+      img.onload = function(){
+        try {
+          if (!flag.isConnected) { rec.why = "閉じた"; return; }
+          var tc = document.createElement("canvas"); tc.width = TW; tc.height = TH;
+          var c2 = tc.getContext("2d"), k = TW / 146;
+          c2.drawImage(img, 0, 0, TW, TH);
+          c2.save(); c2.scale(k, TH / 102); c2.translate(-10, 0);
+          if (clothD) c2.clip(new Path2D(clothD));
+          texts.forEach(function(t){
+            c2.font = t.weight + " " + t.size + "px " + t.family; c2.textAlign = "center"; c2.textBaseline = "alphabetic"; c2.lineJoin = t.join || "round";
+            var doStroke = t.stroke && t.stroke !== "none" && t.sw > 0, doFill = t.fill && t.fill !== "none";
+            var st = function(){ c2.globalAlpha = isFinite(t.so) ? t.so : 1; c2.strokeStyle = t.stroke; c2.lineWidth = t.sw; c2.strokeText(t.s, t.x, t.y); c2.globalAlpha = 1; };
+            if (doStroke && t.sf) st();
+            if (doFill) { c2.fillStyle = t.fill; c2.fillText(t.s, t.x, t.y); }
+            if (doStroke && !t.sf) st();
+            rec.texts++; rec.font = t.family;
+          });
+          c2.restore();
+          tbClothRun(flag, cv, gl, tc, rec, splash);
+        } catch (e) { rec.why = "例外 " + (e && e.name || ""); }
+      };
+      var fams = texts.map(function(t){ return t.weight + " " + t.size + "px " + t.family; });
+      var go = function(){ img.src = url; };
+      try { Promise.race([Promise.all(fams.map(function(f){ return document.fonts.load(f); })), new Promise(function(z){ setTimeout(z, 400); })]).then(go, go); } catch (e) { go(); }
+    } catch (e) { rec.why = "例外 " + (e && e.name || ""); }
+  }
+  function tbClothRun(flag, cv, gl, tex2d, rec, splash){
+    var VS = "attribute vec2 a;uniform float t;uniform float amp;varying vec2 vu;varying float sh;"
+      + "void main(){float u=a.x,v=a.y;float ph=u*6.2-t*3.1+v*0.9;float A=amp*u;"
+      + "float x=10.0+u*146.0-A*0.10*(1.0-cos(ph));float y=v*102.0+A*0.34*sin(ph)+A*0.06*sin(ph*0.5+v*3.0);"
+      + "sh=1.0+0.30*u*amp/6.0*cos(ph);vu=a;"
+      + "gl_Position=vec4((x+2.0)/164.0*2.0-1.0,1.0-(y+10.0)/122.0*2.0,0.0,1.0);}";
+    var FS = "precision mediump float;uniform sampler2D s;varying vec2 vu;varying float sh;"
+      + "void main(){vec4 c=texture2D(s,vu);gl_FragColor=vec4(min(c.rgb*sh,vec3(1.0)),c.a);}";
+    function sh(type, srcText){ var o = gl.createShader(type); gl.shaderSource(o, srcText); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error("shader"); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
+    var NX = 36, NY = 14, pts = [], i, j;
+    for (j = 0; j < NY; j++) for (i = 0; i <= NX; i++) { var u = i / NX, v0 = j / NY, v1 = (j + 1) / NY; pts.push(u, v0, u, v1); }
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex2d);   /* 汚れた画像（SecurityError）なら例外 → SVG のまま */
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var la = gl.getAttribLocation(pr, "a"), ut = gl.getUniformLocation(pr, "t"), ua = gl.getUniformLocation(pr, "amp");
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    flag.appendChild(cv); flag.classList.add("gl"); rec.ok = true;
+    var t0 = performance.now(), raf = 0;
+    function size(){ var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); }
+    function stop(){ cancelAnimationFrame(raf); rec.stopped = true; try { var lx = gl.getExtension("WEBGL_lose_context"); if (lx) lx.loseContext(); } catch (e) {} }
+    rec.stop = stop;
+    function frame(now){
+      if (!flag.isConnected || (splash && !splash.classList.contains("show"))) { stop(); return; }
+      var t = (now - t0) / 1000;
+      var open = t < 0.6 ? 0.25 : t < 1.6 ? 0.25 + 0.75 * (t - 0.6) : 1, calm = t < 2.4 ? 1 : t < 3.2 ? 1 - (t - 2.4) / 0.8 * 0.5 : 0.5;   /* ゆっくり開いて、見せ場の後は静かに */
+      size(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(ut, t); gl.uniform1f(ua, 6.0 * open * calm);
+      for (var r = 0; r < NY; r++) gl.drawArrays(gl.TRIANGLE_STRIP, r * (NX + 1) * 2, (NX + 1) * 2);
+      rec.frames++;
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
   }
   function showYakuSplash(sp, opts) {
     const el = $("yaku-splash"); if (!el || !sp) return;
@@ -21924,19 +22051,20 @@ if (typeof document !== "undefined") (() => {
     if (eFlags) {
       
       if (fxv.flags > 0 && document.body.classList.contains("noto")) {
-        const big = _win || /し8枚/.test(sp.reason || "");
+        /* v250.25 UF: 旗は多くて 2 枚。希少さは枚数でなく大きさと構図で（設計書 5.3）。八し・即勝利は大きな 2 枚、七しは大きな 1 枚と小さな 1 枚、六しは小さな 2 枚 */
+        const big = _win || /し8枚/.test(sp.reason || ""), seven = /し7枚/.test(sp.reason || "");
         const positions = big
-          ? [{x: 10, top: "2%",  w: "min(380px,44vw)", v: 0, rot: "-3deg"},
-             {x: 32, top: "8%",  w: "min(340px,40vw)", v: 1, rot: "-1deg"},
-             {x: 68, top: "7%",  w: "min(340px,40vw)", v: 2, rot: "2deg"},
-             {x: 90, top: "3%",  w: "min(380px,44vw)", v: 0, rot: "3deg"},
-             {x: 50, top: "-4%", w: "min(460px,56vw)", v: 3, rot: "0deg"}]  
-          : [{x: 18, top: "-2%", w: "min(400px,48vw)", v: 0, rot: "-2deg"},
-             {x: 82, top: "1%",  w: "min(400px,48vw)", v: 1, rot: "2deg"}];
+          ? [{x: 20, top: "-2%", w: "min(420px,50vw)", v: 0, rot: "-2deg"},
+             {x: 80, top: "0%",  w: "min(420px,50vw)", v: 3, rot: "2deg"}]
+          : seven
+          ? [{x: 79, top: "4%",  w: "min(260px,30vw)", v: 1, rot: "2deg"},
+             {x: 22, top: "-2%", w: "min(400px,48vw)", v: 0, rot: "-2deg"}]
+          : [{x: 16, top: "2%",  w: "min(280px,32vw)", v: 0, rot: "-2deg"},
+             {x: 84, top: "3%",  w: "min(280px,32vw)", v: 1, rot: "2deg"}];
         const shown = fxv.flags < 1 ? positions.slice(-Math.ceil(positions.length * fxv.flags)) : positions;
         eFlags.innerHTML = shown.map((p, i) =>
           `<div class="ys-flag" style="left:${p.x}%;top:${p.top};width:${p.w};translate:-50% 0;rotate:${p.rot};`
-          + `animation-delay:${(i * 0.08).toFixed(2)}s,${(0.6 + i * 0.08).toFixed(2)}s">${tairyobataSVG(p.v)}</div>`).join("");
+          + `animation-delay:${(i * 0.08).toFixed(2)}s,${(0.6 + i * 0.08).toFixed(2)}s">${tairyobataSVG(p.v, i)}</div>`).join("");
       } else {
         eFlags.innerHTML = "";
       }
@@ -21944,6 +22072,8 @@ if (typeof document !== "undefined") (() => {
     el.classList.toggle("fx-min", app.cfg.fxLen === "min");   
     el.classList.add("show");
     try { haptic("yaku"); } catch (e) {}
+    (app._tbGL || []).forEach(function(r){ if (r && r.stop) r.stop(); }); app._tbGL = [];   /* v250.28 UD: 前の旗の回しを止めてから */
+    if (eFlags) Array.prototype.forEach.call(eFlags.querySelectorAll(".ys-flag"), function(f, i){ tbClothGL(f, i); });
     try { if (app.cfg.sound && sound && sound.yaku) sound.yaku(); } catch (e) {}
     
     
@@ -22033,8 +22163,13 @@ if (typeof document !== "undefined") (() => {
       var t = (now - t0) / 1000;                                         
       for (var j = 0; j < els.length; j++) {
         var amp = 1 + KIRIKO_SWAY.noiseStrength * (noise1D(t * KIRIKO_SWAY.noiseHz + seeds[j]) * 2 - 1);   
-        var angle = KIRIKO_SWAY.maxAngleDeg * amp * Math.sin(2 * Math.PI * KIRIKO_SWAY.speedHz * t + phases[j]);  
-        els[j].style.transform = "rotate(" + angle.toFixed(3) + "deg)";
+        var calm = t < 1.6 ? 1 : t < 2.4 ? 1 - (t - 1.6) / 0.8 * 0.6 : 0.4;   /* v250.25 UF: 強い揺れは見せ場だけ。その後は小さな呼吸 */
+        var w = 2 * Math.PI * KIRIKO_SWAY.speedHz;   /* v250.26 UK: 揺れの 3 段。担ぎ棒（上下）→ 0.18 秒遅れて本体の傾き → 0.42 秒遅れて平提灯 */
+        var bob = -3 * calm * (0.5 + 0.5 * Math.sin(2 * w * t + phases[j]));
+        var angle = KIRIKO_SWAY.maxAngleDeg * amp * calm * Math.sin(w * (t - 0.18) + phases[j]);
+        var hk = -1.8 * KIRIKO_SWAY.maxAngleDeg * calm * Math.sin(w * (t - 0.42) + phases[j]);
+        els[j].style.transform = "translateY(" + bob.toFixed(2) + "px) rotate(" + angle.toFixed(3) + "deg)";
+        els[j].style.setProperty("--hk", hk.toFixed(2) + "deg");
       }
       app._kirikoSwayRAF = requestAnimationFrame(frame);
     }
@@ -22054,11 +22189,22 @@ if (typeof document !== "undefined") (() => {
   
   
   
+  /* v250.26 UK: 1 局の点は 40・50・60・80・100 の 5 つだけ（王50・飛角40・金銀30・馬香20・し10、同駒で 2 倍）。段は点の帯でなく上がり方の 5 通りで作る。
+     40＝飛角の上がり／馬香の同駒: 中景の 2 基と置松明 1 基の灯りだけ（下の光なし）／ 50＝王の上がり: 手前に 1 基を大きく・奥に置松明・火の粉 1 回
+     60＝金銀の同駒: 柱松明 1 本・近景 2 基・遠景の灯りの列・火の粉の見せ場 1 回 ／ 80＝飛角の同駒: 60 の構図で近景の 1 基に寄る（1.05）・柱松明 2 本
+     100＝王の同駒: 柱松明 3 本と置松明 2 基・6 基・広い構図から静かに戻る。松明は実物の数（柱松明 5 本・置松明 3 基）を超えない */
   function kirikoTier(pts){
     if (pts < 40) return null;
-    if (pts <= 49) return {n: 2, nf: 6,  embers: 48,  taimatsu: [{x: 58, h: .22, pillar: false}]};
-    if (pts <= 59) return {n: 4, nf: 10, embers: 96,  taimatsu: [{x: 50, h: .40, pillar: true}, {x: 68, h: .20, pillar: false}]};    
-    return {n: 6, nf: 14, embers: 150, taimatsu: [{x: 50, h: .42, pillar: true}, {x: 22, h: .22, pillar: false}, {x: 78, h: .24, pillar: false}]};    
+    if (pts < 50) return {lv: 1, n: 2, pos: ["k-m k-ml", "k-m k-mr"], embers: 30, waves: [], blaze: false, far: false, zoom: "",
+      taimatsu: [{x: 58, h: .22, pillar: false}]};
+    if (pts < 60) return {lv: 2, n: 1, pos: ["k-c"], embers: 60, waves: [], blaze: true, far: false, zoom: "",
+      taimatsu: [{x: 76, h: .22, pillar: false}]};
+    if (pts < 80) return {lv: 3, n: 2, pos: ["k-l1", "k-r1"], embers: 120, waves: [.5], blaze: true, far: true, zoom: "",
+      taimatsu: [{x: 50, h: .42, pillar: true}]};
+    if (pts < 100) return {lv: 4, n: 2, pos: ["k-l1", "k-r1"], embers: 120, waves: [.5], blaze: true, far: true, zoom: "in",
+      taimatsu: [{x: 36, h: .42, pillar: true}, {x: 64, h: .40, pillar: true}]};
+    return {lv: 5, n: 6, pos: ["k-l1", "k-r1", "k-l2", "k-r2", "k-l3", "k-r3"], embers: 150, waves: [.66, .48, .34], blaze: true, far: true, zoom: "out",
+      taimatsu: [{x: 50, h: .42, pillar: true}, {x: 30, h: .36, pillar: true}, {x: 70, h: .36, pillar: true}, {x: 42, h: .18, pillar: false}, {x: 58, h: .18, pillar: false}]};
   }
   
   
@@ -22068,7 +22214,8 @@ if (typeof document !== "undefined") (() => {
   
   
   
-  function kirikoSVG(banner){
+  function kirikoSVG(banner, uid){
+    var u = "k" + (uid == null ? 0 : uid);   /* v250.25 UF: 1 画面に何基も出すので、グラデーションの id を個体ごとに */
     var chars = (banner || "").split("");
     
     var step = 62, midY = 196, startY = midY - (chars.length - 1) * (step / 2), bx = "";
@@ -22104,15 +22251,15 @@ if (typeof document !== "undefined") (() => {
     }
     
     var hashira = ''
-      + '<rect x="22" y="64" width="4" height="232" fill="#8a5a2e"/><rect x="22" y="64" width="1" height="232" fill="#c99a5b"/><rect x="25" y="64" width="1" height="232" fill="#6b4726"/>'
-      + '<rect x="94" y="64" width="4" height="232" fill="#8a5a2e"/><rect x="94" y="64" width="1" height="232" fill="#6b4726"/><rect x="97" y="64" width="1" height="232" fill="#c99a5b"/>';
+      + '<rect x="22" y="64" width="4" height="232" fill="#d6c096"/><rect x="22" y="64" width="1" height="232" fill="#f1e4c4"/><rect x="25" y="64" width="1" height="232" fill="#a98e62"/>'
+      + '<rect x="94" y="64" width="4" height="232" fill="#d6c096"/><rect x="94" y="64" width="1" height="232" fill="#a98e62"/><rect x="97" y="64" width="1" height="232" fill="#f1e4c4"/>';
     
     
     var hari = ''
-      + '<rect x="20" y="58" width="80" height="6" fill="#8a5a2e"/><rect x="20" y="63" width="80" height="1.5" fill="#6b4726"/>'
-      + '<rect x="24" y="100" width="72" height="6" fill="#8a5a2e"/><rect x="24" y="105" width="72" height="1.5" fill="#6b4726"/>'
-      + '<rect x="25" y="148" width="3" height="4" fill="#6b4726"/><rect x="92" y="148" width="3" height="4" fill="#6b4726"/>'
-      + '<rect x="25" y="228" width="3" height="4" fill="#6b4726"/><rect x="92" y="228" width="3" height="4" fill="#6b4726"/>';
+      + '<rect x="20" y="58" width="80" height="6" fill="#d6c096"/><rect x="20" y="63" width="80" height="1.5" fill="#a98e62"/>'
+      + '<rect x="24" y="100" width="72" height="6" fill="#d6c096"/><rect x="24" y="105" width="72" height="1.5" fill="#a98e62"/>'
+      + '<rect x="25" y="148" width="3" height="4" fill="#a98e62"/><rect x="92" y="148" width="3" height="4" fill="#a98e62"/>'
+      + '<rect x="25" y="228" width="3" height="4" fill="#a98e62"/><rect x="92" y="228" width="3" height="4" fill="#a98e62"/>';
     
     var tsuna = ''
       + '<path d="M6,66 Q-3,190 -20,313" stroke="#e8e0d0" stroke-width="1.2" opacity="0.75" fill="none"/>'
@@ -22121,37 +22268,37 @@ if (typeof document !== "undefined") (() => {
       + '<path d="M106,70 Q117,193 136,316" stroke="#e8e0d0" stroke-width="1.2" opacity="0.75" fill="none"/>';
     
     var kaki = ''
-      + '<g stroke="#8a5a2e" stroke-width="4.5" stroke-linecap="round"><line x1="-20" y1="312" x2="140" y2="312"/><line x1="-20" y1="321" x2="140" y2="321"/></g>'
-      + '<g fill="#6b4726" stroke="#3a2716" stroke-width="0.8"><rect x="-23" y="308" width="7" height="18"/><rect x="136" y="308" width="7" height="18"/></g>'
-      + '<g stroke="#6b4726" stroke-width="3" stroke-linecap="round"><line x1="30" y1="306" x2="30" y2="330"/><line x1="90" y1="306" x2="90" y2="330"/></g>';
+      + '<g stroke="#d6c096" stroke-width="4.5" stroke-linecap="round"><line x1="-20" y1="312" x2="140" y2="312"/><line x1="-20" y1="321" x2="140" y2="321"/></g>'
+      + '<g fill="#a98e62" stroke="#3a2716" stroke-width="0.8"><rect x="-23" y="308" width="7" height="18"/><rect x="136" y="308" width="7" height="18"/></g>'
+      + '<g stroke="#a98e62" stroke-width="3" stroke-linecap="round"><line x1="30" y1="306" x2="30" y2="330"/><line x1="90" y1="306" x2="90" y2="330"/></g>';
     
     var kejo = ''
-      + '<g fill="none" stroke="#8a5a2e" stroke-width="3" stroke-linecap="round"><rect x="8" y="286" width="104" height="6"/><rect x="8" y="300" width="104" height="6"/></g>'
-      + '<g stroke="#c99a5b" stroke-width="1.6" opacity="0.8"><line x1="30" y1="286" x2="30" y2="306"/><line x1="60" y1="286" x2="60" y2="306"/><line x1="90" y1="286" x2="90" y2="306"/></g>';
+      + '<g fill="none" stroke="#d6c096" stroke-width="3" stroke-linecap="round"><rect x="8" y="286" width="104" height="6"/><rect x="8" y="300" width="104" height="6"/></g>'
+      + '<g stroke="#f1e4c4" stroke-width="1.6" opacity="0.8"><line x1="30" y1="286" x2="30" y2="306"/><line x1="60" y1="286" x2="60" y2="306"/><line x1="90" y1="286" x2="90" y2="306"/></g>';
     
     
     
     var yane = ''
-      + '<path d="M2,64 L2,58 Q4,48 16,46 L104,46 Q116,48 118,58 L118,64 Q90,60 60,60 Q30,60 2,64 Z" fill="#6b4726"/>'
-      + '<path d="M16,46 L104,46 L96,36 L24,36 Z" fill="#8a5a2e"/>'
-      + '<g stroke="#c99a5b" stroke-width="1.4" opacity="0.85"><line x1="30" y1="62" x2="30" y2="70"/><line x1="60" y1="61" x2="60" y2="70"/><line x1="90" y1="62" x2="90" y2="70"/></g>';
+      + '<path d="M2,64 L2,58 Q4,48 16,46 L104,46 Q116,48 118,58 L118,64 Q90,60 60,60 Q30,60 2,64 Z" fill="#a98e62"/>'
+      + '<path d="M16,46 L104,46 L96,36 L24,36 Z" fill="#d6c096"/>'
+      + '<g stroke="#f1e4c4" stroke-width="1.4" opacity="0.85"><line x1="30" y1="62" x2="30" y2="70"/><line x1="60" y1="61" x2="60" y2="70"/><line x1="90" y1="62" x2="90" y2="70"/></g>';
     return ''
       + '<svg viewBox="-24 0 168 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">'
       +   '<defs>'
-      +     '<linearGradient id="kfPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#fffdf4"/><stop offset="1" stop-color="#fff3d8"/></linearGradient>'
-      +     '<radialGradient id="kfGlow" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#fff8e8" stop-opacity="0.9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'
-      +     '<linearGradient id="kfMaku" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8453a"/><stop offset="1" stop-color="#9c2a22"/></linearGradient>'
+      +     '<radialGradient id="kfPaper' + u + '" cx="0.5" cy="0.46" r="0.72"><stop offset="0" stop-color="#fffbea"/><stop offset="0.6" stop-color="#f8ecca"/><stop offset="1" stop-color="#e3cf9f"/></radialGradient>'
+      +     '<radialGradient id="kfGlow' + u + '" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#fff8e8" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'
+      +     '<linearGradient id="kfMaku' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8453a"/><stop offset="1" stop-color="#9c2a22"/></linearGradient>'
       +   '</defs>'
-      +   '<ellipse class="kf-lit" cx="60" cy="165" rx="58" ry="145" fill="url(#kfGlow)"/>'
+      +   '<ellipse class="kf-lit" cx="60" cy="196" rx="44" ry="104" fill="url(#kfGlow' + u + ')"/>'
       +   tsuna
       +   kaki
       +   kejo
       +   '<g class="kf-emberflame">' + lrow + '</g>'
       +   hashira
       +   hari
-      +   '<rect x="28" y="106" width="64" height="180" rx="3" fill="url(#kfPaper)" stroke="#b2392a" stroke-width="1.2"/>'
+      +   '<rect x="28" y="106" width="64" height="180" rx="3" fill="url(#kfPaper' + u + ')" stroke="#b2392a" stroke-width="1.2"/>'
       +   bx
-      +   '<path class="kf-maku" d="M14,64 L14,74 Q30,84 46,74 Q62,84 78,74 Q94,84 106,74 L106,64 Z" fill="url(#kfMaku)"/>'
+      +   '<path class="kf-maku" d="M14,64 L14,74 Q30,84 46,74 Q62,84 78,74 Q94,84 106,74 L106,64 Z" fill="url(#kfMaku' + u + ')"/>'
       +   '<line x1="14" y1="66" x2="106" y2="66" stroke="#e8c86a" stroke-width="1.6" opacity="0.85"/>'
       +   mitsudomoe(40, 74, 8)
       +   mitsudomoe(80, 74, 8)
@@ -22162,18 +22309,19 @@ if (typeof document !== "undefined") (() => {
   
   
   
-  function taimatsuSVG(pillar){
+  function taimatsuSVG(pillar, uid){
+    var u = "t" + (uid == null ? 0 : uid);   /* v250.25 UF: id を個体ごとに */
     var defs = '<defs>'
-      + '<linearGradient id="kfWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d20"/><stop offset="1" stop-color="#2a190c"/></linearGradient>'
-      + '<linearGradient id="kfTorchFire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffdf8f"/><stop offset="0.55" stop-color="#ff9a3e"/><stop offset="1" stop-color="#e0552a"/></linearGradient>'
-      + '<radialGradient id="kfTorchGlow" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="kfWood' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d20"/><stop offset="1" stop-color="#2a190c"/></linearGradient>'
+      + '<linearGradient id="kfTorchFire' + u + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffdf8f"/><stop offset="0.55" stop-color="#ff9a3e"/><stop offset="1" stop-color="#e0552a"/></linearGradient>'
+      + '<radialGradient id="kfTorchGlow' + u + '" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'
       + '</defs>';
     if (pillar) {
       return '<svg viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">' + defs
-        + '<ellipse class="kf-lit" cx="30" cy="34" rx="30" ry="34" fill="url(#kfTorchGlow)"/>'
-        + '<path d="M23 200 L24 46 L36 46 L37 200 Z" fill="url(#kfWood)"/>'
+        + '<ellipse class="kf-lit" cx="30" cy="34" rx="30" ry="34" fill="url(#kfTorchGlow' + u + ')"/>'
+        + '<path d="M23 200 L24 46 L36 46 L37 200 Z" fill="url(#kfWood' + u + ')"/>'
         + '<g stroke="#caa24d" stroke-width="2.4" opacity="0.9"><line x1="22" y1="80" x2="38" y2="78"/><line x1="22" y1="120" x2="38" y2="118"/><line x1="22" y1="160" x2="38" y2="158"/></g>'
-        + '<g class="kf-emberflame" fill="url(#kfTorchFire)">'
+        + '<g class="kf-emberflame" fill="url(#kfTorchFire' + u + ')">'
         +   '<path class="kf-fl kf-fl1" d="M30 52 Q22 30 30 4 Q38 30 30 52 Z"/>'
         +   '<path class="kf-fl kf-fl2" d="M18 50 Q12 34 18 14 Q24 34 18 50 Z"/>'
         +   '<path class="kf-fl kf-fl3" d="M42 50 Q36 34 42 14 Q48 34 42 50 Z"/>'
@@ -22182,10 +22330,10 @@ if (typeof document !== "undefined") (() => {
         + '</svg>';
     }
     return '<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">' + defs
-      + '<ellipse class="kf-lit" cx="40" cy="32" rx="34" ry="30" fill="url(#kfTorchGlow)"/>'
-      + '<path d="M18 100 L24 56 L56 56 L62 100 Z" fill="url(#kfWood)"/>'
+      + '<ellipse class="kf-lit" cx="40" cy="32" rx="34" ry="30" fill="url(#kfTorchGlow' + u + ')"/>'
+      + '<path d="M18 100 L24 56 L56 56 L62 100 Z" fill="url(#kfWood' + u + ')"/>'
       + '<g stroke="#caa24d" stroke-width="2.2" opacity="0.9"><line x1="23" y1="72" x2="57" y2="72"/><line x1="21" y1="88" x2="59" y2="88"/></g>'
-      + '<g class="kf-emberflame" fill="url(#kfTorchFire)">'
+      + '<g class="kf-emberflame" fill="url(#kfTorchFire' + u + ')">'
       +   '<path class="kf-fl kf-fl1" d="M40 60 Q30 34 40 6 Q50 34 40 60 Z"/>'
       +   '<path class="kf-fl kf-fl2" d="M24 58 Q17 38 24 18 Q31 38 24 58 Z"/>'
       +   '<path class="kf-fl kf-fl3" d="M56 58 Q49 38 56 18 Q63 38 56 58 Z"/>'
@@ -22195,39 +22343,93 @@ if (typeof document !== "undefined") (() => {
   }
   
   
+  /* v250.27 UC: 火の粉は 1 枚の Canvas2D に描く（前は 1 粒ごとに DOM の div を作り、100 点で 372 個）。
+     同時に生きている数に予算を置く（標準 100・軽い 40。演出「短め」と 3D の画質「軽い」は 40）。予算を超えた分は出さない（後から足さない）。
+     発生は松明の頭。上がって風に流れ、冷えて（白→橙→赤）消えるか、一度上がって落ちる。煙は柱松明の頭から灰褐色の薄い層（加算しない）。 */
+  var KF_EMBER_BUDGET = {std: 100, lite: 40};
+  function kfEmberBudget(){
+    var lite = (app.cfg && (app.cfg.fxLen === "short" || app.cfg.q3d === "lite"));
+    return lite ? KF_EMBER_BUDGET.lite : KF_EMBER_BUDGET.std;
+  }
+  function kfFireCanvas(){
+    var E = app._kfE;
+    if (E && E.cv && E.cv.isConnected) return E;
+    var cv = document.createElement("canvas");
+    cv.id = "kf-ember-cv"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    E = app._kfE = {cv: cv, cx: cv.getContext("2d"), ps: [], sm: [], raf: 0, last: 0, w: 0, h: 0, dpr: 1, smokeUntil: 0, smokeSrc: [], smokeT: 0,
+      st: {spawned: 0, dropped: 0, peak: 0, smoke: 0, budget: kfEmberBudget(), far: 0}};
+    return E;
+  }
+  function kfFireStop(){
+    var E = app._kfE; if (!E) return;
+    cancelAnimationFrame(E.raf); E.raf = 0; E.ps.length = 0; E.sm.length = 0; E.smokeUntil = 0;
+    if (E.cv && E.cv.parentNode) E.cv.parentNode.removeChild(E.cv);
+  }
+  function kfFireSize(E){
+    var W = window.innerWidth, H = window.innerHeight, d = Math.min(2, window.devicePixelRatio || 1);
+    if (E.w !== W || E.h !== H || E.dpr !== d) { E.w = W; E.h = H; E.dpr = d; E.cv.width = Math.round(W * d); E.cv.height = Math.round(H * d); }
+  }
+  function kfFireLoop(now){
+    var E = app._kfE; if (!E) return;
+    var dt = E.last ? Math.min(0.05, (now - E.last) / 1000) : 0.016; E.last = now;
+    kfFireSize(E);
+    var cx = E.cx, W = E.w, H = E.h, i, p;
+    cx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    if (E.smokeUntil > now && E.smokeSrc.length && now - E.smokeT > 140) {   /* 煙は柱松明の頭から（14 まで） */
+      E.smokeT = now;
+      for (i = 0; i < E.smokeSrc.length && E.sm.length < 14; i++) { var s0 = E.smokeSrc[i];
+        E.sm.push({x: W * s0.x / 100 + (Math.random() - 0.5) * 10, y: H * (1 - s0.h) - 8, vx: 6 + Math.random() * 10, vy: -(26 + Math.random() * 18), r: 10 + Math.random() * 8, life: 0, max: 2.2 + Math.random() * 0.8}); E.st.smoke++; }
+    }
+    cx.globalCompositeOperation = "source-over";
+    for (i = E.sm.length - 1; i >= 0; i--) { p = E.sm[i]; p.life += dt; if (p.life >= p.max) { E.sm.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.r += 14 * dt; var k = p.life / p.max, a = 0.16 * (k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8);
+      var g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, "rgba(96,84,72," + a.toFixed(3) + ")"); g.addColorStop(1, "rgba(96,84,72,0)");
+      cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill(); }
+    cx.globalCompositeOperation = "lighter";
+    var wind = 22;   /* 海からの風（右へ少し） */
+    for (i = E.ps.length - 1; i >= 0; i--) { p = E.ps[i]; p.life += dt; if (p.life >= p.max) { E.ps.splice(i, 1); continue; }
+      if (p.fall) p.vy += 380 * dt; else { p.vy *= (1 - 0.6 * dt); p.vx += (wind + Math.sin(now / 300 + p.ph) * 40) * dt; }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      var t = p.life / p.max, fl = 0.75 + 0.25 * Math.sin(now / 70 + p.ph);   /* 冷えて白→橙→赤、またたき */
+      var r = 255, gg = Math.round(247 - 160 * t), b = Math.round(218 - 200 * Math.min(1, t * 1.6)), al = (1 - t) * fl;
+      cx.fillStyle = "rgba(" + r + "," + gg + "," + b + "," + al.toFixed(3) + ")";
+      if (p.tail) { cx.fillRect(p.x - 0.8, p.y - 3, 1.6, 6); }
+      else { cx.beginPath(); cx.arc(p.x, p.y, p.sz * (1 - 0.6 * t), 0, 6.2832); cx.fill();
+        cx.fillStyle = "rgba(255,162,66," + (al * 0.22).toFixed(3) + ")"; cx.beginPath(); cx.arc(p.x, p.y, p.sz * 2.4 * (1 - 0.5 * t), 0, 6.2832); cx.fill(); }
+    }
+    cx.globalCompositeOperation = "source-over";
+    if (E.ps.length || E.sm.length || E.smokeUntil > now) E.raf = requestAnimationFrame(kfFireLoop);
+    else { E.raf = 0; kfFireStop(); }
+  }
   function spawnKirikoEmbers(n, sources){
     try { if ((app.cfg && app.cfg.reduceMotion) || matchMedia("(prefers-reduced-motion:reduce)").matches) return; } catch (e) {}
-    var W = window.innerWidth, H = window.innerHeight;
+    var E = kfFireCanvas(); kfFireSize(E);
+    var W = E.w, H = E.h, budget = E.st.budget = kfEmberBudget();
     var srcs = (sources && sources.length) ? sources : [{x: 50, h: 0.22}];
-    for (var i = 0; i < n; i++) {
-      var s = srcs[i % srcs.length];
-      var topY = H * (1 - s.h), cx = W * s.x / 100;
-      var p = document.createElement("div");
-      var fall = Math.random() < 0.45;
-      var tail = fall && Math.random() < 0.3;
-      p.className = "kf-ember" + (fall ? " fall" : "") + (tail ? " tail" : "");
-      if (tail) { p.style.width = "1.6px"; p.style.height = "6px"; }
-      else { var sz = (2 + Math.random()*6).toFixed(1); p.style.width = p.style.height = sz + "px"; }
-      p.style.left = (cx + (Math.random() - 0.5) * W * 0.12) + "px";
-      p.style.top = (topY + (Math.random() - 0.5) * 44) + "px";
-      var dur;
-      if (fall) {
-        var dx = ((Math.random() - 0.5) * W * 0.5).toFixed(0);
-        p.style.setProperty("--dx", dx + "px");
-        p.style.setProperty("--mx", Math.round(dx * 0.35) + "px");
-        p.style.setProperty("--up", (-(40 + Math.random() * 100)).toFixed(0) + "px");
-        p.style.setProperty("--fall", (H * (0.30 + Math.random() * 0.25)).toFixed(0) + "px");
-        dur = 2.2 + Math.random() * 1.2;
-      } else {
-        p.style.setProperty("--dx", ((Math.random() - 0.5) * 340).toFixed(0) + "px");
-        p.style.setProperty("--dy", (-(180 + Math.random() * Math.max(300, H * 0.5))).toFixed(0) + "px");
-        dur = 1.3 + Math.random() * 1.7;
-      }
-      p.style.setProperty("--dur", dur.toFixed(2) + "s");
-      p.style.animationDelay = (Math.random()*0.5).toFixed(2) + "s";
-      document.body.appendChild(p);
-      (function(el, ms){ setTimeout(function(){ el.remove(); }, ms); })(p, (dur+1.1)*1000);
+    var room = Math.max(0, budget - E.ps.length), k = Math.min(n, room);
+    E.st.dropped += n - k;
+    for (var i = 0; i < k; i++) {
+      var s = srcs[i % srcs.length], fall = Math.random() < 0.4;
+      var x0 = W * s.x / 100 + (Math.random() - 0.5) * W * 0.03, y0 = H * (1 - s.h) + (Math.random() - 0.5) * 16;
+      E.ps.push({x: x0, y: y0, sz: 1 + Math.random() * 2.6, tail: !fall && Math.random() < 0.18, fall: fall, ph: Math.random() * 6.28,
+        vx: (Math.random() - 0.5) * (fall ? 160 : 90), vy: fall ? -(90 + Math.random() * 120) : -(140 + Math.random() * 200),
+        life: 0, max: fall ? 1.6 + Math.random() * 0.9 : 1.2 + Math.random() * 1.4, sx: s.x, sh: s.h});
+      E.st.spawned++;
+      var fx0 = Math.abs(x0 - W * s.x / 100) / W, fy0 = Math.abs(y0 - H * (1 - s.h));
+      if (fx0 > E.st.far) E.st.far = fx0;
+      if (fy0 > 8.01) E.st.far = Math.max(E.st.far, 1);
     }
+    if (E.ps.length > E.st.peak) E.st.peak = E.ps.length;
+    if (!E.raf) { E.last = 0; E.raf = requestAnimationFrame(kfFireLoop); }
+  }
+  function kfSmokeStart(sources, ms){
+    try { if ((app.cfg && app.cfg.reduceMotion) || matchMedia("(prefers-reduced-motion:reduce)").matches) return; } catch (e) {}
+    var E = kfFireCanvas();
+    E.smokeSrc = (sources || []).filter(function(s){ return s.pillar; });
+    if (!E.smokeSrc.length) return;
+    E.smokeUntil = performance.now() + ms;
+    if (!E.raf) { E.last = 0; E.raf = requestAnimationFrame(kfFireLoop); }
   }
   
   
@@ -22237,11 +22439,12 @@ if (typeof document !== "undefined") (() => {
     if (!stage || !stage.classList.contains("hold")) return;
     clearTimeout(app._kirikoOutT);
     var cleanup = function(){
-      stage.classList.remove("show", "hold", "out");
+      stage.classList.remove("show", "hold", "out", "calm");
       stage.innerHTML = "";
       cancelAnimationFrame(app._kirikoSwayRAF);
       clearTimeout(app._kirikoW1); clearTimeout(app._kirikoW2); clearTimeout(app._kirikoW3);
-      clearTimeout(app._kirikoT);
+      clearTimeout(app._kirikoT); clearTimeout(app._kirikoCalmT);
+      kfFireStop();   /* v250.27 UC: 火の粉の Canvas も止めて外す */
     };
     if (immediate) { cleanup(); return; }
     stage.classList.add("out");
@@ -22255,10 +22458,9 @@ if (typeof document !== "undefined") (() => {
     if (!cap) return null;
     var t = kirikoTier(pts);
     if (!t) return null;
-    var level = t.n === 2 ? 1 : t.n === 4 ? 2 : 3;
+    var level = t.lv;   /* v250.26 UK: 段は上がり方の 5 通り（lv 1〜5） */
     if (level <= cap) return t;
-    var capLevel = Math.min(cap, 3);
-    return kirikoTier(capLevel === 1 ? 45 : capLevel === 2 ? 55 : 65);
+    return kirikoTier([0, 45, 55, 65, 85, 100][Math.max(1, Math.min(cap, 5))]);
   }
   function kirikoBurn(res, opts){
     kirikoRelease(true);   
@@ -22274,71 +22476,59 @@ if (typeof document !== "undefined") (() => {
     var stage = document.getElementById("kiriko-fire");
     if (!stage) { stage = document.createElement("div"); stage.id = "kiriko-fire"; stage.setAttribute("aria-hidden", "true"); document.body.appendChild(stage); }
     var tms = tier.taimatsu;
-    var NF = tier.nf, flames = "";
-    for (var i = 0; i < NF; i++) {
-      
-      var tx = tms[i % tms.length].x;
-      var lx = Math.max(2, Math.min(98, tx + (Math.random() - 0.5) * 24)).toFixed(1);
-      var fsc = (0.7 + Math.random() * 0.9).toFixed(2);      
-      var fw  = (44 + Math.random() * 80).toFixed(0);        
-      var fh  = (150 + Math.random() * 180).toFixed(0);      
-      var dl  = (Math.random() * 0.5).toFixed(2);
-      flames += '<div class="kf-flame" style="left:' + lx + '%;--fsc:' + fsc + ';--fw:' + fw + 'px;--fh:' + fh + 'px;animation-delay:' + dl + 's"></div>';
-    }
+    var flames = "";   /* v250.25 UF: 画面の下（bottom:0）から立つ炎の div はやめた。炎は柱松明・置松明の頭だけ（松明の SVG の中） */
     var bai = dbl ? '<div class="kf-bai">倍</div>' : '';
     
-    var taimatsuHtml = tms.map(function(t){
-      return '<div class="kf-taimatsu' + (t.pillar ? ' pillar' : '') + '" style="left:' + t.x + '%;height:' + Math.round(t.h * 100) + 'vh">' + taimatsuSVG(t.pillar) + '</div>';
+    var taimatsuHtml = tms.map(function(t, ti){
+      return '<div class="kf-taimatsu' + (t.pillar ? ' pillar' : '') + '" style="left:' + t.x + '%;height:' + Math.round(t.h * 100) + 'vh">' + taimatsuSVG(t.pillar, ti) + '</div>';
     }).join("");
     
-    var POS_BY_N = {2: ["k-l1", "k-r1"], 4: ["k-l1", "k-r1", "k-l2", "k-r2"], 6: ["k-l1", "k-r1", "k-l2", "k-r2", "k-l3", "k-r3"]};
-    var positions = POS_BY_N[tier.n] || POS_BY_N[2];
+    var positions = tier.pos;   /* v250.26 UK: 置き場は上がり方の構図から */
+    var farHtml = "";
+    if (tier.far) {   /* v250.26 UK: 遠景の灯りの列（通りの奥に並ぶキリコの灯り）。60 点から */
+      var FARX = [9, 19, 29, 39, 61, 71, 81, 91];
+      farHtml = '<div class="kf-far">' + FARX.map(function(x, fi){ return '<i style="left:' + x + '%;animation-delay:' + (0.15 + fi * 0.05).toFixed(2) + 's"></i>'; }).join("") + '</div>';
+    }
     var words = kirikoPickDaisho(positions.length);   
-    var kirikoHtml = positions.map(function(pos, i){ return '<div class="kf-kiriko ' + pos + '"><div class="kf-sway">' + kirikoSVG(words[i]) + '</div></div>'; }).join("");   
+    var kirikoHtml = positions.map(function(pos, i){ return '<div class="kf-kiriko ' + pos + '"><div class="kf-sway">' + kirikoSVG(words[i], i) + '</div></div>'; }).join("");   
     
     
     
     
     
     
-    var KOE = ["＼イヤサカヨッソイ／", "＼イヤサカヤッサイ／", "＼イヤサカサッサ／", "＼イヤサカサッサイ／", "＼イヤサカヨッサイ／", "＼イヤサカソッソイ／"];
-    function koePick(n){
-      var pool = KOE.slice();
-      for (var i = pool.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-      }
-      return pool.slice(0, n);
-    }
-    var koeN = tier.n === 2 ? 2 : tier.n === 4 ? 3 : 4;   
-    var koeWords = koePick(koeN);   
-    var koeHtml = "";
-    for (var ki = 0; ki < koeN; ki++) {
-      var kx = (ki % 2 === 0) ? (6 + Math.random() * 22) : (72 + Math.random() * 22);   
-      var ky = 50 + Math.random() * 20;                                                  
-      var kdl = (ki * 0.30 + Math.random() * 0.15).toFixed(2);                           
-      var ksc = (0.85 + Math.random() * 0.4).toFixed(2);
-      koeHtml += '<div class="kf-koe" style="left:' + kx.toFixed(1) + '%;top:' + ky.toFixed(1) +
-                 '%;--ksc:' + ksc + ';animation-delay:' + kdl + 's">' + koeWords[ki] + '</div>';
-    }
+    /* v250.25 UF: 掛け声は宇出津のキリコの囃し「イヤサカヨッセ、サカヨッセ」（日本遺産 能登のキリコ祭り「あばれ祭」の表記）を 1 つだけ。前の 6 種は公式の表記と合わなかった */
+    var koeHtml = '<div class="kf-koe" style="left:50%;top:84%;--ksc:.9;animation-delay:.35s">イヤサカヨッセ、サカヨッセ</div>';
     stage.innerHTML =
-      '<div class="kf-blaze" style="--bx:' + tms[0].x + '%"></div>' +   
+      (tier.blaze ? '<div class="kf-blaze" style="--bx:' + tms[0].x + '%"></div>' : '') +   /* v250.26 UK: 40 点は置松明の灯りだけ（下の光なし） */
       '<div class="kf-heat"></div>' +
+      '<div class="kf-scene' + (tier.zoom ? ' kf-z-' + tier.zoom : '') + '">' +   /* v250.26 UK: 80 点は近景の 1 基に寄り、100 点は広い構図から静かに戻る */
+      farHtml +
       taimatsuHtml +
       flames +
       kirikoHtml +
+      '</div>' +
       bai +
       koeHtml;
-    stage.classList.remove("show", "hold", "out"); void stage.offsetWidth;   
+    stage.classList.remove("show", "hold", "out", "calm"); void stage.offsetWidth;   
+    stage.setAttribute("data-lv", String(tier.lv));
     if (hold) stage.classList.add("hold");
     stage.classList.add("show");
+    /* v250.25 UF: キリコを出す時は、金の粒（winParticles）と全面の光（notoWinGlow）を重ねない。主役は松明の火の粉 */
+    Array.prototype.forEach.call(document.querySelectorAll(".gold-p"), function(e){ e.remove(); });
+    var ng = document.getElementById("noto-glow"); if (ng) ng.classList.remove("show");
     kirikoSwayLoop(Array.prototype.slice.call(stage.querySelectorAll(".kf-sway")));   
+    clearTimeout(app._kirikoCalmT);
+    if (hold) app._kirikoCalmT = setTimeout(function(){ stage.classList.add("calm"); }, 2400);   /* v250.25 UF: 押すまで残る時も、2.4 秒からは静かに（強い炎のゆらぎを無期限に続けない） */
+    kfFireStop(); if (app._kfE) app._kfE = null;   /* v250.27 UC: 前の上がりの火の粉と数えを片づける */
+    kfSmokeStart(tms, 2400);   /* v250.27 UC: 煙は柱松明の頭から 2.4 秒（押すまで残る時も静まりの 2.4 秒で止まる） */
     var base = tier.embers;   
     spawnKirikoEmbers(base, tms);
     clearTimeout(app._kirikoW1); clearTimeout(app._kirikoW2); clearTimeout(app._kirikoW3);
-    app._kirikoW1 = setTimeout(function(){ spawnKirikoEmbers(Math.round(base*0.66), tms); }, 260);
-    app._kirikoW2 = setTimeout(function(){ spawnKirikoEmbers(Math.round(base*0.48), tms); }, 640);
-    app._kirikoW3 = setTimeout(function(){ spawnKirikoEmbers(Math.round(base*0.34), tms); }, 1080);
+    var WAVE_MS = [260, 640, 1080];   /* v250.26 UK: 回数は段の waves（40・50 は最初の 1 回だけ） */
+    if (tier.waves[0]) app._kirikoW1 = setTimeout(function(){ spawnKirikoEmbers(Math.round(base*tier.waves[0]), tms); }, WAVE_MS[0]);
+    if (tier.waves[1]) app._kirikoW2 = setTimeout(function(){ spawnKirikoEmbers(Math.round(base*tier.waves[1]), tms); }, WAVE_MS[1]);
+    if (tier.waves[2]) app._kirikoW3 = setTimeout(function(){ spawnKirikoEmbers(Math.round(base*tier.waves[2]), tms); }, WAVE_MS[2]);
     clearTimeout(app._kirikoT);
     if (hold) {
       
@@ -25545,7 +25735,71 @@ if (typeof document !== "undefined") (() => {
     return Math.min(d * 0.6, three ? Math.max(140, Math.min(1, d / 820) * ({bury: 420, receive: 340, attack: 390}[type] || 340)) : Math.min(260, Math.max(120, d * 0.4)));
   }
   /* v247.27 V6: 2D の 1 コマ（MP4 と録画で同じ）。k＝覚え。駒が着くまでは 1 手前の下地（手番・手駒・下の帯）を見せ、動く駒は手駒のその駒の所から出る */
-  function vid2dKeep(w, h) { const mk = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }; const base = mk(), base0 = mk(); return {si: -1, hi: null, hi0: null, pre: false, base, base0, bctx: base.getContext("2d"), bctx0: base0.getContext("2d")}; }
+  /* v250.29 UE: 2D 動画の終わりの区切りに、上がりのキリコ（便 B の上がり方 5 通り）を描く（改善案の便 E1）。
+     動画は 1 コマずつ時刻 t で描くので、画面の演出（CSS・RAF・乱数）は使わず、t と局の種だけで同じ絵が出る形にする（作り直しても同じ動画）。
+     キリコと松明の SVG は 1 度だけ画像にする（字は抜き、大書は文書の書体で Canvas2D から描く。SVG の画像では Web フォントが使えない）。
+     火の粉は粒ごとの生まれた時刻と初速からの閉じた式（どの t からでも描ける）。数は同時に 100 まで（便 C の標準）。能登の意匠が切りの時は描かない。
+     区切りの長さは変えない（今の 2.8 秒の中で 0.5 秒から上がり、終わりの 0.5 秒で消える）。 */
+  var VKR = {art: null, p: null};
+  function vidKirikoReady(){
+    if (VKR.p) return VKR.p;
+    var load = function(svg, w, h){ return new Promise(function(ok){ var im = new Image(); im.onload = function(){ try { var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(im, 0, 0, w, h); ok(c); } catch (e) { ok(null); } }; im.onerror = function(){ ok(null); };
+      im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="' + w + '" height="' + h + '" ')); }); };
+    var ks = kirikoSVG("氣如虹", 90), ys = [], m, re = /<text x="60" y="([\d.]+)" class="kf-banner">/g;
+    while ((m = re.exec(ks))) ys.push(+m[1]);
+    var noText = ks.replace(/<text [^>]*class="kf-banner"[^>]*>[^<]*<\/text>/g, "");
+    var fam = "'Yuji Mai','Yuji Boku','Yuji Syuku','Hiragino Mincho ProN',serif";
+    var fontP; try { fontP = Promise.race([document.fonts.load("700 46px " + fam), new Promise(function(z){ setTimeout(z, 400); })]); } catch (e) { fontP = Promise.resolve(); }
+    VKR.p = Promise.all([load(noText, 336, 660), load(taimatsuSVG(false, 90), 120, 400), load(taimatsuSVG(true, 91), 120, 400), fontP]).then(function(r){
+      VKR.art = r[0] && r[1] && r[2] ? {k: r[0], t: r[1], tp: r[2], ys: ys, fam: fam} : null; return VKR.art; }, function(){ return null; });
+    return VKR.p;
+  }
+  function vidKirikoRng(seed){ var s = seed | 0; return function(){ s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  /* 1 コマに描く。ctx は動画の 720×800 の座標（lay の変換の後）。戻り値は描いた中身の数え（煙の試験用）。描かない時は null */
+  function vidKiriko(ctx, rec, dt, dur){
+    var r = rec && rec.result;
+    if (!r || r.draw || !r.winner || (r.pts || 0) < 40) return null;
+    if (app.cfg && app.cfg.notoAccent === false) return null;
+    var tier = kirikoTier(r.pts || 0), A = VKR.art; if (!tier) return null;
+    if (!A) { vidKirikoReady(); return null; }
+    var t = dt / 1000, D = (dur || 2800) / 1000;
+    var rise = Math.max(0, Math.min(1, (t - 0.5) / 0.6)), fade = Math.max(0, Math.min(1, (D - t) / 0.5)), al = rise * fade;
+    if (al <= 0) return {n: 0, e: 0, lv: tier.lv};
+    var seed = ((rec.gameNo || 1) * 7919 + (r.pts || 0) * 131 + "NESW".indexOf(r.winner) * 17 + (r.dbl ? 3 : 0) + (rec.moves ? rec.moves.length : 0)) | 0, rnd = vidKirikoRng(seed);
+    /* 構図（動画の縦長の盤に合わせ、盤の真ん中を隠さない左右に寄せる） */
+    /* 高さは自分の席の駒（下から 150 より上）に掛からない大きさ。キリコは下の帯と端の所だけに立つ */
+    var KP = {1: [[62, 140, .9], [658, 140, .9]], 2: [[70, 175, 1]], 3: [[58, 160, 1], [662, 160, 1]], 4: [[58, 160, 1], [662, 160, 1]], 5: [[58, 160, 1], [662, 160, 1], [16, 120, .78], [704, 120, .78]]}[tier.lv];
+    var TP = {1: [[128, 90, 0]], 2: [[138, 100, 0]], 3: [[128, 140, 1]], 4: [[124, 140, 1], [596, 140, 1]], 5: [[124, 140, 1], [596, 140, 1], [360, 90, 0]]}[tier.lv];
+    var calm = t < 1.6 ? 1 : t < 2.4 ? 1 - (t - 1.6) / 0.8 * 0.6 : 0.4, w = 2 * Math.PI * KIRIKO_SWAY.speedHz;
+    ctx.save();
+    if (tier.lv === 4) { var z = 1 + 0.05 * Math.min(1, Math.max(0, (t - 0.8) / 1.4)); ctx.translate(58, 800); ctx.scale(z, z); ctx.translate(-58, -800); }   /* 80 点は左の 1 基に寄る */
+    if (tier.lv === 5) { var z5 = 1.04 - 0.04 * Math.min(1, Math.max(0, (t - 0.5) / 1.6)); ctx.translate(360, 800); ctx.scale(z5, z5); ctx.translate(-360, -800); }   /* 100 点は引いて戻る */
+    ctx.globalAlpha = al;
+    TP.forEach(function(p){ var im = p[2] ? A.tp : A.t, h = p[1], wd = h * 0.3; ctx.drawImage(im, p[0] - wd / 2, 800 - h + (1 - rise) * 30, wd, h); });
+    var words = KIRIKO_DAISHO.slice(); for (var i = words.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = words[i]; words[i] = words[j]; words[j] = tmp; }
+    var order = KP.map(function(p, i){ return i; }).sort(function(x, y){ return KP[x][2] - KP[y][2]; });
+    order.forEach(function(i){ var p = KP[i], h = p[1], wd = h * 168 / 330, ph = Math.PI / 2 + i * (Math.PI / 3);
+      var bob = -3 * calm * (0.5 + 0.5 * Math.sin(2 * w * t + ph)), ang = KIRIKO_SWAY.maxAngleDeg * calm * Math.sin(w * (t - 0.18) + ph) * Math.PI / 180;
+      ctx.save(); ctx.globalAlpha = al * (p[2] < 1 ? 0.8 : 1);
+      ctx.translate(p[0], 800 + bob + (1 - rise) * h * 0.25); ctx.rotate(ang); ctx.translate(-wd / 2, -h);
+      ctx.drawImage(A.k, 0, 0, wd, h);
+      var k = wd / 168; ctx.fillStyle = "#171310"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "700 " + (46 * k).toFixed(1) + "px " + A.fam;
+      var ch = words[i % words.length].split(""); A.ys.forEach(function(y, ci){ if (ch[ci]) ctx.fillText(ch[ci], (60 + 24) * k, y * k); });
+      ctx.restore(); });
+    /* 火の粉: 松明の頭から。粒 i は生まれ tb・初速・寿命を種から決め、年 a の位置は閉じた式 */
+    var N = Math.min(100, tier.embers), e = 0; ctx.globalCompositeOperation = "lighter";
+    for (var q = 0; q < N; q++) {
+      var s0 = TP[q % TP.length], tb = 0.5 + rnd() * 1.1, life = 1.1 + rnd() * 1.2, fall = rnd() < 0.4, vx = (rnd() - 0.5) * (fall ? 120 : 70), vy = fall ? -(70 + rnd() * 90) : -(110 + rnd() * 150), sz = 1 + rnd() * 2.4, jx = (rnd() - 0.5) * 16;
+      var ag = t - tb; if (ag < 0 || ag > life) continue;
+      var x0 = s0[0] + jx, y0 = 800 - s0[1] + 6;
+      var x = x0 + vx * ag + 11 * ag * ag, y = fall ? y0 + vy * ag + 190 * ag * ag : y0 + vy * ag * (1 - 0.3 * Math.min(ag, 1.5));
+      var u = ag / life, g = Math.round(247 - 160 * u), b = Math.round(218 - 200 * Math.min(1, u * 1.6));
+      ctx.globalAlpha = al * (1 - u); ctx.fillStyle = "rgb(255," + g + "," + b + ")"; ctx.beginPath(); ctx.arc(x, y, sz * (1 - 0.6 * u), 0, 6.2832); ctx.fill(); e++;
+    }
+    ctx.restore();
+    return {n: KP.length, e: e, lv: tier.lv, torch: TP.length};
+  }
+  function vid2dKeep(w, h) { vidKirikoReady(); const mk = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }; const base = mk(), base0 = mk(); return {si: -1, hi: null, hi0: null, pre: false, base, base0, bctx: base.getContext("2d"), bctx0: base0.getContext("2d")}; }
   function vid2dTick(ctx, C, lay, recs, s, o, k, i, t, total) {
     if (k.si !== i) { k.si = i; k.hi = vidPaint(k.bctx, C, lay, recs, s, o); k.pre = false; k.hi0 = null;
       if (s.kind === "move" && k.hi && k.hi.anim && k.hi.from) { k.hi0 = vidPaint(k.bctx0, C, lay, recs, {ri: s.ri, upto: s.upto - 1, kind: "move", t0: s.t0, t1: s.t1, vv: s.vv}, o); k.pre = true; } }
@@ -25554,6 +25808,7 @@ if (typeof document !== "undefined") (() => {
     if (k.hi) k.hi.pre = pre;
     if (pre && k.hi0 && k.hi0.cap) vidCapBand(ctx, C, k.hi0.capLine, k.hi0.cap);
     vidOverlay(ctx, C, k.hi, Math.min(1, dt / 360), Math.min(1, t / total), dt, dur);
+    if (s.kind === "end") { try { vidKiriko(ctx, recs[s.ri], dt, dur); } catch (e) { void e; } }   /* v250.29 UE: 上がりのキリコ（時刻と種だけで描く） */
   }
   function vidStamp() { const d = new Date(), p2 = n => String(n).padStart(2, "0"); return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()); }
   /* 1 コマ分の盤を描く。o = {me, redact, kind, nRecs, ri}。戻り値は、直前の 1 手の駒（か「なし」の札）の場所（強調の輪に使う）。
@@ -27156,6 +27411,7 @@ if (typeof document !== "undefined") (() => {
   /* 時間割どおりに 1 コマずつ描いて符号にし、普通の MP4 にする。o: {me, redact, snd, cv, cfg, dead} → {blob, snd}（止めた時は null） */
   async function vidMp4(recs, plan, o, onProg) {
     const C = vidColors(), cv = o.cv, w = cv.width, h = cv.height, ctx = cv.getContext("2d"), cfg = o.cfg;
+    try { await vidKirikoReady(); } catch (e) { void e; }   /* v250.29 UE: キリコの絵を先に用意（書き出しの途中で絵が出たり出なかったりしない） */
     const k2 = vid2dKeep(w, h);   /* v247.27 V6 */
     const rest = () => new Promise(r => setTimeout(r, 0));
     const vs = []; let avcC = null, err = null;
@@ -33903,6 +34159,22 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.29", d: "2026-12-20", tag: "", tagJa: "動画", t: "棋譜の 2D 動画の終わりに、上がりのキリコが出るようになりました", p: [
+      "40 点以上の上がりで終わる局は、2D 動画の終わりにキリコと松明、火の粉が上がり方に合わせて出ます。",
+      "同じ棋譜から作り直すと、いつも同じ絵になります。能登の意匠を切りにしている時は出ません。"]},
+    {v: "v250.28", d: "2026-12-20", tag: "", tagJa: "見た目", t: "手役の大漁旗が布のように波打つようになりました", p: [
+      "大漁旗の布を、竿の側を止めて先の方ほど大きく波打たせるようにしました。波の傾きで布に陰が付きます。",
+      "旗はゆっくり開き、見せ場の後は静かになります。端末で使えない時は、今までの旗のまま出ます。"]},
+    {v: "v250.27", d: "2026-12-20", tag: "", tagJa: "見た目", t: "キリコの火の粉を軽く、松明らしくしました", p: [
+      "火の粉を 1 枚の絵にまとめて描くようにし、同時に飛ぶ数に上限を設けました。スマホでも重くなりにくくなります。",
+      "火の粉は松明の頭から上がり、風に流れて冷えながら消えます。柱松明からは薄い煙も上がります。"]},
+    {v: "v250.26", d: "2026-12-20", tag: "", tagJa: "見た目", t: "高得点のキリコを上がり方ごとの構図にしました", p: [
+      "キリコの場面を上がり方の 5 通り（飛角・王・金銀の同駒・飛角の同駒・王の同駒）で変えました。王の上がりは手前に 1 基、王の同駒は柱松明 3 本の広い構図です。",
+      "揺れは担ぎ棒が先に上下し、本体が少し遅れて傾き、平提灯がさらに遅れて振れるようにしました。"]},
+    {v: "v250.25", d: "2026-12-20", tag: "", tagJa: "見た目", t: "高得点のキリコと手役の大漁旗を宇出津の祭りらしく整えました", p: [
+      "キリコを宇出津の白木造りの色にし、光は奉燈の紙と提灯の周りだけにしました。炎は画面の下からでなく松明の頭から上がります。",
+      "掛け声は宇出津のキリコの囃し「イヤサカヨッセ、サカヨッセ」1 つにしました。強い揺れは最初だけで、その後は静かになります。",
+      "手役の大漁旗は多くて 2 枚にし、手役ごとに大きさと並びを変えました。"]},
     {v: "v250.24", d: "2026-12-20", tag: "", tagJa: "見た目", t: "振り返りのサマリーとタブを見やすくしました", p: [
       "振り返りの 3 つのタブ（サマリー・分岐点・詳細ラボ）を下の枠とつなげ、番号と → で順に進むことが分かるようにしました。済んだ所には ✓ が付きます。",
       "サマリーの帯に、誰がどの駒で上がったか（同駒上がりの 2 倍も）を出し、3 つの指標の字を大きくしました。AI と分かれた手の内訳と、分岐点の目安の時間も出ます。",
