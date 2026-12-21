@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-kEuTxtGmGKVg4EnBrbn1edpPq+M8GOn0UyRncK7hEfY=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-6UGlXEkLRZOStrzDvF5ogULhDkbZCrwY92kbknH/C9E=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -538,12 +538,14 @@ body.cud #equity-edge .ee-ns{background-image:repeating-linear-gradient(-45deg,r
 #koma-card.pinned{pointer-events:auto}    
 #koma-card .kc-close{display:none}
 #koma-card{overflow:auto;overscroll-behavior:contain}
+.kfe-lab-row{justify-content:flex-start;margin:0 0 8px}
 .kfe-bars{margin:2px 0 8px;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;font-size:.6rem;color:var(--gin)}
 .kfe-bar{position:relative;height:10px;border-radius:2px;background:rgba(255,255,255,.05)}
 .kfe-bar .kb-mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--gin-d)}
 .kfe-bar .kb-ci{position:absolute;top:4px;height:2px;background:var(--gin-d)}
 .kfe-bar .kb-m{position:absolute;top:1px;height:8px;border-radius:2px;background:var(--kin)}
 .kfe-bar .kb-m.neg{background:var(--gin)}
+@media (forced-colors:active){.kfe-bar{forced-color-adjust:none;background:Canvas;outline:1px solid GrayText}.kfe-bar .kb-mid,.kfe-bar .kb-ci{forced-color-adjust:none;background:CanvasText}.kfe-bar .kb-m{forced-color-adjust:none;background:Highlight}.kfe-bar .kb-m.neg{background:CanvasText}}
 .kfe-legend{font-size:.6rem;color:var(--gin-d);margin:4px 0 0;line-height:1.5}
 #koma-card.below{transform:translate(-50%,0)}
 #koma-card .kc-rule{color:var(--kinari)}
@@ -2904,6 +2906,7 @@ body.bigtext #rv-s1 :is(.rv-ban-t,.rv-nice-t){font-size:1.14rem}
 .lh-loop .lh-here{padding:1px 8px;border:1px solid var(--aoi);border-radius:999px;color:var(--aoi);background:var(--aoi-tint)}
 .lh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .lh-tabs .rv-step-t{font-size:.72rem;white-space:nowrap}
+.lh-tabs .rv-step{min-width:0}.lh-tabs .rv-step-t{white-space:normal;overflow-wrap:anywhere;text-align:center}
 .lh-tabs .rv-step{padding:4px 2px}
 .lh-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media (min-width:980px){.lh-panel{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
@@ -3217,7 +3220,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.40 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.40</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.44 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.44</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -14497,13 +14500,18 @@ if (typeof document !== "undefined") (() => {
     return srsSaveStore(store);   /* v250.36 RV: 保存の成否を返す */
   }
   /* v250.36 RV: 復習の 1 回（セッション）。出題・判定・自己申告・未回答・読めない札を分けて数え、札ごとに採点を 1 回だけにする（srsGrade の間隔の計算は変えない） */
+  /* v250.42 LG: 採点の 1 つの口。ok は true・false・"soft"（学習ハブの稽古で最善ではないが確かな手: 失敗に数えず、明日もう一度） */
+  function srsApplyGrade(card, ok) {
+    if (ok === "soft") { card.reps = (card.reps || 0) + 1; card.last = today(); card.due = addDays(today(), 1); return; }
+    srsGrade(card, !!ok);
+  }
   function srsFinishCard(card, ok, kind) {
     const s = app._srsSess;
-    if (!s || !s.planned.includes(card.id)) { srsGrade(card, ok); return srsPersistGradedCard(card); }   /* 今回の復習の外（前の動きのまま） */
+    if (!s || !s.planned.includes(card.id)) { srsApplyGrade(card, ok); return srsPersistGradedCard(card); }   /* 今回の復習の外（前の動きのまま） */
     if (s.results[card.id] && s.results[card.id].status === "graded") return s.results[card.id].persisted;   /* 2 回目は採点しない */
-    srsGrade(card, ok);
+    srsApplyGrade(card, ok);
     const persisted = srsPersistGradedCard(card);
-    s.results[card.id] = {kind: kind, status: "graded", ok: !!ok, due: card.due, persisted: !!persisted};
+    s.results[card.id] = {kind: kind, status: "graded", ok: ok === true, soft: ok === "soft", due: card.due, persisted: !!persisted};
     return persisted;
   }
   function srsSessMark(card, status) {
@@ -21065,7 +21073,7 @@ if (typeof document !== "undefined") (() => {
     $("pred-no").addEventListener("click", () => answer(false));
   }
   
-  /* v250.40 RS: 研究の端末の記録（設計書 §7.4 の DTO・許可した項目だけ）。app.research を丸ごと保存しない。再開はこの版では入れず、途中ログの回収と削除だけ */
+  /* v250.40 RS: 研究の端末の記録（設計書 §7.4 の DTO・許可した項目だけ）。app.research を丸ごと保存しない。v250.41 RR: この記録から再開できる（researchResume） */
   const RESEARCH_CK_KEY = "goita_research_checkpoint_v1", RESEARCH_CK_MAX = 1048576;
   const researchCkValid = v => !!(v && v.schema === "goita-research-checkpoint" && v.version === 1 && typeof v.runId === "string" && v.runId.length <= 40 &&
     Number.isInteger(v.revision) && v.setup && typeof v.setup.participantId === "string" && v.log && Array.isArray(v.log.deals) && Array.isArray(v.log.predictions) && Array.isArray(v.log.surveys));
@@ -21077,7 +21085,7 @@ if (typeof document !== "undefined") (() => {
       cursor: {blockIdx: R.blockIdx, dealInBlock: R.dealInBlock, gameNo: app.gameNo},
       scores: {NS: app.scores.NS, EW: app.scores.EW},
       log: {participant_id: String(L.participant_id), session: L.session, blocks: L.blocks.slice(), deals: L.deals, predictions: L.predictions, surveys: L.surveys, final: L.final,
-        meta: {participant_skill_selfrated: M.participant_skill_selfrated, knows_joseki: !!M.knows_joseki, started: M.started, elapsed: M.elapsed}},
+        meta: {participant_skill_selfrated: M.participant_skill_selfrated, knows_joseki: !!M.knows_joseki, started: M.started, elapsed: M.elapsed, resumes: Array.isArray(M.resumes) ? M.resumes : []}},
       partialDeal: (phase === "playing" || phase === "interrupted") && R.curDeal && !R.curDeal.logged ? {seed: R.curDeal.seed, parent: R.curDeal.parent, condition: R.curDeal.condition, moves: R.curDeal.moves} : null,
       recovery: {interrupted: phase === "interrupted"}};
   }
@@ -21120,11 +21128,61 @@ if (typeof document !== "undefined") (() => {
     researchCkSave("interrupted");
     researchRestore();
   }
+  /* v250.41 RR: 再開できる記録か（形・範囲・数の釣り合い）。完了・最終選択の済んだ記録は再開しない */
+  function researchCkResumable(v) {
+    try {
+      if (!v || v.phase === "completed" || v.log.final) return false;
+      const s = v.setup, c = v.cursor, sc = v.scores;
+      if (!s || !c || !sc || !Array.isArray(s.blockOrder) || !Array.isArray(s.seeds) || !Array.isArray(s.parents)) return false;
+      const nb = s.blockOrder.length, dpb = s.dealsPerBlock;
+      if (nb < 1 || nb > 4 || !s.blockOrder.every(x => x === "A" || x === "B") || !Number.isInteger(dpb) || dpb < 1 || dpb > 100) return false;
+      if (s.seeds.length !== dpb || !s.seeds.every(x => Number.isInteger(x) && x >= 0) || s.parents.length !== dpb || !s.parents.every(x => G.SEATS.includes(x))) return false;
+      if (!/^[A-Za-z0-9_-]{1,32}$/.test(s.participantId)) return false;
+      if (![c.blockIdx, c.dealInBlock, c.gameNo].every(Number.isInteger) || c.blockIdx < 0 || c.blockIdx > nb || c.dealInBlock < 0 || c.dealInBlock > dpb || c.gameNo < 0) return false;
+      if (!Number.isFinite(sc.NS) || !Number.isFinite(sc.EW)) return false;
+      if (v.log.deals.length !== c.blockIdx * dpb + (c.blockIdx < nb ? c.dealInBlock : 0) || v.log.surveys.length !== c.blockIdx) return false;   /* 記録の数と進みが合わない物は続けない */
+      return true;
+    } catch { return false; }
+  }
+  /* v250.41 RR: 続きから再開。途中の局は同じ seed で最初から打ち直す（その局の手と予測は meta.resumes に残し、本の記録からは外す） */
+  function researchResume() {
+    const ck = researchCkRead(), err = $("rs-err");
+    if (ck.status !== "ok" || !researchCkResumable(ck.value)) { if (err) err.textContent = "この記録からは再開できません（途中ログの保存はできます）"; return false; }
+    const v = ck.value, s = v.setup, c = v.cursor, M = v.log.meta || {}, nb = s.blockOrder.length;
+    const L = {participant_id: s.participantId, session: v.log.session, blocks: s.blockOrder.slice(), deals: v.log.deals.slice(), predictions: v.log.predictions.slice(), surveys: v.log.surveys.slice(), final: null,
+      meta: {participant_skill_selfrated: M.participant_skill_selfrated, knows_joseki: !!M.knows_joseki, started: M.started, elapsed: null, resumes: Array.isArray(M.resumes) ? M.resumes.slice() : []}};
+    const pd = v.partialDeal && Number.isInteger(v.partialDeal.seed) ? v.partialDeal : null;
+    const drop = pd ? L.predictions.filter(p => p && p.block === c.blockIdx && p.deal_seed === pd.seed) : [];
+    if (drop.length) L.predictions = L.predictions.filter(p => !drop.includes(p));
+    L.meta.resumes.push({at: Date.now(), from_phase: v.phase, from_revision: v.revision, from_app_version: v.appVersion, app_version: researchAppVer(),
+      replayed_deal: pd ? {seed: pd.seed, block: c.blockIdx, moves_discarded: Array.isArray(pd.moves) ? pd.moves.length : 0, predictions_discarded: drop} : null});
+    app.daily = null;
+    settleDealing("keep");
+    const restore = {humanSeat: app.humanSeat, tiers: Object.assign({}, app.tiers), scores: Object.assign({}, app.scores), parent: app.parent, gameNo: app.gameNo};
+    app.humanSeat = "S";
+    app.tiers = {N: "strong", W: "strong", S: "strong", E: "strong"};
+    GOITA_ENGINE_REGISTRY.invoke("honest", "setCoopSignal", false);
+    app.scores = {NS: sc0(v.scores.NS), EW: sc0(v.scores.EW)};
+    app.research = {
+      active: true, blockIdx: c.blockIdx, dealInBlock: c.dealInBlock, condition: s.blockOrder[Math.min(c.blockIdx, nb - 1)],
+      blockOrder: s.blockOrder.slice(), dealsPerBlock: s.dealsPerBlock, seeds: s.seeds.slice(), parents: s.parents.slice(),
+      seatTested: G.partnerOf("S"), curDeal: null, runId: v.runId, ckRev: v.revision, restore, log: L};
+    app.stopped = false; app.matchOver = false; app.review = null; app.gameNo = Math.max(0, c.gameNo - (pd ? 1 : 0));
+    cancelAppTimer();
+    closeModal();
+    const R = app.research;
+    if (R.blockIdx >= nb) { researchCkSave("finalSurvey"); researchForcedChoice(); return true; }
+    if (R.dealInBlock >= R.dealsPerBlock) { researchCkSave("blockSurvey"); researchEndBlock(); return true; }
+    researchCkSave("betweenDeals");
+    researchStartDeal();
+    return true;
+  }
+  const sc0 = x => Number.isFinite(x) ? x : 0;
   function openResearch() {
     const ck = researchCkRead();
     const ckHtml = ck.status === "ok" ? (() => { const v = ck.value, n = v.log.deals.length, T = v.setup.seeds.length * v.setup.blockOrder.length;
-      return '<div class="note" id="rs-ck" style="border:1px solid var(--kin);border-radius:6px;padding:6px 8px;margin:6px 0">端末に前の研究の記録があります（参加者 ' + escapeHtml(v.setup.participantId) + '・セッション ' + escapeHtml(String(v.setup.session)) + '・完了 ' + n + '/' + T + ' 局・' + (v.phase === "completed" ? "完了" : v.phase === "interrupted" ? "中断" : "途中") + '）。この版は途中からの再開に対応していません。' +
-        '<div class="row" style="justify-content:flex-start;margin-top:4px"><button type="button" class="btn small" id="rs-ck-save">途中ログを保存（JSON）</button><button type="button" class="btn small" id="rs-ck-del">端末の研究の記録を削除</button></div></div>'; })()
+      return '<div class="note" id="rs-ck" style="border:1px solid var(--kin);border-radius:6px;padding:6px 8px;margin:6px 0">端末に前の研究の記録があります（参加者 ' + escapeHtml(v.setup.participantId) + '・セッション ' + escapeHtml(String(v.setup.session)) + '・完了 ' + n + '/' + T + ' 局・' + (v.phase === "completed" ? "完了" : v.phase === "interrupted" ? "中断" : "途中") + '）。' + (researchCkResumable(v) ? '「続きから再開」で続けられます（途中の局は同じ配りで最初から打ち直します）。' : v.phase === "completed" ? '' : 'この記録からは再開できません。') +
+        '<div class="row" style="justify-content:flex-start;margin-top:4px">' + (researchCkResumable(v) ? '<button type="button" class="btn small primary" id="rs-ck-resume">続きから再開</button>' : '') + '<button type="button" class="btn small" id="rs-ck-save">途中ログを保存（JSON）</button><button type="button" class="btn small" id="rs-ck-del">端末の研究の記録を削除</button></div></div>'; })()
       : ck.status === "invalid" ? '<p class="note" id="rs-ck" role="alert">端末の研究の記録を読めませんでした（記録はそのまま残しています）。</p>' : "";
     modal(`
       <h2 class="serif">研究モード（協力の評価）</h2>
@@ -21148,12 +21206,13 @@ if (typeof document !== "undefined") (() => {
     ["rs-deals", "rs-order"].forEach(id => $(id).addEventListener("input", total)); total();
     if ($("rs-ck-save")) $("rs-ck-save").addEventListener("click", () => { const c = researchCkRead(); if (c.status !== "ok") { toast("記録を読めませんでした"); return; }
       researchDownload(researchPartialLog(c.value), "goita_research_" + researchFileId(c.value.setup.participantId) + "_s" + (c.value.setup.session | 0) + "_partial_" + c.value.savedAt + ".json"); toast("途中ログの保存用ファイルを開きました"); });
-    if ($("rs-ck-del")) $("rs-ck-del").addEventListener("click", () => { const r = SafeStore.remove(RESEARCH_CK_KEY, {reason: "user-discard"}); toast(r.ok ? "端末の研究の記録を削除しました" : "削除できませんでした"); if (r.ok) { const b = $("rs-ck"); if (b) b.remove(); } });
+    if ($("rs-ck-resume")) $("rs-ck-resume").addEventListener("click", () => { researchResume(); });   /* v250.41 RR */
+    if ($("rs-ck-del")) $("rs-ck-del").addEventListener("click", () => { const r = SafeStore.remove(RESEARCH_CK_KEY, {reason: "user-discard"}); toast(r.ok ? "端末の研究の記録を削除しました" : "削除できませんでした"); if (r.ok) { const b = $("rs-ck"); if (b) b.remove(); $("rs-err").textContent = ""; } });
     $("rs-start").addEventListener("click", () => {
       /* v250.40 RS: 確かめてから始める（だめならその欄へ。設定は変えない） */
       const err = $("rs-err"), bad = (id, msg) => { err.textContent = msg; const e = $(id); if (e) { e.setAttribute("aria-invalid", "true"); try { e.focus(); } catch { /* 続ける */ } } return null; };
       ["rs-pid", "rs-sess", "rs-deals", "rs-seed", "rs-skill"].forEach(id => $(id).removeAttribute("aria-invalid")); err.textContent = "";
-      if (researchCkRead().status === "ok") return bad("rs-ck-save", "端末に前の研究の記録があります。先に「途中ログを保存」か「削除」をしてください（記録は自動では消しません）");
+      if (researchCkRead().status === "ok") return bad("rs-ck-save", "端末に前の研究の記録があります。先に「続きから再開」か「途中ログを保存」・「削除」をしてください（記録は自動では消しません）");
       const pid = $("rs-pid").value.trim();
       if (!/^[A-Za-z0-9_-]{1,32}$/.test(pid)) return bad("rs-pid", "参加者ID は英数字・-・_ で 1〜32 文字にしてください");
       const sess = Number($("rs-sess").value); if (!Number.isInteger(sess) || sess < 1 || sess > 9999) return bad("rs-sess", "セッション# は 1〜9999 の整数にしてください");
@@ -24955,6 +25014,25 @@ if (typeof document !== "undefined") (() => {
     row("局の点の差", it.pts.m * 100, KFE.z * it.pts.se * 100, sc.pts);
     return g;
   }
+  /* v250.43 KL: 推定の候補を詳細ラボの「この手と比較」へ渡す（選ぶだけ。計算は人が「この手と比較」を押して始める）。比べる欄に無い手には出さない */
+  function kfeLabBtn(box, rec, i, it) {
+    let c; try { c = rbCands(rec, i); } catch { return; }
+    if (!c || c.why || !it || !it.action || kfeSame(it.action, c.base) || !c.list.some(x => kfeSame(x, it.action))) return;
+    const name = kfActText(it.action), b = document.createElement("button"); b.type = "button"; b.className = "btn small kfe-lab"; b.textContent = "詳細ラボでこの候補を選ぶ";
+    b.setAttribute("aria-label", "詳細ラボの比べる手に「" + name + "」を選ぶ");
+    b.addEventListener("click", () => {
+      if (!app.review || app.reviewRec !== rec || app.review.idx !== i) return;
+      app.review.rcAlt = rbKey(it.action);
+      try { rcPaint(); } catch { /* 続ける */ }
+      const sel = $("rc-alt"), p = $("rv-cmp");
+      if (sel && sel.value === rbKey(it.action)) {
+        try { (p || sel).scrollIntoView({block: "nearest", behavior: _flipReduced() ? "auto" : "smooth"}); } catch { /* 続ける */ }
+        try { sel.focus(); } catch { /* 続ける */ }
+        toast("比べる手に「" + name + "」を選びました。「この手と比較」で比べます");
+      } else toast("詳細ラボの比べる欄に、この候補を出せませんでした");
+    });
+    const row = document.createElement("div"); row.className = "row kfe-lab-row"; row.appendChild(b); box.appendChild(row);
+  }
   function kfePaint(rec) {
     const list = $("rv-list");
     if (!list || !app.review || app.reviewRec !== rec) return;
@@ -24979,7 +25057,7 @@ if (typeof document !== "undefined") (() => {
       const box = document.createElement("div"); box.className = "kfe-res"; box.setAttribute("role", "status");
       const _sc = kfeScales(r);
       kfeResultText(r).forEach((t, n) => { const p = document.createElement("p"); p.className = n === 0 ? "kfe-head" : "kfe-line"; p.textContent = t; box.appendChild(p);
-        if (r.status === "ok" && n >= 1 && n <= r.items.length) box.appendChild(kfeBars(r.items[n - 1], _sc)); });   /* v250.39 KF */
+        if (r.status === "ok" && n >= 1 && n <= r.items.length) { box.appendChild(kfeBars(r.items[n - 1], _sc)); kfeLabBtn(box, rec, i, r.items[n - 1]); } });   /* v250.39 KF */
       if (r.status === "ok" && r.items.length) { const lg = document.createElement("div"); lg.className = "kfe-legend"; lg.textContent = "棒は 0 が真ん中で、右ほど「比べる手の方が良い」・左ほど「実戦の手の方が良い」。細い線は推定の幅です。勝率と局の点は別の目盛りなので、長さを比べないでください。"; box.appendChild(lg); }
       e.appendChild(box);
       return;
@@ -33338,7 +33416,6 @@ if (typeof document !== "undefined") (() => {
     if (!m) return "unknown";
     return m.sure ? (m.score === ev.best ? "best" : "lower") : "unproven";
   }
-  function lhSrsSoft(card) { card.reps = (card.reps || 0) + 1; card.last = today(); card.due = addDays(today(), 1); }
   function lhDrillable(pr) {
     if (!pr) return false; const legal = lhLegal(pr.st); if (legal.length < 2) return false;
     return !pr.ev || legal.some(a => lhMoveClass(pr.ev, pr.move, a) !== "best");
@@ -33373,7 +33450,10 @@ if (typeof document !== "undefined") (() => {
     const k = h % opts.length; L.drill = {card, st: p.st, move: p.move, why: p.why, score: p.score, ev: p.ev || null, opts: opts.slice(k).concat(opts.slice(0, k)), ans: null, ok: null, cls: null}; L.tab = "today"; renderLearningHub();
     const f = /** @type {any} */ (document.querySelector("#lh-drill .lh-ch")); if (f) f.focus(); }
   function lhDrillAnswer(i) { const L = app._lh, d = L && L.drill; if (!d || d.ans != null) return; const a = d.opts[i]; d.ans = i; d.cls = lhMoveClass(d.ev, d.move, a); d.ok = d.cls === "best";
-    if (d.cls !== "unknown") try { const store = srsLoad(), c = store.cards.find(x => x.id === d.card.id); if (c) { if (d.cls === "best") srsGrade(c, true); else if (d.cls === "lower") lhSrsSoft(c); else srsGrade(c, false); d.saved = srsSaveStore(store); d.card = c; } } catch { /* 保存できなくても続ける */ }
+    if (d.cls !== "unknown") try {   /* v250.42 LG: 復習と同じ口（srsFinishCard）。開いている復習の入れ物に書き、採点は 1 回だけ */
+      const store = app._srsStore || srsLoad(), c = store.cards.find(x => x.id === d.card.id);
+      if (c) { d.saved = srsFinishCard(c, d.cls === "best" ? true : d.cls === "lower" ? "soft" : false, c.kind === "joseki" ? "joseki" : "puzzle"); d.card = c; }
+    } catch { /* 保存できなくても続ける */ }
     try { renderKeikoPanel(); } catch { /* 続ける */ }
     renderLearningHub(); const f = $("lh-fb"); if (f) f.focus(); }
   function lhKomaRow(list) { const r = rvEl("span", "lh-komas"); list.forEach(k => r.appendChild(komaEl(k, "mini"))); return r; }
@@ -34829,6 +34909,18 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.44", d: "2026-12-21", tag: "fix", tagJa: "直し", t: "ハイコントラストと大きい文字で見えにくかった所を直しました", p: [
+      "Windows のハイコントラスト（強制色）で、振り返りの推定比べの棒が背景と同じ色になって見えなかったのを直しました。",
+      "端末の文字を大きくした時に、学習ハブのタブの字が隣のタブへはみ出して重なっていたのを、折り返すようにしました。"]},
+    {v: "v250.43", d: "2026-12-21", tag: "ui", tagJa: "振り返り", t: "推定で比べた候補を、詳細ラボの「この手と比較」へそのまま渡せるようにしました", p: [
+      "振り返りの「この手を比べる（推定）」の結果で、候補ごとに「詳細ラボでこの候補を選ぶ」を押すと、詳細ラボの比べる手にその候補が入ります。",
+      "比べる計算は自動では始めません。「この手と比較」を押すと、同じ条件で比べます。"]},
+    {v: "v250.42", d: "2026-12-21", tag: "fix", tagJa: "直し", t: "学習ハブの稽古の結果が、開いている復習の記録で上書きされる事があったのを直しました", p: [
+      "学習ハブの「今すぐ解く」の稽古と、復習の窓が同じ札を別々に保存していたため、続けて使うと稽古の結果が消える事がありました。採点と保存を復習と同じ 1 つの口にまとめました。",
+      "今回の復習で採点済みの札は、稽古でもう一度採点しません。次に出す日の決め方は前と同じです。"]},
+    {v: "v250.41", d: "2026-12-21", tag: "ui", tagJa: "画面", t: "研究モードを途中から再開できるようにしました（開発用）", p: [
+      "研究モード（開発用）で、端末に残った途中の記録から「続きから再開」できます。打っている途中だった局は同じ配りで最初から打ち直し、その局の手と予測は再開の記録に分けて残します。",
+      "ブロックの質問票や最終選択の前で止まっていた時は、そこから続けます。記録の数が合わない時や別の画面で新しくなっている時は、続けたり上書きしたりしません。"]},
     {v: "v250.40", d: "2026-12-21", tag: "ui", tagJa: "画面", t: "研究モードの入力の確かめと記録の守りを足しました（開発用）", p: [
       "研究モード（開発用）で、開始前に参加者ID・局数・seed などを確かめ、だめな欄を知らせます。参加者の画面に条件の中身を出さないようにしました。",
       "研究の途中の記録を端末に残し、途中ログを保存・削除できます。予測・質問票・最終選択は 1 回だけ確定し、終わりや中断で開始前の設定に戻します。"]},
