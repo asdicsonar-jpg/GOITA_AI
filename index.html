@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-4AajwfguD+9XX5YCGD7ggTT8G6tNH2taAMH3Da3wVQI=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-u2Kiwy222F0AuEx7wWVCyQdEskLdp9ffromfZiLeGW8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3237,7 +3237,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.49 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.49</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.50 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.50</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -13565,22 +13565,68 @@ if (typeof document !== "undefined") (() => {
 
 
   const CFG_STORAGE_KEY = "goita_cfg_v1";
-  function loadCfgFromStorage() {
-    try {
-      const raw = DATA_STORAGE.getItem(CFG_STORAGE_KEY);
-      if (!raw) return;
-      const saved = GoitaSec.safeJsonParse(raw);   /* v244.6 SJ */
-      if (!saved || typeof saved !== "object") return;
-      for (const k in app.cfg) {
-        if (!(k in saved)) continue;
-        const v = saved[k];
-        if (typeof v === typeof app.cfg[k]) app.cfg[k] = v;   
-      }
-    } catch (e) {   }
+  /* v250.50 CG: 設定の保存。_cfgSeen は、このタブが最後に読んだ・書いた時の値。保存する時は、そこから変えた項目だけを端末の最新の設定に重ねる（別のタブが変えた項目を戻さない）。
+     別のタブの変更は、はじめの画面で窓が開いていない時に受け取る（対局の途中で先取点や助言が替わらないように。それまでは _cfgPend で待つ） */
+  const CFG_DEF = Object.freeze(Object.assign({}, app.cfg));
+  const CFG_TIERS = ["strong", "strong_cooperative", "strong_solid", "strong_bold", "t1", "solver", "basic", "naive"];
+  const CFG_ENUM = {belief: ["off", "A", "B", "C", "D"], coach: ["off", "std", "full", "custom"], komaStyle: ["clear", "real", "mj", "dot", "hen"], q3d: ["std", "lite"], opMode: ["tap", "confirm", "flick"],
+    sfxProfile: ["noto", "urushi", "chashitsu", "legacy"], jingleStyle: ["tsuzumi", "suzu", "hyoshigi"], bgmStyle: ["off", "ambient", "iki", "zen"], ambStyle: ["off"],
+    nashiSide: ["right", "left"], theme: ["yoai", "auto", "kinari", "hc"], srVerbosity: ["key", "normal", "detail"], fxLen: ["full", "short", "min"], tierN: CFG_TIERS, tierEW: CFG_TIERS};
+  const CFG_RANGE = {target: [1, 9999], speed: [0, 60000], soundSchemaVersion: [0, 1000], volSfx: [0, 100], volBgm: [0, 100], volAmb: [0, 100], revWet: [0, 35]};
+  let _cfgSeen = null, _cfgPend = false;
+  function cfgValOk(k, v) {
+    if (typeof v !== typeof CFG_DEF[k]) return false;
+    if (typeof v === "string") return !!CFG_ENUM[k] && CFG_ENUM[k].includes(v);
+    if (typeof v === "number") return Number.isFinite(v) && !!CFG_RANGE[k] && v >= CFG_RANGE[k][0] && v <= CFG_RANGE[k][1];
+    return true;
   }
+  function cfgReadSaved() {   /* 読めない設定は、上書きの前に元の文を goita_cfg_v1_held に残す */
+    const r = SafeStore.read(CFG_STORAGE_KEY, x => !!x && typeof x === "object" && !Array.isArray(x));
+    if (r.status === "invalid") storeMarkBad(CFG_STORAGE_KEY, r.raw);
+    return r;
+  }
+  function loadCfgFromStorage() {
+    const r = cfgReadSaved();   /* v244.6 SJ */
+    if (r.status === "ok") for (const k in CFG_DEF) if (k in r.value && cfgValOk(k, r.value[k])) app.cfg[k] = r.value[k];
+    _cfgSeen = Object.assign({}, app.cfg);
+  }
+  function cfgReal() { return (_tutBackup && _tutBackup.cfg) ? _tutBackup.cfg : (app.dupCfg0 || app.cfg); }   /* 入門・セットの間は元の設定（v244.2 SP） */
+  function cfgPlain(o) { const out = {}; for (const k in o) { const t = typeof o[k]; if (t === "string" || t === "number" || t === "boolean") out[k] = o[k]; } return out; }
+  function cfgCanPull() {
+    const ss = $("setup-screen"), ov = $("ov-modal");
+    return !!ss && ss.style.display !== "none" && !(ov && ov.classList.contains("show")) && !_tutBackup && !app.tutorial && !app.dupCfg0 && !app.drill && !(app.research && app.research.active);
+  }
+  function cfgPull() {   /* 端末の設定のうち、このタブで変えていない項目を受け取る。受け取った項目の数を返す */
+    if (!_cfgPend || !cfgCanPull()) return 0;
+    const r = cfgReadSaved(); if (r.status === "unavailable") return 0;
+    _cfgPend = false; if (r.status !== "ok") return 0;
+    const got = [];
+    for (const k in CFG_DEF) {
+      if (!(k in r.value) || !cfgValOk(k, r.value[k]) || app.cfg[k] !== _cfgSeen[k]) continue;
+      if (app.cfg[k] !== r.value[k]) { app.cfg[k] = r.value[k]; got.push(k); }
+      _cfgSeen[k] = r.value[k];
+    }
+    if (!got.length) return 0;
+    for (const [k, id] of [["target", "cfg-target"], ["tierN", "cfg-N"], ["tierEW", "cfg-EW"]]) { const el = /** @type {any} */ ($(id)); if (el && got.includes(k) && [...el.options].some(o => o.value === String(app.cfg[k]))) el.value = String(app.cfg[k]); }
+    applyCfgSideEffects(); GOITA_ENGINE_REGISTRY.invokeAll("setOuSignal", app.cfg.ouSignal);
+    try { sound.vol(); sound.sync(); } catch { /* 音だけ */ }
+    renderSetupSummary(); vidWatchRecNote();
+    try { renderDailyNote(); } catch { /* 日課の表示だけ */ }
+    return got.length;
+  }
+  function cfgPullSoon() { _cfgPend = true; setTimeout(cfgPull, 0); }
   function saveCfgToStorage() {
     try { recCondCheck(); } catch (e) {}
-    DATA_STORAGE.setItem(CFG_STORAGE_KEY, JSON.stringify((_tutBackup && _tutBackup.cfg) ? _tutBackup.cfg : (app.dupCfg0 || app.cfg)));   /* v244.2 SP: セットの間は元の設定を書く */ 
+    const mine = cfgReal(), r = cfgReadSaved();
+    if (r.status === "unavailable") return false;   /* 読めない間は、別のタブの変更を消すかもしれないので書かない */
+    const out = r.status === "ok" ? cfgPlain(r.value) : {};
+    for (const k in mine) {
+      if (!(k in out) || !_cfgSeen || !(k in _cfgSeen) || mine[k] !== _cfgSeen[k]) out[k] = mine[k];
+      else if (out[k] !== mine[k] && cfgValOk(k, out[k])) _cfgPend = true;   /* 別のタブが変えた項目: 端末の値を残し、はじめの画面で受け取る */
+    }
+    if (!DATA_STORAGE.setItem(CFG_STORAGE_KEY, JSON.stringify(out))) return false;
+    _cfgSeen = Object.assign({}, mine);
+    return true;   /* v244.2 SP: セットの間は元の設定を書く */ 
   }
    
 
@@ -13868,7 +13914,7 @@ if (typeof document !== "undefined") (() => {
     } catch (e) { saveWarnSet("match", false, "対局の続きを端末に保存できませんでした。前に保存した所までは残っています。"); }
   }
   function deleteMatchProgress(reason) {
-    if (reason === "match-finished" && matchRevState() === "conflict") return false;
+    if (reason === "match-finished" && (!matchSaveAllowed() || matchRevState() === "conflict")) return false;   /* v250.50 BK: 観戦・今日の一局・入門の終わりに、別の対局の続きを消さない */
     if (reason === "user-discard") {
       const cur = SafeStore.read(MATCH_STORAGE_KEY, matchSaveShapeOk);
       if (cur.status === "invalid" && typeof cur.raw === "string" && cur.raw.length <= 400000) DATA_STORAGE.setItem(MATCH_HELD_KEY, cur.raw);
@@ -13997,7 +14043,7 @@ if (typeof document !== "undefined") (() => {
       app.scores = d.scores; app.parent = d.parent;
       app.gameNo = d.gameNo; app.matchNo = d.matchNo;
       const _tgt = REC_TARGETS.has(d.target) ? d.target : ((d.phase === "live" && d.rec && REC_TARGETS.has(d.rec.target)) ? d.rec.target : null);   /* v250.11 GR G05: 目標点を戻す。旧い保存（局間・target 無し）は分からないので今の設定のまま続け、その旨を出す */
-      if (_tgt != null) app.cfg.target = _tgt;
+      if (_tgt != null) { app.cfg.target = _tgt; if (_cfgSeen && _cfgSeen.target !== _tgt) { _cfgSeen.target = _tgt; _cfgPend = true; } }   /* v250.50 CG: この対局だけの目標点。設定の変更とは数えず、はじめの画面で保存の値に戻す */
       if (Number.isSafeInteger(d.matchNo) && d.matchNo > _matchNoTop) _matchNoTop = d.matchNo;   
       app.stopped = false; app.matchOver = false; app.review = null; app._fromSetup = false;   
       app.kifuLines = []; app.lastRec = null; app.coachHistory = [];
@@ -14073,6 +14119,8 @@ if (typeof document !== "undefined") (() => {
   }
   loadCfgFromStorage();
   applyCfgSideEffects();
+  window.addEventListener("storage", e => { if (e.key === CFG_STORAGE_KEY && e.newValue != null) cfgPullSoon(); });   /* v250.50 CG: 別のタブの変更 */
+  window.addEventListener("pageshow", e => { if (e.persisted) cfgPullSoon(); });   /* 「戻る」で前の画面がそのまま出た時は storage の知らせを受けていない */
    
 
 
@@ -16211,7 +16259,7 @@ if (typeof document !== "undefined") (() => {
   function rsSave(doc, force) {   /* → {ok, msg}。別案が無ければ保存の印を消す */
     if (!doc || !doc.rec) return {ok: false, msg: ""};
     const key = rsRecKey(doc.rec), all = rsReadAll(), cur = all.docs[key];
-    if (!rsAlts(doc)) { if (cur && (force || doc._rsSig)) { delete all.docs[key]; DATA_STORAGE.setItem(RS_KEY, JSON.stringify(all)); } doc._rsMsg = ""; return {ok: true, msg: ""}; }
+    if (!rsAlts(doc)) { if (cur && (force || (doc._rsSig && (!cur.sid || cur.sid === doc._rsSid)))) { delete all.docs[key]; DATA_STORAGE.setItem(RS_KEY, JSON.stringify(all)); } doc._rsMsg = ""; return {ok: true, msg: ""}; }
     const body = rsPack(doc), sig = JSON.stringify(body.nodes);
     if (!force && doc._rsSig === sig) return {ok: true, msg: doc._rsMsg || ""};
     let k = key, note = "";
@@ -20848,6 +20896,7 @@ if (typeof document !== "undefined") (() => {
     if (_modalPrevFocus && _modalPrevFocus.focus) { try { _modalPrevFocus.focus(); } catch (e) {} }
     _modalPrevFocus = null;
     if (onClose) { try { onClose(); } catch (e) {} }
+    if (_cfgPend) setTimeout(cfgPull, 0);   /* v250.50 CG: 窓を閉じて対局に進む時は、はじめの画面でなくなるので受け取らない */
   }
    
 
@@ -23625,6 +23674,7 @@ if (typeof document !== "undefined") (() => {
     }
     status(`${seatDisp(res.winner)}が${res.pts}点で上がり。伏せ駒を公開中。`);
     app.parent = res.winner;
+    bkPersist(false);   /* v250.50 BK: 残す記録ができた時に、端末の保存の保護を求める（1 回の起動で 1 度） */
     if (over) { if (tourWinAtOver() !== false && !app._carSaveFail) deleteMatchProgress("match-finished"); } else if (!app._carSaveFail) saveMatchProgress("between");   /* v250.14 SH F4: 成績を書けなかった局は、その局の手を持つ保存を残す（再開でもう一度書く） */   
     const reviewBtn = {label: "振り返り", fn: openReview};
     const shareBtn = {label: "この局を共有", fn: () => shareGame(app.lastRec)};
@@ -23958,7 +24008,11 @@ if (typeof document !== "undefined") (() => {
           <button class="btn small" id="m-setup">はじめの画面へ</button>
         </div>
       </div>`);
-    m.querySelector("#m-new").onclick = () => { closeModal(); newMatch(); };
+    m.querySelector("#m-new").onclick = () => {
+      closeModal();
+      if (matchSaveAllowed() || !loadMatchProgress()) { newMatch(); return; }
+      const w = !app.humanSeat; stopToSetup(); guardNewMatch(() => enterGame(w));   /* v250.50 BK: 観戦などの後に、保存された別の対局を確かめずに消さない */
+    };
     m.querySelector("#m-setup").onclick = () => { closeModal(); stopToSetup(); };
     m.querySelector("#m-kifu").onclick = downloadKifu;
     m.querySelector("#m-review").onclick = () => { closeModal(); openReview(); };
@@ -30618,7 +30672,7 @@ if (typeof document !== "undefined") (() => {
     try { DATA_STORAGE.setItem(DAILY_STORAGE_KEY, JSON.stringify(v)); } catch (e) {}
   }
   /* v250.46 HL: 今日の一局を最後まで打った日（勝ち負けは問わない）。調整でオンにした時だけ、この端末に日付の集合を書く（goita_daily_activity_v1・版つき・新しい 400 日まで）。
-     日付はその挑戦の日（_dl.date・端末の暦日）。書く前に読み直して和集合。保存できない時はこの画面の間だけ数える。成績・初回の結果・バックアップには関わらない */
+     日付はその挑戦の日（_dl.date・端末の暦日）。書く前に読み直して和集合。保存できない時はこの画面の間だけ数える。成績・初回の結果には関わらない（v250.50 から、成績の「保存」の控えには日付を入れる。読み込みで足す時は、オフでも書く） */
   const DAILY_ACT_KEY = "goita_daily_activity_v1", DAILY_ACT_MAX = 400;
   function dactDateOk(s) { const m = typeof s === "string" ? /^(\d{4})-(\d\d)-(\d\d)$/.exec(s) : null; if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; }
   function dactPrev(s) { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] - 1)); return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); }
@@ -30867,6 +30921,7 @@ if (typeof document !== "undefined") (() => {
     }
   }
   function syncSetupFormFromCfg() {
+    if (_cfgPend) cfgPull();   /* v250.50 CG: 対局の間に別のタブが変えた設定は、はじめの画面に戻った時に受け取る */
     
     cfgFormWrite(document, "setup");   /* v243.9 CF: はじめの画面の欄へ書くのは表から */
     renderSetupSummary();
@@ -32831,6 +32886,281 @@ if (typeof document !== "undefined") (() => {
       for (const i of (rec.misses || [])) out.push({rec, i});
     return out;
   }
+  /* v250.50 BK: 控え（成績の「保存」のファイル）を、端末の全部の記録に広げる。ファイルの形は version 1 のまま stores を足す（前の版のアプリは stores を読み飛ばし、前の版のファイルも読める）。
+     取り込みは、端末に在る物を消さず・上書きせずに足す。ファイルは信用せず、鍵ごとに形を確かめて作り直した物だけを書く。同じファイルを 2 回読んでも増えない。
+     入れない物: 研究モードの途中の記録（参加者の記録なので、研究の画面の書き出しを使う）・案内を見た印・「今日は出さない」の印・「鍵_held」 */
+  const bkObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+  const bkId = s => typeof s === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(s);
+  const bkInt = (v, hi) => Number.isSafeInteger(v) && v > 0 ? Math.min(v, hi) : 0;
+  const bkHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const bkTry = f => { try { return f(); } catch { return null; } };
+  const bkDay = s => dactDateOk(s) && s <= today();
+  function bkMoves(list) {   /* 手の列を作り直す（合わない時は投げる） */
+    if (!Array.isArray(list) || list.length > 300) throw new Error("手の列が不正です");
+    return list.map(m => { const c = sanitizeImportedMove(m); return {seat: c.seat, action: c.action}; });
+  }
+  function bkPos(p, upto) {   /* 復習・過去の自分の局面: 配りと手を合法の確かめに通す */
+    if (!bkObj(p) || !IMPORT_SEATS.has(p.parent)) throw new Error("局面の形が不正です");
+    const o = {parent: p.parent, initialHands: sanitizeInitialHands(p.initialHands), upto, moves: bkMoves(p.moves)};
+    if (!Number.isSafeInteger(upto) || upto < 0 || upto > o.moves.length) throw new Error("手の番号が不正です");
+    if (Array.isArray(p.goshiHolders)) { const gh = G.SEATS.filter(s => p.goshiHolders.includes(s) && o.initialHands[s].filter(k => k === "し").length === 5); if (gh.length) o.goshiHolders = gh; }
+    validateImportedMoves(o);
+    return o;
+  }
+  function bkPosSig(p) { try { return JSON.stringify([p.parent, G.SEATS.map(s => p.initialHands[s].join("")), p.upto, p.moves.map(m => m.seat + m.action.type.charAt(0) + (m.action.koma || ""))]); } catch { return ""; } }
+  function bkEach(list, max, clean) {   /* 1 件ずつ確かめる → {ok: 作り直した物, bad: 読めない数} */
+    const ok = []; let bad = 0;
+    for (const x of list.slice(0, max)) { const c = bkTry(() => clean(x)); if (c) ok.push(c); else bad++; }
+    return {ok, bad: bad + Math.max(0, list.length - max)};
+  }
+  function bkCard(c) {
+    if (!bkObj(c) || !bkId(c.id) || !dactDateOk(c.due)) return null;
+    let payload = null;
+    if (c.kind === "joseki") { if (bkObj(c.payload) && typeof c.payload.key === "string" && bkHas(JOSEKI, c.payload.key)) payload = {key: c.payload.key}; }
+    else if (c.kind === "puzzle") payload = bkPos(c.payload, c.payload && c.payload.upto);
+    if (!payload) return null;
+    return {id: c.id, kind: c.kind, payload, ...(c.kind === "puzzle" ? {band: ["basic", "mid", "adv"].includes(c.band) ? c.band : null, stage: Number.isSafeInteger(c.stage) && c.stage > 0 && c.stage < 100 ? c.stage : null} : {}),
+      ease: bkInt(c.ease, SRS_STEPS.length - 1), due: c.due, reps: bkInt(c.reps, 1000000), lapses: bkInt(c.lapses, 1000000), last: dactDateOk(c.last) ? c.last : null};
+  }
+  function bkPin(p) {
+    if (!bkObj(p) || !bkId(p.id) || !dactDateOk(p.at)) return null;
+    const o = {id: p.id, at: p.at, payload: bkPos(p.payload, p.payload && p.payload.upto), missIdx: p.missIdx, ...(dactDateOk(p.comparedAt) ? {comparedAt: p.comparedAt} : {})};
+    return pastPinOk(o) ? o : null;
+  }
+  function bkPreset(p) {
+    if (!edPresetOk(p) || !bkId(p.id)) return null;
+    const o = {v: 1, id: p.id, name: importText(p.name, ED_PRESET_NAME_MAX) || "保存した局面", kind: p.kind, t: importNumber(p.t, 0, 8e15, 0)};
+    const sc = s => ({NS: importNumber(s && s.NS, 0, 9999, 0), EW: importNumber(s && s.EW, 0, 9999, 0)}), tg = v => DUP_TARGETS.includes(v) ? v : 150;
+    if (p.kind === "full") {
+      o.full = {hands: Object.fromEntries(G.SEATS.map(s => [s, p.full.hands[s].slice()])), parent: p.full.parent, target: tg(p.full.target), scoresBefore: sc(p.full.scoresBefore)};
+      return o;
+    }
+    const S = p.snap, km = k => IMPORT_KOMA.has(k) ? k : null, seats = {}, only = a => Array.isArray(a) ? G.SEATS.filter(s => a.includes(s)) : [];
+    for (const s of G.SEATS) {
+      const x = S.seats[s]; if (x.hand.length > 8 || x.rows.length > 4) return null;
+      seats[s] = {hand: x.hand.filter(k => IMPORT_KOMA.has(k)), rows: x.rows.map(r => ({def: km(r && r.def), atk: km(r && r.atk)}))};
+    }
+    o.snap = {seats, actor: S.actor, phase: ["bury", "attack", "respond"].includes(S.phase) ? S.phase : "bury", attacker: IMPORT_SEATS.has(S.attacker) ? S.attacker : null, kingFlags: only(S.kingFlags), goshi: only(S.goshi),
+      parent: IMPORT_SEATS.has(S.parent) ? S.parent : "S", target: tg(S.target), scoresBefore: sc(S.scoresBefore)};
+    return o;
+  }
+  const bkCut = (v, n) => Array.from(importText(v, n * 2)).slice(0, n).join("");   /* 絵文字なども 1 字と数える（入力欄・rsCheck と同じ） */
+  function bkStudy(key, d) {   /* 検討の別案。棋譜の中身から作り直した鍵と合う物だけ */
+    if (!bkObj(d) || rsCheck({schema: RS_SCHEMA, schemaVersion: 1, rec: d.rec, nodes: d.nodes})) return null;
+    const m = recMetaClean(d.rec.meta), r = sanitizeImportedRec(Object.assign({}, d.rec, {gameNo: d.rec.gameNo || 1, matchNo: d.rec.matchNo || 0, misses: []}), {imported: false});
+    const rec = rsRecCopy(r); if (m) rec.meta = {mode: m.mode, target: m.target, hs: m.hs}; else delete rec.meta;
+    rec.matchNo = Number.isSafeInteger(d.rec.matchNo) ? r.matchNo : null;
+    const k0 = rsRecKey(rec); if (key !== k0 && !(key.startsWith(k0 + "~") && bkId(key.slice(k0.length + 1)))) return null;
+    const u = v => typeof v === "string" && v.length <= 40 ? v : null;
+    return {rev: bkInt(d.rev, 1000000000), sid: bkId(d.sid) ? d.sid : rsUid(), t: importNumber(d.t, 0, Date.now(), 0), rec,
+      nodes: d.nodes.map(n => ({u: n.u, p: n.p == null ? null : n.p, mv: {seat: n.mv.seat, action: {type: n.mv.action.type, koma: IMPORT_KOMA.has(n.mv.action.koma) ? n.mv.action.koma : null}}, main: n.main === true, cm: bkCut(n.cm, ST_CM_NODE), ...(n.name ? {name: bkCut(n.name, RS_NAME_MAX)} : {})})),
+      curU: u(d.curU), leafU: u(d.leafU), idx: bkInt(d.idx, 300), pre: d.pre === true};
+  }
+  const BK_TIERS = ["human", "strong", "coop", "solver", "basic", "naive", "t1"];
+  function bkMatch(d) {   /* 対局の続き。再開で使う項目だけを、型と範囲を確かめて作り直す */
+    if (!bkObj(d) || !matchSaveShapeOk(d) || !IMPORT_SEATS.has(d.humanSeat) || !["live", "between"].includes(d.phase)) return null;
+    if (!G.SEATS.every(s => BK_TIERS.includes(d.tiers[s]) && (d.tiers[s] === "human") === (s === d.humanSeat))) return null;
+    const n = v => Number.isSafeInteger(v) && v >= 0 && v <= 9999;
+    if (!n(d.scores.NS) || !n(d.scores.EW) || !n(d.gameNo) || !Number.isSafeInteger(d.matchNo) || d.matchNo < 0 || d.matchNo > 1000000 || !(d.parent == null || IMPORT_SEATS.has(d.parent))) return null;
+    const o = {v: 1, savedAt: importNumber(d.savedAt, 0, Date.now(), 0), phase: d.phase, tiers: Object.fromEntries(G.SEATS.map(s => [s, d.tiers[s]])), humanSeat: d.humanSeat,
+      scores: {NS: d.scores.NS, EW: d.scores.EW}, parent: d.parent || null, gameNo: d.gameNo, matchNo: d.matchNo};
+    if (bkObj(d.tiers.sty)) { const y = {}; for (const s of G.SEATS) if (o.tiers[s] === "strong" && STY_ON[d.tiers.sty[s]] === 1) y[s] = d.tiers.sty[s]; if (Object.keys(y).length) o.tiers.sty = y; }
+    if (Number.isSafeInteger(d.matchSeed) && d.matchSeed >= 0 && d.matchSeed <= 0xffffffff && Number.isSafeInteger(d.dealSeq) && d.dealSeq >= 0 && d.dealSeq <= 0xffff) { o.matchSeed = d.matchSeed; o.dealSeq = d.dealSeq; }
+    if (REC_TARGETS.has(d.target)) o.target = d.target;
+    if (d.phase === "live") o.rec = sanitizeImportedRec(d.rec, {imported: false, preserveLive: true, keepMeta: true});
+    if (Array.isArray(d.pend)) { const p = bkEach(d.pend, 5, x => ({rec: slimRecForStorage(sanitizeImportedRec(x && x.rec, {keepMeta: true, trustOrigin: true})), row: x.row ? sanitizeCareerEntry(x.row, false) : null})).ok; if (p.length) o.pend = p; }
+    if (d.undone === true) o.undone = true;
+    if (d.tw === true) o.tw = true;
+    if (bkObj(d.rk0) && Number.isSafeInteger(d.rk0.i) && d.rk0.i >= 0 && d.rk0.i < 10 && d.rk0.m === d.matchNo) o.rk0 = {i: d.rk0.i, m: d.rk0.m};
+    o.rev = bkInt(d.rev, 1000000000);
+    if (typeof d.doneDeal === "string" && /^[A-Za-z0-9:_-]{1,200}$/.test(d.doneDeal)) o.doneDeal = d.doneDeal;
+    return o;
+  }
+  function bkMatchPast(d) {   /* 控えの続きの対局を、この端末がもう先まで打っているか（戻すと同じ局を 2 回数える） */
+    return [...app.matchRecs, ...app.importedRecs].some(r => (Number.isSafeInteger(d.matchSeed) ? r.matchSeed === d.matchSeed : false) && (d.phase === "live" ? r.gameNo >= d.gameNo : r.gameNo > d.gameNo)) || !!(d.rec && (_recKnown.has(recIdOf(d.rec)) || _recGone.has(recIdOf(d.rec))));
+  }
+  const BK_VID = ["p", "kind", "style", "asp", "fps", "mode", "speed", "ch", "view", "end", "cap", "vo", "snd", "dens", "vvol", "svol", "quiz", "hud", "tc"];
+  function bkVid(o) {
+    if (!bkObj(o) || o.v !== 1) return null;
+    const out = {v: 1}, ok = v => v === null || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= 10000) || (typeof v === "string" && /^[A-Za-z0-9_.:+-]{0,24}$/.test(v));
+    for (const k of BK_VID) if (bkHas(o, k) && ok(o[k])) out[k] = o[k];
+    for (const k of ["h", "b"]) if (bkObj(o[k])) out[k] = Object.fromEntries(G.SEATS.map(s => [s, o[k][s] === true]));
+    return out;
+  }
+  const bkSetKey = k => /^\d{1,5}:\d{1,10}$/.test(k);
+  const bkPut = (key, v) => DATA_STORAGE.setItem(key, JSON.stringify(v)) !== false;
+  const bkGet = key => { const r = SafeStore.read(key, x => !!x && typeof x === "object"); if (r.status === "invalid") storeMarkBad(key, r.raw); if (r.status === "unavailable") throw new Error("端末の保存を読めません"); return r.value; };
+  /* 記録の表。[名前, 保存の鍵, 画面に出す名, 書き出し(端末の中身), 取り込み(ファイルの中身) → {add 足した数, bad 読めない数, full 入りきらない数, keep 端末の物を残した時 true, ok 書けたか}] */
+  /** @returns {any[]} */
+  const bkStores = () => [
+    ["srs", SRS_STORAGE_KEY, "復習の札", null, d => {
+      const {ok, bad} = bkEach(Array.isArray(d.cards) ? d.cards : [], 400, bkCard), s = srsLoad(), ids = new Set(s.cards.map(c => c.id)), sig = c => c.kind === "joseki" ? "j" + (c.payload && c.payload.key) : bkPosSig(c.payload), sigs = new Set(s.cards.map(sig)), add = []; let full = 0;
+      for (const c of ok) { if (ids.has(c.id) || sigs.has(sig(c))) continue; s.cards.push(c); if (s.cards.length > SRS_MAX_CARDS || srsBytes(s) > SRS_BUDGET_BYTES) { s.cards.pop(); full++; continue; } ids.add(c.id); sigs.add(sig(c)); add.push(c); }
+      const w = !add.length || srsSaveStore(s); if (w && app._srsStore && app._srsStore !== s) for (const c of add) app._srsStore.cards.push(c);   /* 復習の途中の写しにも足す（後の保存で消えないように） */
+      return {add: add.length, bad, full, ok: w}; }],
+    ["past", PAST_STORAGE_KEY, "過去の自分の場面", null, d => {
+      const {ok, bad} = bkEach(Array.isArray(d.pins) ? d.pins : [], 100, bkPin), s = pastLoad(), ids = new Set(s.pins.map(p => p.id)), sig = p => bkPosSig(p.payload) + "#" + p.missIdx, sigs = new Set(s.pins.map(sig)); let n = 0, full = 0;
+      for (const p of ok) { if (ids.has(p.id) || sigs.has(sig(p))) continue; if (s.pins.length >= PAST_MAX_TOTAL) { full++; continue; } s.pins.push(p); ids.add(p.id); sigs.add(sig(p)); n++; }
+      return {add: n, bad, full, ok: !n || pastSave(s)}; }],
+    ["grad", GRAD_STORAGE_KEY, "外した補助の記録", null, d => {
+      const g = gradLoad(), src = bkObj(d.graduated) ? d.graduated : {}, cd = bkObj(d.cooldown) ? d.cooldown : {}, t = d.trial, cd0 = Object.assign({}, g.cooldown); let n = 0;
+      for (const sf of SCAFFOLDS) {
+        if (bkHas(src, sf.key) && !bkHas(g.graduated, sf.key) && bkObj(src[sf.key]) && dactDateOk(src[sf.key].at)) { g.graduated[sf.key] = {at: src[sf.key].at}; n++; }
+        if (bkHas(cd, sf.key) && !bkHas(g.cooldown, sf.key) && Number.isSafeInteger(cd[sf.key]) && cd[sf.key] >= 0) { g.cooldown[sf.key] = Math.min(cd[sf.key], app.career.length); n++; }
+      }
+      if (!g.trial && bkObj(t) && SCAFFOLDS.some(sf => sf.key === t.key) && !bkHas(g.graduated, t.key) && !bkHas(cd0, t.key) && ["trial", "failed_pending"].includes(t.phase) && Array.isArray(t.games) && t.games.length <= 3 && dactDateOk(t.at)) {
+        g.trial = {key: t.key, phase: t.phase, at: t.at, games: t.games.map(x => { const h = bkInt(x && x.h, 10000); return {h, ag: bkInt(x && x.ag, h)}; }), threshold: importNumber(t.threshold, 0, 1, 1)};
+        if (t.phase === "failed_pending") g.trial.rate = importNumber(t.rate, 0, 1, 0);
+        if (bkObj(t.prev)) g.trial.prev = {counts: t.prev.counts === true, countsHold: t.prev.countsHold === true};
+        n++;
+      }
+      return {add: n, ok: !n || bkPut(GRAD_STORAGE_KEY, g)}; }],
+    ["tut", "goita_tutorial_progress", "入門の進み", () => { const p = tutLoad(); p.quickStart = qsProgress(); return p.cleared.length || p.quickStart.completed || p.quickStart.practiceCompleted || p.quickStart.checkpoint ? p : null; }, d => {
+      const p = tutLoad(), old = Array.isArray(d.cleared) ? d.cleared.filter(k => TUT_ORDER.includes(k)) : []; let n = 0;
+      if (!d.ukSplit && old.includes("ukenai")) old.push("ukenai2", "ukenai3");
+      for (const k of new Set(old)) if (!p.cleared.includes(k)) { p.cleared.push(k); n++; }
+      if (bkObj(d.quickStart)) {
+        const a = qsNormalize(p.quickStart), b = qsNormalize(d.quickStart), q = Object.assign({}, a, {completed: a.completed || b.completed, practiceCompleted: a.practiceCompleted || b.practiceCompleted, checkpoint: a.checkpoint || b.checkpoint});
+        if (q.completed) q.checkpoint = null;
+        if (q.completed !== a.completed || q.practiceCompleted !== a.practiceCompleted || q.checkpoint !== a.checkpoint) { p.quickStart = q; n++; }
+      }
+      return {add: n, ok: !n || tutSave(p) !== false}; }],
+    ["dupHist", DUP_HIST_KEY, "セット対戦の回数", null, d => {
+      const h = bkGet(DUP_HIST_KEY) || {}; let n = 0;
+      for (const k of Object.keys(d).slice(0, 5000)) { const v = bkSetKey(k) && bkObj(d[k]) ? bkInt(d[k].done, 1000000) : 0, c = bkObj(h[k]) ? h[k].done | 0 : 0; if (v > c) { h[k] = {done: v}; n++; } }
+      return {add: n, ok: !n || dupSave(DUP_HIST_KEY, h)}; }],
+    ["dupRank", DUP_RANK_KEY, "セット対戦の順位表", null, d => {
+      const all = bkGet(DUP_RANK_KEY) || {}; let n = 0, bad = 0, full = 0;
+      for (const k of Object.keys(d).slice(0, 500)) {
+        if (!bkSetKey(k) || !Array.isArray(d[k])) { bad++; continue; }
+        const L = Array.isArray(all[k]) ? all[k] : [];
+        for (const e of d[k].slice(0, 40)) {
+          const r = bkTry(() => bkObj(e) && typeof e.b64 === "string" && e.b64.length <= 200 ? dupResDecode(e.b64) : null);
+          if (!r || r.sid + ":" + r.seed !== k) { bad++; continue; }
+          const me = e.key === "me", key = me ? "me" : (r.nick || "") + "|" + e.b64;
+          if (L.some(x => x && x.key === key)) continue;
+          if (L.length >= 40) { full++; continue; }
+          const ref = me && Array.isArray(e.ref) && e.ref.length === r.n && e.ref.every(x => bkObj(x) && Number.isFinite(x.sRef) && Math.abs(x.sRef) <= 1000) ? e.ref.map(x => ({sRef: x.sRef, h16: x.h16 & 65535})) : null;
+          L.push(Object.assign({key, b64: e.b64}, me ? {t: importNumber(e.t, 0, Date.now(), 0), name: dupUtf8Cut(importText(e.name, 36), 36), ref} : {})); n++;
+        }
+        if (L.length) all[k] = L;
+      }
+      return {add: n, bad, full, ok: !n || dupSave(DUP_RANK_KEY, all)}; }],
+    ["dupState", DUP_STATE_KEY, "セット対戦の続き", null, d => {
+      if (d.v !== 1 || typeof d.b64 !== "string" || d.b64.length > 4000) return {bad: 1};
+      const doc = dupDocDecode(d.b64), hist = bkGet(DUP_HIST_KEY) || {}, hk = doc.sid + ":" + doc.seed;
+      if (bkGet(DUP_STATE_KEY) || app.dupSet) return {keep: true};
+      const res = Array.isArray(d.res) ? d.res : [], rp = bkInt(d.replays, 1000000);
+      if (!Number.isSafeInteger(d.next) || d.next < 0 || d.next >= doc.n || res.length > doc.n || !res.every((x, i) => x === null ? i >= d.next : bkObj(x) && Number.isSafeInteger(x.pts) && Math.abs(x.pts) <= 100 && Number.isSafeInteger(x.info) && x.info >= 0 && x.info <= 255) || res.length < d.next) return {bad: 1};
+      if (bkObj(hist[hk]) && (hist[hk].done | 0) > rp) return {keep: true};   /* この端末でもう終えたセット */
+      return {add: 1, ok: dupSave(DUP_STATE_KEY, {v: 1, b64: d.b64, sid: doc.sid, seed: doc.seed, n: doc.n, name: doc.name, next: d.next, res: res.map(x => x && {pts: x.pts, info: x.info}), assisted: d.assisted === true, replays: rp})}; }],
+    ["dupNick", DUP_NICK_KEY, "ニックネーム", () => DATA_STORAGE.getItem(DUP_NICK_KEY) || null, d => {
+      const s = typeof d === "string" ? dupUtf8Cut(importText(d, 24), 24) : ""; if (!s) return {bad: 1};
+      const cur = DATA_STORAGE.getItem(DUP_NICK_KEY); if (cur) return {keep: cur !== s};
+      return {add: 1, ok: DATA_STORAGE.setItem(DUP_NICK_KEY, s)}; }],
+    ["presets", ED_PRESET_KEY, "保存した局面", null, d => {
+      const {ok, bad} = bkEach(Array.isArray(d) ? d : [], 200, bkPreset), L = edPresetsLoad(), ids = new Set(L.map(p => p.id)); let n = 0, full = 0;
+      for (const p of ok) { if (ids.has(p.id)) continue; if (L.length >= ED_PRESET_MAX) { full++; continue; } L.push(p); ids.add(p.id); n++; }
+      return {add: n, bad, full, ok: !n || dupSave(ED_PRESET_KEY, L)}; }],
+    ["studies", RS_KEY, "検討の別案", null, d => {
+      const src = d.v === 1 && bkObj(d.docs) ? d.docs : {}, all = rsReadAll(), {ok, bad} = bkEach(Object.keys(src), 100, k => { const x = bkStudy(k, src[k]); return x ? [k, x] : null; }); let n = 0, full = 0;
+      for (const [k, x] of ok) { if (bkHas(all.docs, k)) continue; if (Object.keys(all.docs).length >= RS_MAX) { full++; continue; } all.docs[k] = x; n++; }
+      return {add: n, bad, full, ok: !n || bkPut(RS_KEY, all)}; }],
+    ["tourWin", TOURWIN_STORAGE_KEY, "大会の勝ち負け", null, d => {
+      if (d.v !== 1) return {bad: 1};
+      const c = bkGet(TOURWIN_STORAGE_KEY), cw = c ? bkInt(c.wins, 1000000) : 0, cl = c ? bkInt(c.losses, 1000000) : 0, w = bkInt(d.wins, 1000000), l = bkInt(d.losses, 1000000);
+      if (w === cw && l === cl) return {}; if (w < cw || l < cl) return {keep: true};   /* 足すと同じ試合を 2 回数えるので、どちらも多い方だけを使う */
+      return {add: 1, ok: bkPut(TOURWIN_STORAGE_KEY, {v: 1, wins: w, losses: l, ...(typeof d.last === "string" && /^[A-Za-z0-9:_-]{1,40}$/.test(d.last) ? {last: d.last} : {})})}; }],
+    ["daily", DAILY_STORAGE_KEY, "今日の一局の結果", () => dailyRead(), d => {
+      const v = dailyValid(d), c = dailyRead(); bkGet(DAILY_STORAGE_KEY); if (!v || !bkDay(v.d)) return {bad: 1};
+      if (c && (c.d > v.d || (c.d === v.d && (c.r || !v.r)))) return {};
+      dailyWrite(v); return {add: 1, ok: DATA_STORAGE.getItem(DAILY_STORAGE_KEY) === JSON.stringify(v)}; }],
+    ["dailyDays", DAILY_ACT_KEY, "今日の一局を打った日", () => { const a = dactRead(); return a.length ? {v: 1, completedDates: a} : null; }, d => {
+      bkGet(DAILY_ACT_KEY); const cur = dactRead(), add = dactNorm(d.v === 1 ? d.completedDates : []).filter(x => bkDay(x) && !cur.includes(x)); if (!add.length) return {};
+      return {add: add.length, ok: bkPut(DAILY_ACT_KEY, {v: 1, completedDates: dactNorm(cur.concat(add))})}; }],
+    ["video", VPREF_KEY, "動画の設定", null, d => { const v = bkVid(d); if (!v) return {bad: 1}; const c = bkGet(VPREF_KEY); return c ? {keep: JSON.stringify(c) !== JSON.stringify(v)} : {add: 1, ok: bkPut(VPREF_KEY, v)}; }],
+    ["onboard", OB_KEY, "はじめての案内の選び", () => ["beginner", "experienced"].includes(obGet()) ? obGet() : null, d => ["beginner", "experienced"].includes(d) ? (obGet() ? {} : {add: 1, ok: DATA_STORAGE.setItem(OB_KEY, d)}) : {bad: 1}],
+    ["match", MATCH_STORAGE_KEY, "対局の続き", null, d => {
+      const v = bkMatch(d); if (!v) return {bad: 1};
+      if (bkGet(MATCH_STORAGE_KEY) || bkMatchPast(v) || (app.humanSeat && !app.stopped)) return {keep: true};
+      const w = SafeStore.write(MATCH_STORAGE_KEY, v).ok; if (w) { _mTake = false; _mLast = null; }   /* このタブの対局の保存ではないので、観戦などの終わりに消さない */
+      return {add: 1, ok: w}; }]];
+  function bkCollect() {   /* → {stores, bad: 読めなくて控えに入らない記録の名} */
+    const stores = {}, bad = [];
+    for (const [name, key, label, out] of bkStores()) {
+      try {
+        let v;
+        if (out) v = out(); else { const r = SafeStore.read(key, x => !!x && typeof x === "object"); if (r.status === "invalid" || r.status === "unavailable") bad.push(label); v = r.status === "ok" ? r.value : null; }
+        if (v != null) stores[name] = v;
+      } catch { bad.push(label); }
+    }
+    if (DATA_STORAGE.getItem(CFG_STORAGE_KEY) != null) stores.cfg = cfgPlain(cfgReal());
+    return {stores, bad};
+  }
+  function bkAny() { if (app.matchRecs.length || app.importedRecs.length || (app.careerHeld || []).length) return true; try { return Object.keys(bkCollect().stores).length > 0; } catch { return true; } }
+  function bkCfgClean(o) { const out = {}; if (bkObj(o)) for (const k in CFG_DEF) if (k !== "recMic" && k !== "soundSchemaVersion" && bkHas(o, k) && cfgValOk(k, o[k]) && (k !== "target" || REC_TARGETS.has(o[k])) && (k !== "speed" || [200, 550, 850, 1350].includes(o[k]))) out[k] = o[k]; return out; }   /* マイクの入り切りはファイルから入れない */
+  function bkCfgTake(o) {   /* ファイルの設定を端末に書き、はじめの画面で受け取る */
+    if (!saveCfgToStorage()) return false;
+    const r = cfgReadSaved(); if (r.status !== "ok") return false;
+    if (!bkPut(CFG_STORAGE_KEY, Object.assign(cfgPlain(r.value), o))) return false;
+    cfgPullSoon(); return true;
+  }
+  function bkRestore(stores) {   /* → {lines: 知らせの文, cfg: 端末の設定と違うファイルの設定（無ければ null）} */
+    const add = [], keep = [], full = [], bad = [], fail = []; let cfg = null;
+    for (const [name, key, label, , inn] of bkStores()) {
+      if (!bkHas(stores, name) || stores[name] == null) continue;
+      if (SafeStore.read(key).status === "unavailable") { fail.push(label); continue; }   /* 端末の物が読めない時に、無いと見て上書きしない */
+      let r;
+      try { r = (typeof stores[name] === "object" || name === "dupNick" || name === "onboard") ? inn(stores[name]) : {bad: 1}; } catch { r = {bad: 1}; }
+      if (r.ok === false) { fail.push(label); continue; }
+      if (r.add) add.push(label + (r.add > 1 ? " " + r.add + " 件" : ""));
+      if (r.keep) keep.push(label);
+      if (r.full) full.push(label + " " + r.full + " 件");
+      if (r.bad) bad.push(label + " " + r.bad + " 件");
+    }
+    const c = bkCfgClean(stores.cfg);
+    if (Object.keys(c).length) {
+      if (DATA_STORAGE.getItem(CFG_STORAGE_KEY) == null) { if (bkCfgTake(c)) add.push("設定"); else fail.push("設定"); }
+      else { const now = cfgReal(); if (Object.keys(c).some(k => c[k] !== now[k])) cfg = c; }
+    }
+    const lines = [];
+    lines.push(add.length ? "ほかの記録も足しました: " + add.join("・") + "。" : "ほかの記録に、新しく足す物はありませんでした。");
+    if (keep.length) lines.push("この端末の物を残しました（ファイルの物は使っていません）: " + keep.join("・") + "。");
+    if (full.length) lines.push("端末に置ける数がいっぱいで入らなかった物: " + full.join("・") + "。");
+    if (bad.length) lines.push("読めなかった物: " + bad.join("・") + "。");
+    if (fail.length) lines.push("端末に保存できなかった物: " + fail.join("・") + "。端末の空きを確かめて、もう一度読み込んでください。");
+    return {lines, cfg};
+  }
+  function bkRefresh() {   /* 取り込みの後に、はじめの画面の表示を今の記録に合わせる */
+    for (const f of [initMatchResumeUI, obRender, renderPathPanel, updateTutorialPanel, renderDailyNote, renderKeikoPanel, entRender]) { try { f(); } catch { /* 表示だけ。次に開いた時に合う */ } }
+  }
+  function bkNoteShow(res) {   /* 成績の窓の題の下に、取り込みの結果と「ファイルの設定を使う」 */
+    const m = $("modal-body"), h = m && m.querySelector("h2"); if (!h || !h.parentNode) return;
+    const box = document.createElement("div"); box.id = "c-bk-note"; box.className = "note"; box.setAttribute("role", "status");
+    for (const t of res.lines) { const p = document.createElement("p"); p.style.margin = "4px 0"; p.textContent = t; box.appendChild(p); }
+    if (res.cfg) {
+      const p = document.createElement("p"), b = document.createElement("button"); p.style.margin = "4px 0"; p.textContent = "設定（配色・音・AIの段など）は、この端末の物のままです。 ";
+      b.type = "button"; b.className = "btn small"; b.id = "c-bk-cfg"; b.textContent = "ファイルの設定を使う";
+      b.addEventListener("click", () => { p.textContent = bkCfgTake(res.cfg) ? "ファイルの設定に替えました。はじめの画面で使われます（対局中は、はじめの画面に戻った時に）。" : "設定を端末に保存できませんでした。"; });
+      p.appendChild(b); box.appendChild(p);
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+    box.tabIndex = -1; box.style.outline = "none"; requestAnimationFrame(() => { if (box.isConnected) box.focus({preventScroll: true}); });   /* 開いてすぐの Enter で「ファイルの設定を使う」を押さないように、結果の文から始める */
+  }
+  /* 端末の記録を、空きが足りない時にブラウザが消しにくくする求め（Storage API の persist）。断られても続ける。Firefox は許しの窓が出るので、「保存」「読み込み」を押した時だけ求める */
+  let _bkPersist = false;
+  function bkPersist(byUser) {
+    if (_bkPersist || (!byUser && /firefox/i.test(navigator.userAgent || ""))) return;
+    const s = navigator.storage; if (!s || typeof s.persist !== "function" || typeof s.persisted !== "function") return;
+    _bkPersist = true;
+    s.persisted().then(p => p || s.persist()).catch(() => false);
+  }
+  function bkIosNoteHtml() {   /* iPhone・iPad の Safari で開いている時だけ（ホーム画面の版では出さない） */
+    const n = /** @type {any} */ (navigator), ios = /iPhone|iPad|iPod/.test(n.userAgent || "") || (/Macintosh/.test(n.userAgent || "") && n.maxTouchPoints > 1);
+    if (!ios || n.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) return "";
+    return '<p class="note" id="c-ios-note">iPhone・iPad の Safari は、Safari を 7 日使う間に一度もこのサイトに触れないと、端末の記録を消すことがあります。共有ボタンの「ホーム画面に追加」で入れた版は、この決まりの外です。ただし記録は引き継がれないので、先にここの「保存」でファイルに書き出し、ホーム画面の版を開いて「読み込み」してください。</p>';
+  }
+  
   function saveCareer() {
     const slim = r => ({matchNo: r.matchNo, gameNo: r.gameNo, parent: r.parent,
       ...slimRecForExport(r)});
@@ -32840,8 +33170,13 @@ if (typeof document !== "undefined") (() => {
       career: app.career, puzzleStats: app.puzzleStats, tsumeProgress: app.tsumeProgress, convTrust: app.convTrust, tblTrust: app.tblTrust,
       oppCounts: app.oppCounts,
       missGames: [...app.matchRecs, ...app.importedRecs].filter(r => (r.misses || []).length).map(slim),
-      allGames: [...app.matchRecs, ...app.importedRecs].map(slim)}; 
-    const blob = new Blob([JSON.stringify(data)], {type: "application/json"});
+      allGames: [...app.matchRecs, ...app.importedRecs].map(slim),
+      ...(Array.isArray(app.careerHeld) && app.careerHeld.length ? {heldGames: app.careerHeld} : {})};
+    const bk = bkCollect(); Object.assign(data, {stores: bk.stores});   /* v250.50 BK: 成績のほかの記録も同じファイルに */
+    const text = JSON.stringify(data), blob = new Blob([text], {type: "application/json"});
+    bkPersist(true);
+    if (blob.size > GoitaSec.LIMITS.fileBytes) toast("控えのファイルが " + Math.round(GoitaSec.LIMITS.fileBytes / 1048576) + " MB を超えたため、このままでは読み込めません");
+    else if (bk.bad.length) toast("読めないため控えに入らなかった記録があります: " + bk.bad.join("・"));
     downloadBlob(blob, `goita_seiseki_${new Date().toISOString().slice(0, 10)}.json`);
     try { saveCareerToStorage(); } catch (e) {}   
   }
@@ -32867,6 +33202,7 @@ if (typeof document !== "undefined") (() => {
           if (!Array.isArray(d.missGames)) throw new Error("棋譜の形式が不正です");
           rawGames = d.missGames;
         }
+        if (d.stores !== undefined && !bkObj(d.stores)) throw new Error("ほかの記録の形式が不正です");
         const ck = c => [c.matchNo, c.g, c.h, c.agree, c.miss, c.avgT || 0].join("|");
         const have = new Set(app.career.map(ck));
         const newCareer = [], newRecs = [];
@@ -32903,6 +33239,16 @@ if (typeof document !== "undefined") (() => {
         if (newCareer.length) app._rk0 = null;   /* v250.46 HL: 取り込みで番付が動くので、この試合の昇進とは言わない */
         const _ro0 = Math.max(0, app.matchRecs.length + app.importedRecs.length - CAREER_MAX_GAMES);   /* v249.0 RO: 取り込みで端末の保存から外れる数 */
         for (const r of newRecs) app.importedRecs.push(recOrdMark(r));
+        const _held0 = app.careerHeld;
+        if (Array.isArray(d.heldGames)) {   /* v250.50 BK: 前の端末の版で読めなかった棋譜。この版でも読めなければ、そのまま保管する */
+          const hs = new Set((app.careerHeld || []).map(x => JSON.stringify(x)));
+          let hb = [...hs].reduce((n, t) => n + t.length, 0);   /* 中身を確かめられないので、棋譜の形で合わせて 30 万字までにする（成績の保存を圧迫しない） */
+          for (const x of d.heldGames.slice(-CAREER_HELD_MAX)) {
+            const r = bkTry(() => sanitizeImportedRec(x, {keepMeta: true}));
+            if (r) { if (!haveR.has(rk(r))) { haveR.add(rk(r)); app.importedRecs.push(recOrdMark(r)); newRecs.push(r); } }
+            else if (careerHeldOk(x) && Array.isArray(x.moves) && x.moves.length <= 300 && !hs.has(JSON.stringify(x)) && hs.size < CAREER_HELD_MAX && hb + JSON.stringify(x).length <= 300000) { hs.add(JSON.stringify(x)); hb += JSON.stringify(x).length; app.careerHeld = [...(app.careerHeld || []), x]; }
+          }
+        }
         d._nOut = Math.max(0, app.matchRecs.length + app.importedRecs.length - CAREER_MAX_GAMES) - _ro0;
         d._nC = newCareer.length; d._nR = newRecs.length;
         if (d.puzzleStats && typeof d.puzzleStats === "object") {
@@ -32918,9 +33264,13 @@ if (typeof document !== "undefined") (() => {
         if (d.tsumeProgress) tsumeMerge(d.tsumeProgress);   /* v246.5 TS */
         log(`成績を読み込みました（新規 ${d._nC}局・棋譜 ${d._nR}局、重複は除外）`, true);
         if (d._nOut > 0) log(`端末に残す棋譜は新しい順に ${CAREER_MAX_GAMES} 局までです。今回の取り込みで、古い棋譜 ${d._nOut} 局が端末の保存から外れます（この画面を閉じるまでは見られます。残したい時は先に成績の「保存」でファイルに書き出してください）`, true);   /* v249.0 RO */
-        try { saveCareerToStorage(); } catch (e) {}   
+        try { if (saveCareerToStorage() === false && app.careerHeld !== _held0) { app.careerHeld = _held0; saveCareerToStorage(); } } catch (e) {}   /* v250.50 BK: 書けない時は、読めない棋譜を足す前に戻してもう一度 */
+        bkPersist(true);
+        let _bk = null;
+        if (d.stores) { _bk = bkRestore(d.stores); log(_bk.lines.join(""), true); bkRefresh(); }   /* v250.50 BK */
         openCareer();
-      } catch (e) { log("成績ファイルの読み込みに失敗: " + e.message, true); }
+        bkNoteShow({lines: [`成績 ${d._nC} 局・棋譜 ${d._nR} 局を足しました（同じ物は除きました）。`, ...(d._nOut > 0 ? [`端末に残す棋譜は新しい順に ${CAREER_MAX_GAMES} 局までなので、古い ${d._nOut} 局はこの画面を閉じると消えます。`] : []), ...(_careerSave.state === "fail" || _careerSave.state === "error" ? ["成績と棋譜を端末に保存できませんでした。端末の空きを確かめてください。"] : []), ...(_bk ? _bk.lines : [])], cfg: _bk ? _bk.cfg : null});
+      } catch (e) { log("成績ファイルの読み込みに失敗: " + e.message, true); toast("読み込めませんでした：" + e.message); }
     };
     fr.readAsText(file);
   }
@@ -34456,11 +34806,11 @@ if (typeof document !== "undefined") (() => {
         <button class="btn" id="c-profile">概念別プロフィール</button>
         <button class="btn" id="c-drill">協調ドリル</button>
         <button class="btn" id="c-load">読み込み</button>
-        <button class="btn" id="c-save" ${cs.length ? "" : "disabled"}>保存</button>
+        <button class="btn" id="c-save" ${cs.length || bkAny() ? "" : "disabled"}>保存</button>
         <button class="btn primary" id="c-close">閉じる</button>
       </div>
       <p class="note">凡例: ✓一致　⚠読み切り逃し　☆学習対象　⚡早打ち　推=推奨手表示局（集計除外）${cs.some(c => c.hinted && c.undone) ? "　戻=1手戻した局（集計除外）" : ""}　読=読み込んだ過去の記録</p>
-      <p class="note">「保存」で集計と逃し局面（配り・全手・注釈）をファイルに出力し、後日「読み込み」で続きから解き直せます。</p>`);
+      <p class="note">「保存」で、この端末の記録（成績・棋譜・逃し局面・復習・入門の進み・セット対戦・保存した局面・検討・対局の続き・設定など）を 1 つのファイルに書き出します。「読み込み」は、端末に在る物を消さずに足します。ファイルには全員の手駒とニックネームも入ります。</p>${bkIosNoteHtml()}`);
     m.querySelector("#c-close").onclick = closeModal;
     m.querySelector("#c-save").onclick = saveCareer;
     if (careerTabsOn()) careerTabsBind(m);   /* v243.11 CT */
@@ -35059,6 +35409,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.50", d: "2026-12-22", tag: "ui", tagJa: "記録", t: "成績の「保存」で、この端末の記録をまとめて控えられるようにしました", p: [
+      "成績の「保存」に、成績と棋譜のほか、復習・入門の進み・セット対戦・保存した局面・検討・対局の続き・設定なども入るようになりました。前の版で書き出したファイルも、そのまま読み込めます。",
+      "「読み込み」は、端末に在る記録を消さずに足します。同じファイルを 2 回読み込んでも増えません。読み込みの後に、足した物と、足さなかった物を表示します。",
+      "2 つのタブで開いている時に、片方で変えた設定が、もう片方の保存で元に戻る不具合を直しました。",
+      "iPhone・iPad の Safari で開いた時は、成績の窓に、記録を残すための手順を出します。"]},
     {v: "v250.49", d: "2026-12-22", tag: "fix", tagJa: "安全", t: "アプリの部品を、中身を確かめてから使うようにし、更新は対局の途中で切り替わらないようにしました", p: [
       "Web 版で、エンジンや声のファイルを、届いた時と保存から出す時の両方で確かめます。内容が合わない物は使わず、取り直します。",
       "新しい版は、裏で準備だけして待ちます。準備ができると、はじめの画面に知らせが出ます。ごいたのタブや窓をすべて閉じて開き直すと、新しい版になります（再読み込みだけでは替わりません）。",

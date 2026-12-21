@@ -1,16 +1,16 @@
-// ごいた — Service Worker（Web 公開版 v250.49）
-// index.html sha256 bcc1859991cafe9ce5a41e00be79b70e3c496d3b1d5c30d47c7d5f659801c904
+// ごいた — Service Worker（Web 公開版 v250.50）
+// index.html sha256 eb1fbb5fc3137cd92ae402f3ff6276dea8a0b1a5e8f30604a351c1a07ad52fda
 // t1w.84589aaf8f4a.js sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae
 // gb.0d19fc4a7c99.js sha256 0d19fc4a7c99c67cb96fe68f3716012a74cec377c7445051c23cd02a2657f86b
 
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v250.49+bcc1859991ca.9b247adf";
+const BUILD = "v250.50+eb1fbb5fc313.9b247adf";
 const CACHE_NAME = PFX + "shell|r2|" + BUILD;
 const ASSET_CACHE = PFX + "assets|r2";
 const OLD_ASSETS = PFX + "assets";
-const INDEX_SHA = "bcc1859991cafe9ce5a41e00be79b70e3c496d3b1d5c30d47c7d5f659801c904";
-const INDEX_BYTES = 3327209;
+const INDEX_SHA = "eb1fbb5fc3137cd92ae402f3ff6276dea8a0b1a5e8f30604a351c1a07ad52fda";
+const INDEX_BYTES = 3364997;
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}, {"u": "gb.0d19fc4a7c99.js", "sha256": "0d19fc4a7c99c67cb96fe68f3716012a74cec377c7445051c23cd02a2657f86b", "bytes": 514044}];
 const LAZY = [{"u": "vo.eb891424e621.bin", "sha256": "eb891424e62173f0743cc7028ab3646ef3587c179682c76fc5b247953271bf27", "bytes": 6892036}];
 const MANAGED = ASSETS.concat(LAZY);
