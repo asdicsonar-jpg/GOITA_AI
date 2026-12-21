@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-WcsrAbmuvtn7PSPj2nU2BuOnG/0xEGAlVITp9skzsZo=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-qfpsRHgsntOW5EH3qLgugUIqDgLG0iT/fK4Wsz//XeM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3145,7 +3145,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.30 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.30</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.31 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.31</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -21922,6 +21922,15 @@ if (typeof document !== "undefined") (() => {
      WebGL2/1 が無い・画像にできない・例外の時は、今の SVG のまま（印 .gl を付けない）。旗の窓が閉じたら回しを止め、文脈を手放す。 */
   function tbClothGL(flag, idx){
     var rec = {ok: false, why: "", frames: 0, texts: 0, font: "", stopped: false};
+    var R = {raf: 0, pr: null, buf: null, tx: null, sh: [], done: false};   /* v250.31 UR F02: GPU の資源と回し（gl・cv は下の var。dispose はそれを読む） */
+    var dispose = function(restore, why){   /* 回しを止め、GPU の資源と文脈を手放す。restore の時は .gl を外して canvas を除き、SVG の布へ戻す */
+      if (R.done) return; R.done = true; cancelAnimationFrame(R.raf); R.raf = 0; rec.stopped = true; if (why) rec.why = why;
+      try { if (gl && !gl.isContextLost()) { R.sh.forEach(function(o){ gl.deleteShader(o); }); if (R.pr) gl.deleteProgram(R.pr); if (R.buf) gl.deleteBuffer(R.buf); if (R.tx) gl.deleteTexture(R.tx);
+        var lx = gl.getExtension("WEBGL_lose_context"); if (lx) lx.loseContext(); } } catch (e) { void e; }
+      R.sh = []; R.pr = R.buf = R.tx = null;
+      if (restore) { rec.ok = false; flag.classList.remove("gl"); if (cv && cv.parentNode) cv.parentNode.removeChild(cv); }
+    };
+    rec.dispose = dispose;
     (app._tbGL = app._tbGL || [])[idx] = rec;
     try {
       if ((app.cfg && app.cfg.reduceMotion) || matchMedia("(prefers-reduced-motion:reduce)").matches) { rec.why = "reduce"; return; }
@@ -21933,6 +21942,7 @@ if (typeof document !== "undefined") (() => {
       cv.style.width = (VB.w / 156 * 100) + "%"; cv.style.height = (VB.h / 150 * 100) + "%";
       var gl = cv.getContext("webgl2", {premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true}) || cv.getContext("webgl", {premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true});
       if (!gl) { rec.why = "webgl なし"; return; }
+      cv.addEventListener("webglcontextlost", function(){ dispose(true, "文脈を失った"); });   /* v250.31 UR F02: 途中で文脈を失ったら SVG の布に戻す（作り直しはしない） */
       /* テクスチャ: 布の部分だけの SVG（字・明暗の帯を除く）を画像にし、字は Canvas2D で上から描く */
       var cl = svg.cloneNode(true);
       Array.prototype.forEach.call(cl.querySelectorAll(".tb-pole,.tb-sasa,.tb-hinomaru,.tb-fold,text"), function(e){ e.remove(); });
@@ -21947,10 +21957,10 @@ if (typeof document !== "undefined") (() => {
       });
       var clothD = (svg.querySelector(".tb-cloth") || {}).getAttribute ? svg.querySelector(".tb-cloth").getAttribute("d") : "";
       var img = new Image();
-      img.onerror = function(){ rec.why = "画像にできない"; };
+      img.onerror = function(){ dispose(true, "画像にできない"); };
       img.onload = function(){
         try {
-          if (!flag.isConnected) { rec.why = "閉じた"; return; }
+          if (!flag.isConnected || (app._tbGL || [])[idx] !== rec) { dispose(true, "閉じた"); return; }
           var tc = document.createElement("canvas"); tc.width = TW; tc.height = TH;
           var c2 = tc.getContext("2d"), k = TW / 146;
           c2.drawImage(img, 0, 0, TW, TH);
@@ -21966,15 +21976,15 @@ if (typeof document !== "undefined") (() => {
             rec.texts++; rec.font = t.family;
           });
           c2.restore();
-          tbClothRun(flag, cv, gl, tc, rec, splash);
-        } catch (e) { rec.why = "例外 " + (e && e.name || ""); }
+          tbClothRun(flag, cv, gl, tc, rec, splash, R, dispose);
+        } catch (e) { dispose(true, "例外 " + (e && e.name || "")); }
       };
       var fams = texts.map(function(t){ return t.weight + " " + t.size + "px " + t.family; });
       var go = function(){ img.src = url; };
       try { Promise.race([Promise.all(fams.map(function(f){ return document.fonts.load(f); })), new Promise(function(z){ setTimeout(z, 400); })]).then(go, go); } catch (e) { go(); }
-    } catch (e) { rec.why = "例外 " + (e && e.name || ""); }
+    } catch (e) { dispose(true, "例外 " + (e && e.name || "")); }
   }
-  function tbClothRun(flag, cv, gl, tex2d, rec, splash){
+  function tbClothRun(flag, cv, gl, tex2d, rec, splash, R, dispose){
     var VS = "attribute vec2 a;uniform float t;uniform float amp;varying vec2 vu;varying float sh;"
       + "void main(){float u=a.x,v=a.y;float ph=u*6.2-t*3.1+v*0.9;float A=amp*u;"
       + "float x=10.0+u*146.0-A*0.10*(1.0-cos(ph));float y=v*102.0+A*0.34*sin(ph)+A*0.06*sin(ph*0.5+v*3.0);"
@@ -21982,26 +21992,28 @@ if (typeof document !== "undefined") (() => {
       + "gl_Position=vec4((x+2.0)/164.0*2.0-1.0,1.0-(y+10.0)/122.0*2.0,0.0,1.0);}";
     var FS = "precision mediump float;uniform sampler2D s;varying vec2 vu;varying float sh;"
       + "void main(){vec4 c=texture2D(s,vu);gl_FragColor=vec4(min(c.rgb*sh,vec3(1.0)),c.a);}";
-    function sh(type, srcText){ var o = gl.createShader(type); gl.shaderSource(o, srcText); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error("shader"); return o; }
-    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    function sh(type, srcText){ var o = gl.createShader(type); R.sh.push(o); gl.shaderSource(o, srcText); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error("shader"); return o; }
+    var pr = R.pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
     var NX = 36, NY = 14, pts = [], i, j;
     for (j = 0; j < NY; j++) for (i = 0; i <= NX; i++) { var u = i / NX, v0 = j / NY, v1 = (j + 1) / NY; pts.push(u, v0, u, v1); }
-    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
-    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    var buf = R.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+    var tx = R.tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex2d);   /* 汚れた画像（SecurityError）なら例外 → SVG のまま */
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     var la = gl.getAttribLocation(pr, "a"), ut = gl.getUniformLocation(pr, "t"), ua = gl.getUniformLocation(pr, "amp");
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    if (R.done) return;
     flag.appendChild(cv); flag.classList.add("gl"); rec.ok = true;
-    var t0 = performance.now(), raf = 0;
+    var t0 = performance.now();
     function size(){ var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); }
-    function stop(){ cancelAnimationFrame(raf); rec.stopped = true; try { var lx = gl.getExtension("WEBGL_lose_context"); if (lx) lx.loseContext(); } catch (e) {} }
+    function stop(){ dispose(false); }   /* v250.31 UR F02: 窓を閉じた時も同じ片づけ（資源を手放す） */
     rec.stop = stop;
     function frame(now){
+      if (R.done) return;
       if (!flag.isConnected || (splash && !splash.classList.contains("show"))) { stop(); return; }
       var t = (now - t0) / 1000;
       var open = t < 0.6 ? 0.25 : t < 1.6 ? 0.25 + 0.75 * (t - 0.6) : 1, calm = t < 2.4 ? 1 : t < 3.2 ? 1 - (t - 2.4) / 0.8 * 0.5 : 0.5;   /* ゆっくり開いて、見せ場の後は静かに */
@@ -22010,9 +22022,9 @@ if (typeof document !== "undefined") (() => {
       gl.uniform1f(ut, t); gl.uniform1f(ua, 6.0 * open * calm);
       for (var r = 0; r < NY; r++) gl.drawArrays(gl.TRIANGLE_STRIP, r * (NX + 1) * 2, (NX + 1) * 2);
       rec.frames++;
-      raf = requestAnimationFrame(frame);
+      R.raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
+    R.raf = requestAnimationFrame(frame);
   }
   function showYakuSplash(sp, opts) {
     const el = $("yaku-splash"); if (!el || !sp) return;
@@ -22435,18 +22447,19 @@ if (typeof document !== "undefined") (() => {
   
   
   function kirikoRelease(immediate){
-    var stage = document.getElementById("kiriko-fire");
-    if (!stage || !stage.classList.contains("hold")) return;
-    clearTimeout(app._kirikoOutT);
+    var stage = document.getElementById("kiriko-fire");   /* v250.31 UR F01: 即時の片づけは hold でなくても・stage が無くても行う（短め・観戦の自動で終わる演出も次局・画面の切り替えで止める） */
     var cleanup = function(){
-      stage.classList.remove("show", "hold", "out", "calm");
-      stage.innerHTML = "";
+      app._kirikoGen = (app._kirikoGen || 0) + 1;   /* 世代を進めて、前の演出のタイマーを効かなくする */
+      if (stage) { stage.classList.remove("show", "hold", "out", "calm");
+      stage.innerHTML = ""; }
       cancelAnimationFrame(app._kirikoSwayRAF);
       clearTimeout(app._kirikoW1); clearTimeout(app._kirikoW2); clearTimeout(app._kirikoW3);
       clearTimeout(app._kirikoT); clearTimeout(app._kirikoCalmT);
       kfFireStop();   /* v250.27 UC: 火の粉の Canvas も止めて外す */
     };
-    if (immediate) { cleanup(); return; }
+    if (immediate) { clearTimeout(app._kirikoOutT); cleanup(); return; }
+    if (!stage || !stage.classList.contains("hold")) return;
+    clearTimeout(app._kirikoOutT);
     stage.classList.add("out");
     app._kirikoOutT = setTimeout(cleanup, 400);
   }
@@ -22464,6 +22477,7 @@ if (typeof document !== "undefined") (() => {
   }
   function kirikoBurn(res, opts){
     kirikoRelease(true);   
+    var gen = app._kirikoGen;   /* v250.31 UR F01: この演出の世代 */
     if (!res || res.draw) return;
     if (!document.body.classList.contains("noto")) return;
     var fxv = fx(opts);   
@@ -22533,7 +22547,7 @@ if (typeof document !== "undefined") (() => {
     if (hold) {
       
     } else {
-      app._kirikoT = setTimeout(function(){ stage.classList.remove("show"); stage.innerHTML = ""; cancelAnimationFrame(app._kirikoSwayRAF); }, 3050);   
+      app._kirikoT = setTimeout(function(){ if (gen !== app._kirikoGen) return; stage.classList.remove("show"); stage.innerHTML = ""; cancelAnimationFrame(app._kirikoSwayRAF); clearTimeout(app._kirikoCalmT); }, 3050);   /* v250.31 UR F01: 世代が替わっていたら触らない（火の粉は寿命で消え、空になれば Canvas も外れる） */   
     }
   }
   
@@ -25750,19 +25764,25 @@ if (typeof document !== "undefined") (() => {
     var noText = ks.replace(/<text [^>]*class="kf-banner"[^>]*>[^<]*<\/text>/g, "");
     var fam = "'Yuji Mai','Yuji Boku','Yuji Syuku','Hiragino Mincho ProN',serif";
     var fontP; try { fontP = Promise.race([document.fonts.load("700 46px " + fam), new Promise(function(z){ setTimeout(z, 400); })]); } catch (e) { fontP = Promise.resolve(); }
-    VKR.p = Promise.all([load(noText, 336, 660), load(taimatsuSVG(false, 90), 120, 400), load(taimatsuSVG(true, 91), 120, 400), fontP]).then(function(r){
-      VKR.art = r[0] && r[1] && r[2] ? {k: r[0], t: r[1], tp: r[2], ys: ys, fam: fam} : null; return VKR.art; }, function(){ return null; });
+    VKR.p = Promise.all([load(noText, 336, 660), load(taimatsuSVG(false, 90), 320, 400), load(taimatsuSVG(true, 91), 120, 400), fontP]).then(function(r){
+      VKR.art = r[0] && r[1] && r[2] ? {k: r[0], t: r[1], tp: r[2], ys: ys, fam: fam} : null; if (!VKR.art) VKR.p = null; return VKR.art; }, function(){ VKR.p = null; return null; });   /* v250.31 UR F05: 失敗は覚えず、次の動画で作り直す */
     return VKR.p;
   }
   function vidKirikoRng(seed){ var s = seed | 0; return function(){ s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   /* 1 コマに描く。ctx は動画の 720×800 の座標（lay の変換の後）。戻り値は描いた中身の数え（煙の試験用）。描かない時は null */
   VKR.D3 = 400;   /* v250.30 UV: 3D 動画ではキリコを 0.4 秒遅らせる（上がりの寄りが落ち着いてから） */
-  function vidKiriko(ctx, rec, dt, dur){
+  function vidKirikoOpts(){   /* v250.31 UR F04/F05: 動画を作り始める時に 1 度だけ決める（画面の演出と同じ: 意匠の切り・動きを減らす・演出の長さ min は出さない・short は 1 段目まで） */
+    var red = false; try { red = !!(app.cfg && app.cfg.reduceMotion) || matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { void e; }
+    var f = fx(), fam = VKR.art ? VKR.art.fam : "";
+    try { if (fam && !document.fonts.check("700 46px 'Yuji Mai'")) fam = "'Hiragino Mincho ProN',serif"; } catch (e) { void e; }   /* 書体も決めた物で通す（途中で替わらない） */
+    return {on: !(app.cfg && app.cfg.notoAccent === false) && !red && !!f.kiriko, cap: f.kirikoTierCap, art: VKR.art, fam: fam};
+  }
+  function vidKiriko(ctx, rec, dt, dur, opt){   /* opt: vidKirikoOpts() の決め（作っている動画）。無い時（再生の下見）はその時の設定 */
     var r = rec && rec.result;
     if (!r || r.draw || !r.winner || (r.pts || 0) < 40) return null;
-    if (app.cfg && app.cfg.notoAccent === false) return null;
-    var tier = kirikoTier(r.pts || 0), A = VKR.art; if (!tier) return null;
-    if (!A) { vidKirikoReady(); return null; }
+    var O = opt || vidKirikoOpts(); if (!O.on) return null;
+    var tier = kirikoTierCapped(r.pts || 0, O.cap), A = opt ? O.art : VKR.art; if (!tier) return null;
+    if (!A) { if (!opt) vidKirikoReady(); return null; }   /* 作っている動画では、始めに絵が無ければ最後まで描かない（途中から出ない） */
     var t = dt / 1000, D = (dur || 2800) / 1000;
     var rise = Math.max(0, Math.min(1, (t - 0.5) / 0.6)), fade = Math.max(0, Math.min(1, (D - t) / 0.5)), al = rise * fade;
     if (al <= 0) return {n: 0, e: 0, lv: tier.lv};
@@ -25770,13 +25790,13 @@ if (typeof document !== "undefined") (() => {
     /* 構図（動画の縦長の盤に合わせ、盤の真ん中を隠さない左右に寄せる） */
     /* 高さは自分の席の駒（下から 150 より上）に掛からない大きさ。キリコは下の帯と端の所だけに立つ */
     var KP = {1: [[62, 140, .9], [658, 140, .9]], 2: [[70, 175, 1]], 3: [[58, 160, 1], [662, 160, 1]], 4: [[58, 160, 1], [662, 160, 1]], 5: [[58, 160, 1], [662, 160, 1], [16, 120, .78], [704, 120, .78]]}[tier.lv];
-    var TP = {1: [[128, 90, 0]], 2: [[138, 100, 0]], 3: [[128, 140, 1]], 4: [[124, 140, 1], [596, 140, 1]], 5: [[124, 140, 1], [596, 140, 1], [360, 90, 0]]}[tier.lv];
+    var TP = {1: [[128, 40, 0]], 2: [[138, 44, 0]], 3: [[128, 140, 1]], 4: [[124, 140, 1], [596, 140, 1]], 5: [[124, 140, 1], [596, 140, 1], [360, 40, 0]]}[tier.lv];   /* v250.31 UR F03: 置松明は絵の高さ（前は 90・100 の枠の下 3 分の 1 だけが絵） */
     var calm = t < 1.6 ? 1 : t < 2.4 ? 1 - (t - 1.6) / 0.8 * 0.6 : 0.4, w = 2 * Math.PI * KIRIKO_SWAY.speedHz;
     ctx.save();
     if (tier.lv === 4) { var z = 1 + 0.05 * Math.min(1, Math.max(0, (t - 0.8) / 1.4)); ctx.translate(58, 800); ctx.scale(z, z); ctx.translate(-58, -800); }   /* 80 点は左の 1 基に寄る */
     if (tier.lv === 5) { var z5 = 1.04 - 0.04 * Math.min(1, Math.max(0, (t - 0.5) / 1.6)); ctx.translate(360, 800); ctx.scale(z5, z5); ctx.translate(-360, -800); }   /* 100 点は引いて戻る */
     ctx.globalAlpha = al;
-    TP.forEach(function(p){ var im = p[2] ? A.tp : A.t, h = p[1], wd = h * 0.3; ctx.drawImage(im, p[0] - wd / 2, 800 - h + (1 - rise) * 30, wd, h); });
+    TP.forEach(function(p){ var im = p[2] ? A.tp : A.t, h = p[1], wd = h * (p[2] ? 0.3 : 0.8); ctx.drawImage(im, p[0] - wd / 2, 800 - h + (1 - rise) * 30, wd, h); });
     var words = KIRIKO_DAISHO.slice(); for (var i = words.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = words[i]; words[i] = words[j]; words[j] = tmp; }
     var order = KP.map(function(p, i){ return i; }).sort(function(x, y){ return KP[x][2] - KP[y][2]; });
     order.forEach(function(i){ var p = KP[i], h = p[1], wd = h * 168 / 330, ph = Math.PI / 2 + i * (Math.PI / 3);
@@ -25784,7 +25804,7 @@ if (typeof document !== "undefined") (() => {
       ctx.save(); ctx.globalAlpha = al * (p[2] < 1 ? 0.8 : 1);
       ctx.translate(p[0], 800 + bob + (1 - rise) * h * 0.25); ctx.rotate(ang); ctx.translate(-wd / 2, -h);
       ctx.drawImage(A.k, 0, 0, wd, h);
-      var k = wd / 168; ctx.fillStyle = "#171310"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "700 " + (46 * k).toFixed(1) + "px " + A.fam;
+      var k = wd / 168; ctx.fillStyle = "#171310"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "700 " + (46 * k).toFixed(1) + "px " + (O.fam || A.fam);
       var ch = words[i % words.length].split(""); A.ys.forEach(function(y, ci){ if (ch[ci]) ctx.fillText(ch[ci], (60 + 24) * k, y * k); });
       ctx.restore(); });
     /* 火の粉: 松明の頭から。粒 i は生まれ tb・初速・寿命を種から決め、年 a の位置は閉じた式 */
@@ -25792,7 +25812,7 @@ if (typeof document !== "undefined") (() => {
     for (var q = 0; q < N; q++) {
       var s0 = TP[q % TP.length], tb = 0.5 + rnd() * 1.1, life = 1.1 + rnd() * 1.2, fall = rnd() < 0.4, vx = (rnd() - 0.5) * (fall ? 120 : 70), vy = fall ? -(70 + rnd() * 90) : -(110 + rnd() * 150), sz = 1 + rnd() * 2.4, jx = (rnd() - 0.5) * 16;
       var ag = t - tb; if (ag < 0 || ag > life) continue;
-      var x0 = s0[0] + jx, y0 = 800 - s0[1] + 6;
+      var x0 = s0[0] + jx, y0 = 800 - s0[1] * (1 - (s0[2] ? 34 / 200 : 32 / 100)) + (1 - Math.max(0, Math.min(1, (tb - 0.5) / 0.6))) * 30;   /* v250.31 UR F03: 起点は炎（SVG の炎の中ほど）・生まれた時の松明の上がりも足す */
       var x = x0 + vx * ag + 11 * ag * ag, y = fall ? y0 + vy * ag + 190 * ag * ag : y0 + vy * ag * (1 - 0.3 * Math.min(ag, 1.5));
       var u = ag / life, g = Math.round(247 - 160 * u), b = Math.round(218 - 200 * Math.min(1, u * 1.6));
       ctx.globalAlpha = al * (1 - u); ctx.fillStyle = "rgb(255," + g + "," + b + ")"; ctx.beginPath(); ctx.arc(x, y, sz * (1 - 0.6 * u), 0, 6.2832); ctx.fill(); e++;
@@ -25809,7 +25829,7 @@ if (typeof document !== "undefined") (() => {
     if (k.hi) k.hi.pre = pre;
     if (pre && k.hi0 && k.hi0.cap) vidCapBand(ctx, C, k.hi0.capLine, k.hi0.cap);
     vidOverlay(ctx, C, k.hi, Math.min(1, dt / 360), Math.min(1, t / total), dt, dur);
-    if (s.kind === "end") { try { vidKiriko(ctx, recs[s.ri], dt, dur); } catch (e) { void e; } }   /* v250.29 UE: 上がりのキリコ（時刻と種だけで描く） */
+    if (s.kind === "end") { try { vidKiriko(ctx, recs[s.ri], dt, dur, k.kf); } catch (e) { void e; } }   /* v250.29 UE: 上がりのキリコ（時刻と種だけで描く） */
   }
   function vidStamp() { const d = new Date(), p2 = n => String(n).padStart(2, "0"); return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()); }
   /* 1 コマ分の盤を描く。o = {me, redact, kind, nRecs, ri}。戻り値は、直前の 1 手の駒（か「なし」の札）の場所（強調の輪に使う）。
@@ -27099,7 +27119,7 @@ if (typeof document !== "undefined") (() => {
     else if (hi && hi.cm && r.landed) vidCapBand(ctx, C, hi.noteLine, hi.note);   /* v249.6 CM: 実況と解説の 2 行（駒が着いてから） */
     else if (r.note && r.landed && vidVis(o.redact).note === true) vidCapBand(ctx, C, vidMoveText(rec, s.upto, o.me, o.redact), r.note.t);   /* V4: 王切り・かかり応えの形は駒が着いてから。棋譜の // の字幕が先 */
     if (hi && hi.type === "end" && dt != null) vidAnim(ctx, C, hi, dt, dur);
-    if (s.kind === "end" && dt != null && !s.still) { try { vidKiriko(ctx, rec, dt - VKR.D3, dur - VKR.D3); } catch (e) { void e; } }   /* v250.30 UV: 上がりのキリコ（2D 動画と同じ描き方・寄りの後から） */
+    if (s.kind === "end" && dt != null && !s.still) { try { vidKiriko(ctx, rec, dt - VKR.D3, dur - VKR.D3, o.kf); } catch (e) { void e; } }   /* v250.30 UV: 上がりのキリコ（2D 動画と同じ描き方・寄りの後から） */
     ctx.fillStyle = C.hair; ctx.fillRect(16, 746, VID.W - 32, 6); ctx.fillStyle = C.kin; ctx.fillRect(16, 746, (VID.W - 32) * p, 6);
     if (lay.side) { ctx.setTransform(1, 0, 0, 1, 0, 0); vidSide(ctx, C, lay, recs, pre ? {ri: s.ri, upto: s.upto - 1, kind: "move", t0: s.t0, t1: s.t1} : s, o); }   /* v247.29 V8: 横欄も着くまでは 1 手前 */
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -27413,8 +27433,8 @@ if (typeof document !== "undefined") (() => {
   /* 時間割どおりに 1 コマずつ描いて符号にし、普通の MP4 にする。o: {me, redact, snd, cv, cfg, dead} → {blob, snd}（止めた時は null） */
   async function vidMp4(recs, plan, o, onProg) {
     const C = vidColors(), cv = o.cv, w = cv.width, h = cv.height, ctx = cv.getContext("2d"), cfg = o.cfg;
-    try { await vidKirikoReady(); } catch (e) { void e; }   /* v250.29 UE: キリコの絵を先に用意（書き出しの途中で絵が出たり出なかったりしない） */
-    const k2 = vid2dKeep(w, h);   /* v247.27 V6 */
+    try { await vidKirikoReady(); } catch (e) { void e; } o.kf = vidKirikoOpts();   /* v250.29 UE: キリコの絵を先に用意（書き出しの途中で絵が出たり出なかったりしない） */
+    const k2 = vid2dKeep(w, h); k2.kf = o.kf;   /* v247.27 V6 */
     const rest = () => new Promise(r => setTimeout(r, 0));
     const vs = []; let avcC = null, err = null;
     const ve = new VideoEncoder({output: (ch, md) => { if (!avcC && md && md.decoderConfig && md.decoderConfig.description) { const d = md.decoderConfig.description; avcC = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); }
@@ -28130,7 +28150,7 @@ if (typeof document !== "undefined") (() => {
     { const ck = q("#vm-card"), cr = () => show("#vm-cardrow", !isGif()); q("#vm-kind").addEventListener("change", cr); cr(); void ck; }   /* v249.29 TC: GIF には入れない */
     { const tb = q("#vm-thumb"); if (tb) tb.onclick = () => { if (!vmLast) return; vidThumb(recs, me, vmLast, fn => { const t = "サムネイルを保存しました: " + fn + "（ブラウザのダウンロードの置き場）"; toast("サムネイルを保存しました"); const d = q("#vm-done"); if (d) d.textContent = t; }); }; }   /* v249.29 TC */
     { const pv = (id, o) => { const r = q("#" + id), t = q("#" + o); const f = () => { if (r && t) t.textContent = r.value + "%"; }; if (r) r.addEventListener("input", f); f(); }; pv("vm-vvol", "vm-vvolv"); pv("vm-svol", "vm-svolv"); }   /* v249.28 MX */   /* v247.23 VB: GIF は今の形・30 コマのまま */
-    let mp4ok = null, cfgP = (ok ? vidMp4Cfg(true, Math.round(VID.W * VID.SC), Math.round(VID.H * VID.SC)) : Promise.resolve(null)).catch(() => null);   /* v243.2 MP4: 普通の MP4 を作れるか、先に聞いておく */
+    let mp4ok = null, cfgP = (ok ? vidMp4Cfg(true, Math.round(VID.W * VID.SC), Math.round(VID.H * VID.SC)) : Promise.resolve(null)).catch(() => null); vidKirikoReady();   /* v243.2 MP4: 普通の MP4 を作れるか、先に聞いておく */
     { const o3 = q('#vm-style option[value="3d"]'); if (o3 && !vid3dInit()) { o3.disabled = true; o3.textContent = "立体（3D・この端末では使えません）"; } }
     if (vid3dInit()) vid3dChLoad();   /* v249.4 FG: 人形の顔の絵を先に作っておく */
     { const sy = q("#vm-style"); if (sy) sy.addEventListener("change", chRow); chRow(); }
@@ -28180,7 +28200,7 @@ if (typeof document !== "undefined") (() => {
       busy = true; stat("動画を作る用意をしています…");
       const lay = vidLayout(q("#vm-asp") ? q("#vm-asp").value : "x"), fps = q("#vm-fps") && q("#vm-fps").value === "60" ? 60 : VID.FPS, style = q("#vm-style") && q("#vm-style").value === "3d" && vid3dInit() ? "3d" : "2d";   /* v247.23 VB */
       const tj = {T: null, mode: tcMode(), calm: _flipReduced(), v: mixOf().v};
-      Promise.all([cfgP, style === "3d" ? vid3dChLoad() : null, vo ? vidVoPrep(plan).then(() => tcPrep(plan, style)).catch(() => null) : null]).then(r => { tj.T = r[2] || null; return r[0]; }).then(c => (c && (lay.asp !== "x" || fps !== VID.FPS) ? vidMp4Cfg(true, lay.w, lay.h, fps).catch(() => null) : c)).then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan, lay, fps, style, vo, tj); else rtGo(wantSnd, redact, plan, C, lay, style, vo, tj); });   /* v243.2 MP4 */
+      Promise.all([cfgP, style === "3d" ? vid3dChLoad() : null, vo ? vidVoPrep(plan).then(() => tcPrep(plan, style)).catch(() => null) : null, vidKirikoReady().catch(() => null)]).then(r => { tj.T = r[2] || null; return r[0]; }).then(c => (c && (lay.asp !== "x" || fps !== VID.FPS) ? vidMp4Cfg(true, lay.w, lay.h, fps).catch(() => null) : c)).then(c => { if (dead || my0 !== job) return; busy = false; if (c) mp4Go(c, wantSnd, redact, plan, lay, fps, style, vo, tj); else rtGo(wantSnd, redact, plan, C, lay, style, vo, tj); });   /* v243.2 MP4 */
     };
     /* v243.2 MP4: WebCodecs で 1 コマずつ作り、普通の MP4（H.264・AAC）に詰める。再生より短く済む */
     const mp4Go = (c, wantSnd, redact, plan, lay, fps, style, vo, tj) => {
@@ -28197,7 +28217,7 @@ if (typeof document !== "undefined") (() => {
       lay = lay || vidLayout("x");   /* v247.23 VB: 形は選べる・コマは 30 */
       const cv = q("#vm-cv"), pw = lay.w, phh = lay.h;
       cv.width = pw; cv.height = phh; const ctx = cv.getContext("2d");
-      const k2 = vid2dKeep(pw, phh);   /* v247.27 V6 */
+      const k2 = vid2dKeep(pw, phh); k2.kf = vidKirikoOpts();   /* v247.27 V6 */
       let adest = null;
       if (wantSnd || vo) { try { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); adest = actx.createMediaStreamDestination(); if (actx.state === "suspended") { const pr = actx.resume(); if (pr && pr.catch) pr.catch(() => 0); } } catch { actx = null; adest = null; } }
       if (vo && !adest) sayCues = vidSayCues(recs, plan);   /* v249.10 VV: 声を録れない時は段 A に戻す */
@@ -28222,7 +28242,7 @@ if (typeof document !== "undefined") (() => {
         let i = Math.max(si, 0); while (i < plan.seg.length - 1 && t >= plan.seg[i].t1) i++;
         const s = plan.seg[i];
         if (style === "3d") { si = i; const p3 = Math.min(1, t / plan.total);   /* v247.24 V3 */
-          try { vid3dPaint(ctx, C, lay, recs, s, {me, redact, ch: chOn(), cam: vmCam, noAuto: vmNoAuto}, t - s.t0, s.base || s.t1 - s.t0, p3); } catch { backToOpt("この端末では 3D の動画を作れませんでした。描き方を「平面」にすると作れます。"); return; }
+          try { vid3dPaint(ctx, C, lay, recs, s, {me, redact, ch: chOn(), cam: vmCam, noAuto: vmNoAuto, kf: k2.kf}, t - s.t0, s.base || s.t1 - s.t0, p3); } catch { backToOpt("この端末では 3D の動画を作れませんでした。描き方を「平面」にすると作れます。"); return; }
           if (hudOn()) vidHud(ctx, pw, phh, C, recs[s.ri], s, {me, redact}, t - s.t0);   /* v249.32 HD */
           if (s.q || s.ans || s.hdr || s.sum || s.ai) vidQuizDraw(ctx, pw, phh, C, s, t - s.t0);   /* v249.31 QZ */
           if (vmCard && t < VCARD.MS) vidCard(ctx, pw, phh, C, vmCard, t);   /* v249.29 TC */
@@ -34161,6 +34181,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.31", d: "2026-12-21", tag: "", tagJa: "演出", t: "上がりのキリコと大漁旗の演出の不具合を直しました", p: [
+      "次の局や別の画面へ移った時、自動で終わる短めの演出の火の粉も、すぐに止まるようにしました。",
+      "大漁旗の布を描けなくなった時は、前の絵の布に戻ります。動画の置松明は形を正しくし、火の粉が炎から出るようにしました。",
+      "動画のキリコも、演出の長さと「動きを減らす」の設定に従います。設定と絵は作り始めに決まり、途中で変わりません。"]},
     {v: "v250.30", d: "2026-12-20", tag: "", tagJa: "動画", t: "棋譜の 3D 動画の終わりにも、上がりのキリコが出るようになりました", p: [
       "40 点以上の上がりで終わる局は、3D 動画の終わりにも 2D 動画と同じキリコと松明、火の粉が出ます。上がりの駒に寄った後から出ます。",
       "能登の意匠を切りにしている時は出ません。"]},
