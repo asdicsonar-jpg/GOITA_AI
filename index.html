@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-0BHXeWpNqGv8e7tNbCH5J0jRhDSOMysFd5pyxtzboZ8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-4AajwfguD+9XX5YCGD7ggTT8G6tNH2taAMH3Da3wVQI=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -24,7 +24,12 @@
   } catch (e) {}
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js").catch(() => {});  // sw.js未配置でも静かに無視
+      // v250.49 SH: 新しい版は待機する（対局・録画の途中で替えない）。待っている間だけ、はじめの画面に知らせを出す
+      const tell = () => { const n = document.getElementById("upd-note"); if (n) n.hidden = false; };
+      navigator.serviceWorker.register("sw.js").then((r) => {
+        if (r.waiting && r.active) tell();
+        r.addEventListener("updatefound", () => { const w = r.installing; if (w) w.addEventListener("statechange", () => { if (w.state === "installed" && r.active) tell(); }); });
+      }).catch(() => {});  // sw.js未配置でも静かに無視
     });
   }
 </script>
@@ -2391,6 +2396,8 @@ body.noto .noto-kiriko{display:block;position:absolute;top:1.4vh;right:1%;width:
  
 
 body.noto.matsuri-week .noto-kiriko{opacity:.34;filter:drop-shadow(0 0 7px rgba(224,85,58,.55))}
+.upd-note{margin:8px auto 0;max-width:34em;padding:6px 10px;border:1px solid var(--hair2);border-radius:8px;font-size:.75rem;line-height:1.6;color:var(--gin)}
+.upd-note[hidden]{display:none}
 .matsuri-note{font-size:.7rem;color:var(--gin);line-height:1.7;padding:0 4px;margin-top:-4px}
 .matsuri-note a{font-size:inherit}
 body.noto #setup-screen .title-block,body.noto #setup-screen>.panel,body.noto #setup-screen>.actions,body.noto #setup-screen>#setup-note{position:relative;z-index:1}
@@ -3230,11 +3237,12 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.48 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.48</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.49 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.49</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
     <div class="title-sub">能登・宇出津に伝わる竹駒の伝承遊戯</div>
+    <p class="upd-note" id="upd-note" role="status" hidden>更新の準備ができました。対局・録画を終え、ごいたのタブや窓をすべて閉じて開き直すと、新しい版になります。</p>
   </div>
   <p class="matsuri-note" id="matsuri-note" style="display:none"></p>
   <!-- v66【能登・案1】あばれ祭の奉燈(キリコ)シルエット。body.noto時のみ・極薄の背景装飾 -->
@@ -10635,10 +10643,10 @@ const G = (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = G;
 
 </script>
-<script src="gb.0d19fc4a7c99.js"></script>
+<script src="gb.0d19fc4a7c99.js" integrity="sha256-DRn8SnyZxny5b+aPNxYBKnTOw3fHRFBRwjzQKiZX+Gs=" crossorigin="anonymous"></script>
 
 <!-- ===== GOITA-T1 (transformer) NN engine: 別枠対戦相手ティア t1 — 自己完結3ブロック(重み/エンジン/アダプタ)。既存エンジン・コーチングには非干渉 ===== -->
-<script src="t1w.84589aaf8f4a.js"></script>
+<script src="t1w.84589aaf8f4a.js" integrity="sha256-hFiar49K9Ym3aRLLPrjj/3GiFDSpz2WrAlxq+40Dpa4=" crossorigin="anonymous"></script>
 <script>
 /* GOITA-T1 v7s (tier1.zip) 移植 2026-07-25 — encoder_version=v7s(新モデル、旧v7からの世代交代)。
    本セッションではNode単体smoke + Playwright headless自動対局で例外なし・T1ADフォールバック未発火を確認済み
@@ -12912,9 +12920,9 @@ try { if (typeof T1W === 'undefined') throw new Error('T1W が読めない'); if
     throw new Error("goita: framed");
   }
   if (typeof G_B === "undefined") {
-    cover("load-guard", ["読み込めませんでした（エンジンの部品のファイル gb.….js が見つかりません）。",
-      "zip の中から直接開いた時は、zip を全部展開するか、配信物の index.html（1 つのファイルの版）を開いてください。",
-      "公開のサイトで出た時は、開き直してください。"], null);
+    cover("load-guard", ["読み込めませんでした（エンジンの部品のファイル gb.….js が見つからないか、内容を確認できませんでした）。",
+      "公開用の zip は、展開しても直接は開けません。配信物の index.html（1 つのファイルの版）を開いてください。",
+      "公開のサイトで出た時は、通信を確かめ、ごいたのタブや窓をすべて閉じて開き直してください。対局・設定のデータを消す必要はありません。"], null);
     throw new Error("goita: G_B missing");
   }
 })();
@@ -14090,7 +14098,7 @@ if (typeof document !== "undefined") (() => {
     document.body.classList.add("matsuri-week");
     const note = $("matsuri-note");
     if (note) {
-      note.innerHTML = "今週は宇出津の<b class=\"kin-em\">あばれ祭</b>（毎年7月第1金・土曜日）。本アプリのキリコ演出はこの祭りに由来します。 <a href=\"https://abarematsuri.jp/\" target=\"_blank\" rel=\"noopener\">公式サイト →</a>";
+      note.innerHTML = "今週は宇出津の<b class=\"kin-em\">あばれ祭</b>（毎年7月第1金・土曜日）。本アプリのキリコ演出はこの祭りに由来します。 <a href=\"https://abarematsuri.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">公式サイト →</a>";
       note.style.display = "";
     }
   }
@@ -35051,6 +35059,10 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.49", d: "2026-12-22", tag: "fix", tagJa: "安全", t: "アプリの部品を、中身を確かめてから使うようにし、更新は対局の途中で切り替わらないようにしました", p: [
+      "Web 版で、エンジンや声のファイルを、届いた時と保存から出す時の両方で確かめます。内容が合わない物は使わず、取り直します。",
+      "新しい版は、裏で準備だけして待ちます。準備ができると、はじめの画面に知らせが出ます。ごいたのタブや窓をすべて閉じて開き直すと、新しい版になります（再読み込みだけでは替わりません）。",
+      "アプリ一式を確認できない時は、白い画面やエラーの代わりに、開き直し方の案内を出します。対局・成績・設定のデータはそのまま残ります。"]},
     {v: "v250.48", d: "2026-12-22", tag: "ui", tagJa: "対局", t: "AI の番の間を公開の情報だけで決める設定を足し、大きな上がりの音に一拍を置き、勝負の終わりに決着の理由を出しました", p: [
       "調整の「表示と操作」に「公開情報でテンポを調整」を足しました（既定はオフ）。受けの番か・その席の残り枚数・直前がなしか、だけで間を決めます。AI の手の内や計算の長さは間に出ません。オンの間は「難所で長考」は使いません。",
       "自分の組の大きな上がり（同駒2倍・王・40 点以上）では、勝ちの音の前に 0.2 秒ほど盤の縁を明るくします。速さが速い時・動きを減らす時・教材と研究では置きません。上がりの振動は 1 回だけにしました。",
