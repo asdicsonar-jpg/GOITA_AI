@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-6UGlXEkLRZOStrzDvF5ogULhDkbZCrwY92kbknH/C9E=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DCNZmVDtQGxswz6q/SP3V1pfaFf6zb1QQCL6sFx4Fjk=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-0BHXeWpNqGv8e7tNbCH5J0jRhDSOMysFd5pyxtzboZ8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -657,6 +657,16 @@ body.cud .pcard .phist .pc.e::before{content:"◆";margin-right:2px;font-size:.7
  
 .fkoma-pos[data-seq]::after{content:attr(data-seq);position:absolute;top:-3px;right:-3px;min-width:11px;height:11px;line-height:11px;font-size:8px;font-weight:700;text-align:center;color:#1b140f;background:var(--kin);border-radius:6px;padding:0 1px;font-variant-numeric:tabular-nums;pointer-events:none;z-index:4;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .fkoma.atk-mark{outline:1.5px solid rgba(194,163,93,.65);outline-offset:-2px}
+#partner-say{position:fixed;z-index:83;transform:translateX(-50%);max-width:min(80vw,320px);pointer-events:none;padding:4px 10px;border-radius:10px;background:var(--ink1);color:var(--kinari);border:1px solid var(--kin);font-size:.85rem;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#partner-say[hidden]{display:none}
+#board.fin-beat{box-shadow:inset 0 0 0 2px var(--kin),inset 0 0 28px rgba(255,214,130,.16)}
+.me-why{margin:2px 0 4px}
+@media (forced-colors:active){#partner-say{border-color:CanvasText}}
+.me-hl{margin:4px 0 6px;line-height:1.6}.me-hl .btn{margin-left:6px}.me-rank{margin:2px 0 6px}
+.fkoma.atk-mark.now.now-me{outline:2.5px solid var(--kin);outline-offset:-1px}
+.pcard .phead .cnt.cnt-low{color:var(--shu);font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 5px;line-height:1.35}
+#hand .koma-slot.lr-ok .koma:not(.rec){outline:2px solid var(--aoi);outline-offset:2px}
+@media (forced-colors:active){.pcard .phead .cnt.cnt-low{border-color:CanvasText;color:CanvasText}.fkoma.atk-mark.now.now-me,#hand .koma-slot.lr-ok .koma:not(.rec){outline-color:Highlight}}
 .fkoma.recv-mark{   }
  
 
@@ -3220,7 +3230,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.44 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.44</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.48 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.48</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-home-adjust" aria-label="調整を開く（音・見た目・コーチ）"><span aria-hidden="true">⚙</span> 調整</button><button type="button" class="setup-version" id="btn-quick-find" aria-label="やりたいことから探す"><span aria-hidden="true">？</span> 探す</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -13079,9 +13089,12 @@ if (typeof document !== "undefined") (() => {
     tempo: {label: "難所で長考（相手の気配）", desc: "AIが難しいと判断した局面では考える間を延ばし、その席を微かに明滅。即断・長考のテンポから相手の迷いを読めます。受けられる駒が無いときは、すぐに『なし』を出します。間から、受けの可否など手の内の一部が分かることがあります。大会仕様ではこの演出を切ります。（「最強（NN＠oui2039）」ではこのAI自身の確信度とは独立したルールベース側の目安になります）。"},
     livebar: {label: "形勢バー（対局中の勝率）", desc: "対局中、この局のあなた組の勝率を盤上のバーで表示（将棋の評価バー風）。相手の手駒は使わない自分の視点の推定です。"},
     riverseq: {label: "場に手数の番号を表示", desc: "場に出た駒へ「何手目か」の通し番号を小さく重ねます。カウンティングや振り返りの読みに便利（既定OFF）。"},
+    smartPace: {label: "公開情報でテンポを調整", desc: "AI の番の間を、誰にでも見える事（受けの番か・その席の残り枚数・直前がなしか）だけで決めます。なしの後の受けは少し早く、残り 1〜2 枚の攻めは少しためます（速さが「速い」か、動きを減らす時はためません）。AI の手の内や計算の長さは間に出ません。オンの間は「難所で長考」は使いません。"},
+    partnerCallout: {label: "局の終わりに相方のひと言", desc: "人が打つ対局で局が終わった時、相方の席の近くに短いひと言を 3 秒ほど出します（結果だけを見た一言で、相方の考えや手の意図は言いません）。声は出しません。"},
     aiIcon: {label: "AIのアイコンを席に表示", desc: "対局中、AIの席の名前の前に強さのアイコン（初心者・定石のみ・標準・強い・強いの派生型・最強）を出します（既定OFF）。"},
     board3dCh: {label: "3Dの卓に相方と相手の人形を出す", desc: "「盤面を3Dで表示」がオンの時、相方と相手の席に AI の人形が座り、手を伸ばして駒を出します（既定OFF）。人形が入るように、卓は少し小さく映ります。"},
     board3d: {label: "盤面を3Dで表示", desc: "対局の盤面を立体の卓で表示します。手前に並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（既定OFF）。体験ガイドの間と、3Dを描けない端末では、ふつうの盤面のままです。"},
+    dailyStreak: {label: "今日の一局を続けて打った日数を出す", desc: "オンの間だけ、今日の一局を最後まで打った日（勝ち負けは問いません）をこの端末に記録し、はじめの画面に続けて打った日数を出します。成績・その日の1回目の扱いは変わりません。バックアップには入りません。"},
     passHist: {label: "直前の「なし」を席カードに表示", desc: "各席が最近「なし」で通した攻め駒を名札の下に小さく並べます（青＝相方の攻め、朱＝敵の攻め。既定OFF）。"},
     rvClassic: {label: "振り返りを詳細ラボから開く（前の形）", desc: "オンにすると、振り返りをサマリーからではなく、全員の手駒を開いた詳細ラボ（前の振り返りと同じ形）から開きます（既定OFF）。"},
     watchReveal: {label: "観戦時に4席の手駒を公開", desc: "観戦（全席AI）のときだけ、全員の手駒と伏せ駒を表向きで表示します。人間が打つ対局では働きません（既定OFF）。"},
@@ -13136,7 +13149,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, q3d: "std", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, soundSchemaVersion: 2, sfxProfile: "noto", jingleStyle: "tsuzumi", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {smartPace: false, partnerCallout: false, dailyStreak: false, adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, q3d: "std", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, soundSchemaVersion: 2, sfxProfile: "noto", jingleStyle: "tsuzumi", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -13835,7 +13848,8 @@ if (typeof document !== "undefined") (() => {
       if (phase === "live" && app.rec) data.rec = app.rec;   
       if (app._matchUndone) data.undone = true;
       if (Array.isArray(app._carPend) && app._carPend.length) data.pend = app._carPend;   /* v250.14 SH F4: 成績に書けなかった局を預ける */   
-      if (app._tourWinRecorded) data.tw = true;   
+      if (app._tourWinRecorded) data.tw = true;
+      if (app._rk0 && app._rk0.m === app.matchNo) data.rk0 = {i: app._rk0.i, m: app._rk0.m};   /* v250.46 HL: 試合の始めの番付（無い保存は比べない） */   
       if (matchRevState() === "conflict") { saveWarnSet("match-rev", false, "別の画面（タブ）でこの対局の保存が進みました。この画面の続きは保存しません。"); return; }
       data.rev = ((_mLast && _mLast.key === matchKeyOf(data)) ? _mLast.rev : 0) + 1;
       if (typeof app._doneDeal === "string") data.doneDeal = app._doneDeal;
@@ -13986,7 +14000,8 @@ if (typeof document !== "undefined") (() => {
       app._tourWinRecorded = false;   
       app._matchUndone = d.undone === true;
       if (Array.isArray(d.pend) && d.pend.length) carPendRestore(d.pend);   /* v250.14 SH F4 */   
-      if (d.tw === true) app._tourWinRecorded = true;   
+      if (d.tw === true) app._tourWinRecorded = true;
+      app._rk0 = (d.rk0 && Number.isSafeInteger(d.rk0.i) && d.rk0.i >= 0 && d.rk0.i < 10 && d.rk0.m === d.matchNo) ? {i: d.rk0.i, m: d.rk0.m} : null;   /* v250.46 HL: 形と試合の番号が合う時だけ */   
       GOITA_ENGINE_REGISTRY.invoke("honest", "setCoopSignal", G.SEATS.some(s => app.tiers[s] === "coop"));
       $("setup-screen").style.display = "none";
       $("main-screen").classList.add("show");
@@ -16903,7 +16918,8 @@ if (typeof document !== "undefined") (() => {
       hand.length, handVisible, river,
       !app.review && st.actor === s && st.phase !== "over",
       !app.review && !!st.pendingAttack && st.attacker === s,
-      !app.review && st.phase !== "over" && hand.length === 2,
+      !app.review && st.phase !== "over" && hand.length === 2, !app.review && st.phase !== "over" && hand.length >= 1 && hand.length <= 2,
+      !app.review && st.phase === "respond" && !!app.humanSeat && st.actor === app.humanSeat,   /* v250.45 BD: 残り 1〜2 枚の印・自分の受けの番の攻め駒の印も描き直しの鍵に */
       reveal, !!app.review, !!app._flipReveal, !!app._dealAnimPending,
       app._flashKey && app._flashKey.indexOf(s + ":") === 0 ? app._flashKey : "",
       !!winCol, !!app.cfg.riverseq, !!app.cfg.assistHi, ghostKoma || "", app.cfg.passHist ? passHistKey(st, s) : "", !!app.cfg.aiIcon,
@@ -17718,7 +17734,7 @@ if (typeof document !== "undefined") (() => {
       (isHuman(s) ? "" : `<span class="ainame">${TIER_LABEL[dupTierKey(s)]}</span>`) +
       (st && st.parent === s ? `<span class="oya">親</span>` : "") +
       `<span class="think" data-think></span>` +
-      `<span class="cnt">${st ? "残" + st.hands[s].length : ""}</span>`;
+      `<span class="cnt${(st && !app.review && st.phase !== "over" && st.hands[s].length >= 1 && st.hands[s].length <= 2) ? " cnt-low" : ""}">${st ? "残" + st.hands[s].length : ""}</span>`;   /* v250.45 BD: 残り 1〜2 枚は枠と太字（文は「残N」のまま・点滅しない） */
     el.innerHTML = "";
     el.appendChild(head);
     const _tsOn = !!(app.drill && (app.drill.tsume || app.drill.tsumeMine));   /* v246.6 TR: 詰めの間は直前のなしを設定にかかわらず全部出す */
@@ -17785,7 +17801,7 @@ if (typeof document !== "undefined") (() => {
       bot.className = "fslot";
       if (cell.atk) {
         const isNow = liveAtk && i === st.board[s].length - 1;
-        bot.appendChild(fieldKoma(cell.atk, "mini fkoma atk-mark" + (isNow ? " now" : "") + _wk, s + ":a:" + i));
+        bot.appendChild(fieldKoma(cell.atk, "mini fkoma atk-mark" + (isNow ? " now" : "") + ((isNow && !app.review && st.phase === "respond" && !!app.humanSeat && st.actor === app.humanSeat) ? " now-me" : "") + _wk, s + ":a:" + i));   /* v250.45 BD: 自分が受ける番は、今の攻め駒の印を少し強く */
       } else {
         const _pend = st.phase !== "over" && st.actor === s;
         bot.classList.add(_pend ? "pend" : "empty");
@@ -17992,6 +18008,7 @@ if (typeof document !== "undefined") (() => {
     
     if (_ledgerForHint && _rhLegend) _rhLegend.hidden = false;
     let recDone = false;
+    const _lrMark = mode === "pick" && ph === "respond" && typeof filterFn === "function" && hand.some(k => !filterFn(k));   /* v250.45 BD: 受けの番で受けられない駒がある時だけ、受けられる駒に枠（合法かどうかは filterFn のまま・最善の意味は持たない） */
     const _dealAnim = app._dealAnimPending;   
     hand.forEach((k, ki) => {
       const ok = mode === "pick" && (!filterFn || filterFn(k));
@@ -18008,6 +18025,7 @@ if (typeof document !== "undefined") (() => {
       
       const slot = document.createElement("span");
       slot.className = "koma-slot";
+      if (_lrMark && ok) slot.classList.add("lr-ok");
       slot.appendChild(el);
       if (ok) {
         
@@ -21679,7 +21697,21 @@ if (typeof document !== "undefined") (() => {
     return 0.25;
   }
   
+  /* v250.48 FP: 公開の 3 つだけから待ちを作る（段・手番の席の残り枚数・直前の確定した手）。AI がこれから選ぶ手は読まない。乱数なし */
+  function smartPaceOn() { return !!(app.cfg.smartPace && app.humanSeat && !app.tutorial && !(app.research && app.research.active)); }
+  function publicPaceView(st, actor) {
+    const ph = st && st.phase; if (ph !== "respond" && ph !== "attack" && ph !== "bury") return null;
+    const h = st.hands && st.hands[actor], hist = (st.history || []), last = hist.length ? hist[hist.length - 1] : null;
+    return {phase: ph, actorRemaining: Array.isArray(h) ? h.length : 8, previousActionWasPass: !!(last && last.act === "pass")};
+  }
+  function publicPaceMs(v, base) {
+    if (!v) return base;
+    if (v.phase === "respond" && v.previousActionWasPass) return Math.min(base, Math.max(120, Math.round(base * 0.65)));
+    if ((v.phase === "attack" || v.phase === "bury") && v.actorRemaining >= 1 && v.actorRemaining <= 2 && base >= 850 && !_flipReduced()) return base + 180;   /* 速さ 850（ふつう）・1350（ゆっくり）だけ。200・550 と動きを減らす時はためない */
+    return base;
+  }
   function aiTempo(st, actor) {
+    if (smartPaceOn()) return {ms: publicPaceMs(publicPaceView(st, actor), app.cfg.speed || 450), level: "normal", score: 0.5};   /* v250.48 FP: aiHesitation を呼ばない */
     const base = app.cfg.speed || 450;
     if (!app.cfg.tempo) return {ms: base, level: "normal", score: 0.5};   
     const d = aiHesitation(st, actor);
@@ -21744,7 +21776,7 @@ if (typeof document !== "undefined") (() => {
 
 
 
-    if (TEMPO_BUDGET) {
+    if (TEMPO_BUDGET || smartPaceOn()) {   /* v250.48 FP: 公開のテンポの時は AI の計算の長さを待ちの中に吸う */
       const _tb0 = perfNow();
       scheduleAppTimer(() => {
         if (!isCurrentTurnToken(_turnToken)) { card.classList.remove("pondering"); return; }
@@ -22113,7 +22145,40 @@ if (typeof document !== "undefined") (() => {
     if (app.st && app.st.phase === "over" && !app.tutorial && overBand()) return;   
     step();
   }
+  /* v250.47 MD: 相方のひと言。確定した局の結果（上がった席・駒・倍・点・目標点）だけから選ぶ。協力や意図の因果は言わない。次の局・はじめの画面で消す */
+  /* v250.48 FP: 上がりの一拍。対象は同駒2倍・王・40 点以上（エンジンが決めた上がり）。ふつう以上の速さ・動きを減らさない・切り絵が短くない・教材と研究と練習でない時だけ */
+  function finBeatMs(res) {
+    if (!res || res.draw || !(res.dbl || res.koma === "王" || (res.pts || 0) >= 40)) return 0;
+    if ((app.cfg.speed || 850) < 850 || app.cfg.fxLen === "min" || _flipReduced() || app.tutorial || (app.research && app.research.active) || (app.rec && app.rec.practice)) return 0;
+    return 220;
+  }
+  function finBeatClear() { clearTimeout(app._finBeatT); app._finBeatT = 0; const b = document.getElementById("board"); if (b) b.classList.remove("fin-beat"); }
+  function finBeat(res, ms) {
+    finBeatClear(); const b = document.getElementById("board"); if (b) b.classList.add("fin-beat");
+    app._finBeatT = setTimeout(() => { app._finBeatT = 0; if (b) b.classList.remove("fin-beat"); if (app.lastWin === res && !app.stopped && app.cfg.sound) { try { sound.win(); } catch {} } }, ms);
+  }
+  function partnerSayClear() { clearTimeout(app._psT); const e = document.getElementById("partner-say"); if (e) e.hidden = true; }
+  function partnerSay(res) {
+    partnerSayClear();
+    if (!app.cfg.partnerCallout || !app.humanSeat || !res || app.tutorial || (app.research && app.research.active) || (app.rec && app.rec.practice)) return;
+    const me = app.humanSeat, pa = G.partnerOf(me); if (isHuman(pa)) return;
+    const card = cardOf[pa]; if (!card || card.offsetParent === null || $("ov-modal").classList.contains("show")) return;
+    let t;
+    if (res.draw) t = "今回は流局でしたね";
+    else { const w = G.team(res.winner), mine = w === G.team(me), tgt = app.cfg.target || 150, ended = !app.daily && ((app.scores[w] || 0) + (res.pts || 0) >= tgt);
+      if (res.winner === me) t = (res.koma === "王" || res.dbl) ? "見事な上がりでした" : "上がりましたね";
+      else if (mine) t = "この局は取れました";
+      else t = ended ? "また一緒に打ちましょう" : "次の局もよろしくお願いします"; }
+    let el = document.getElementById("partner-say");
+    if (!el) { el = document.createElement("div"); el.id = "partner-say"; el.className = "psay"; el.setAttribute("aria-hidden", "true"); el.hidden = true; document.body.appendChild(el); }
+    const r = card.getBoundingClientRect(); if (!r.width) return;
+    el.textContent = "相方「" + t + "」";
+    el.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - 8, r.left + r.width / 2))) + "px"; el.style.top = Math.round(Math.max(8, r.bottom + 4)) + "px";
+    el.hidden = false;
+    app._psT = setTimeout(() => { el.hidden = true; }, 2800);
+  }
   function startGame() {
+    partnerSayClear(); finBeatClear();
     hideCountOverlay();
     if (!dupOn() && !T1AD.ready && G.SEATS.some(s => app.tiers[s] === "t1")) { t1Unavailable(() => startGame()); return; }   /* v244.1 DP */   /* v220.58 T1G: 配りと 五し の判断の前に知らせる */
     if (app.daily && app.daily.dealt) { try { toast("今日の一局は1局だけです"); } catch (e) {} stopToSetup(); return; }   
@@ -23000,7 +23065,7 @@ if (typeof document !== "undefined") (() => {
     el.classList.toggle("fx-min", app.cfg.fxLen === "min");   
     el.classList.remove("show", "out"); void el.offsetWidth;
     el.classList.add("show");
-    try { haptic("win"); } catch (e) {}
+    /* v250.48 FP: 振動は onGameOver で自分の組の上がりに 1 回だけ（ここで重ねない・負けや観戦では振動しない） */
     clearTimeout(app._wcT);
     const btn = $("wc-done");
     const useButton = fxv.hold ? !!(app.humanSeat || (opts && opts.button)) : false;   
@@ -23035,7 +23100,7 @@ if (typeof document !== "undefined") (() => {
     app._dealingSt = null;   
     app._dealing = null;   
     if (app.daily) {   
-      app.daily.done = true; app.rec = null;   
+      app.daily.done = true; app.rec = null; if (app.cfg.dailyStreak) dactAdd(app.daily.date);   /* v250.46 HL: 手役で終わった日も数える */   
       try { toast("今日の一局の配りに手役が出ました"); } catch (e) {}
       actionbar("", [{label: "はじめの画面へ", primary: true, fn: stopToSetup}]);
       return;
@@ -23043,10 +23108,10 @@ if (typeof document !== "undefined") (() => {
     app.rec = null;   
     if (sp.pts >= 9999) sp = Object.assign({}, sp, {pts: 150, matchWin: true});   /* v250.11 GR G04: エンジンの印 9999 は点に入れない。即勝利は印で決め、点は +150 */
     app.scores[sp.team] += sp.pts;
-    app._matchWin = sp.matchWin ? {team: sp.team, NS: app.scores.NS, EW: app.scores.EW} : null;
+    app._matchWin = sp.matchWin ? {team: sp.team, NS: app.scores.NS, EW: app.scores.EW, reason: String(sp.reason || "")} : null;   /* v250.48 FP: 理由も覚える */
     renderScores();
     const teamJa = teamDisp(sp.team);   
-    mfPush({kind: "yaku", seat: sp.seat, team: sp.team, reason: sp.reason || "", pts: sp.pts || 0});   /* v243.6 MF */
+    mfPush({kind: "yaku", seat: sp.seat, team: sp.team, reason: sp.reason || "", pts: sp.pts || 0, mw: !!sp.matchWin});   /* v250.46 HL: 即勝利の手役かどうかを見どころに渡す（エンジンが決めた印のまま） */   /* v243.6 MF */
     log(`―― 第${app.gameNo}局 配りの手役 ――`, true);
     log(`${sp.reason} ${sp.pts}点 → ${teamJa}`, true);
     kifu(`―― 第${app.gameNo}局 手役 ${sp.reason} ${sp.pts}点  [${teamDisp("NS")}${app.scores.NS} ${teamDisp("EW")}${app.scores.EW}] ――`);
@@ -23322,6 +23387,13 @@ if (typeof document !== "undefined") (() => {
     const next = SUMO_RANKS[idx + 1] || null;
     return {rank: cur, next, games: eff.length, agreeRate};
   }
+  /* v250.45 BD: 次の番付の 2 つの条件（局数・AI一致率）を別々に出す。局数だけ届いても「あと0局」とは言わない */
+  function sumoNextHtml(rk) {
+    if (!rk || !rk.games) return "　対象の対局記録がまだありません（推奨手を表示した局・1手戻しの局は数えません）";
+    if (!rk.next) return "　最高位です";
+    const n = rk.next, gOk = rk.games >= n.games, aOk = rk.agreeRate >= n.agree, pc = v => Math.floor(v * 100) + "%";
+    return `<span class="srank-next">　次の「${n.name}」の条件: 局数 ${rk.games} / ${n.games}（${gOk ? "達成" : "あと" + (n.games - rk.games) + "局"}）・AI一致率 ${n.agree ? pc(rk.agreeRate) + " / " + pc(n.agree) + "（" + (aOk ? "達成" : "未達") + "）" : "条件なし"}</span>`;
+  }
   function buildPlayDiag() {
     const c = app.oppCounts || {pe: {n:0,k:0}, pp: {n:0,k:0}, bl: {n:0,k:0}};
     const r = G.oppRatesFromCounts(c);
@@ -23417,7 +23489,7 @@ if (typeof document !== "undefined") (() => {
     
     if (app.humanSeat && !res.draw && res.winner) {
       const mine = G.team(res.winner) === G.team(app.humanSeat);
-      if (mine) { haptic("win"); if (app.cfg.sound) sound.win(); }
+      if (mine) { haptic("win"); if (app.cfg.sound) { const _fb = finBeatMs(res); if (_fb) finBeat(res, _fb); else sound.win(); } }
       else if (app.cfg.sound) sound.lose();   /* v250.18 SE: 負けは error でなく lose の音 */
       announce(`${seatDisp(res.winner)}が${res.pts}点で上がり。${mine ? "あなたの勝ちです" : "相手の勝ちです"}`, true);
     } else if (res.draw) {
@@ -23466,6 +23538,7 @@ if (typeof document !== "undefined") (() => {
       kfLogAtEnd(app.rec);
       if (!_rep && saveCareerToStorage() === false) { app._carSaveFail = true; carPendAdd(); }   /* v250.14 SH F4: 成績に書けなかった局は続きの保存に預ける */   
     }
+    if (_dl && app.cfg.dailyStreak) dactAdd(_dl.date);   /* v250.46 HL: 最後まで打った日（2 回目以降も・勝ち負けは問わない） */
     if (_dl && !_dl.replay) {   
       const _cur = dailyRead();
       if (_cur && _cur.d === _dl.date)
@@ -23475,6 +23548,7 @@ if (typeof document !== "undefined") (() => {
     }
     renderAll();
     if (app.research && app.research.active) { researchAfterDeal(res); return; }   
+    try { partnerSay(res); } catch { /* v250.47 MD: 飾りだけ */ }
     
     const km = app.humanSeat ? keyMoveAddon(app.rec) : null;
     
@@ -23766,6 +23840,44 @@ if (typeof document !== "undefined") (() => {
     const any = f.some(r => r.rec);
     return `<p class="mf-h" id="mf-h">局ごとの点（右は ${escapeHtml(teamDisp("NS"))}–${escapeHtml(teamDisp("EW"))} の合計）${any ? "。押すとその局を振り返ります" : ""}</p><ul class="mf-list" id="mf-list" aria-labelledby="mf-h">${rows}</ul>`;
   }
+  /* v250.46 HL: この試合の見どころ。局ごとの点（matchFlow・確定した結果だけ）から 1 つ選ぶ。順: 自分の組の即勝利の手役 → 手役・同駒2倍 → 逆転の上がり（前後の点が分かる時だけ） →
+     王の上がり・40 点以上 → 無ければ試合で一番点の大きい局（相手の組でも、主語を出す）。同じ順なら点の大きい方・早い局。再開の前の局は作らない */
+  function mfHighlight(f, myT) {
+    const ev = []; let prev = {NS: 0, EW: 0}, resumed = false;
+    f.forEach((r, i) => {
+      if (r.kind === "resume") { resumed = true; prev = {NS: r.NS, EW: r.EW}; return; }
+      const before = prev; prev = {NS: r.NS, EW: r.EW};
+      if (r.kind !== "win" && r.kind !== "yaku") return;
+      const team = r.kind === "yaku" ? r.team : G.team(r.seat), other = team === "NS" ? "EW" : "NS", mine = team === myT;
+      const turn = r.kind === "win" && before[team] < before[other] && r[team] > r[other];
+      let p = 5;
+      if (mine) { if (r.kind === "yaku" && r.mw) p = 1; else if (r.kind === "yaku" || r.dbl) p = 2; else if (turn) p = 3; else if (r.koma === "王" || (r.pts || 0) >= 40) p = 4; }
+      ev.push({i, r, p, mine, turn, pts: r.pts || 0});
+    });
+    if (!ev.length) return null;
+    const top = ev.filter(e => e.p < 5), pool = top.length ? top : ev;
+    pool.sort((a, b) => a.p - b.p || b.pts - a.pts || a.r.g - b.r.g);
+    return Object.assign({resumed}, pool[0]);
+  }
+  function mfHighlightHtml() {
+    const f = Array.isArray(app.matchFlow) ? app.matchFlow : []; if (!f.length) return "";
+    const myT = app.humanSeat ? G.team(app.humanSeat) : "NS", h = mfHighlight(f, myT); if (!h) return "";
+    const r = h.r, who = teamDisp(h.mine ? myT : (myT === "NS" ? "EW" : "NS")) + "・" + (seatDisp(r.seat) || "");
+    const what = r.kind === "yaku" ? "手役 " + r.reason + (r.mw ? "（即勝利）" : "") : "「" + r.koma + "」の上がり" + (r.dbl ? "（同駒2倍）" : "") + (h.turn ? "（逆転）" : "");
+    return `<p class="me-hl"><b>${h.resumed ? "再開後の見どころ" : "この試合の見どころ"}</b>　${escapeHtml("第" + r.g + "局 " + who + " " + what + " " + r.pts + "点")}` +
+      (r.rec && r.rec.moves && r.rec.moves.length ? ` <button type="button" class="btn small" id="me-hl-go" data-i="${h.i}">この局を振り返る</button>` : "") + `</p>`;
+  }
+  /* v250.46 HL: 番付（成績の窓と同じ入力 app.career の補助なしの局）。試合の始めの番付（app._rk0・試合の保存にも入れる）と比べ、上がった時だけ言う。
+     取り込み・別の画面の成績でも動くので「この試合の間に」と言い、理由は言い切らない。始めの番付が分からない時は比べない */
+  function sumoIdxNow() { try { return SUMO_RANKS.indexOf(computeSumoRank(app.career.filter(c => !c.hinted)).rank); } catch { return -1; } }
+  function sumoSnap() { const i = sumoIdxNow(); return i >= 0 ? {i, m: app.matchNo} : null; }
+  function meRankHtml() {
+    if (!app.humanSeat || app.daily || (app.research && app.research.active)) return "";
+    const eff = app.career.filter(c => !c.hinted); if (!eff.length) return "";
+    const rk = computeSumoRank(eff), i = SUMO_RANKS.indexOf(rk.rank), r0 = (app._rk0 && app._rk0.m === app.matchNo) ? app._rk0.i : -1;
+    const up = r0 >= 0 && i > r0 ? `この試合の間に、番付が「${SUMO_RANKS[r0].name}」から「${rk.rank.name}」に上がりました。` : "";
+    return `<p class="note me-rank">${up}番付「${rk.rank.name}」${sumoNextHtml(rk)}（アプリ内番付・補助なしの局の目安）</p>`;
+  }
   function tourWinAtOver() {
     if (app.daily || app._tourWinRecorded || app._matchUndone || !app.humanSeat) return;
     if (!TOURWIN_TIERS.includes(app.tiers.W) || !TOURWIN_TIERS.includes(app.tiers.E) || !(app.cfg.target >= 150)) return;
@@ -23819,6 +23931,8 @@ if (typeof document !== "undefined") (() => {
     const m = modal(`
       <h2 class="serif me-h">${youWin === null ? "" : `<span class="me-res ${youWin ? "me-win" : "me-lose"}">${youWin ? "勝利" : "敗北"}<span class="me-dash"> — </span></span>`}${teamDisp(winTeam) + "の勝ち"}</h2>
       <p class="me-score"><span class="me-l">最終得点　</span><span class="me-t me-ns${nsW}"><span class="me-tn">${teamDisp("NS")}</span> <b class="me-n">${app.scores.NS}</b></span><span class="me-sep"> ／ </span><span class="me-t me-ew${ewW}"><span class="me-tn">${teamDisp("EW")}</span> <b class="me-n">${app.scores.EW}</b></span><span class="me-g">（第${app.gameNo}局まで）</span></p>
+      <p class="note me-why">試合決着 — ${_mw ? "即勝利の手役" + (app._matchWin && app._matchWin.reason ? "「" + escapeHtml(app._matchWin.reason) + "」" : "") : "目標点 " + app.cfg.target + " 点に到達"}</p>
+      ${mfHighlightHtml()}${meRankHtml()}
       ${mfHtml()}
       ${app.coachHistory.length ? `<p class="note me-cl">一致＝その局で AI と同じ手の数（参考・成績の「判断の一致」とは別の数え方）。逃し＝Solver の証明に基づく読み切り逃し。推＝推奨手を表示・戻＝1手戻し。</p>
       <details class="me-ct"${(app.matchFlow || []).length ? "" : " open"}><summary>局ごとの推移を 1 行で見る</summary><p class="note">コーチ推移（AI一致／読み切り逃し）: ` +
@@ -23840,6 +23954,7 @@ if (typeof document !== "undefined") (() => {
     m.querySelector("#m-setup").onclick = () => { closeModal(); stopToSetup(); };
     m.querySelector("#m-kifu").onclick = downloadKifu;
     m.querySelector("#m-review").onclick = () => { closeModal(); openReview(); };
+    { const hg = m.querySelector("#me-hl-go"); if (hg) hg.onclick = () => { const r = (app.matchFlow || [])[+hg.dataset.i]; if (r && r.rec && r.rec.moves && r.rec.moves.length) { closeModal(); openReviewOn(r.rec); } }; }   /* v250.46 HL */
     m.querySelectorAll("button.mf-row[data-i]").forEach(b => { b.onclick = () => { const r = (app.matchFlow || [])[+b.dataset.i]; if (r && r.rec && r.rec.moves && r.rec.moves.length) { closeModal(); openReviewOn(r.rec); } }; });   /* v243.6 MF */
     { const ms = m.querySelector("#m-share"); if (ms) ms.onclick = shareGameFromMatchEnd; }   
     const mb = m.querySelector("#m-miss");
@@ -30494,8 +30609,31 @@ if (typeof document !== "undefined") (() => {
     app._dailyMem = v;
     try { DATA_STORAGE.setItem(DAILY_STORAGE_KEY, JSON.stringify(v)); } catch (e) {}
   }
+  /* v250.46 HL: 今日の一局を最後まで打った日（勝ち負けは問わない）。調整でオンにした時だけ、この端末に日付の集合を書く（goita_daily_activity_v1・版つき・新しい 400 日まで）。
+     日付はその挑戦の日（_dl.date・端末の暦日）。書く前に読み直して和集合。保存できない時はこの画面の間だけ数える。成績・初回の結果・バックアップには関わらない */
+  const DAILY_ACT_KEY = "goita_daily_activity_v1", DAILY_ACT_MAX = 400;
+  function dactDateOk(s) { const m = typeof s === "string" ? /^(\d{4})-(\d\d)-(\d\d)$/.exec(s) : null; if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; }
+  function dactPrev(s) { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] - 1)); return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); }
+  function dactNorm(a) { return Array.isArray(a) ? [...new Set(a.filter(dactDateOk))].sort().slice(-DAILY_ACT_MAX) : []; }
+  function dactRead() { let s = []; try { const raw = DATA_STORAGE.getItem(DAILY_ACT_KEY); const o = raw ? GoitaSec.safeJsonParse(raw) : null; if (o && o.v === 1) s = dactNorm(o.completedDates); } catch { s = []; } return dactNorm(s.concat(app._dactMem || [])); }
+  function dactAdd(date) {
+    if (!dactDateOk(date)) return;
+    const all = dactNorm(dactRead().concat([date])); app._dactMem = all;
+    try { DATA_STORAGE.setItem(DAILY_ACT_KEY, JSON.stringify({v: 1, completedDates: all})); app._dactFail = false; } catch { app._dactFail = true; }
+  }
+  function dactStreak(t) { const S = new Set(dactRead().filter(d => d <= t)); let c = S.has(t) ? t : dactPrev(t), n = 0; while (S.has(c) && n < DAILY_ACT_MAX) { n++; c = dactPrev(c); } return {n, cap: n >= DAILY_ACT_MAX}; }
+  function dactPaint(note) {
+    let p = $("daily-streak");
+    if (!app.cfg.dailyStreak) { if (p) p.hidden = true; return; }
+    if (!p) { p = document.createElement("p"); p.className = "desc"; p.id = "daily-streak"; note.after(p); }
+    const k = dactStreak(today());
+    p.hidden = false;
+    p.textContent = (k.n ? "今日の一局を続けて打った日: " + k.n + "日" + (k.cap ? "以上" : "") : "今日の一局を最後まで打った日を、この端末で数えます（勝ち負けは問いません）") + (app._dactFail ? "。この端末に保存できませんでした" : "");
+  }
+  window.addEventListener("storage", e => { if (e.key === DAILY_ACT_KEY) { try { renderDailyNote(); } catch { /* 次に開いた時に出す */ } } });
   function renderDailyNote() {   
     const el = $("daily-note"); if (!el) return;
+    try { dactPaint(el); } catch { /* 数えの表示だけ */ }
     const cur = dailyRead(), t = today();
     { const dr = $("daily-row"); if (dr) dr.dataset.st = (!cur || cur.d !== t) ? "new" : (cur.r ? "done" : "quit"); }   /* v244.15 HM: 今日の一局の札（未挑戦・挑戦済・途中）。文は下の daily-note のまま */
     if (!cur || cur.d !== t) { el.textContent = "日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。"; return; }
@@ -30529,7 +30667,7 @@ if (typeof document !== "undefined") (() => {
     closeReview();
     app.scores = {NS: 0, EW: 0};
     app.matchOver = false; app.stopped = false; app._fromSetup = false;   
-    app.gameNo = 0; app.kifuLines = []; app.lastRec = null; app.coachHistory = []; app.matchNo = matchNoNext(); _matchNoTop = app.matchNo; app.matchFlow = [];   /* v243.6 MF */   
+    app.gameNo = 0; app.kifuLines = []; app.lastRec = null; app.coachHistory = []; app.matchNo = matchNoNext(); _matchNoTop = app.matchNo; app.matchFlow = []; app._rk0 = dp ? null : sumoSnap();   /* v250.46 HL: 試合の始めの番付（今日の一局は数えない） */   /* v243.6 MF */   
     midLeave(); app.matchId = ++_midSeq;   
     app._tourWinRecorded = false;   
     app._matchUndone = false;   
@@ -30553,7 +30691,7 @@ if (typeof document !== "undefined") (() => {
     startGame();
   }
   function stopToSetup() {
-    if (app.research && app.research.active) researchInterrupt("setup");   /* v250.40 RS */
+    if (app.research && app.research.active) researchInterrupt("setup"); partnerSayClear(); finBeatClear();   /* v250.40 RS */
     if (app.drill && (app.drill.tsumeMine || app.drill.tsume)) app.tutReveal = false;   /* v246.7 TY: はじめの画面へ戻る時も、詰めの全公開を戻す（v246.5 からの漏れ） */
     try { GW.cancel(); } catch (e) {}   /* v239.2 GC */
     hideCountOverlay();
@@ -30656,6 +30794,7 @@ if (typeof document !== "undefined") (() => {
     ["ouSignal", "b", null, "s-ousig"],
     ["belief", "s", null, "s-belief"],
     ["tempo", "b", null, "s-tempo"],
+    ["smartPace", "b", null, "s-smartPace"],
     ["hints", "b", null, "s-hints"],
     ["reading", "b", null, "s-reading"],
     ["advice", "b", null, "s-advice"],
@@ -30673,7 +30812,9 @@ if (typeof document !== "undefined") (() => {
     ["livebar", "b", null, "s-livebar"],
     ["riverseq", "b", null, "s-riverseq"],
     ["passHist", "b", null, "s-passHist"],
+    ["dailyStreak", "b", null, "s-dailyStreak"],
     ["aiIcon", "b", null, "s-aiIcon"],
+    ["partnerCallout", "b", null, "s-partnerCallout"],
     ["komaStyle", "s", null, "s-komastyle"],
     ["board3d", "b", null, "s-board3d"],
     ["board3dCh", "b", null, "s-board3dch"],
@@ -32751,6 +32892,7 @@ if (typeof document !== "undefined") (() => {
           applyOppProfile();
         }
         for (const c of newCareer) app.career.push(c);
+        if (newCareer.length) app._rk0 = null;   /* v250.46 HL: 取り込みで番付が動くので、この試合の昇進とは言わない */
         const _ro0 = Math.max(0, app.matchRecs.length + app.importedRecs.length - CAREER_MAX_GAMES);   /* v249.0 RO: 取り込みで端末の保存から外れる数 */
         for (const r of newRecs) app.importedRecs.push(recOrdMark(r));
         d._nOut = Math.max(0, app.matchRecs.length + app.importedRecs.length - CAREER_MAX_GAMES) - _ro0;
@@ -34277,7 +34419,7 @@ if (typeof document !== "undefined") (() => {
       const rk = computeSumoRank(eff);
       const rankHtml = `<div class="srank">
         <div class="srank-badge">${rk.rank.name}</div>
-        <div class="srank-note">アプリ内番付（局数とAI一致率の目安・実在の保存会の番付とは無関係）${rk.next ? `　次の「${rk.next.name}」まで ${Math.max(0, rk.next.games - rk.games)}局〜` : "　最高位です"}
+        <div class="srank-note">アプリ内番付（局数とAI一致率の目安・実在の保存会の番付とは無関係）${sumoNextHtml(rk)}
           　<button type="button" class="title-link" id="srank-ushitsu-link" style="font-size:inherit;padding:0">保存会の番付制度について →</button></div>
         </div>`;
       const SHOW = 14;
@@ -34909,6 +35051,21 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.48", d: "2026-12-22", tag: "ui", tagJa: "対局", t: "AI の番の間を公開の情報だけで決める設定を足し、大きな上がりの音に一拍を置き、勝負の終わりに決着の理由を出しました", p: [
+      "調整の「表示と操作」に「公開情報でテンポを調整」を足しました（既定はオフ）。受けの番か・その席の残り枚数・直前がなしか、だけで間を決めます。AI の手の内や計算の長さは間に出ません。オンの間は「難所で長考」は使いません。",
+      "自分の組の大きな上がり（同駒2倍・王・40 点以上）では、勝ちの音の前に 0.2 秒ほど盤の縁を明るくします。速さが速い時・動きを減らす時・教材と研究では置きません。上がりの振動は 1 回だけにしました。",
+      "勝負の終わりの窓に「試合決着 — 目標点 N 点に到達」または「即勝利の手役「…」」を出します。"]},
+    {v: "v250.47", d: "2026-12-22", tag: "ui", tagJa: "対局", t: "調整の「基本」で雰囲気を選べるようにし、局の終わりに相方のひと言を出せるようにしました", p: [
+      "調整の「基本」に「雰囲気」を足しました。静寂（2D・音楽なし・効果音も切る）・能登の座敷（2D・音楽「粋」）・立体卓（3D の卓と人形・音楽「間」）から選ぶと、それぞれの欄がまとめて替わります。音量・AI・補助は変えません。",
+      "調整の「表示」で「局の終わりに相方のひと言」をオンにすると、人が打つ対局で局が終わった時に、相方の席の近くに短いひと言を 3 秒ほど出します。結果だけを見た一言で、相方の考えや手の意図は言いません。"]},
+    {v: "v250.46", d: "2026-12-22", tag: "ui", tagJa: "対局", t: "勝負の終わりに「この試合の見どころ」と番付を出し、今日の一局を続けて打った日数を選んで出せるようにしました", p: [
+      "勝負の終わりの窓に、局ごとの点から選んだ見どころを 1 つ出します（即勝利の手役・手役・同駒2倍・逆転の上がり・王や 40 点以上の上がりの順。無ければ一番点の大きい局）。棋譜のある局は、そこから振り返れます。",
+      "番付と、次の番付の 2 つの条件を出します。試合の始めより上がった時は、そのことを書きます（成績の取り込みなどでも動くので、理由は言い切りません）。",
+      "調整の「表示」で「今日の一局を続けて打った日数を出す」をオンにすると、最後まで打った日をこの端末に記録し、はじめの画面に日数を出します（勝ち負けは問いません。成績の扱いは変わりません）。"]},
+    {v: "v250.45", d: "2026-12-22", tag: "ui", tagJa: "対局", t: "受ける番の見やすさと、番付の次の条件の出し方を直しました", p: [
+      "自分が受ける番では、今の攻め駒の枠を少し太くし、受けられる駒に青い枠を付けます（受けられない駒は前と同じく薄く出ます）。どれが良い手かの意味は持ちません。",
+      "手駒が残り 1〜2 枚の席は、席の「残N」に枠を付けます。",
+      "成績の番付は、次の番付までの「局数」と「AI一致率」の 2 つの条件を別々に出します。局数だけ届いた時に「あと0局」とは出しません。"]},
     {v: "v250.44", d: "2026-12-21", tag: "fix", tagJa: "直し", t: "ハイコントラストと大きい文字で見えにくかった所を直しました", p: [
       "Windows のハイコントラスト（強制色）で、振り返りの推定比べの棒が背景と同じ色になって見えなかったのを直しました。",
       "端末の文字を大きくした時に、学習ハブのタブの字が隣のタブへはみ出して重なっていたのを、折り返すようにしました。"]},
@@ -36064,6 +36221,24 @@ if (typeof document !== "undefined") (() => {
       c.addEventListener("change", () => { if (r.checked !== c.checked) r.click(); }); };
     sel("aj-b-speed", "s-speed", "AIの間合い（AIが打つまでの待ち時間）"); chk("aj-b-autopass", "s-autopass", "受けられない時は自動で「なし」"); chk("aj-b-sound", "s-sound", "効果音");
     sel("aj-b-theme", "s-theme", "テーマ（配色）"); sel("aj-b-komastyle", "s-komastyle", "駒の見た目");
+    /* v250.47 MD: 雰囲気。変えるのは「盤面を3Dで」「3Dの卓に人形」「音楽」と、静寂の時だけ「効果音」。音量・AI・補助・思考の演出・試合の条件は変えない。
+       効果音を入れる事はしない（音が切れている時は音楽の選びだけ残す）。練習・入門・研究の間は選べない。今の欄に合う物が無ければ「カスタム」 */
+    { const MOOD = [["quiet", "静寂", {"s-board3d": false, "s-board3dch": false, "s-bgm": "off", "s-sound": false}], ["zashiki", "能登の座敷", {"s-board3d": false, "s-board3dch": false, "s-bgm": "iki"}], ["table3d", "立体卓", {"s-board3d": true, "s-board3dch": true, "s-bgm": "ambient"}]];
+      const lock = !!(app.tutorial || _tutBackup || (app.research && app.research.active) || app.dupCfg0);
+      const mw = mk("div", "coach-tier-wrap"), ml = mk("div", "lbl2", "雰囲気"), mb = mk("div", "coach-tier"); mb.id = "aj-b-mood"; mb.setAttribute("role", "group"); mb.setAttribute("aria-label", "雰囲気（盤面と音楽をまとめて選ぶ）");
+      MOOD.forEach(t => { const b = mk("button", "", t[1]); b.type = "button"; b.setAttribute("data-mood", t[0]); b.disabled = lock; mb.appendChild(b); });
+      const mn = mk("div", "desc", lock ? "練習・入門・研究の間は選べません。はじめの画面から開いた調整で選べます。" : "静寂＝2D・音楽なし・効果音も切る／能登の座敷＝2D・音楽「粋」／立体卓＝3D の卓と人形・音楽「間」。音量・AI・補助は変えません。");
+      mn.id = "aj-b-mood-n"; mw.appendChild(ml); mw.appendChild(mb); mw.appendChild(mn); box.appendChild(mw);
+      const val = id => { const r = q("#" + id); return !r ? null : r.type === "checkbox" ? !!r.checked : r.value; };
+      const msync = () => { let any = false; mb.querySelectorAll("button").forEach(b => { const t = MOOD.find(x => x[0] === b.getAttribute("data-mood")), on = !!t && Object.keys(t[2]).every(k => val(k) === t[2][k]); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (on) any = true; });
+        ml.textContent = "雰囲気" + (any ? "" : "（カスタム）"); };
+      mb.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { if (lock) return; const t = MOOD.find(x => x[0] === b.getAttribute("data-mood")); if (!t) return;
+        for (const k of Object.keys(t[2])) { const r = q("#" + k); if (!r) continue; if (r.type === "checkbox") { if (r.checked !== t[2][k] && !r.disabled) { r.checked = t[2][k]; r.dispatchEvent(new Event("change", {bubbles: true})); } } else if (r.value !== t[2][k]) { r.value = t[2][k]; r.dispatchEvent(new Event("change", {bubbles: true})); } }
+        const s3 = q("#s-board3d"); let note = "雰囲気「" + t[1] + "」にしました（窓を閉じると決まります）";
+        if (t[2]["s-board3d"] && s3 && !s3.checked) note = "この端末では 3D を選べないので、2D のまま「" + t[1] + "」の音楽にしました";
+        else if (t[2]["s-bgm"] !== "off" && val("s-sound") === false) note += "。音は切れたままです（「効果音」を入れると音楽も鳴ります）";
+        mn.textContent = note; msync(); }));
+      m.addEventListener("change", msync); msync(); }
     { const now = ($("setup-summary") || {}).textContent || "", p = mk("p", "note", (now ? "今の対局の設定: " + now.trim().split("。")[0] + "。" : "") + "席の強さと先取点は、はじめの画面の「対局プリセット」と「詳しい設定」で変えます。文字の大きさは上の「対局の文字を大きく」。"); p.id = "aj-now"; box.appendChild(p); }
     bar.after(tabs); tabs.after(box);
     const sync = () => { box.querySelectorAll("[data-real]").forEach(e0 => { const e = /** @type {any} */ (e0), r = q("#" + e.getAttribute("data-real")); if (!r) return; if (e.type === "checkbox") e.checked = !!r.checked; else e.value = r.value; });
@@ -36137,6 +36312,8 @@ if (typeof document !== "undefined") (() => {
             </select></label>
           <label class="toggle"><input type="checkbox" id="s-tempo" ${app.cfg.tempo ? "checked" : ""}>
             <span>${toggleLabelHtml("tempo")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-smartPace" ${app.cfg.smartPace ? "checked" : ""}>
+            <span>${toggleLabelHtml("smartPace")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-ousig" ${app.cfg.ouSignal ? "checked" : ""}>
             <span>王を持っている合図（広げた合図）<span class="desc">1巡目香→2巡目のし・3巡目のし＝王を持っている合図。王を持つ人はしを早捨てして高得点上がりを狙い、相方はしを温存します。AIはあなたのしもこの合図で読みます。王なしのAIはだましの合図を避けて合図文脈のし攻めを控え、合図前に既にしを2枚以上見せている相方のしは「し余り」と読んで王推定しません。さらにAIはあなたの合図の的中実績を局終了時に遡及検証して信頼度を学習します。だましの合図が続くと合図を読まなくなり、上がりを通すなどの高リスク連携は実績で信頼が確立してから有効になります。</span></span></label>
           <label class="toggle"><input type="checkbox" id="s-explain" ${app.cfg.explain ? "checked" : ""}>
@@ -36169,6 +36346,8 @@ if (typeof document !== "undefined") (() => {
             <span>${toggleLabelHtml("riverseq")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-aiIcon" ${app.cfg.aiIcon ? "checked" : ""}>
             <span>${toggleLabelHtml("aiIcon")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-partnerCallout" ${app.cfg.partnerCallout ? "checked" : ""}>
+            <span>${toggleLabelHtml("partnerCallout")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-board3d" ${app.cfg.board3d ? "checked" : ""}>
             <span>${toggleLabelHtml("board3d")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-board3dch" ${app.cfg.board3dCh ? "checked" : ""}>
@@ -36188,6 +36367,8 @@ if (typeof document !== "undefined") (() => {
             </select></span></label>
           <label class="toggle"><input type="checkbox" id="s-passHist" ${app.cfg.passHist ? "checked" : ""}>
             <span>${toggleLabelHtml("passHist")}</span></label>
+          <label class="toggle"><input type="checkbox" id="s-dailyStreak" ${app.cfg.dailyStreak ? "checked" : ""}>
+            <span>${toggleLabelHtml("dailyStreak")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-watchReveal" ${app.cfg.watchReveal ? "checked" : ""}>
             <span>${toggleLabelHtml("watchReveal")}</span></label>
           <label class="toggle"><input type="checkbox" id="s-rvClassic" ${app.cfg.rvClassic ? "checked" : ""}>
@@ -36323,7 +36504,8 @@ if (typeof document !== "undefined") (() => {
         }
       }
       saveCfgToStorage();   
-      renderSetupSummary(); vidWatchRecNote();   /* v243.10 MV: はじめの画面の概要・プリセットの印・録画の一言を今の設定に */
+      renderSetupSummary(); vidWatchRecNote();
+      try { renderDailyNote(); } catch { /* v250.46 HL: 続けて打った日数の表示の入り切り */ }   /* v243.10 MV: はじめの画面の概要・プリセットの印・録画の一言を今の設定に */
       renderAll();
     };
     _modalBeforeClose = () => { commitAdjust(); m.removeAttribute("data-ajtab"); };   /* v249.36 AT */
