@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-hZK5VP2/JChpjMvC9P9EptmO5YtZj7hX+3ejzsa/8oc=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-BFUr2e8FX425r98Uf6t9AzLAnc/3yhA2lv4J4CyNnFM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -483,6 +483,8 @@ body.theme-hc #setup-screen #setup-go{border-color:var(--kin)}
 #go-ttl .go-kind{font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.04em;color:var(--gin);margin-left:.8em}
 #setup-go #go-note{margin:6px 0 0;font-size:.8125rem;color:var(--gin)}
 #setup-go .go-more,#wt-cond{width:100%;min-height:44px;margin-top:8px;font-size:.875rem;white-space:normal}
+#cond-back{width:100%;min-height:48px;white-space:normal}
+#cond-from{margin:0;padding-left:10px;border-left:3px solid var(--kin);font-size:.875rem;line-height:1.6}
 #ladder-toggle::after{content:"▸";content:"▸"/"";margin-left:.6em;color:var(--kin)}
 #ladder-toggle[aria-expanded="true"]::after{content:"▾";content:"▾"/""}
 #ladder-panel{margin-top:8px}
@@ -499,6 +501,8 @@ body.theme-hc #setup-screen #setup-go{border-color:var(--kin)}
 #lh-card .btn{min-height:48px;width:100%;margin-top:8px}
 #lh-next,.pin-go{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
 #lh-next[hidden]{display:none}
+#lh-next:not([hidden])+#lh-card-sum{margin-top:8px}
+#setup-screen #lh-next .ent-s{color:inherit}
 #setup-screen .ent-m,.hf-m{font-weight:600}
 #setup-screen .ent-s,.hf-s{font-size:.8125rem;font-weight:400;line-height:1.4;color:var(--gin);letter-spacing:0;white-space:normal}
 #lg-rule .ent-grid,#lg-rule .tutorial-card,#keiko-panel,#rd-card .ent-grid{margin-top:10px}
@@ -524,6 +528,11 @@ body.theme-hc #setup-screen #setup-go{border-color:var(--kin)}
 #modal-body .hf-i{display:flex;gap:6px;align-items:stretch;min-width:0}
 #modal-body .hf-go{flex:1 1 auto;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;white-space:normal}
 #modal-body .hf-pin{flex:0 0 6.4em;min-height:44px;font-size:.75rem;padding:4px;white-space:normal;word-break:keep-all;line-height:1.35}
+#modal-body #hf-st:empty{min-height:0;margin:0}
+#modal-body #qf-d{margin:4px 0 0;border-bottom:1px solid var(--hair2)}
+#modal-body #qf-d>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.95rem;font-weight:600;color:var(--kin)}
+#modal-body #qf-d>summary::before{content:"▸";content:"▸"/"";margin-right:.5em}
+#modal-body #qf-d[open]>summary::before{content:"▾";content:"▾"/""}
 #modal-body #qf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px;margin:6px 0 14px}
 #modal-body #qf-list .btn{min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;white-space:normal}
 #modal-body #qf-list .qf-s{font-size:.8125rem;font-weight:400;color:var(--gin);letter-spacing:0}
@@ -3280,7 +3289,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.52 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.52</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.53 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.53</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-quick-find" aria-label="全機能（一覧と検索）を開く"><span aria-hidden="true">☰</span> 全機能</button><button type="button" class="setup-version" id="btn-home-adjust" aria-label="設定を開く（音・表示・助言）"><span aria-hidden="true">⚙</span> 設定</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -3351,6 +3360,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
         <details id="setup-adv">
           <summary>対局条件を変える（席の構成・先取点）</summary>
           <div class="setup-adv-body">
+            <p class="note" id="cond-from" hidden>観戦の条件を変えています。ここの値は、通常の対局でも使います。</p>
             <div class="cfgrow">
               <span class="lbl">先取点</span>
               <select id="cfg-target" aria-label="先取点">
@@ -3398,6 +3408,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
       </select>
     </div>
   </details>
+            <button type="button" class="btn" id="cond-back" hidden>条件を確認して観戦に戻る</button>
           </div>
         </details>
         <button type="button" class="btn go-more" id="ent-adjust">音・表示・助言の細かい設定</button>
@@ -3408,7 +3419,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
         <h2 class="serif" id="daily-ttl">今日の一局・セット対戦</h2>
         <!-- v220.12 D-b（判断 7・T-6b）: 今日の一局（処理を付けるまで押せない・F-13 と同じ）。セット対戦の釦は処理を付ける時に説明の下へ足す -->
         <div class="actions" id="daily-row"><button class="btn" id="btn-daily" disabled>今日の一局</button></div>
-        <p class="desc" id="daily-note">日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。</p>
+        <p class="desc" id="daily-note">日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。</p>
       </div>
       <div class="panel setup-card" id="pin-card" role="group" aria-labelledby="pin-ttl" hidden>
         <div class="pin-hd"><h2 class="serif" id="pin-ttl">ショートカット</h2><button type="button" class="btn small ghost" id="pin-edit" aria-expanded="false" aria-controls="pin-list">編集</button></div>
@@ -3426,7 +3437,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
     <div class="ht-col">
       <div class="panel setup-card" id="lh-card" role="group" aria-labelledby="lh-card-ttl">
         <h2 class="serif" id="lh-card-ttl">学習の続き</h2>
-        <button type="button" class="btn" id="lh-next" hidden><span class="ent-m"></span><span class="ent-s"></span></button>
+        <button type="button" class="btn primary" id="lh-next" hidden><span class="ent-m"></span><span class="ent-s"></span></button>
         <p class="desc" id="lh-card-sum"></p>
         <button type="button" class="btn" id="btn-learn-hub">今日の稽古と学びの棚を開く</button>
       </div>
@@ -3531,7 +3542,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
         <button type="button" class="btn go-more" id="wt-cond">観戦の条件を変える</button>
       </div>
       <div class="panel setup-card" id="wt-recent" role="group" aria-labelledby="wt-recent-ttl">
-        <h2 class="serif" id="wt-recent-ttl">最近の局を見る</h2>
+        <h2 class="serif" id="wt-recent-ttl">最近保存した局を見る</h2>
         <p class="desc" id="wt-rec"></p>
         <div class="actions"><button type="button" class="btn" id="wt-play">この局を再生</button><button type="button" class="btn" id="wt-list">保存した局を選ぶ</button><button type="button" class="btn" id="wt-load" hidden>記録を読み込む</button></div>
       </div>
@@ -13210,7 +13221,7 @@ if (typeof document !== "undefined") (() => {
     aiIcon: {label: "AIのアイコンを席に表示", desc: "対局中、AIの席の名前の前に強さのアイコン（初心者・定石のみ・標準・強い・強いの派生型・最強）を出します（既定OFF）。"},
     board3dCh: {label: "3Dの卓に相方と相手の人形を出す", desc: "「盤面を3Dで表示」がオンの時、相方と相手の席に AI の人形が座り、手を伸ばして駒を出します（既定OFF）。人形が入るように、卓は少し小さく映ります。"},
     board3d: {label: "盤面を3Dで表示", desc: "対局の盤面を立体の卓で表示します。手前に並ぶ自分の手駒を押して、伏せる・攻める・受けるができます（既定OFF）。体験ガイドの間と、3Dを描けない端末では、ふつうの盤面のままです。"},
-    dailyStreak: {label: "今日の一局を続けて打った日数を出す", desc: "オンの間だけ、今日の一局を最後まで打った日（勝ち負けは問いません）をこの端末に記録し、はじめの画面に続けて打った日数を出します。成績・その日の1回目の扱いは変わりません。バックアップには入りません。"},
+    dailyStreak: {label: "今日の一局を続けて打った日数を出す", desc: "オンの間だけ、今日の一局を最後まで打った日（勝ち負けは問いません）をこの端末に記録し、はじめの画面に続けて打った日数を出します。成績・その日の1回目の扱いは変わりません。打った日は、成績の「保存」のファイルにも入ります。"},
     passHist: {label: "直前の「なし」を席カードに表示", desc: "各席が最近「なし」で通した攻め駒を名札の下に小さく並べます（青＝相方の攻め、朱＝敵の攻め。既定OFF）。"},
     rvClassic: {label: "振り返りを詳細ラボから開く（前の形）", desc: "オンにすると、振り返りをサマリーからではなく、全員の手駒を開いた詳細ラボ（前の振り返りと同じ形）から開きます（既定OFF）。"},
     watchReveal: {label: "観戦時に4席の手駒を公開", desc: "観戦（全席AI）のときだけ、全員の手駒と伏せ駒を表向きで表示します。人間が打つ対局では働きません（既定OFF）。"},
@@ -30807,7 +30818,7 @@ if (typeof document !== "undefined") (() => {
     try { dactPaint(el); } catch { /* 数えの表示だけ */ }
     const cur = dailyRead(), t = today();
     { const dr = $("daily-row"); if (dr) dr.dataset.st = (!cur || cur.d !== t) ? "new" : (cur.r ? "done" : "quit"); }   /* v244.15 HM: 今日の一局の札（未挑戦・挑戦済・途中）。文は下の daily-note のまま */
-    if (!cur || cur.d !== t) { el.textContent = "日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。連続の記録は取りません。"; return; }
+    if (!cur || cur.d !== t) { el.textContent = "日ごとに変わる配りで1局打ちます。何度でも打てますが、成績に入るのはその日の1回目だけです。"; return; }
     if (!cur.r) { el.textContent = "今日の一局は途中でやめました。もう一度打てますが、成績には入りません。"; return; }
     const rs = cur.r.draw ? "流局" : (cur.r.w ? "勝ち" : "負け") + "・" + cur.r.pts + "点";
     el.textContent = "今日の一局は打ちました（" + rs + "）。もう一度打てますが、成績には入りません。";
@@ -31059,6 +31070,7 @@ if (typeof document !== "undefined") (() => {
   
   
   function ensureGameScreen() {
+    condWatch(false);
     $("setup-screen").style.display = "none";
     $("main-screen").classList.add("show");
     $("handarea").classList.toggle("show", !!app.humanSeat);
@@ -31587,7 +31599,7 @@ if (typeof document !== "undefined") (() => {
   const HT_IDS = ["play", "learn", "records", "watch"];
   function homeTab(t, focus) {
     const s = $("setup-screen"), nav = $("home-tabs"); if (!s || !nav || HT_IDS.indexOf(t) < 0) return;
-    const was = s.getAttribute("data-ht"); s.setAttribute("data-ht", t); app._homeTab = t;
+    const was = s.getAttribute("data-ht"); s.setAttribute("data-ht", t); app._homeTab = t; condWatch(false);
     if (t !== "play") { try { entRender(); } catch { /* 続ける */ } }   /* v249.38 HR: 成績の読み込みなどで増えた記録を、開いた時に映す */
     HT_IDS.forEach(id => { const p = $("ht-" + id); if (p) p.hidden = id !== t; });
     nav.querySelectorAll("[data-ht]").forEach(b0 => { const b = /** @type {any} */ (b0), on = b.getAttribute("data-ht") === t; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
@@ -31634,7 +31646,7 @@ if (typeof document !== "undefined") (() => {
   }
   function obRender() {
     const c = $("ob-card"), p = $("path-panel"), on = obPending(), rp = $("resume-panel"), res = !!(rp && rp.style.display !== "none"); if (!c) return;
-    c.hidden = !on; if (p) p.hidden = on;   /* 同じ入口を 2 つ並べない */
+    c.hidden = !on || res; if (p) p.hidden = on && !res;   /* v250.53 OB: 途中の対局が在る時は大きい案内を出さず、小さい入口を残す。終えると案内に戻る */   /* 同じ入口を 2 つ並べない */
     const a = $("ob-beginner"), b = $("btn-start"); if (a) a.classList.toggle("primary", !res); if (b) b.classList.toggle("primary", !res && !on);   /* 主色は一番上の操作だけ */
   }
   function obChoose(kind) {
@@ -31698,7 +31710,7 @@ if (typeof document !== "undefined") (() => {
     return !w.length ? all : all.filter(f => { const h = hfNormText(f.t + " " + f.s).replace(/\s+/g, "") + " " + hfNormText(f.k); return w.every(x => h.includes(x)); });
   }
   /* v249.38 QF・v250.52 HF: やりたいことからの近道 6 つ（全機能の窓の上に出す） */
-  const QF_ITEMS = [["intro", "操作しながら覚えたい", "短い体験をすぐ始める"], ["rules", "ルールを知りたい", "遊び方（図で 5 枚）"], ["match", "すぐ 1 局打ちたい", "今の設定で「対局をはじめる」"],
+  const QF_ITEMS = [["intro", "操作しながら覚えたい", "短い体験をすぐ始める"], ["rules", "ルールを知りたい", "遊び方（図で 5 枚）"], ["match", "今の設定ですぐ対局したい", "先取点に届くまで局を続ける"],
     ["puzzle", "終盤の問題を解きたい", "詰めごいた"], ["games", "打った局を見直したい", "過去の局を 1 手ずつ"], ["kifu-video", "棋譜から動画を作りたい", "棋譜の文字から 2D／3D の動画"]];
   function qfBack() {
     const m = $("modal-body"); if (!m || !$("ov-modal").classList.contains("show") || m.querySelector("#qf-back")) return;
@@ -31710,14 +31722,14 @@ if (typeof document !== "undefined") (() => {
     app._hfMem = mem || null; closeModal(); hfRun(f); if (mem) qfBack();
   }
   function openQuickFind(back) {
-    const mem = back && app._hfMem || {q: "", top: 0};
+    const mem = back && app._hfMem || {q: "", top: 0, near: false}; let near = !!mem.near;   /* v250.53 QF: 近道の開閉は、戻った時だけ引き継ぐ */
     const m = modal('<div class="hf-top"><h2 class="serif">全機能</h2><button type="button" class="btn small" id="hf-x">閉じる</button></div>' +
       '<label class="hf-ql" for="hf-q">機能の名前や目的で探す</label><input type="search" id="hf-q" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="例: 動画、ルール、振り返り">' +
       '<p class="note" id="hf-st" role="status"></p><div id="hf-out"></div><div class="row"><button type="button" class="btn primary" id="qf-close">閉じる</button></div>');
     const q = /** @type {any} */ (m.querySelector("#hf-q")), out = m.querySelector("#hf-out"), st = m.querySelector("#hf-st");
     const two = (b, c, a, s) => { const x = document.createElement("span"), y = document.createElement("span"); x.className = c + "-m"; x.textContent = a; y.className = c + "-s"; y.textContent = s; b.append(x, y); };
     const btn = (cls, txt, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; if (txt) b.textContent = txt; b.addEventListener("click", fn); return b; };
-    const here = () => ({q: q.value, top: m.scrollTop});
+    const here = () => ({q: q.value, top: m.scrollTop, near});
     const sect = (ttl, cls) => { const g = document.createElement("section"), h = document.createElement("h3"), l = document.createElement("div"); g.className = "hf-g"; h.textContent = ttl; h.className = "serif"; l.className = cls; g.append(h, l); out.appendChild(g); return l; };
     const swap = id => {   /* 4 つ埋まっている時は、入れ替える物を選んでもらう（勝手に消さない） */
       out.textContent = ""; st.textContent = "固定は " + HU_MAX + " つまでです。「" + hfOf(id).t + "」と入れ替える物を選んでください。";
@@ -31727,7 +31739,7 @@ if (typeof document !== "undefined") (() => {
     const draw = keep => {
       out.textContent = ""; const has = !!q.value.trim(), hit = hfFind(q.value), pins = huGet().pinnedFeatureIds;
       st.textContent = !has ? "" : hit.length ? hit.length + " 件" : "一致する機能がありません。";
-      if (!has) { const l = sect("やりたいことから", "qf-l"); l.id = "qf-list"; QF_ITEMS.forEach(t => { const b = btn("btn", "", () => hfGo(hfOf(t[0]), here())); b.setAttribute("data-qf", t[0]); two(b, "qf", t[1], t[2]); l.appendChild(b); }); }
+      if (!has) { const d = document.createElement("details"), h = document.createElement("summary"), l = document.createElement("div"); d.id = "qf-d"; d.open = near; h.textContent = "目的から探す（" + QF_ITEMS.length + " つの近道）"; l.id = "qf-list"; l.className = "qf-l"; d.append(h, l); d.addEventListener("toggle", () => { if (d.isConnected) near = d.open; }); out.appendChild(d); QF_ITEMS.forEach(t => { const b = btn("btn", "", () => hfGo(hfOf(t[0]), here())); b.setAttribute("data-qf", t[0]); two(b, "qf", t[1], t[2]); l.appendChild(b); }); }
       if (!hit.length) out.appendChild(btn("btn", "カテゴリの一覧に戻る", () => { q.value = ""; draw(); q.focus(); }));
       HF_CATS.forEach(c => { const fs = hit.filter(f => f.cat === c[0]); if (!fs.length) return; const l = sect(c[1], "hf-l");
         fs.forEach(f => { const why = hfWhy(f), row = document.createElement("div"), on = pins.includes(f.id); row.className = "hf-i";
@@ -31738,6 +31750,9 @@ if (typeof document !== "undefined") (() => {
     };
     q.value = mem.q; q.addEventListener("input", () => draw()); draw();
     m.setAttribute("data-keep-scroll", "1"); m.scrollTop = mem.top || 0;
+    /* マウスの端末では、すぐ打ち込めるよう検索の欄から始める（指の端末は、キーボードが一覧を隠すので動かさない） */
+    let fine = false; try { fine = matchMedia("(hover:hover) and (pointer:fine)").matches; } catch { /* 無ければ動かさない */ }
+    if (fine) requestAnimationFrame(() => { if (q.isConnected) q.focus({preventScroll: true}); });
     /** @type {any} */ (m.querySelector("#hf-x")).onclick = closeModal; /** @type {any} */ (m.querySelector("#qf-close")).onclick = closeModal;
   }
   /* v250.52 PN: ホームのショートカット。4 つまで・並べ替えは「前へ」「後へ」・0 の時は枠ごと出さない */
@@ -31768,7 +31783,7 @@ if (typeof document !== "undefined") (() => {
     const cs = app.career || [], eff = cs.filter(c => !c.hinted), t = eff.reduce((a, c) => ({h: a.h + (c.h || 0), ag: a.ag + (c.agree || 0)}), {h: 0, ag: 0});
     const recs = pglRecs();
     sum.textContent = !cs.length && !recs.length ? "まだ対局記録がありません。1 局打つと、ここに成績と見直せる局が出ます。"
-      : (cs.length ? "記録 " + cs.length + " 局" + (t.h ? "・判断の一致 " + (t.ag / t.h * 100).toFixed(0) + "%（助言なしの " + eff.length + " 局）" : "") + "。" : "") + (recs.length ? "新しい局から見直せます。" : "");
+      : (cs.length ? "記録 " + cs.length + " 局" + (t.h ? "・判断の一致 " + (t.ag / t.h * 100).toFixed(0) + "%（助言なしの " + eff.length + " 局）" : "") + "。" : "") + (recs.length ? "この端末に最近保存した局から見直せます。" : "");
     { const e = $("hr-empty"); if (e) e.hidden = !!(cs.length || recs.length); }
     list.textContent = "";
     recs.slice(0, 3).forEach(r => { const x = /** @type {any} */ (pglLabel(r, true)), b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = x.no + " — " + x.what;
@@ -31796,6 +31811,8 @@ if (typeof document !== "undefined") (() => {
   }
   function ladderOpen(on) { const b = $("ladder-toggle"), p = $("ladder-panel"); if (!b || !p) return; p.hidden = !on; b.setAttribute("aria-expanded", String(!!on)); }
   function condOpen() { const d = /** @type {any} */ ($("setup-adv")), s = /** @type {any} */ ($("seat-detail")); if (!d) return; d.open = true; if (s) s.open = true; homeFocus(d.querySelector("summary")); }
+  /* v250.53 WC: 観戦から条件を開いた間だけ、戻り口と「通常の対局でも使う」の文を出す。カテゴリを替えた時と、対局の画面に移った時に消える（観戦は始めない） */
+  function condWatch(on) { ["cond-from", "cond-back"].forEach(id => { const e = $(id); if (e) e.hidden = !on; }); }
   function homeTabsInit() {
     const nav = $("home-tabs"); if (!nav) return;
     const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
@@ -31806,7 +31823,8 @@ if (typeof document !== "undefined") (() => {
     on("pin-edit", () => { app._pinEd = !app._pinEd; pinRender(["edit"]); });
     on("lg-miss", () => openMissDrill()); on("ent-patterns", () => openPatterns()); on("rc-rank-how", () => openRankHow());
     on("hr-start", hfAt("play", "btn-start")); on("hr-load", hfPress("file-career")); on("wt-load", hfPress("file-career"));
-    on("wt-play", () => wtPlay()); on("wt-list", () => openPastGames(true)); on("wt-cond", () => { homeTab("play", false); condOpen(); });
+    on("wt-play", () => wtPlay()); on("wt-list", () => openPastGames(true)); on("wt-cond", () => { homeTab("play", false); condWatch(true); condOpen(); });
+    on("cond-back", () => { homeTab("watch", false); homeFocus($("btn-watch")); });
     const all = [...nav.querySelectorAll("[data-ht]")];
     all.forEach((b, i) => { b.addEventListener("click", () => homeTab(b.getAttribute("data-ht"), false));
       b.addEventListener("keydown", ev => { const k = /** @type {KeyboardEvent} */ (ev).key, n = all.length, j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1; if (j < 0) return; ev.preventDefault(); homeTab(all[j].getAttribute("data-ht"), true); }); });
@@ -31834,7 +31852,7 @@ if (typeof document !== "undefined") (() => {
     const nk = tutNextKey(p);
     if (nk) {
       const first = cleared.length === 0;
-      const b = document.createElement("button"); b.className = "btn primary tutorial-btn";
+      const b = document.createElement("button"), x = learnNext(); b.className = "btn tutorial-btn" + (x ? "" : " primary");
       b.innerHTML = `<span class="btn-main-txt serif">${TUT[nk].title}を学ぶ</span><span class="btn-sub-txt">${first ? "" : "つづき："}${TUT_PLAIN[nk] || (first ? "体験型チュートリアルを始める" : "続きから再開")}・${tutMinutesLabel(nk)}</span>`;
       b.onclick = () => startTutorial(nk); acts.appendChild(b);
       if (!first) {
@@ -32063,21 +32081,27 @@ if (typeof document !== "undefined") (() => {
   function renderQuickStartEntry() {
     const host = $("quickstart-panel"); if (!host) return;
     const q = qsProgress();
-    host.innerHTML = "";
+    host.innerHTML = ""; host.dataset.st = qsEntryState();
+    const lead = learnNext(), pri = lead ? "" : " primary";   /* v250.53 LN: 上の「学習の続き」が主の操作。その間、ここは主色にしない */
     if (q.completed) {
       host.className = "qs-entry qs-entry-done";
       host.innerHTML = `<div class="qs-done-row"><span class="qs-done-label">入門修了</span>` +
-        `<button type="button" class="btn primary" id="qs-entry-main">助言つきで1局練習</button>` +
+        `<button type="button" class="btn${pri}" id="qs-entry-main">助言つきで1局練習</button>` +
         `<button type="button" class="btn ghost" id="qs-entry-again">入門をもう一度</button></div>`;
       host.querySelector("#qs-entry-main").onclick = () => startQuickPractice();
       host.querySelector("#qs-entry-again").onclick = () => startQuickStart({restart: true});
       return;
     }
+    if (lead && lead.k === "qs") {   /* 同じ続きが上に出ている間は、小さい入口だけ */
+      host.className = "qs-entry qs-entry-done";
+      host.innerHTML = `<div class="qs-done-row"><span class="qs-done-label">短い入門の途中（第${qsSceneIndex(q.checkpoint) + 1}場面）</span><button type="button" class="btn ghost">入門のつづきへ</button></div>`;
+      const b = host.querySelector("button"); b.id = "qs-entry-main"; b.onclick = () => startQuickStart({}); return;
+    }
     host.className = "qs-entry";
     const resume = !!q.checkpoint;
     const n = resume ? qsSceneIndex(q.checkpoint) + 1 : 0;
     host.innerHTML = `<h3 class="serif">ごいたが初めての方へ</h3><p class="qs-desc">5つの操作で、受け・攻め・上がりを体験。</p>` +
-      `<button type="button" class="btn primary qs-entry-btn" id="qs-entry-main">` +
+      `<button type="button" class="btn${pri} qs-entry-btn" id="qs-entry-main">` +
       `<span class="btn-main-txt serif">${resume ? "入門のつづきへ" : "短い入門をはじめる"}</span>` +
       `<span class="btn-sub-txt">${resume ? `第${n}場面のはじめから再開` : "5つの操作で体験"}</span></button>`;
     host.querySelector("#qs-entry-main").onclick = () => startQuickStart({});
@@ -34062,7 +34086,7 @@ if (typeof document !== "undefined") (() => {
   function pglRecs() {
     const all = [...(app.importedRecs || []), ...(app.matchRecs || [])], seen = new Set(), out = [];
     for (const r of all) { if (!r || seen.has(r) || r.practice || !Array.isArray(r.moves) || !r.moves.length || !r.initialHands) continue; seen.add(r); out.push(r); }
-    return out.map((r, i) => ({r, i})).sort((a, b) => ((b.r.matchNo || 0) - (a.r.matchNo || 0)) || ((b.r.gameNo || 0) - (a.r.gameNo || 0)) || (b.i - a.i)).map(x => x.r);
+    return recOrdSorted(out).reverse();   /* v250.53 RO: この端末に加えた順で、新しい物から（読み込んだ局は、読み込んだ時）。試合の番号は端末ごとなので、並べるのには使わない */
   }
   function pglLabel(rec, parts) {
     let me = null; try { me = kfSeatOf(rec); } catch (e) { me = null; }
@@ -34076,7 +34100,7 @@ if (typeof document !== "undefined") (() => {
   function openPastGames(play) {   /* v250.52 WT: play なら、選んだ局を振り返りでなく再生の窓で開く */
     const recs = play ? wtRecs() : pglRecs(), items = recs.slice(0, PGL_MAX);
     const m = modal('<h2 class="serif">' + (play ? "保存した局を再生" : "過去の局") + "</h2>" +
-      (items.length ? '<p class="note">保存してある ' + recs.length + " 局" + (recs.length > items.length ? "のうち、新しい " + items.length + " 局" : "") + "です。" + (play ? "選ぶと、その局を再生する窓を開きます。" : "選ぶと、その局の振り返りを開きます。") + "</p>"
+      (items.length ? '<p class="note">保存してある ' + recs.length + " 局" + (recs.length > items.length ? "のうち、新しい " + items.length + " 局" : "") + "です。この端末に保存した順で、新しい局が上です（読み込んだ局は、読み込んだ時の順）。" + (play ? "選ぶと、その局を再生する窓を開きます。" : "選ぶと、その局の振り返りを開きます。") + "</p>"
         + '<div id="pgl-list">' + items.map((r, n) => { const x = /** @type {any} */ (pglLabel(r, true)); return '<button type="button" class="btn pgl-go" data-n="' + n + '" data-res="' + x.res + '"><span class="pg-no">' + escapeHtml(x.no) + '</span><span class="pg-sep"> — </span><span class="pg-what">' + escapeHtml(x.what) + '</span><span class="pg-tags">' + escapeHtml(x.tags) + "</span></button>"; }).join("") + "</div>"
         : '<p class="note">保存してある局が、まだありません。</p>') +
       '<div class="row"><button type="button" class="btn primary" id="pgl-close">閉じる</button></div>');
@@ -34390,15 +34414,27 @@ if (typeof document !== "undefined") (() => {
     renderLearningHub();
     return m;
   }
+  /* v250.53 LN: 学習の続きの行き先（1 つだけ・無ければ null）。k は「ルールと操作」の側で、同じ行き先を小さくするのに使う。
+     完全ガイドを 1 巻でも終えて次が在る人は、ガイドの続きが先（途中のままの短い入門が、ガイドの続きを押し出さない。入門の続きは下の枠に残る） */
+  function learnNext() {
+    const q = qsProgress(), tu = lhTut(), guide = tu.done > 0 && !!tu.next;
+    if (!q.completed && q.checkpoint && !guide) return {k: "qs", t: "短い入門のつづき", s: "第" + (qsSceneIndex(q.checkpoint) + 1) + "場面のはじめから", go: () => startQuickStart({})};
+    if (q.completed && !q.practiceCompleted && !tu.done) return {k: "practice", t: "助言つきで1局練習", s: "短い入門の次に。成績には入りません", go: () => startQuickPractice()};
+    if (tu.next && (tu.done || q.completed)) return {k: "tut", t: lhTutName(tu.next), s: "完全ガイドの" + (tu.done ? "つづき" : "最初の巻"), go: () => startTutorial(tu.next)};
+    return null;
+  }
+  function qsEntryState() { const q = qsProgress(), x = learnNext(); return [q.completed ? "done" : q.checkpoint || "new", x ? x.k : ""].join(":"); }
   function lhCardRender() {
     const s = $("lh-card-sum"); if (!s) return; const due = lhDue().length, tu = lhTut();
     s.textContent = (due ? "復習待ち " + due + " 件" : "復習待ちはありません") + "・ガイド " + tu.done + " / " + tu.total + " 巻";
     /* v250.52 LN: 学習の続きは 1 件だけ（始めた物が在る時）。催促の印は出さない */
-    const b = $("lh-next"); if (!b) return; const q = qsProgress(); let x = null;
-    if (!q.completed && q.checkpoint) x = ["短い入門のつづき", "第" + (qsSceneIndex(q.checkpoint) + 1) + "場面のはじめから", () => startQuickStart({})];
-    else if (q.completed && !q.practiceCompleted && !tu.done) x = ["助言つきで1局練習", "短い入門の次に。成績には入りません", () => startQuickPractice()];
-    else if (tu.next && (tu.done || q.completed)) x = [lhTutName(tu.next), "完全ガイドの" + (tu.done ? "つづき" : "最初の巻"), () => startTutorial(tu.next)];
-    b.hidden = !x; if (x) { b.querySelector(".ent-m").textContent = x[0]; b.querySelector(".ent-s").textContent = x[1]; b.onclick = x[2]; }
+    const b = $("lh-next"); if (!b) return; const x = learnNext();
+    b.hidden = !x; if (x) { b.querySelector(".ent-m").textContent = x.t; b.querySelector(".ent-s").textContent = x.s; b.onclick = x.go; }
+    { const h = $("lh-card-ttl"); if (h) h.textContent = x ? "学習の続き" : "今日の稽古"; }
+    /* 続きが無い時は「ルールと操作」が先。DOM ごと並べ替える（読み上げとキーの順も同じ）。焦点の在る枠は動かさない */
+    const c = $("lh-card"), r = $("lg-rule");
+    if (c && r && !!x !== !!(c.compareDocumentPosition(r) & 4)) { const f = c.contains(document.activeElement); if (x) { if (f) c.after(r); else r.before(c); } else if (f) c.before(r); else r.after(c); }
+    { const e = $("quickstart-panel"); if (e && e.dataset.st !== qsEntryState()) renderQuickStartEntry(); }
   }
   function renderKeikoPanel() {
     const panel = $("keiko-panel"); if (!panel) return;
@@ -35680,6 +35716,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.53", d: "2026-12-22", tag: "ui", tagJa: "画面", t: "はじめの画面の案内と並び順を整えました", p: [
+      "「最近の記録」と「過去の局」は、この端末に保存した順に並びます。ほかの端末の記録を読み込んでも、その後に打った局が先頭に出ます。",
+      "「観る・動画」から条件を変えた時は、「条件を確認して観戦に戻る」で元の画面へ戻れます。",
+      "「学ぶ」では、続きの入口を上に1つだけ大きく出します。始めた物が無い時は「ルールと操作」が先に出ます。",
+      "「全機能」の近道は「目的から探す」に畳み、一覧がすぐ見えるようにしました。パソコンでは、開くとそのまま検索の文字を打てます。"]},
     {v: "v250.52", d: "2026-12-22", tag: "ui", tagJa: "画面", t: "はじめの画面を「遊ぶ・学ぶ・記録・観る・動画」に分け直しました", p: [
       "「遊ぶ」は、今の設定の要約と「対局をはじめる」が先に出ます。強さと助言は「入門対局・腕試し・助言なし挑戦」から選べ、違いを短い文で読めます。PC もスマホも同じ分け方です。",
       "はじめての方は「操作しながら覚える」を押すと、短い入門がそのまま始まります。練習の1局が終わった後は、別の配りでもう1局か、通常対局の設定の確認へ進めます。",
