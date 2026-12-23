@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Xt2FtuRMbhOZ/BWl+cS1bf3GFzrF4F00WkaMYqDKsAs=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-kcv6wP00DD76NzejegnM5n1vxW3cIbibxqQe5Qq1XJQ=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3289,7 +3289,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.55 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.55</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.57 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.57</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-quick-find" aria-label="全機能（一覧と検索）を開く"><span aria-hidden="true">☰</span> 全機能</button><button type="button" class="setup-version" id="btn-home-adjust" aria-label="設定を開く（音・表示・助言）"><span aria-hidden="true">⚙</span> 設定</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -13198,7 +13198,7 @@ if (typeof document !== "undefined") (() => {
   const SHARED_TOGGLE_DEFS = {
     mc: {label: "受けMC評価", desc: "受け/なしをモンテカルロ評価で判断します（「強い」AIに作用・既定ON）。際どい局面の参考用で、明確な受けとは異なる判断をすることがあります。"},
     solver: {label: "終盤Solver", desc: "確実な上がり手順を厳密探索。オフで読み切りをしなくなる。"},
-    explain: {label: "AIの思考を表示", desc: "各手の根拠（Solver確定／受けMC／定石）を棋譜ログに添える。"},
+    explain: {label: "AIの思考を表示", desc: "各手の根拠（Solver確定／受けMC／定石）を棋譜ログに添える。対局中は AI の手駒が分からないように控え、局が終わってから出す（観戦では 1 手ごと）。"},
     hints: {label: "操作ヒント・切れない駒の注意", desc: "手番の案内、五し相談の参考値、王で切れない香/しや王攻め条件の注記。"},
     reading: {label: "手がかり", desc: "相手の手駒の推定を日本語で解説します。"},
     advice: {label: "推奨手の提案・パターンタグ・なぜ？", desc: "あなたの手番でAIの推奨手・理由・パターンタグ・「なぜ？」を表示。表示局は成績集計から除外。"},
@@ -13213,10 +13213,10 @@ if (typeof document !== "undefined") (() => {
     pvPreview: {label: "打つ前に、相方への伝わり方を見る", desc: "稽古向け。手駒を長押しすると、その駒を打ったとき相方にどんな合図として伝わるかを、駒札に出します（合図の種類だけ。相方の手駒には触れません）。練習中は、この設定によらず出します。コーチ濃度とは別に切り替えます。"},
     undo: {label: "1手戻すボタンを使う", desc: "稽古向け。自分の直前の手と、その後のAIの応手をまとめて戻します。戻した局は補助ありとして成績と卒業の試しから除きます。判定のない練習（相方の席で打ち直すなど）では、この設定によらず使えます。コーチ濃度とは別に切り替えます。"},   
     autoWorstTour: {label: "終局後に悪手を自動で振り返る", desc: "対局が終わった直後、この局で検出した悪手(⚠読み切り逃し・☆明確局面での逸脱)を悪手度の高い順に自動で巡回表示します（既定OFF）。オフでもアクションバーの「悪手を振り返る」から手動で開けます。"},
-    tempo: {label: "難所で長考（相手の気配）", desc: "AIが難しいと判断した局面では考える間を延ばし、その席を微かに明滅。即断・長考のテンポから相手の迷いを読めます。受けられる駒が無いときは、すぐに『なし』を出します。間から、受けの可否など手の内の一部が分かることがあります。大会仕様ではこの演出を切ります。（「最強（NN＠oui2039）」ではこのAI自身の確信度とは独立したルールベース側の目安になります）。"},
+    tempo: {label: "難所で長考（相手の気配）", desc: "AIが難しいと判断した局面では考える間を延ばし、その席を微かに明滅。即断・長考のテンポから相手の迷いを読めます。受けられる駒が無いときは、すぐに『なし』を出します。間から、受けの可否など手の内の一部が分かることがあります。「公開情報でテンポを調整」がオンの間（既定）は使いません。大会仕様ではこの演出を切ります。（「最強（NN＠oui2039）」ではこのAI自身の確信度とは独立したルールベース側の目安になります）。"},
     livebar: {label: "形勢バー（対局中の勝率）", desc: "対局中、この局のあなた組の勝率を盤上のバーで表示（将棋の評価バー風）。相手の手駒は使わない自分の視点の推定です。"},
     riverseq: {label: "場に手数の番号を表示", desc: "場に出た駒へ「何手目か」の通し番号を小さく重ねます。カウンティングや振り返りの読みに便利（既定OFF）。"},
-    smartPace: {label: "公開情報でテンポを調整", desc: "AI の番の間を、誰にでも見える事（受けの番か・その席の残り枚数・直前がなしか）だけで決めます。なしの後の受けは少し早く、残り 1〜2 枚の攻めは少しためます（速さが「速い」か、動きを減らす時はためません）。AI の手の内や計算の長さは間に出ません。オンの間は「難所で長考」は使いません。"},
+    smartPace: {label: "公開情報でテンポを調整", desc: "AI の番の間を、誰にでも見える事（受けの番か・その席の残り枚数・直前がなしか）だけで決めます。なしの後の受けは少し早く、残り 1〜2 枚の攻めは少しためます（速さが「速い」か、動きを減らす時はためません）。AI の手の内は間に出ません（既定ON）。オンの間は「難所で長考」は使いません。"},
     partnerCallout: {label: "局の終わりに相方のひと言", desc: "人が打つ対局で局が終わった時、相方の席の近くに短いひと言を 3 秒ほど出します（結果だけを見た一言で、相方の考えや手の意図は言いません）。声は出しません。"},
     aiIcon: {label: "AIのアイコンを席に表示", desc: "対局中、AIの席の名前の前に強さのアイコン（初心者・定石のみ・標準・強い・強いの派生型・最強）を出します（既定OFF）。"},
     board3dCh: {label: "3Dの卓に相方と相手の人形を出す", desc: "「盤面を3Dで表示」がオンの時、相方と相手の席に AI の人形が座り、手を伸ばして駒を出します（既定OFF）。人形が入るように、卓は少し小さく映ります。"},
@@ -13276,7 +13276,7 @@ if (typeof document !== "undefined") (() => {
   const byPts = (a, b) => G.POINTS[b] - G.POINTS[a];
 
   const app = {
-    cfg: {smartPace: false, partnerCallout: false, dailyStreak: false, adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, q3d: "std", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, soundSchemaVersion: 2, sfxProfile: "noto", jingleStyle: "tsuzumi", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
+    cfg: {smartPace: true, paceV2: true, partnerCallout: false, dailyStreak: false, adviceAsk: false, adviceContrast: false, bigText: false, reduceMotion: false, target: 150, speed: 850, mc: true, solver: true, explain: true, hints: true, counts: false, belief: "off", ouSignal: true, reading: true, advice: false, sighonest: false, pvPreview: false, undo: false, cand: false, coach: "std", tempo: true, livebar: false, riverseq: false, passHist: false, aiIcon: false, komaStyle: "clear", board3d: false, board3dCh: false, q3d: "std", watchReveal: false, recMic: false, countsHold: false, opMode: "tap", sound: false, soundSchemaVersion: 2, sfxProfile: "noto", jingleStyle: "tsuzumi", volSfx: 85, stereoPan: true, bgmStyle: "off", ambStyle: "off", volBgm: 55, volAmb: 45, revWet: 14, bgmReactive: true, haptics: true, cud: false, nashiSide: "right", autoPass: false, theme: "yoai", assistHi: false, missGuard: false, notoAccent: true, srVerbosity: "normal", autoWorstTour: false, wakeLock: true, fxLen: "full", sigEcho: false, readHint: false, tierN: "strong", tierEW: "strong", sideAi: false, kbd: true, rvClassic: false},   /* v223.5 STS: 相方・相手の段（フォームの値）を保存する */
     tiers: {N: "strong", W: "strong", S: "human", E: "strong"},
     humanSeat: "S",
     scores: {NS: 0, EW: 0}, parent: null, st: null, rng: null,
@@ -13708,6 +13708,7 @@ if (typeof document !== "undefined") (() => {
     const r = cfgReadSaved();   /* v244.6 SJ */
     if (r.status === "ok") for (const k in CFG_DEF) if (k in r.value && cfgValOk(k, r.value[k])) app.cfg[k] = r.value[k];
     _cfgSeen = Object.assign({}, app.cfg);
+    if (r.status === "ok" && r.value.paceV2 !== true) app.cfg.smartPace = true;   /* v250.57 PC: 前の版の設定には、既定だった「オフ」がそのまま残っている。一度だけオンにする。印 paceV2 は次の保存で付き、その後に切った物はそのまま */
   }
   function cfgReal() { return (_tutBackup && _tutBackup.cfg) ? _tutBackup.cfg : (app.dupCfg0 || app.cfg); }   /* 入門・セットの間は元の設定（v244.2 SP） */
   function cfgPlain(o) { const out = {}; for (const k in o) { const t = typeof o[k]; if (t === "string" || t === "number" || t === "boolean") out[k] = o[k]; } return out; }
@@ -13772,7 +13773,7 @@ if (typeof document !== "undefined") (() => {
   function scaffoldStamp() {
     const c = app._scAtStart || app.cfg;
     return {ah: !!c.assistHi, ad: !!c.advice,  mg: !!c.missGuard, ct: !!(c.counts || c.countsHold),
-            rq: !!c.riverseq, lb: !!c.livebar, tp: !!c.tempo,     ex: !!c.explain,
+            rq: !!c.riverseq, lb: !!c.livebar, tp: !!c.tempo && !c.smartPace,     ex: !!c.explain,
             rd: !!c.reading,  ht: !!c.hints};
   }
    
@@ -13815,7 +13816,7 @@ if (typeof document !== "undefined") (() => {
   const GRAD_STORAGE_KEY = "goita_grad_v1";
   
   function scafName(sf, c) { c = c || app.cfg; return (sf.key === "counts" && !c.counts && c.countsHold) ? "駒数を長押しで表示" : sf.label; }
-  function scafOn(sf) { return !!app.cfg[sf.key] || (sf.key === "counts" && !!app.cfg.countsHold); }   
+  function scafOn(sf) { return (!!app.cfg[sf.key] && !(sf.key === "tempo" && app.cfg.smartPace)) || (sf.key === "counts" && !!app.cfg.countsHold); }   
   function gradLoad() {
     try {
       const raw = DATA_STORAGE.getItem(GRAD_STORAGE_KEY);
@@ -14396,7 +14397,7 @@ if (typeof document !== "undefined") (() => {
       mode: app.daily ? "daily" : (hs ? "match" : "watch"),
       tiers: Object.freeze({N: t.N || null, W: t.W || null, S: t.S || null, E: t.E || null}), ...recStyNow(dc),
       sc: Object.freeze({ah: !!c.assistHi, ad: !!c.advice, mg: !!c.missGuard, ct: !!(c.counts || c.countsHold), rq: !!c.riverseq,
-        lb: !!c.livebar, tp: !!c.tempo, ex: !!c.explain, rd: !!c.reading, ht: !!c.hints})});
+        lb: !!c.livebar, tp: !!c.tempo && !c.smartPace, ex: !!c.explain, rd: !!c.reading, ht: !!c.hints})});
   }
   function recMetaSame(a, b) {
     const k = m => JSON.stringify([m.hs, m.target, m.tiers && ["N", "W", "S", "E"].map(x => m.tiers[x]), m.sty ? ["N", "W", "S", "E"].map(x => m.sty[x] || null) : null, m.sc && REC_META_SC.map(x => m.sc[x])]);
@@ -21812,6 +21813,22 @@ if (typeof document !== "undefined") (() => {
     renderHandTray(null);
     step();   
   }
+  /* v250.56 EX: 根拠の文は AI の手駒を言う事がある（「し4枚」など）。人が打つ局では 1 手ごとに出さずに控え、局が終わったら、それぞれの手の行の所へ出す。
+     控えは局（rec）に付く。途中でやめた局・続きから開く前の手の分は出ない（振り返りと棋譜では読める）。観戦（人の席なし）は今までどおり。 */
+  const whyHidden = () => !!app.humanSeat && !!app.st && app.st.phase !== "over";
+  let whyHeld = {rec: null, items: []};
+  function whyHold(rec, text) {
+    if (whyHeld.rec !== rec) whyHeld = {rec, items: []};
+    whyHeld.items.push({at: $("log").firstElementChild, text});
+  }
+  function whyReveal(rec) {
+    if (whyHidden()) return;
+    const h = whyHeld; whyHeld = {rec: null, items: []};
+    if (h.rec !== rec || !app.cfg.explain) return;
+    for (const it of h.items) if (it.at && it.at.parentNode === $("log")) {
+      const d = document.createElement("div"); d.className = "ai-note"; d.textContent = it.text; it.at.before(d);
+    }
+  }
   function applyAndLog(a, thinkMs) {
     const seat = app.st.actor;
     if (app._undoMark && seat === app.humanSeat) app._undoMark = null;   /* v250.33 XA */
@@ -21869,14 +21886,15 @@ if (typeof document !== "undefined") (() => {
     const srV = app.cfg.srVerbosity || "normal";
     if (srV !== "key" || isHuman(seat)) {
       let srMsg = `${seatDisp(seat)}が${spokenK}${ACT_JA[a.type]}`;
-      if (srV === "detail" && !isHuman(seat) && app.cfg.explain && a.why) srMsg += `。${termPlain(a.why)}`;
+      if (srV === "detail" && !isHuman(seat) && app.cfg.explain && a.why && !whyHidden()) srMsg += `。${termPlain(a.why)}`;
       announce(srMsg);
     }
     if (app.cfg.sound) { const _sm = {attack: sound.place, receive: sound.receive, bury: sound.bury, pass: sound.pass}[a.type], _d = pbLandWait(a.type), _k = a.type === "attack" ? a.koma : null;   /* v250.18 SE: 攻め（公開の駒）の外は駒を渡さない */   /* v249.40 PA: 3D の盤面では、音は駒が着いた時に鳴らす */
       if (_sm) { if (_d > 0) setTimeout(() => { try { _sm(_k, seat); } catch { /* 音は無くても続ける */ } }, _d); else _sm(_k, seat); } }   
     if (isHuman(seat) && a.type === "pass") haptic("pass");
     if (a.type === "pass") floatSeatLabel(seat, "なし", "nashi");   
-    if (app.cfg.explain && !isHuman(seat) && a.why) log(`　└ ${termPlain(a.why)}`, false, "ai-note");
+    if (app.cfg.explain && !isHuman(seat) && a.why) { if (whyHidden()) whyHold(app.rec, `　└ ${termPlain(a.why)}`); else log(`　└ ${termPlain(a.why)}`, false, "ai-note"); }
+    whyReveal(app.rec);
     recCondCheck();
     app.rec.moves.push({seat, action: (a.intent && a.intent.rejectShi === true) ? {type: a.type, koma: a.koma || null, intent: {rejectShi: true}} : {type: a.type, koma: a.koma || null},   
                         src: a.src || null, why: a.why || null,
@@ -24312,12 +24330,30 @@ if (typeof document !== "undefined") (() => {
                   : ("この攻めは相方に " + msg + " の合図と読まれることがありますが、手元にその裏付けがありません。相方の読みとずれるおそれがあります。")};
     });
   }
+  /* v250.57 CO: その手を打った後も、残りの見えない駒がどこにあっても必ず上がれる点（無ければ null）。使うのは本人の手駒と公開の手順だけ */
+  function pubSure(st, seat, act) {
+    const v = G.makeView(st, seat), h = v.hand.slice(), i = act.koma ? h.indexOf(act.koma) : -1; if (i < 0) return null;
+    const un = G.unseenCounts(v.hand, v.hist), kOk = G.checkKingAtkOk(v.hand, un), k = act.koma, sc = r => r ? r.score : null; h.splice(i, 1);
+    if (act.type === "attack") return !h.length ? G.POINTS[k] : (k === "王" && !kOk) || !G.isUnblockable(k, un) ? null : sc(G.solveWin(h, true, null, un, kOk));
+    if (act.type === "bury" && h.length === 1) return G.POINTS[h[0]] * (h[0] === k ? 2 : 1);
+    return h.length ? sc(G.solveAttackTurn(h, un, kOk || (act.type === "receive" && k === "王"))) : null;
+  }
+  const COACH_V = 3;   /* 3 = v250.57 から: 読み切りの手との「同じ」を、公開の情報だけで決めた物 */
+  function coachRefix(rec) {   /* 前の版が全部の手駒を見て付けた「同じ・違う」を、開いた時に付け直す。直した数を返す */
+    let n = 0; if (rec.cfv >= COACH_V) return n;
+    rec.moves.forEach((mv, i) => {
+      if (!mv.human || !mv.cf || !["solver", "solverDom", "solverUnverified"].includes(mv.cf.src) || (mv.cf.agree && !mv.cf.alt)) return;
+      const c = coachAsk(rec, mv, i); if (c && c.cf) { mv.cf = c.cf; n++; }
+    });
+    if (n && Array.isArray(rec.misses)) rec.misses = rec.moves.map((mv, i) => mv.human && mv.cf && !mv.cf.agree && mv.cf.src === "solver" ? i : -1).filter(i => i >= 0);   /* 逃しの一覧（局の終わりに作る物と同じ決め方） */
+    return n;
+  }
   function computeCoach(rec) {
     
     
     
     
-    let computedFresh = false;
+    let computedFresh = coachRefix(rec) > 0;
     rec.moves.forEach((mv, i) => {
       if (!mv.human || mv.cf) return;
       const c = coachAsk(rec, mv, i); if (!c) return;
@@ -24325,7 +24361,7 @@ if (typeof document !== "undefined") (() => {
       mv.cf = c.cf || coachCf(mv, G.policyAction(c.st, mv.seat, c.opts));
       computedFresh = true;
     });
-    if (computedFresh) rec.cfv = 2;   
+    if (computedFresh) rec.cfv = COACH_V;
   }
   /* v250.54 KC: 1 手の分析の前半。読み切りで決まれば {cf}、選べない手なら {forced}、AI の 1 手が要るなら {st, opts}、見られない手は null。mv には書かない */
   function coachAsk(rec, mv, i) {
@@ -24348,28 +24384,10 @@ if (typeof document !== "undefined") (() => {
         
         
         
-        let alt = false, parUnverified = false;
-        if (!exact) {
-          try {
-            const par = G.ddParAnalyze(st);
-            if (par && par.ok === false) {
-              
-              
-              
-              
-              parUnverified = true;
-            } else if (par && par.ok && par.rows && par.rows.length) {
-              const recKey = probe.move.type === "pass" ? null : (probe.move.koma || null);
-              const recRow = par.rows.find(r => r.koma === recKey);
-              const recVal = recRow ? recRow.v : par.rows[0].v;   
-              const key = mv.action.type === "pass" ? null : (mv.action.koma || null);
-              const played = par.rows.find(r => r.koma === key);
-              if (played && recVal - played.v <= 0.5) alt = true;   
-            }
-          } catch (e) {}
-        }
+        /* v250.57 CO: 違う手でも、公開の情報だけで同じ点以上の上がりが約束されていれば「同じ」。前は全部の手駒を見た値（ddParAnalyze）で比べていた */
+        const g = exact ? null : pubSure(st, mv.seat, mv.action), alt = g !== null && probe.score - g <= 0.5;
         return {cf: {type: probe.move.type, koma: probe.move.koma, why: probe.why,
-                 src: parUnverified ? "solverUnverified" : (probe.dom ? "solverDom" : "solver"),
+                 src: probe.dom ? "solverDom" : "solver",
                  agree: exact || alt, alt: alt && !exact}};
       }
       
@@ -25854,6 +25872,17 @@ if (typeof document !== "undefined") (() => {
       });
     });
     return snap;
+  }
+  /* v250.57 VW: 共有リンクの中身は誰でも書ける。書き出し（redactedSnapshot）が作る形だけを通す。手駒は 8 枚・場は 8 列・手数は 300 まで（数だけの手駒は配列に広げるので、上限が無いとタブが固まる） */
+  function viewSnapOk(s) {
+    const seat = x => G.SEATS.includes(x), koma = x => typeof x === "string" && Object.hasOwn(G.POINTS, x), int = (x, a, b) => Number.isSafeInteger(x) && x >= a && x <= b;
+    if (!s || typeof s !== "object" || s.v !== 2 || !seat(s.me) || !seat(s.parent) || !seat(s.actor) || !(s.attacker == null || seat(s.attacker)) || !(s.pa == null || koma(s.pa)) || !["bury", "attack", "respond"].includes(s.phase)) return false;
+    if (!int(s.g, 1, 9999) || !int(s.ply, 0, 300) || !s.sb || !int(s.sb.NS, 0, 99999) || !int(s.sb.EW, 0, 99999) || !s.hands || !s.board) return false;
+    return G.SEATS.every(x => {
+      const h = s.hands[x], b = s.board[x];
+      return (x === s.me ? Array.isArray(h) && h.length <= 8 && h.every(koma) : int(h, 0, 8)) && Array.isArray(b) && b.length <= 8 &&
+        b.every(r => !!r && (r.a == null || koma(r.a)) && (r.d == null || (["bury", "receive"].includes(r.d.t) && (r.d.k == null || koma(r.d.k)))));
+    });
   }
   function pseudoStFromSnap(snap) {
     const st = {parent: snap.parent, actor: snap.actor, attacker: snap.attacker, phase: snap.phase,
@@ -29736,7 +29765,7 @@ if (typeof document !== "undefined") (() => {
       enterReviewFromShare(rec, idx);
     } else if (mv) {
       let snap = null; try { snap = GoitaSec.safeJsonParse(b64urlDec(mv[1]), {maxDepth: GoitaSec.LIMITS.depthShared}); } catch (e) {}
-      if (!snap || snap.v !== 2) { toast("共有データを読み込めませんでした"); return; }
+      if (!viewSnapOk(snap)) { toast("共有データを読み込めませんでした"); return; }
       showSharedView(snap);
     }
   }
@@ -33441,7 +33470,7 @@ if (typeof document !== "undefined") (() => {
     return {stores, bad};
   }
   function bkAny() { if (app.matchRecs.length || app.importedRecs.length || (app.careerHeld || []).length) return true; try { return Object.keys(bkCollect().stores).length > 0; } catch { return true; } }
-  function bkCfgClean(o) { const out = {}; if (bkObj(o)) for (const k in CFG_DEF) if (k !== "recMic" && k !== "soundSchemaVersion" && bkHas(o, k) && cfgValOk(k, o[k]) && (k !== "target" || REC_TARGETS.has(o[k])) && (k !== "speed" || [200, 550, 850, 1350].includes(o[k]))) out[k] = o[k]; return out; }   /* マイクの入り切りはファイルから入れない */
+  function bkCfgClean(o) { const out = {}; if (bkObj(o)) for (const k in CFG_DEF) if (k !== "recMic" && k !== "soundSchemaVersion" && bkHas(o, k) && cfgValOk(k, o[k]) && (k !== "target" || REC_TARGETS.has(o[k])) && (k !== "speed" || [200, 550, 850, 1350].includes(o[k]))) out[k] = o[k]; if (out.paceV2 !== true) /* v250.57 PC: 前の版の控えにある、既定だった「オフ」は入れない */ delete out.smartPace; return out; }   /* マイクの入り切りはファイルから入れない */
   function bkCfgTake(o) {   /* ファイルの設定を端末に書き、はじめの画面で受け取る */
     if (!saveCfgToStorage()) return false;
     const r = cfgReadSaved(); if (r.status !== "ok") return false;
@@ -34582,7 +34611,7 @@ if (typeof document !== "undefined") (() => {
     function put(r, x) {
       let fresh = false;
       for (const [mv, c] of x.got) { if (!mv.human || mv.cf) continue; if (c.forced) mv.forced = true; else { mv.cf = c.cf; fresh = true; } }   /* 待つ間に振り返りなどで先に付いた手は、そのまま */
-      if (fresh && x.ok) r.cfv = 2;
+      if ((coachRefix(r) > 0 || fresh) && x.ok) r.cfv = COACH_V;
       diag.recs++;
     }
     function tick() { const n = left(); for (const id of ["lh-wait", "cp-wait", "mx-wait"]) { const e = $(id); if (e) e.textContent = "あと " + n + " 局"; } }
@@ -35872,6 +35901,13 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.57", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "共有リンクの確かめを厳しくし、AI の間とコーチの「一致」を公開の情報だけで決めるようにしました", p: [
+      "局面の共有リンクは、開く前に枚数・手数・駒の名前を確かめます。細工したリンクで画面が固まる事がなくなります。",
+      "「公開情報でテンポを調整」を、はじめからオンにしました。AI が考える間の長さから、手駒の手がかりが出ません。今までの設定も一度だけオンになります。前の「難所で長考」に戻す時は、調整の「表示と操作」でオフにしてください。",
+      "コーチの「一致」は、その時あなたに見えていた情報だけで決めます。前は、全員の手駒を見た計算が混ざっていました。過去の対局も、振り返りで開いた時に付け直すので、「一致」の数が変わる事があります。"]},
+    {v: "v250.56", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "「AIの思考を表示」は、局が終わってから出します", p: [
+      "対局中に AI の手の根拠が棋譜ログへ出て、AI の手駒が分かる事がありました。あなたが打つ局では、局が終わった時に、それぞれの手の所へまとめて出します。",
+      "読み上げの「詳しく」も、対局中は根拠を読みません。観戦では、今までどおり 1 手ごとに出します。"]},
     {v: "v250.55", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "AI に渡す情報を、その席から見える物だけにしました", p: [
       "AI が手を決める時と、推奨手・候補手・形勢バーの計算に、ほかの席の手駒や伏せ駒の中身を渡さない作りにしました。",
       "ほかの席が相方の「し」攻めを止めたかどうかは、場に出た手順だけから読みます。AI の強さの設定は変えていません。"]},
@@ -37627,9 +37663,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.`]];
             <select id="s-srverbosity" style="margin-top:4px">
               <option value="key" ${app.cfg.srVerbosity === "key" ? "selected" : ""}>要所のみ（自分の操作結果・手番・上がり等）</option>
               <option value="normal" ${(app.cfg.srVerbosity || "normal") === "normal" ? "selected" : ""}>標準（毎手読み上げ・既定）</option>
-              <option value="detail" ${app.cfg.srVerbosity === "detail" ? "selected" : ""}>詳しく（毎手＋AIの根拠も読み上げ）</option>
+              <option value="detail" ${app.cfg.srVerbosity === "detail" ? "selected" : ""}>詳しく（毎手＋観戦ではAIの根拠も読み上げ）</option>
             </select>
-            <span class="desc">「要所のみ」は相手の毎手の読み上げを省略し、手番開始・上がり等の重要な通知だけに絞ります。「詳しく」はAIの思考表示(explain)がONの時、根拠も読み上げます。</span></label>
+            <span class="desc">「要所のみ」は相手の毎手の読み上げを省略し、手番開始・上がり等の重要な通知だけに絞ります。「詳しく」はAIの思考表示(explain)がONの時、観戦では根拠も読み上げます（あなたが打つ局では読みません）。</span></label>
           <label class="toggle"><input type="checkbox" id="s-noto" ${app.cfg.notoAccent !== false ? "checked" : ""}>
             <span>能登の意匠（アクセント）<span class="desc">宇出津・あばれ祭の奉燈（キリコ）、能登の海の青海波、輪島塗の沈金風金線を、盤の地紋・伏せ駒・上がりの一瞬に控えめに添えます。対局の可読性には重ねません（既定ON）。</span></span></label>
         </div>
