@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-kcv6wP00DD76NzejegnM5n1vxW3cIbibxqQe5Qq1XJQ=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-XIwHtV9A+ZippbM6i/miSFSsNEZ6MoxXA/tdP2wvIDg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3289,7 +3289,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.57 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.57</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.58 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.58</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-quick-find" aria-label="全機能（一覧と検索）を開く"><span aria-hidden="true">☰</span> 全機能</button><button type="button" class="setup-version" id="btn-home-adjust" aria-label="設定を開く（音・表示・助言）"><span aria-hidden="true">⚙</span> 設定</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -14615,6 +14615,7 @@ if (typeof document !== "undefined") (() => {
 
 
   const SRS_STORAGE_KEY = "goita_srs_v1";
+  const DG_V = 1, DG_VERDICTS = ["exact", "equivalent_alt", "lower_pts_win", "miss", "unverified"];   /* v250.58 DG: 採点の決まりの版と区分の名（札に残す） */
   const SRS_STEPS = [1, 3, 7, 17, 40];      
   const SRS_MAX_CARDS = 100;                
   const SRS_BUDGET_BYTES = 256 * 1024;      
@@ -14629,14 +14630,17 @@ if (typeof document !== "undefined") (() => {
     return Math.max(0, Math.round((b - a) / 86400000));
   }
   function srsNewId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  const _srsFrom = new WeakMap();   /* v250.58 SR: 端末に記録が無くて返した空の入れ物の訳（missing 無い／invalid 壊れている／unavailable 読めない）。読めない時の物は書き戻さない（前の記録を空で上書きしない） */
   function srsLoad() {
-    try {
-      const raw = DATA_STORAGE.getItem(SRS_STORAGE_KEY);
-      if (!raw) return {v: 1, cards: []};
-      let d = null; try { d = GoitaSec.safeJsonParse(raw); } catch { d = null; }
-      if (!d || typeof d !== "object" || d.v !== 1 || !Array.isArray(d.cards)) { storeMarkBad(SRS_STORAGE_KEY, raw); return {v: 1, cards: []}; }   /* v250.14 SH F2 */
-      return d;
-    } catch (e) { return {v: 1, cards: []}; }   
+    const r = SafeStore.read(SRS_STORAGE_KEY, d => !!d && typeof d === "object" && d.v === 1 && Array.isArray(d.cards));
+    if (r.status === "ok") {
+      const good = r.value.cards.filter(c => c && typeof c === "object");   /* 壊れた札が混じる時は、元の文を残して読める札だけ使う */
+      if (good.length !== r.value.cards.length) { storeMarkBad(SRS_STORAGE_KEY, r.raw); r.value.cards = good; }
+      return r.value;
+    }
+    if (r.status === "invalid") storeMarkBad(SRS_STORAGE_KEY, r.raw);   /* v250.14 SH F2 */
+    const s = {v: 1, cards: []}; _srsFrom.set(s, r.status);
+    return s;
   }
   
   
@@ -14649,9 +14653,11 @@ if (typeof document !== "undefined") (() => {
     });
   }
   function srsBytes(store) { try { return JSON.stringify(store).length; } catch (e) { return Infinity; } }
-  function srsEnforceLimits(store) {
-    while (store.cards.length > SRS_MAX_CARDS) store.cards = store.cards.filter(c => c !== srsEvictionOrder(store.cards)[0]);
-    while (store.cards.length > 0 && srsBytes(store) > SRS_BUDGET_BYTES) store.cards = store.cards.filter(c => c !== srsEvictionOrder(store.cards)[0]);
+  /** @param {any} store @param {string[]} [keep] */
+  function srsEnforceLimits(store, keep) {
+    const out = () => { const o = srsEvictionOrder(store.cards), x = o.find(c => !(keep || []).includes(c.id)) || o[0]; store.cards = store.cards.filter(c => c !== x); };   /* v250.58 SR: 今書く札（採点した札・足した札）は外さない */
+    while (store.cards.length > SRS_MAX_CARDS) out();
+    while (store.cards.length > 0 && srsBytes(store) > SRS_BUDGET_BYTES) out();
   }
   
   
@@ -14662,9 +14668,11 @@ if (typeof document !== "undefined") (() => {
     if (ok || !prev) return;
     try { toast("復習の記録を端末に保存できませんでした。前に保存した分は消えていません。"); } catch (e) {}
   }
-  function srsSaveStore(store) {   /* v250.11 GR G01: 失敗しても前の保存を消さない・札を減らして上書きしない。成否を返す */
+  /** @param {any} store @param {string[]} [keep] 上限で外さない札の id（今書く札） */
+  function srsSaveStore(store, keep) {   /* v250.11 GR G01: 失敗しても前の保存を消さない・札を減らして上書きしない。成否を返す */
+    if (_srsFrom.get(store) === "unavailable") { srsSaveSet(false); return false; }   /* v250.58 SR */
     const cand = Object.assign({}, store, {cards: store.cards.slice()});   /* v250.14 SH F7: 件数・大きさの上限は写しに当て、書けた時だけメモリへ */
-    srsEnforceLimits(cand);
+    srsEnforceLimits(cand, keep);
     let text;
     try { text = JSON.stringify(cand); } catch { text = null; }
     const ok = text != null && DATA_STORAGE.setItem(SRS_STORAGE_KEY, text);
@@ -14683,13 +14691,31 @@ if (typeof document !== "undefined") (() => {
   
   
   
+  /* v250.58 SR: 札を、端末の最新の記録に重ねて保存する。復習の途中の写し（app._srsStore）は、途中でやめると古いまま残るので、丸ごと書くと、その後に足した札や別の画面の採点が消えていた */
+  function srsCommit(cards) {
+    const mem = app._srsStore, disk = srsLoad(), why = _srsFrom.get(disk), base = mem && (why === "missing" || why === "invalid") ? {v: 1, cards: mem.cards.slice()} : disk;   /* 端末の記録そのものが無くなっていた時だけ、手元の写しから書き直す（札が 0 枚の記録は、そのまま信じる） */
+    const put = list => { for (const c of cards) { const i = list.findIndex(x => x && x.id === c.id); if (i >= 0) list[i] = c; else list.push(c); } };
+    put(base.cards); const n = base.cards.length;
+    const ok = srsSaveStore(base, cards.map(c => c.id));
+    if (ok && base.cards.length < n) toast("復習の札がいっぱいなので、いちばん覚えている札を " + (n - base.cards.length) + " 枚外しました。");
+    if (mem) { if (ok) mem.cards = base.cards; else put(mem.cards); }
+    return ok;
+  }
+  function srsUnsaved() { const s = app._srsSess; if (!s) return [];   /* 採点したが保存できなかった物 */
+    return Object.entries(s.results).filter(([, r]) => r.status === "graded" && !r.persisted).map(([id, r]) => { if (!r.card && app._srsStore) r.card = app._srsStore.cards.find(c => c.id === id); return r; }).filter(r => r.card); }
   function srsPersistGradedCard(card) {
-    const store = app._srsStore || srsLoad();
-    if (!store.cards.includes(card)) {
-      const idx = store.cards.findIndex(c => c.id === card.id);
-      if (idx >= 0) store.cards[idx] = card; else store.cards.push(card);
-    }
-    return srsSaveStore(store);   /* v250.36 RV: 保存の成否を返す */
+    const wait = srsUnsaved(), ok = srsCommit(wait.map(r => r.card).filter(c => c.id !== card.id).concat([card]));
+    if (ok) wait.forEach(r => { r.persisted = true; });
+    return ok;   /* v250.36 RV: 保存の成否を返す */
+  }
+  function srsSessEnd() {   /* 復習の 1 回を終える。保存できていない採点は、もう一度だけ書いてみて、だめなら次に書ける時まで持つ */
+    const w = srsUnsaved(); if (w.length && !srsPersistGradedCard(w[0].card)) return;
+    app._srsSess = null; app._srsStore = null; app._srsQueue = null;
+  }
+  function srsDrop(id) {   /* 解けない形の札を外す（端末の最新の記録から） */
+    const s = srsLoad(), mem = app._srsStore; s.cards = s.cards.filter(c => c.id !== id);
+    if (mem) mem.cards = mem.cards.filter(c => c.id !== id);
+    return srsSaveStore(s);
   }
   /* v250.36 RV: 復習の 1 回（セッション）。出題・判定・自己申告・未回答・読めない札を分けて数え、札ごとに採点を 1 回だけにする（srsGrade の間隔の計算は変えない） */
   /* v250.42 LG: 採点の 1 つの口。ok は true・false・"soft"（学習ハブの稽古で最善ではないが確かな手: 失敗に数えず、明日もう一度） */
@@ -14697,13 +14723,22 @@ if (typeof document !== "undefined") (() => {
     if (ok === "soft") { card.reps = (card.reps || 0) + 1; card.last = today(); card.due = addDays(today(), 1); return; }
     srsGrade(card, !!ok);
   }
-  function srsFinishCard(card, ok, kind) {
-    const s = app._srsSess;
-    if (!s || !s.planned.includes(card.id)) { srsApplyGrade(card, ok); return srsPersistGradedCard(card); }   /* 今回の復習の外（前の動きのまま） */
-    if (s.results[card.id] && s.results[card.id].status === "graded") return s.results[card.id].persisted;   /* 2 回目は採点しない */
+  /** v250.58 SR: 戻り値は 保存できた true・できない false・別の画面で採点が済んでいて何もしなかった "elsewhere"。
+   * verdict は公開の情報での区分（dgGrade）。at は札を出した時の採点回数（reps）で、それより進んでいれば、その間に採点が済んでいる
+   * @param {any} card @param {any} ok @param {string} kind @param {string|null} [verdict] @param {number} [at] */
+  function srsFinishCard(card, ok, kind, verdict, at) {
+    const s = app._srsSess, inS = !!s && s.planned.includes(card.id), was = inS ? s.results[card.id] : null, from = at == null ? card.reps || 0 : at;
+    if (was && was.status === "graded" && (at == null || at < was.reps)) { if (!was.persisted) srsPersistGradedCard(was.card); return was.persisted; }   /* 2 回目は採点しない（保存だけやり直す）。次の期日に出し直した札は採点する */
+    const cur = srsLoad().cards.find(c => c.id === card.id);
+    if (cur && (cur.reps || 0) > from) {   /* この札を出した後に、別の画面で採点が済んでいる。重ねて数えず、済んだ方に合わせる */
+      Object.assign(card, cur); if (inS) s.results[card.id] = {kind: kind, status: "elsewhere"};
+      return "elsewhere";
+    }
+    if (cur && (cur.reps || 0) === from) Object.assign(card, cur);
     srsApplyGrade(card, ok);
+    if (verdict) { card.gv = DG_V; card.gr = verdict; } else { delete card.gv; delete card.gr; }   /* 採点の決まりの版と、最後の区分 */
     const persisted = srsPersistGradedCard(card);
-    s.results[card.id] = {kind: kind, status: "graded", ok: ok === true, soft: ok === "soft", due: card.due, persisted: !!persisted};
+    if (inS) s.results[card.id] = {kind: kind, status: "graded", ok: ok === true, soft: ok === "soft", due: card.due, reps: card.reps, persisted: !!persisted, card: card};
     return persisted;
   }
   function srsSessMark(card, status) {
@@ -14729,22 +14764,17 @@ if (typeof document !== "undefined") (() => {
             upto, moves: rec.moves.slice(0, upto).map(m => ({seat: m.seat, action: m.action ? {...m.action} : m.action})),
             ...(Array.isArray(rec.goshiHolders) && rec.goshiHolders.length ? {goshiHolders: rec.goshiHolders.slice()} : {})};   
   }
+  /* v250.58 SR: 札を足す 2 つは、足した "added"・もう在る "dup"・保存できない false を返す */
   function srsAddPuzzle(payload, band, stage) {
-    
-    
-    
-    
-    const s = srsLoad();
-    s.cards.push({id: srsNewId(), kind: "puzzle", payload, band: band || null, stage: stage || null,
-                  ease: 0, due: addDays(today(), SRS_STEPS[0]), reps: 0, lapses: 0, last: today()});
-    srsSaveStore(s);
+    const sig = bkPosSig(payload), s = srsLoad();
+    if (sig && s.cards.some(c => c.kind === "puzzle" && bkPosSig(c.payload) === sig)) return "dup";
+    return srsCommit([{id: srsNewId(), kind: "puzzle", payload, band: band || null, stage: stage || null,
+                  ease: 0, due: addDays(today(), SRS_STEPS[0]), reps: 0, lapses: 0, last: today()}]) ? "added" : false;
   }
   
   function srsAddJoseki(key) {
-    const s = srsLoad();
-    if (s.cards.some(c => c.kind === "joseki" && c.payload && c.payload.key === key)) return;
-    s.cards.push({id: srsNewId(), kind: "joseki", payload: {key}, ease: 0, due: addDays(today(), SRS_STEPS[0]), reps: 0, lapses: 0, last: today()});
-    srsSaveStore(s);
+    if (srsLoad().cards.some(c => c.kind === "joseki" && c.payload && c.payload.key === key)) return "dup";
+    return srsCommit([{id: srsNewId(), kind: "joseki", payload: {key}, ease: 0, due: addDays(today(), SRS_STEPS[0]), reps: 0, lapses: 0, last: today()}]) ? "added" : false;
   }
    
 
@@ -21845,17 +21875,21 @@ if (typeof document !== "undefined") (() => {
         d.pendingOutcome = true;
         log("有段は上がり切りで判定します — 読みどおり最後まで打ち切ってください", false, "ai-note");
       } else {
-        const hit = a.type === d.move.type && (a.koma || null) === (d.move.koma || null);
+        /* v250.58 DG: 参考手と違っても、見えている情報だけで同じ点の上がりが約束される手は正解。詰めと復習の目当ては「確実に上がる」なので、点の低い確実な手も正解 */
+        const dg = dgGrade({move: d.move, ev: lhEvalFor(app.st, seat, null, {move: d.move})}, a), same = dg.verdict === "exact";
+        d.verdict = dg.verdict;
+        const hit = same || dg.verdict === "equivalent_alt" || (!!d.isPuzzle && dg.verdict === "lower_pts_win");
         if (hit) {
           if (d.srcMv) d.srcMv.drillResult = "克服";
           if (d.isPuzzle) {
             if (!d.srsCard && !d.hintLv) app.puzzleStats.solved++;   /* v250.39 KF: ヒントありは自力の数に入れない */
-            if (d.srsCard) srsFinishCard(d.srsCard, true, "puzzle");   /* v250.36 RV */
+            if (d.srsCard) srsFinishCard(d.srsCard, dgSrs(dg.verdict, "win_certain"), "puzzle", dg.verdict, d.srsAt);   /* v250.36 RV */
             else if (d.srsPayload) srsAddPuzzle(d.srsPayload, d.band, d.stage);   
           }
           d.pendingOutcome = false;
           d.solved = true;
-          log(d.isPuzzle ? (d.hintLv ? "✓ ヒントありで達成 — 参考手と一致" : "✓ 正解 — Solverの読み筋と一致") : "✓ 克服 — Solverの読み筋と一致", true);
+          const alt = same ? "" : dg.verdict === "equivalent_alt" ? "参考手と同じ点で確実に上がれる手です" : "確実に上がれる手です（" + dg.score + "点。いちばん高い手なら " + dg.best + "点）";
+          log(d.isPuzzle ? (d.hintLv ? "✓ ヒントありで達成 — " + (alt || "参考手と一致") : "✓ 正解 — " + (alt || "Solverの読み筋と一致")) : "✓ 克服 — " + (alt || "Solverの読み筋と一致"), true);
           bannerVerdict(d.isPuzzle ? (d.hintLv ? "✓ ヒントありで達成" : "✓ 正解") : "✓ 克服");
         } else {
           d.pendingOutcome = true;
@@ -24003,7 +24037,11 @@ if (typeof document !== "undefined") (() => {
       if (d.srcMv) d.srcMv.drillResult = ok ? "別解上がり" : "未克服";
       if (d.isPuzzle) {
         if (ok && !d.srsCard && !d.hintLv) app.puzzleStats.solved++;   /* v250.39 KF */
-        if (d.srsCard) srsFinishCard(d.srsCard, ok, "puzzle");   /* v250.36 RV */
+        if (d.srsCard) {   /* v250.58 DG */
+          const g = !d.verdict ? ok : dgSrs(d.verdict, d.band === "adv" ? "finish" : "win_certain", ok);
+          srsFinishCard(d.srsCard, g, "puzzle", d.verdict, d.srsAt);
+          if (g === "soft") verdict += ok ? "。最初の手は確実とまでは言えないので、明日もう一度出します（失敗には数えません）" : "。最初の手の良し悪しは確かめられないので、失敗には数えず明日もう一度出します";
+        }   /* v250.36 RV */
         else if (d.srsPayload && ok) srsAddPuzzle(d.srsPayload, d.band, d.stage);   
       }
       log(`判定: ${verdict}`, true);
@@ -29916,7 +29954,11 @@ if (typeof document !== "undefined") (() => {
     else if (!best && rest.length && out.length < 3) { used.add(rest[0]); out.push({i: rest[0], kind: "lens", proof: 0, cmp: null}); }
     if (out.length < 3) { const p = rest.find(i => !used.has(i) && rvPartnerCtx(rec, me, i)); if (p != null) { used.add(p); out.push({i: p, kind: "partner", proof: 0, cmp: null}); } }
     out.sort((a, b) => a.i - b.i);
-    out.forEach(q => { q.id = "q" + q.i; q.mv = rec.moves[q.i]; q.choices = rvChoices(rec, q.i, q.mv); });
+    out.forEach(q => { q.id = "q" + q.i; q.mv = rec.moves[q.i]; q.choices = rvChoices(rec, q.i, q.mv);
+      if (q.kind === "solver") try {   /* v250.58 DG: 3 つ目の手も、同じ点で確実に上がれるなら正解 */
+        const c = q.choices.find(x => x.tag === "alt"), st = c && rebuildOk(rec, q.i), mv = {type: q.mv.cf.type, koma: q.mv.cf.koma || null};
+        q.altOk = !!st && dgGrade({move: mv, ev: lhEvalFor(st, st.actor, null, {move: mv})}, c.a).verdict === "equivalent_alt";
+      } catch { /* 分からない時は前のまま */ } });
     return out;
   }
   function rvInit(rec, idx) {
@@ -30044,16 +30086,13 @@ if (typeof document !== "undefined") (() => {
     const S = app._rvState, rec = S.rec, mv = q.mv;
     try {
       if (q.kind === "solver") {
-        const pl = srsSlim(rec, q.i), sig = JSON.stringify([pl.initialHands, pl.moves]);
-        const dup = srsLoad().cards.some(c => c.kind === "puzzle" && c.payload && c.payload.upto === q.i && JSON.stringify([c.payload.initialHands, c.payload.moves]) === sig);
-        if (!dup) srsAddPuzzle(pl, null, null);
-        app._lhDirty = true; return "「" + reviewLessonConcept(mv) + "」を間隔復習の一覧に" + (dup ? "記録済みです。" : "記録しました。");
+        const r = srsAddPuzzle(srsSlim(rec, q.i), null, null);
+        app._lhDirty = true; return "「" + reviewLessonConcept(mv) + "」を間隔復習の一覧に" + (r === "dup" ? "記録済みです。" : r ? "記録しました。" : "記録できませんでした（端末に保存できません）。");
       }
       const key = josekiFromWhy(mv.cf.why || "");
       if (key && JOSEKI[key] && S.answers[q.id] !== "ai") {
-        const dup = srsLoad().cards.some(c => c.kind === "joseki" && c.payload && c.payload.key === key);
-        if (!dup) srsAddJoseki(key);
-        app._lhDirty = true; return "定石「" + JOSEKI[key].name + "」を間隔復習の一覧に" + (dup ? "記録済みです。" : "記録しました。");
+        const r = srsAddJoseki(key);
+        app._lhDirty = true; return "定石「" + JOSEKI[key].name + "」を間隔復習の一覧に" + (r === "dup" ? "記録済みです。" : r ? "記録しました。" : "記録できませんでした（端末に保存できません）。");
       }
     } catch { /* 記録できなくても続ける */ }
     return "";
@@ -30072,7 +30111,7 @@ if (typeof document !== "undefined") (() => {
     const qs = S.challenges, n = qs.length;
     if (!n) { host.appendChild(rvEl("p", "rv-line", "課題なし（✓）— この局は、AI と分かれた自分の手がありませんでした。")); const b = rvBtn("btn primary", "詳細ラボで棋譜の全部を見る", () => rvGo(3, {focus: true})); b.id = "rv2-lab"; host.appendChild(b); return; }
     if (S.qIndex >= n) {
-      const okN = qs.filter(q => S.answers[q.id] === "ai").length, card = rvEl("div", "rv-done");
+      const okN = qs.filter(q => S.answers[q.id] === "ai" || (S.answers[q.id] === "alt" && q.altOk)).length, card = rvEl("div", "rv-done");
       card.appendChild(rvEl("b", "rv-done-t", "最善一致：" + okN + " / " + n + "問"));
       card.appendChild(rvEl("span", "rv-done-s", "おつかれさまでした。記録した札は「学ぶ・稽古」で、時期が来たら出ます。"));
       const row = rvEl("div", "rv-cta");
@@ -30096,8 +30135,8 @@ if (typeof document !== "undefined") (() => {
     host.appendChild(box);
     const live = rvEl("div", "rv2-fb"); live.id = "rv2-fb"; live.setAttribute("aria-live", "polite"); live.tabIndex = -1; host.appendChild(live);
     if (ans == null) return;
-    const good = ans === "ai";
-    live.appendChild(rvEl("b", "rv2-res " + (good ? "ok" : "ng"), good ? "✓ ナイス判断！AI と同じ手です" : "△ 惜しい！実戦情報での AI の手は「" + reviewLessonMoveText(mv.cf) + "」"));
+    const eq = ans === "alt" && !!q.altOk, good = ans === "ai" || eq;
+    live.appendChild(rvEl("b", "rv2-res " + (good ? "ok" : "ng"), eq ? "✓ 正解です。AI の手「" + reviewLessonMoveText(mv.cf) + "」と同じ点で、確実に上がれます" : good ? "✓ ナイス判断！AI と同じ手です" : "△ 惜しい！実戦情報での AI の手は「" + reviewLessonMoveText(mv.cf) + "」"));
     { const r = q.cmp, m = r && r.pts && typeof r.pts.m === "number" && r.n ? r.pts.m : null;
       if (m != null) live.appendChild(rvEl("p", "rv2-cmp", "実戦の手「" + reviewLessonMoveText(mv.action) + "」と比べて、AI の手は平均 " + (m >= 0 ? "+" : "−") + Math.abs(m).toFixed(1) + " 点" + (r.status === "ok" ? "" : "（差は小さく、はっきりしません）") + "。見えない手駒を " + r.n + " 通り置いて測りました。")); }
     { const p = rvEl("p", "rv2-why"); p.appendChild(rvEl("span", "rvlf", "実戦情報レンズ：")); p.appendChild(document.createTextNode(termPlain(mv.cf.why || (q.proof > 0 ? "この手順なら上がりまでの道筋を保てます" : "その時点で見えていた情報では、この手の期待が上でした")) + (q.proof > 0 ? "（" + q.proof + " 点の上がり筋）" : ""))); live.appendChild(p); }
@@ -30966,6 +31005,7 @@ if (typeof document !== "undefined") (() => {
     app.daily = null;   
     dupStop();   /* v244.1 DP: 固定の卓・基準卓・振り返り用の基準の rec を消す */
     
+    srsSessEnd();   /* v250.58 SR: 途中でやめた復習を残さない */
     if ((_tutBackup && _tutBackup.kind === "qs") || (app.tutorial && qsIsKey(app.tutorial.key))) { exitQuickStart({silent: true}); updateTutorialPanel(); }
     else if (app.tutorial || _tutBackup) { exitTutorial(true); updateTutorialPanel(); }
     restoreSeatSwap();
@@ -33287,7 +33327,8 @@ if (typeof document !== "undefined") (() => {
     else if (c.kind === "puzzle") payload = bkPos(c.payload, c.payload && c.payload.upto);
     if (!payload) return null;
     return {id: c.id, kind: c.kind, payload, ...(c.kind === "puzzle" ? {band: ["basic", "mid", "adv"].includes(c.band) ? c.band : null, stage: Number.isSafeInteger(c.stage) && c.stage > 0 && c.stage < 100 ? c.stage : null} : {}),
-      ease: bkInt(c.ease, SRS_STEPS.length - 1), due: c.due, reps: bkInt(c.reps, 1000000), lapses: bkInt(c.lapses, 1000000), last: dactDateOk(c.last) ? c.last : null};
+      ease: bkInt(c.ease, SRS_STEPS.length - 1), due: c.due, reps: bkInt(c.reps, 1000000), lapses: bkInt(c.lapses, 1000000), last: dactDateOk(c.last) ? c.last : null,
+      ...(Number.isSafeInteger(c.gv) && c.gv > 0 && c.gv < 100 && DG_VERDICTS.includes(c.gr) ? {gv: c.gv, gr: c.gr} : {})};
   }
   function bkPin(p) {
     if (!bkObj(p) || !bkId(p.id) || !dactDateOk(p.at)) return null;
@@ -33921,14 +33962,14 @@ if (typeof document !== "undefined") (() => {
   
   
   function srsReviewStart(exclude) {
+    srsSessEnd();
+    const store = srsLoad(), ex = Array.isArray(exclude) ? exclude : [];
+    srsReviewRun(store, srsDue(store).filter(c => !ex.includes(c.id)).slice(0, 5), ex);
+  }
+  function srsReviewRun(store, queue, ex) {   /* v250.58 SR: 選んだ札を復習の 1 回として出す（学習ハブの「今すぐ解く」も同じ口） */
     closeModal();
-    const store = srsLoad();
-    app._srsStore = store;
-    const ex = Array.isArray(exclude) ? exclude : [];
-    app._srsQueue = srsDue(store).filter(c => !ex.includes(c.id)).slice(0, 5);
-    app._srsReviewedCount = 0;
-    app._srsPrunedCount = 0;   
-    app._srsSess = {id: (app._srsSessSeq = (app._srsSessSeq || 0) + 1), planned: app._srsQueue.map(c => c.id), shown: 0, results: {}, done: ex.slice()};   /* v250.36 RV */
+    app._srsStore = store; app._srsQueue = queue; app._srsReviewedCount = 0; app._srsPrunedCount = 0;
+    app._srsSess = {id: (app._srsSessSeq = (app._srsSessSeq || 0) + 1), planned: queue.map(c => c.id), shown: 0, results: {}, done: ex.slice()};   /* v250.36 RV */
     srsReviewNext();
   }
   
@@ -33948,6 +33989,9 @@ if (typeof document !== "undefined") (() => {
     if (gp.length) li.push("詰め: 参考手一致・上がり判定を満たした " + gp.filter(r => r.ok).length + "/" + gp.length + "件");
     if (gj.length) li.push("定石: 思い出せた " + gj.filter(r => r.ok).length + "/" + gj.length + "件（自己申告）");
     if (!gp.length && !gj.length) li.push(s.planned.length ? "判定なし" : "復習できる問題はありませんでした");
+    { const sf = gp.filter(r => r.soft).length, el = R.filter(r => r.status === "elsewhere").length;   /* v250.58 */
+      if (sf) li.push("確実とは言えない手や、点の低い手だった札 " + sf + "件（失敗には数えず、明日もう一度）");
+      if (el) li.push("別の画面で採点が済んでいた札 " + el + "件（重ねて数えていません）"); }
     if (skipped) li.push("未回答 " + skipped + "件（期日のまま・採点していません）");
     if (invalid || pruned) li.push("読み込めない札 " + invalid + "件" + (pruned ? "（うち解けない形になっていた " + pruned + "件を取り除きました）" : ""));
     const dues = R.filter(r => r.status === "graded" && r.persisted && r.due).map(r => r.due).sort();
@@ -33966,7 +34010,7 @@ if (typeof document !== "undefined") (() => {
     if (b) b.addEventListener("click", () => { end(); closeModal(); stopToSetup(); });
     const rb = m.querySelector("#srs-retry-save");
     if (rb) rb.addEventListener("click", () => {   /* 採点はし直さない（reps を増やさない）。保存だけもう一度 */
-      const ok = !!(app._srsStore && srsSaveStore(app._srsStore));
+      const ok = srsCommit(srsUnsaved().map(r => r.card));   /* v250.58 SR */
       if (ok) R.forEach(r => { if (r.status === "graded") r.persisted = true; });
       toast(ok ? "保存しました" : "まだ保存できません（空き容量などを確かめてください）");
       if (ok) srsReviewShowDone();
@@ -33998,29 +34042,9 @@ if (typeof document !== "undefined") (() => {
   
   
   function srsReviewPuzzle(card) {
-    let st;
-    try { st = rebuildState(card.payload, card.payload.upto); } catch (e) { srsSessMark(card, "invalid"); srsReviewNext(); return; }
-    if (!st || !rebuildOk(card.payload, card.payload.upto)) { srsSessMark(card, "invalid"); srsReviewNext(); return; }   /* v250.36 RV */
-    let probe = null;
-    if (card.band === "adv" && card.stage === 1) {
-      const foes = G.SEATS.filter(s => G.team(s) !== G.team(st.actor));
-      const unseenEnemy = {};
-      for (const f of foes) for (const km of st.hands[f]) unseenEnemy[km] = (unseenEnemy[km] || 0) + 1;
-      probe = G.puzzleTruthProbe(st, st.actor, unseenEnemy);
-    } else {
-      probe = G.freshSolverProbe(st, st.actor, false);
-    }
-    if (!probe) {
-      
-      
-      
-      
-      if (!card.band) {
-        const s = app._srsStore || srsLoad();
-        s.cards = s.cards.filter(c => c.id !== card.id);
-        srsSaveStore(s);
-        app._srsPrunedCount = (app._srsPrunedCount || 0) + 1;
-      }
+    const probe = dgProblem(card);   /* v250.58 DG: 学習ハブの稽古と同じ確かめ方 */
+    if (probe.status !== "ok") {   /* 出題できない札は採点しない（失敗に数えない）。自分の局から作った札で、読み切りが無くなった物だけ外す */
+      if (probe.reason === "unsolved" && !card.band) { srsDrop(card.id); app._srsPrunedCount = (app._srsPrunedCount || 0) + 1; }
       srsSessMark(card, "invalid");   /* v250.36 RV */
       srsReviewNext();
       return;
@@ -34035,7 +34059,7 @@ if (typeof document !== "undefined") (() => {
     
     startPractice(card.payload, card.payload.upto,
       {srcMv: null, move: probe.move, why: probe.why, judged: false, isPuzzle: true,
-       band: card.band || null, stage: card.stage || null, srsCard: card},
+       band: card.band || null, stage: card.stage || null, srsCard: card, srsAt: card.reps || 0},
       (card.band === "adv" && card.stage === 1 ? "復習 — 推測を含む終盤練習" : "復習 — この局面、確実に上がれます") + (app._srsSess ? "（" + srsSessProgress() + "）" : ""));   /* v250.36 RV */
   }
   
@@ -34051,9 +34075,9 @@ if (typeof document !== "undefined") (() => {
     
     
     { const tryBtn = row.querySelector("#jk-try"); if (tryBtn) tryBtn.style.display = "none"; }
-    const grade = (ok) => {
+    const at = card.reps || 0, grade = (ok) => {
       _modalOnClose = null;   
-      srsFinishCard(card, ok, "joseki");   /* v250.36 RV: 1 回だけ */
+      srsFinishCard(card, ok, "joseki", null, at);   /* v250.36 RV: 1 回だけ */
       closeModal();
       srsReviewNext();
     };
@@ -34075,7 +34099,7 @@ if (typeof document !== "undefined") (() => {
     _modalOnClose = () => {
       const remain = 1 + (app._srsQueue ? app._srsQueue.length : 0);   
       app._srsQueue = null;
-      srsSessMark(card, "skipped"); app._srsSess = null;   /* v250.36 RV: 未回答は採点しない */
+      srsSessMark(card, "skipped"); srsSessEnd();   /* v250.36 RV: 未回答は採点しない */
       status("採点せずに閉じました。あと" + remain + "問は期日のままです。");
     };
   }
@@ -34236,17 +34260,39 @@ if (typeof document !== "undefined") (() => {
     return {t: "読み切りの局面" + (up != null ? "（第" + (up + 1) + "手）" : ""), concept: "endgame", sub: c.band ? "詰めごいた" : "対局の振り返りから"};
   }
   function lhDueLabel(c) { const t = today(); if (c.due > t) return "あと " + daysBetween(t, c.due) + " 日"; const d = daysBetween(c.due, t); return d > 0 ? d + " 日超過" : "今日"; }
-  function lhProbe(card) {   /* 札の局面と正しい 1 手（今の復習と同じ調べ方）。解けない形なら null */
+  /* v250.58 DG: 採点の 1 つの口（移行 1B）。問題を確かめる dgProblem・最初の 1 手を区分する dgGrade・区分を復習の記録に写す dgSrs。
+     区分: exact 参考手と同じ／equivalent_alt 同じ最高点で確実に上がれる別の手／lower_pts_win 確実に上がれるが点が低い／miss 確実とは示せない／unverified 確かめられない／（問題が解けない時は invalid_problem）。
+     目当て: max_points いちばん高い点の 1 手（学習ハブの稽古）／win_certain 確実に上がる（復習・詰めごいたの入門と中級）／finish 最後まで打って上がる（有段）。
+     情報: public その席に見えている物だけ／deal この出題の配り（相手の手駒）を使って確かめた物（有段の一部） */
+  function dgProblem(card) {
+    const bad = reason => ({status: "invalid_problem", reason});
     try {
-      const st = rebuildState(card.payload, card.payload.upto); if (!st) return null;
+      const pl = card && card.payload; if (!pl || !Number.isInteger(pl.upto)) return bad("payload");
+      const st = rebuildOk(pl, pl.upto); if (!st) return bad("replay"); if (st.phase === "over") return bad("unsolved");
       let probe, un = null;
       if (card.band === "adv" && card.stage === 1) { un = {}; for (const f of G.SEATS.filter(s => G.team(s) !== G.team(st.actor))) for (const km of st.hands[f]) un[km] = (un[km] || 0) + 1; probe = G.puzzleTruthProbe(st, st.actor, un); }
       else probe = G.freshSolverProbe(st, st.actor, false);
-      if (!probe || !probe.move) return null;
+      if (!probe || !probe.move) return bad("unsolved");
       const move = {type: probe.move.type, koma: probe.move.koma || null};
-      return {st, move, why: probe.why || "", score: probe.score, ev: lhEvalFor(st, st.actor, un, {move, score: probe.score})};
-    } catch { return null; }
+      return {status: "ok", info: un ? "deal" : "public", st, move, why: probe.why || "", score: probe.score, ev: lhEvalFor(st, st.actor, un, {move, score: probe.score})};
+    } catch { return bad("error"); }
   }
+  function dgGrade(p, a) {
+    const c = lhMoveClass(p.ev, p.move, a), m = p.ev && p.ev.moves.find(x => x.type === a.type && (x.koma || null) === (a.koma || null));
+    const verdict = c === "best" ? (a.type === p.move.type && (a.koma || null) === (p.move.koma || null) ? "exact" : "equivalent_alt") : c === "lower" ? "lower_pts_win" : c === "unproven" ? "miss" : "unverified";
+    return {verdict, cls: c, score: m && m.sure ? m.score : null, best: p.ev ? p.ev.best : null};
+  }
+  /** 復習の記録: true 次の間隔へ・"soft" 失敗に数えず明日・false 失敗・null まだ決めない／記録しない。won は最後まで打った結果（まだなら渡さない）
+   * @param {string} verdict @param {string} goal @param {boolean} [won] @returns {any} */
+  function dgSrs(verdict, goal, won) {
+    if (verdict === "invalid_problem") return null;
+    if (goal === "finish") return won == null ? null : won;
+    if (verdict === "exact" || verdict === "equivalent_alt") return true;
+    if (goal === "max_points") return verdict === "lower_pts_win" ? "soft" : verdict === "miss" ? false : null;
+    if (verdict === "lower_pts_win") return true;
+    return won == null ? null : won || verdict === "unverified" ? "soft" : false;   /* 確実とは言えない手で上がれた時は、間隔を伸ばさず失敗にも数えない */
+  }
+  function lhProbe(card) { const p = dgProblem(card); return p.status === "ok" ? p : null; }   /* 札の局面と正しい 1 手。解けない形なら null */
   /* v250.11 GR G02: 候補手ごとに「この席の見えている情報で確実に上がれる最高点」を求め、正解を集合にする（エンジンは変えない。Fable 5.2 の設計・案 A） */
   function lhSureEval(st, seat, unseenEnemy) {
     if (!st || st.actor !== seat || st.phase === "over") return null;
@@ -34332,12 +34378,13 @@ if (typeof document !== "undefined") (() => {
     const h = rvHash(String(card.id || "").length * 131 + (card.payload.upto | 0), card.reps | 0), pick = rest.find(a => a.type === "pass") || rest[h % Math.max(1, rest.length)];
     if (pick) opts.push(pick); const r2 = rest.filter(a => a !== pick); if (r2.length) opts.push(r2[(h >>> 5) % r2.length]);
     if (p.ev && opts.every(a => lhMoveClass(p.ev, p.move, a) === "best")) { const w = rest.find(a => lhMoveClass(p.ev, p.move, a) !== "best"); if (w) opts[opts.length - 1] = w; }
-    const k = h % opts.length; L.drill = {card, st: p.st, move: p.move, why: p.why, score: p.score, ev: p.ev || null, opts: opts.slice(k).concat(opts.slice(0, k)), ans: null, ok: null, cls: null}; L.tab = "today"; renderLearningHub();
+    const k = h % opts.length; L.drill = {card, at: card.reps || 0, st: p.st, info: p.info, move: p.move, why: p.why, score: p.score, ev: p.ev || null, opts: opts.slice(k).concat(opts.slice(0, k)), ans: null, ok: null, cls: null}; L.tab = "today"; renderLearningHub();
     const f = /** @type {any} */ (document.querySelector("#lh-drill .lh-ch")); if (f) f.focus(); }
-  function lhDrillAnswer(i) { const L = app._lh, d = L && L.drill; if (!d || d.ans != null) return; const a = d.opts[i]; d.ans = i; d.cls = lhMoveClass(d.ev, d.move, a); d.ok = d.cls === "best";
-    if (d.cls !== "unknown") try {   /* v250.42 LG: 復習と同じ口（srsFinishCard）。開いている復習の入れ物に書き、採点は 1 回だけ */
-      const store = app._srsStore || srsLoad(), c = store.cards.find(x => x.id === d.card.id);
-      if (c) { d.saved = srsFinishCard(c, d.cls === "best" ? true : d.cls === "lower" ? "soft" : false, c.kind === "joseki" ? "joseki" : "puzzle"); d.card = c; }
+  function lhDrillAnswer(i) { const L = app._lh, d = L && L.drill; if (!d || d.ans != null) return; const a = d.opts[i]; d.ans = i; { const g = dgGrade(d, a); d.cls = g.cls; d.verdict = g.verdict; } d.ok = d.cls === "best";
+    const grade = dgSrs(d.verdict, "max_points");
+    if (grade !== null) try {   /* v250.42 LG: 復習と同じ口（srsFinishCard）。開いている復習の入れ物に書き、採点は 1 回だけ */
+      const has = s => s && s.cards.find(x => x.id === d.card.id), c = has(srsLoad()) || has(app._srsStore);   /* v250.58 SR: 端末の最新の札を採点する */
+      if (c) { d.saved = srsFinishCard(c, grade, c.kind === "joseki" ? "joseki" : "puzzle", d.info === "deal" ? null : d.verdict, d.at); d.card = c; }
     } catch { /* 保存できなくても続ける */ }
     try { renderKeikoPanel(); } catch { /* 続ける */ }
     renderLearningHub(); const f = $("lh-fb"); if (f) f.focus(); }
@@ -34355,7 +34402,8 @@ if (typeof document !== "undefined") (() => {
       (st.board[s] || []).forEach(e => { if (e.def) { if (e.def.type === "bury" && s !== me) { const x = rvEl("span", "lh-fd", "伏"); x.setAttribute("role", "img"); x.setAttribute("aria-label", "伏せ駒"); row.appendChild(x); } else row.appendChild(komaEl(e.def.koma, "mini")); } if (e.atk) row.appendChild(komaEl(e.atk, "mini")); });
       if (!row.childNodes.length) row.appendChild(rvEl("span", "lh-v", "まだ出していません")); r.appendChild(row); bd.appendChild(r); });
     box.appendChild(bd);
-    box.appendChild(rvEl("p", "rv2-q", "この局面は、確実に上がれます。いちばん高い点で上がれる最初の 1 手は？"));
+    const deal = d.info === "deal";   /* v250.58 DG: 相手の手駒を使って確かめた問題は、公開の情報だけで確実とは言わない */
+    box.appendChild(rvEl("p", "rv2-q", deal ? "推測を含む終盤練習です（この出題の配りで上がりを確かめました）。いちばん高い点で上がれる最初の 1 手は？" : "この局面は、確実に上がれます。いちばん高い点で上がれる最初の 1 手は？"));
     const cls = a => lhMoveClass(d.ev, d.move, a), val = a => { const m = d.ev && d.ev.moves.find(x => x.type === a.type && (x.koma || null) === (a.koma || null)); return m && m.sure ? m.score : null; };
     const ch = rvEl("div", "rv2-choices"); ch.setAttribute("role", "group"); ch.setAttribute("aria-label", "手を選ぶ");
     d.opts.forEach((a, i) => { const b = rvBtn("btn rv2-ch lh-ch", null, () => lhDrillAnswer(i)); b.appendChild(rvEl("b", "", reviewLessonMoveText(a))); b.appendChild(rvEl("span", "rv2-hint", rvActHint(a)));
@@ -34371,8 +34419,9 @@ if (typeof document !== "undefined") (() => {
         : c === "unproven" ? "△ 惜しい！この手は、確実に上がれるとは読み切れません。確実な手は「" + reviewLessonMoveText(d.move) + "」"
         : "― この手は判定できませんでした。確実と分かっている手は「" + reviewLessonMoveText(d.move) + "」";
       fb.appendChild(rvEl("b", "rv2-res " + (c === "best" ? "ok" : "ng"), head));
-      if (d.why) fb.appendChild(rvEl("p", "rv2-why", termPlain(d.why)));
-      { const n = daysBetween(today(), d.card.due); fb.appendChild(rvEl("p", "rv2-srs", d.saved === false ? "この結果は端末に保存できませんでした（前の記録は残っています）。" : c === "best" ? "次は " + n + " 日後に出します。" : c === "lower" ? "失敗には数えません。明日もう一度出します。" : c === "unproven" ? "明日もう一度出します。" : "記録は変えていません。「復習」から、結末まで打って確かめられます。")); }
+      if (deal) fb.appendChild(rvEl("p", "rv2-why", "相手の手駒を知った上で確かめた手です。見えている情報だけからの保証ではありません。"));
+      else if (d.why) fb.appendChild(rvEl("p", "rv2-why", termPlain(d.why)));
+      { const n = daysBetween(today(), d.card.due); fb.appendChild(rvEl("p", "rv2-srs", d.saved === "elsewhere" ? "この札は別の画面で採点が済んでいます。重ねて数えていません。" : d.saved === false ? "この結果は端末に保存できませんでした（前の記録は残っています）。" : c === "best" ? "次は " + n + " 日後に出します。" : c === "lower" ? "失敗には数えません。明日もう一度出します。" : c === "unproven" ? "明日もう一度出します。" : "記録は変えていません。「復習」から、結末まで打って確かめられます。")); }
       const row = rvEl("div", "rv-cta"), more = lhDue().filter(x => x.id !== d.card.id && x.kind === "puzzle").find(x => lhDrillable(lhProbe(x)));
       if (more) { const b = rvBtn("btn primary", "次の 1 問", () => lhDrillStart(more, null)); b.id = "lh-drill-next"; row.appendChild(b); }
       { const b = rvBtn(more ? "btn" : "btn primary", "稽古を終える", () => { L.drill = null; renderLearningHub(); }); b.id = "lh-drill-end"; row.appendChild(b); }
@@ -34469,7 +34518,7 @@ if (typeof document !== "undefined") (() => {
     sec.appendChild(rvEl("h3", "lh-h", "間隔復習の一覧" + (L.filter ? "（" + CONCEPTS[L.filter] + " で絞り込み中）" : "")));
     if (!cards.length) sec.appendChild(rvEl("p", "lh-note", all ? "この分野の札はありません。もう一度押すと絞り込みを外せます。" : "札はまだありません。振り返りの分岐点や詰めごいたで、ここに入ります。"));
     cards.slice(0, 20).forEach(c => { const lb = lhCardLabel(c), it = rvEl("div", "lh-q" + (c.due <= t ? " due" : "")); it.appendChild(rvEl("b", "lh-q-t", lb.t)); it.appendChild(rvEl("span", "lh-q-s", (lb.concept ? CONCEPTS[lb.concept] + "・" : "") + lb.sub + "・" + lhDueLabel(c)));
-      if (c.due <= t) it.appendChild(rvBtn("btn small lh-q-go", "今すぐ解く", () => { const pr = c.kind === "puzzle" ? lhProbe(c) : null; if (pr && lhLegal(pr.st).length >= 2) lhDrillStart(c, pr); else lhGo(() => { const s = srsLoad(), x = s.cards.find(y => y.id === c.id); if (!x) return; app._srsStore = s; app._srsQueue = [x]; app._srsReviewedCount = 0; app._srsPrunedCount = 0; srsReviewNext(); }); }));
+      if (c.due <= t) it.appendChild(rvBtn("btn small lh-q-go", "今すぐ解く", () => { const pr = c.kind === "puzzle" ? lhProbe(c) : null; if (pr && lhLegal(pr.st).length >= 2) lhDrillStart(c, pr); else lhGo(() => { srsSessEnd(); const s = srsLoad(), x = s.cards.find(y => y.id === c.id); if (x) srsReviewRun(s, [x], []); }); }));
       sec.appendChild(it); });
     if (cards.length > 20) sec.appendChild(rvEl("p", "lh-note", "ほか " + (cards.length - 20) + " 件"));
     host.appendChild(sec);
@@ -35589,7 +35638,7 @@ if (typeof document !== "undefined") (() => {
     if (d.revealed || app.drill !== d) return;
     if (!pzOpen(d)) { tx.textContent = "解答は最初の手を選ぶ前か、終わった後に見られます。"; return; }
     d.revealed = true; d.judged = true; d.pendingOutcome = false;   /* 未回答で開いた: 学習に切り替え、後の手では採点しない */
-    if (d.srsCard) srsFinishCard(d.srsCard, false, "puzzle");   /* 「解答を見て復習」として 1 回だけ ok: false */
+    if (d.srsCard) srsFinishCard(d.srsCard, false, "puzzle", null, d.srsAt);   /* 「解答を見て復習」として 1 回だけ ok: false */
     tx.textContent = pzAnswerText(d) + "。この問題は解答を確認した学習として扱い、自力の正解には数えません（手は自動では打ちません）。";
     bannerVerdict("解答を確認（学習）");
     tsumeBarGuard();
@@ -35843,7 +35892,7 @@ if (typeof document !== "undefined") (() => {
       <div id="ts-list" class="ts-list"></div>
       <details class="ts-auto" id="ts-auto"><summary>自動で作る練習（入門・中級・有段）</summary>
       <p>入門・中級は Solver が上がりを確かめた局面を自動で作ります。有段の一部は、出題の配り（相手の手駒）を知った上で確かめた「推測を含む終盤練習」です。あなたの手番から、読み切って上がってください。最初の手の前ならヒント 2 段と解答を見られます（解答を見た問題は自力の正解に数えません）。</p>
-      <p class="note">正解判定はSolverの読み筋との一致。別の手を選んだ場合は結末（あなたが上がれたか）で判定します。</p>
+      <p class="note">確実に上がれる手なら正解です（参考手と違う手や、点の低い手も）。確実とは言えない手を選んだ時は、結末（あなたが上がれたか）で判定します。有段は、最後まで打って上がれたかで判定します。</p>
       <button class="btn pz" data-band="basic"><span><b>入門</b>　残り3〜4枚</span><span class="pzd">仕上げの短い読み — 詰めの感覚づくりに</span></button>
       <button class="btn pz" data-band="mid"><span><b>中級</b>　残り5枚</span><span class="pzd">攻める番からの読み切り — 取り尽くしの計算</span></button>
       <button class="btn pz" data-band="adv"><span><b>有段</b>　残り6枚</span><span class="pzd">受け・伏せ込みの長い読み — かかり・場から敵の手を推測する実戦終盤の型</span></button>
@@ -35901,6 +35950,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.58", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "復習と詰めごいたの採点をそろえ、復習の札が消える事があったのを直しました", p: [
+      "復習・詰めごいた・逃し復習で、参考手と違っても、同じ点で確実に上がれる手はその場で正解にします。復習と、詰めごいたの入門・中級は、点の低い手でも確実に上がれれば正解です。",
+      "復習で、確実とは言えない手を選んで上がれた時は、間隔を伸ばさず、明日もう一度出します（失敗には数えません）。",
+      "復習を途中でやめた後に新しく覚えた札や、別の画面で付けた採点が、次の採点で消える事がありました。いつも端末の最新の記録に重ねて保存するようにしました。",
+      "学習ハブの稽古で、相手の手駒を使って確かめた問題には、そう書くようにしました。"]},
     {v: "v250.57", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "共有リンクの確かめを厳しくし、AI の間とコーチの「一致」を公開の情報だけで決めるようにしました", p: [
       "局面の共有リンクは、開く前に枚数・手数・駒の名前を確かめます。細工したリンクで画面が固まる事がなくなります。",
       "「公開情報でテンポを調整」を、はじめからオンにしました。AI が考える間の長さから、手駒の手がかりが出ません。今までの設定も一度だけオンになります。前の「難所で長考」に戻す時は、調整の「表示と操作」でオフにしてください。",
