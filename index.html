@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-BFUr2e8FX425r98Uf6t9AzLAnc/3yhA2lv4J4CyNnFM=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-iKNVshTW6q3tha9tP1OnpVSpG1w/16l7GnEjuDRJVD8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3289,7 +3289,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.53 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.53</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.54 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.54</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-quick-find" aria-label="全機能（一覧と検索）を開く"><span aria-hidden="true">☰</span> 全機能</button><button type="button" class="setup-version" id="btn-home-adjust" aria-label="設定を開く（音・表示・助言）"><span aria-hidden="true">⚙</span> 設定</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -14987,6 +14987,17 @@ if (typeof document !== "undefined") (() => {
         w.onmessageerror = () => { diag.error++; if (++mErrs >= 2) broken = true; const j = job; kill(); if (j) fbGo(j, "messageerror"); };   /* v250.15 WF: 応答を受け取れない時も 5 秒待たない。続けて 2 回で作り直しをやめる */
       } catch (e) { broken = true; w = null; }
     }
+    function extra() {   /* v250.54 KW: 裏の分析（KA）用に、同じ中身の Worker を別に 1 つ作る。作れなければ null。対局の Worker（w・job）には触らない */
+      if (!ON || broken || typeof Worker !== "function") return null;
+      try {
+        if (!url) {
+          const s = Array.prototype.find.call(document.scripts, x => x.text.indexOf("const G = (() => {") >= 0 && x.text.indexOf("module.exports = G") >= 0);
+          if (!s) return null;
+          url = URL.createObjectURL(new Blob([s.text, SHIM], {type: "text/javascript"}));
+        }
+        return new Worker(url);
+      } catch { return null; }
+    }
     let lightNoted = false;
     let mErrs = 0;
     function light(st, seat) {   /* v250.15 WF SEC-04B: 規則だけの手（合法を確かめた物）か null */
@@ -15067,7 +15078,7 @@ if (typeof document !== "undefined") (() => {
       return "別の糸（Worker）・" + diag.ok + " 回・時間切れ " + diag.timeout + " 回・上限 " + (TMAX / 1000) + " 秒";
     }
     function cancel() { if (!job) return; diag.cancel++; kill(); }   /* v239.2 GC: 考え中の Worker を止める（次の手で作り直す） */
-    return {usable, decide, label, cancel, diag, legalNow, safeFallbackAction, snap: () => JSON.parse(JSON.stringify(Object.assign({broken, busy: !!job}, diag)))};
+    return {usable, decide, label, cancel, diag, legalNow, safeFallbackAction, extra, snap: () => JSON.parse(JSON.stringify(Object.assign({broken, busy: !!job}, diag)))};
   })();
   app._gw = GW;
   /* v244.1 DP・DW・DB: 非同期デュプリケートの基盤（設計書 Rev.4 第1部・A-1・A-2・第4部 便1）。
@@ -24268,12 +24279,20 @@ if (typeof document !== "undefined") (() => {
     let computedFresh = false;
     rec.moves.forEach((mv, i) => {
       if (!mv.human || mv.cf) return;
+      const c = coachAsk(rec, mv, i); if (!c) return;
+      if (c.forced) { mv.forced = true; return; }
+      mv.cf = c.cf || coachCf(mv, G.policyAction(c.st, mv.seat, c.opts));
+      computedFresh = true;
+    });
+    if (computedFresh) rec.cfv = 2;   
+  }
+  /* v250.54 KC: 1 手の分析の前半。読み切りで決まれば {cf}、選べない手なら {forced}、AI の 1 手が要るなら {st, opts}、見られない手は null。mv には書かない */
+  function coachAsk(rec, mv, i) {
       const st = rebuildOk(rec, i);
-      if (!st || st.phase === "over" || st.actor !== mv.seat) return;
+      if (!st || st.phase === "over" || st.actor !== mv.seat) return null;
       if (st.phase === "respond" && mv.action.type === "pass" &&
           !G.legalReceives(st.hands[mv.seat], st.pendingAttack).length) {
-        mv.forced = true;   
-        return;
+        return {forced: true};
       }
       const probe = G.freshSolverProbe(st, mv.seat);
       if (probe) {
@@ -24308,11 +24327,9 @@ if (typeof document !== "undefined") (() => {
             }
           } catch (e) {}
         }
-        mv.cf = {type: probe.move.type, koma: probe.move.koma, why: probe.why,
+        return {cf: {type: probe.move.type, koma: probe.move.koma, why: probe.why,
                  src: parUnverified ? "solverUnverified" : (probe.dom ? "solverDom" : "solver"),
-                 agree: exact || alt, alt: alt && !exact};
-        computedFresh = true;
-        return;
+                 agree: exact || alt, alt: alt && !exact}};
       }
       
       
@@ -24325,14 +24342,12 @@ if (typeof document !== "undefined") (() => {
       
       
       
-      const a = G.policyAction(st, mv.seat,
-        {mc: app.cfg.mc, solver: app.cfg.solver, mcDets: 96, mcSeed: rec.gameNo + 1,
-         attackMC: true, matchEq: true, dd: true, ddLimit: 16, ddDets: 16, wSample: true, danger: true});
+      return {st, opts: {mc: app.cfg.mc, solver: app.cfg.solver, mcDets: 96, mcSeed: rec.gameNo + 1,
+         attackMC: true, matchEq: true, dd: true, ddLimit: 16, ddDets: 16, wSample: true, danger: true}};
+  }
+  function coachCf(mv, a) {   /* v250.54 KC: AI の 1 手と比べた結果 */
       const agree = a.type === mv.action.type && (a.koma || null) === (mv.action.koma || null);
-      mv.cf = {type: a.type, koma: a.koma || null, why: a.why || "", src: a.src === "solver" ? "rule" : (a.src || ""), agree};
-      computedFresh = true;
-    });
-    if (computedFresh) rec.cfv = 2;   
+      return {type: a.type, koma: a.koma || null, why: a.why || "", src: a.src === "solver" ? "rule" : (a.src || ""), agree};
                                         
   }
   function coachSummary(rec) {
@@ -33672,7 +33687,13 @@ if (typeof document !== "undefined") (() => {
 
 
 
-  function openMixedDrill() {
+  function openMixedDrill() {   /* v250.54 KA: 分析の残りが在れば、済むまで待つ窓を出す */
+    const more = KA.left(); if (!more) { mixedDrillGo(); return; }
+    const m = modal('<h2 class="serif">混ぜ稽古</h2><p class="note">苦手な分野を集計しています…（<span id="mx-wait">あと ' + more + ' 局</span>）</p><div class="row"><button class="btn" id="mx-stop">ドリルの一覧にもどる</button></div>');
+    m.querySelector("#mx-stop").onclick = function() { closeModal(); openDrillList(); };
+    KA.wait("mx", () => { if (KA.up("mx-wait")) { closeModal(); mixedDrillGo(); } }, () => KA.up("mx-wait"));
+  }
+  function mixedDrillGo() {
     const recs = [...app.matchRecs, ...app.importedRecs];
     const stats = buildConceptProfile(recs);
     const ranked = Object.keys(CONCEPTS)
@@ -34014,10 +34035,16 @@ if (typeof document !== "undefined") (() => {
     return app._gradProposalCache !== undefined ? app._gradProposalCache : null;
   }
   function keikoEvalGradAsync() {
-    const run = () => {
+    const calc = () => {
       try { app._gradProposalCache = keikoProposeGradCompute(); }
       catch (e) { app._gradProposalCache = null; }
       renderKeikoPanel();
+    };
+    const run = () => {
+      const g = gradLoad(), t = g.trial;   /* v250.54 KA: 提案は同じ集計を読むので、分析の残りが在れば待つ。試しの途中・判定待ちは集計を読まないので、すぐ出す */
+      if (!KA.left() || (t && (t.phase === "trial" || t.phase === "failed_pending"))) { calc(); return; }
+      if (app._gradProposalCache) { app._gradProposalCache = null; renderKeikoPanel(); }   /* 前の集計の札を、待つ間に残さない */
+      KA.wait("grad", calc);
     };
     if (typeof requestIdleCallback === "function") requestIdleCallback(run, {timeout: 1500});
     else setTimeout(run, 30);
@@ -34331,7 +34358,7 @@ if (typeof document !== "undefined") (() => {
   function lhProfile(host, full) {
     const L = app._lh, sec = rvEl("section", "lh-sec"); sec.appendChild(rvEl("h3", "lh-h", full ? "概念別プロフィール" : "概念別プロフィール（要約）"));
     const rows = lhRows(), due = lhDueByConcept();
-    if (!rows) { sec.appendChild(rvEl("p", "lh-note", (app.matchRecs || []).length + (app.importedRecs || []).length ? "集計中です…" : "まだ記録がありません。対局を重ねると、分野ごとの得意・不得意が見えてきます。")); if (!L.asked) { L.asked = true; try { keikoEvalWeakAsync(); } catch { /* 続ける */ } } }
+    if (!rows) { const any = (app.matchRecs || []).length + (app.importedRecs || []).length, p = rvEl("p", "lh-note", any ? "集計中です…" : "まだ記録がありません。対局を重ねると、分野ごとの得意・不得意が見えてきます。"); if (any) { const e = rvEl("span", ""); e.id = "lh-wait"; const n = KA.left(); if (n) e.textContent = "あと " + n + " 局"; p.appendChild(e); } sec.appendChild(p); if (!L.asked) { L.asked = true; try { keikoEvalWeakAsync(); } catch { /* 続ける */ } } }
     else { const list = rows.slice().sort((a, b) => (a.m == null ? 2 : a.m) - (b.m == null ? 2 : b.m)), show = full ? list : list.filter(r => r.m != null).slice(0, 4);
       if (!show.length) sec.appendChild(rvEl("p", "lh-note", "まだ手の数が足りません（1 分野 5 手から出ます）。"));
       show.forEach(r => { const on = full && L.filter === r.k, b = /** @type {any} */ (rvEl(full ? "button" : "div", "lh-crow" + (on ? " on" : "")));
@@ -34405,6 +34432,12 @@ if (typeof document !== "undefined") (() => {
     root.appendChild(pn);
     { const row = rvEl("div", "row"); const b = rvBtn("btn", "はじめの画面へ戻る", () => closeModal()); b.id = "lh-close"; row.appendChild(b); root.appendChild(row); }
   }
+  function lhRedraw() {   /* v250.54 KA: 集計が後から届いた時の描き直し。読んでいる所と焦点を動かさない */
+    const mb = $("modal-body"), y = mb ? mb.scrollTop : 0, f = /** @type {any} */ (document.activeElement), k = f && $("lh-root") && $("lh-root").contains(f) ? f.id : "";
+    renderLearningHub();
+    if (k && $(k)) $(k).focus({preventScroll: true});
+    if (mb) mb.scrollTop = y;
+  }
   function openLearningHub(tab) {
     app._lhDirty = false;
     const m = modal('<h2 class="serif" id="lh-ttl">学ぶ・稽古</h2><div id="lh-root"></div>');
@@ -34458,8 +34491,88 @@ if (typeof document !== "undefined") (() => {
   
   
   
+  /* v250.54 KA: 苦手の分野の集計の前に、まだ見ていない手の分析を、画面を止めずに進める。
+     重い所（AI の 1 手）は Worker、ほかは 1 手ごとに時間を見て、8ms を越えたら画面へ譲る。Worker を使えない端末では、同じ糸で 1 手ずつ。どちらでも値は computeCoach と同じ。
+     結果は 1 局そろってから書く。途中で設定や学習値が変わった局はやり直す。対局・振り返りの画面へ移ったら止め、はじめの画面へ戻った時に残りから続ける。 */
+  const KA = (() => {
+    const SLICE = 8, TMAX = 20000, diag = {runs: 0, recs: 0, worker: 0, main: 0, stop: 0, redo: 0, fail: 0};
+    let job = null, w = null, sent = 0, seq = 0, bad = 0, off = false, pend = null;
+    const all = () => [...app.matchRecs, ...app.importedRecs];
+    const eyed = new WeakMap();   /* 見終えた局 → その時の設定と手の並び。見られない手（記録が途中で合わない局など）が在っても「残り」に数え続けない */
+    const need = (r, k) => { if (!r || r.undone || !Array.isArray(r.moves) || !r.moves.some(m => m && m.human && !m.cf && !m.forced)) return false; const e = eyed.get(r); return !(e && e.k === k && e.m === r.moves); };
+    const left = () => { const k = env(); return all().filter(r => need(r, k)).length; };
+    const env = () => JSON.stringify([app.cfg.mc, app.cfg.solver, app.cfg.target, GOITA_ENGINE_REGISTRY.standardSetLog().length]);
+    const inGame = () => $("main-screen").classList.contains("show");
+    const up = id => !!$(id) && $("ov-modal").classList.contains("show");   /* 待っている窓がまだ開いているか */
+    const live = j => job === j && (!inGame() || [...j.waits.values()].some(x => x.on && x.on()));
+    const rest = () => new Promise(r => { setTimeout(r, 0); });
+    function drop() { if (w) { try { w.terminate(); } catch { /* 続ける */ } } w = null; sent = 0; }
+    function stop() { job = null; if (pend) pend(null, true); drop(); }
+    function ask(st, seat, opts) {   /* Worker で 1 手。使えない・返らない時は null（呼んだ側が同じ糸で決める） */
+      return new Promise(res => {
+        if (!w && !off) { w = GW.extra(); sent = 0; if (!w) off = true; }
+        if (!w) { res(null); return; }
+        const id = ++seq, lg = GOITA_ENGINE_REGISTRY.standardSetLog();
+        const end = (a, quiet) => { clearTimeout(t); document.removeEventListener("visibilitychange", vis); pend = null; if (a) bad = 0; else { drop(); if (!quiet) { diag.fail++; if (++bad >= 2) off = true; } } res(a); };
+        let hid = document.hidden; const t = setTimeout(() => end(null, hid || document.hidden), TMAX);
+        const vis = () => { hid = true; }; document.addEventListener("visibilitychange", vis);   /* 端末が裏で止めた間の時間切れは、Worker の故障に数えない */
+        pend = end;
+        w.onmessage = e => { const m = e.data; if (m && m.id === id) end(m.ok && m.a && typeof m.a.type === "string" ? m.a : null); };
+        w.onerror = e => { try { e.preventDefault(); } catch { /* 続ける */ } end(null); };
+        w.onmessageerror = () => end(null);
+        try { w.postMessage({id, st, seat, opts, log: lg.slice(sent)}); sent = lg.length; } catch { end(null); }
+      });
+    }
+    async function one(j, r) {   /* 1 局を見る。止まったら null */
+      const got = []; let ok = true, t0 = performance.now();
+      try {
+        for (let i = 0; i < r.moves.length; i++) {
+          const mv = r.moves[i]; if (!mv.human || mv.cf || mv.forced) continue;
+          const c = /** @type {any} */ (coachAsk(r, mv, i));
+          if (c && c.st) {
+            let a = await ask(c.st, mv.seat, c.opts); if (!live(j)) return null;
+            if (a) diag.worker++; else { diag.main++; a = G.policyAction(c.st, mv.seat, c.opts); }
+            c.cf = coachCf(mv, a);
+          }
+          if (c) got.push([mv, c]);
+          if (performance.now() - t0 > SLICE) { await rest(); if (!live(j)) return null; t0 = performance.now(); }
+        }
+      } catch { ok = false; }   /* computeCoach と同じ: 見られた手までを残す */
+      return {got, ok};
+    }
+    function put(r, x) {
+      let fresh = false;
+      for (const [mv, c] of x.got) { if (!mv.human || mv.cf) continue; if (c.forced) mv.forced = true; else { mv.cf = c.cf; fresh = true; } }   /* 待つ間に振り返りなどで先に付いた手は、そのまま */
+      if (fresh && x.ok) r.cfv = 2;
+      diag.recs++;
+    }
+    function tick() { const n = left(); for (const id of ["lh-wait", "cp-wait", "mx-wait"]) { const e = $(id); if (e) e.textContent = "あと " + n + " 局"; } }
+    async function run(j) {
+      try {
+        for (;;) {
+          await rest(); if (!live(j)) break;
+          const k = env(), r = all().find(x => need(x, k)); if (!r) break;
+          tick();
+          const ms = r.moves, x = await one(j, r); if (!x) break;
+          if (env() !== k) { diag.redo++; continue; }
+          put(r, x); eyed.set(r, {k, m: ms});
+        }
+      } catch { /* 下で集計へ進む（残りは前と同じく集計の中で見る） */ }
+      if (job !== j) return;
+      const go = live(j), fns = [...j.waits.values()]; stop();
+      if (!go) { diag.stop++; return; }
+      for (const x of fns) { try { x.fn(); } catch { /* ほかの待ちは続ける */ } }
+    }
+    /* 残りの分析が済んだら fn を呼ぶ。同じ名前の待ちは 1 つ。on は「対局の画面の上の窓で待っている間」を答える関数（無ければ、対局の画面では始めない） */
+    function wait(name, fn, on) {
+      if (!job) { if (inGame() && !(on && on())) return; job = {waits: new Map()}; diag.runs++; run(job); }
+      job.waits.set(name, {fn, on});
+    }
+    return {left, wait, up, diag, snap: () => Object.assign({busy: !!job, off, worker_on: !!w}, diag)};
+  })();
+  app._ka = KA;
   function keikoEvalWeakAsync() {
-    const run = () => {
+    const calc = () => {
       try {
         const recs = [...app.matchRecs, ...app.importedRecs];
         const stats = buildConceptProfile(recs);
@@ -34468,8 +34581,9 @@ if (typeof document !== "undefined") (() => {
         app._conceptProfileCache = {top: weak.length ? weak[0] : null, rows};   /* v250.5 LH: 学習ハブが全部の行を読む */
       } catch (e) { app._conceptProfileCache = {top: null}; }
       renderKeikoPanel();
-      if (app._lh) renderLearningHub();
+      if (app._lh && !app._lh.drill) lhRedraw();
     };
+    const run = () => { if (KA.left()) KA.wait("weak", calc, () => !!app._lh && KA.up("lh-wait")); else calc(); };   /* v250.54 KA: 分析の残りが在れば、裏で済ませてから集計する */
     if (typeof requestIdleCallback === "function") requestIdleCallback(run, {timeout: 1500});
     else setTimeout(run, 30);
   }
@@ -34487,8 +34601,10 @@ if (typeof document !== "undefined") (() => {
       const m = modal('<h2 class="serif">概念別プロフィール</h2><p class="note">まだ記録がありません。あなたが打った対局を重ねると、概念別の弱点が見えてきます。</p><div class="row"><button class="btn primary" id="cp-close">閉じる</button></div>');
       m.querySelector("#cp-close").onclick = closeModal; return;
     }
-    modal('<h2 class="serif">概念別プロフィール</h2><p class="note">解析中…（' + recs.length + '局）</p>');
-    setTimeout(function() {
+    const more = KA.left();
+    { const m = modal('<h2 class="serif">概念別プロフィール</h2><p class="note">解析中…（' + (more ? '<span id="cp-wait">あと ' + more + ' 局</span>' : recs.length + '局') + '）</p>' + (more ? '<div class="row"><button class="btn" id="cp-stop">閉じる</button></div>' : ""));
+      const b = m.querySelector("#cp-stop"); if (b) b.onclick = closeModal; }
+    const show = function() {
       const stats = buildConceptProfile(recs);
       const rows = Object.keys(CONCEPTS).map(function(k) {
         return {k: k, label: CONCEPTS[k], s: stats[k], m: conceptMastery(stats[k])};
@@ -34522,7 +34638,8 @@ if (typeof document !== "undefined") (() => {
         b.onclick = function() { launchConceptPractice(b.dataset.cpk); };
       });
       m.querySelector("#cp-close").onclick = closeModal;
-    }, 30);
+    };
+    if (more) KA.wait("cp", () => { if (KA.up("cp-wait")) show(); }, () => KA.up("cp-wait")); else setTimeout(show, 30);   /* v250.54 KA */
   }
    
 
@@ -35716,6 +35833,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.54", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "開いた直後に画面が固まるのを直しました", p: [
+      "分析の付いていない局がたくさん残っていると、開いた直後に画面がしばらく動かなくなる事がありました。分析を裏で進めるようにし、その間もボタンを押せます。",
+      "苦手な分野の集計は、分析が済んでから出ます。「学ぶ・稽古」・「概念別プロフィール」・「混ぜ稽古」では、残りの局の数を出します。集計の結果は今までと同じです。"]},
     {v: "v250.53", d: "2026-12-22", tag: "ui", tagJa: "画面", t: "はじめの画面の案内と並び順を整えました", p: [
       "「最近の記録」と「過去の局」は、この端末に保存した順に並びます。ほかの端末の記録を読み込んでも、その後に打った局が先頭に出ます。",
       "「観る・動画」から条件を変えた時は、「条件を確認して観戦に戻る」で元の画面へ戻れます。",
