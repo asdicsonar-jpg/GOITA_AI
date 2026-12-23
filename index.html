@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-iKNVshTW6q3tha9tP1OnpVSpG1w/16l7GnEjuDRJVD8=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-Xt2FtuRMbhOZ/BWl+cS1bf3GFzrF4F00WkaMYqDKsAs=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3289,7 +3289,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.54 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.54</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.55 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.55</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-quick-find" aria-label="全機能（一覧と検索）を開く"><span aria-hidden="true">☰</span> 全機能</button><button type="button" class="setup-version" id="btn-home-adjust" aria-label="設定を開く（音・表示・助言）"><span aria-hidden="true">⚙</span> 設定</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -14963,6 +14963,49 @@ if (typeof document !== "undefined") (() => {
     else if (t === "naive") { o.naive = true; o.solver = false; }
     return o;
   };
+  /* v250.55 OB: 観測の関所。AI の決め・助言・自分の視点の推定へ本物の局面を渡す前に、席 me から見える物だけの写しを作る。
+     入れる物を名前で並べる（局面に項目が増えても、ここに書くまで渡らない）。ほかの席の手駒は枚数だけ（"?"）・伏せの中身と読み切りの予約は渡さない。
+     「し攻め拒否」の印（rejShi）は手駒の枚数で決まる非公開の印なので、ほかの席の分は公開の手順（相方の し を し で受け、すぐ次に し でない駒で攻めた）から読み直す。
+     読み直すのは、合図の決まりで打つ AI の受け（obsAdv が付ける sigAi）だけ。人・最強AI・乱れ打ちの受けは、今までどおり合図と読まない（誰が打っているかは公開の事）。
+     関数の文字を基準卓の Worker（DUPW）にも入れるので、外の名前を使わない */
+  function obsFor(G, st, me) {
+    const h = st.history || [], bury = (x, s) => x === "bury" && s !== me, rejShi = {}, rejShiAt = {}, shi = {}, hands = {}, board = {}, sig = st.sigAi || [], sc = st.solverCache && st.solverCache[me];
+    let atk = null;
+    for (let i = 0; i < h.length; i++) {
+      const x = h[i], n = h[i + 1];
+      if (x.act === "attack") { atk = x; if (x.koma === "し") shi[x.seat] = true; }
+      else if (x.act === "receive" && sig.includes(i) && x.seat !== me && x.koma === "し" && atk && atk.koma === "し" && x.seat === G.partnerOf(atk.seat) && !shi[x.seat] && !rejShi[x.seat] && n && n.act === "attack" && n.koma !== "し") { rejShi[x.seat] = true; rejShiAt[x.seat] = i; }
+    }
+    if (st.rejShi && st.rejShi[me]) rejShi[me] = true;
+    if (st.rejShiAt && st.rejShiAt[me] !== undefined) rejShiAt[me] = st.rejShiAt[me];
+    for (const s of G.SEATS) {
+      hands[s] = s === me ? st.hands[s].slice() : new Array(st.hands[s].length).fill("?");
+      board[s] = ((st.board && st.board[s]) || []).map(c => ({def: c.def ? {koma: bury(c.def.type, s) ? null : c.def.koma, type: c.def.type} : null, atk: c.atk}));
+    }
+    const o = {hands, board, history: h.map(x => ({seat: x.seat, koma: bury(x.act, x.seat) ? null : x.koma, act: x.act})), parent: st.parent, actor: st.actor, phase: st.phase, attacker: st.attacker, pendingAttack: st.pendingAttack,
+      respQueue: (st.respQueue || []).slice(), respIdx: st.respIdx, solverCache: sc ? {[me]: Object.assign({}, sc)} : {}, goshiHolders: (st.goshiHolders || []).slice(), rejShi, rejShiAt};
+    if (sig.length) o.sigAi = sig.slice();
+    if (st.matchScores) o.matchScores = {NS: st.matchScores.NS, EW: st.matchScores.EW};
+    if (st.matchTarget !== undefined) o.matchTarget = st.matchTarget;
+    if (st.matchRedealCount !== undefined) o.matchRedealCount = st.matchRedealCount;
+    return o;
+  }
+  function obsBack(st, v, me) {   /* 写しに書かれた自分の読み切りの予約だけを本物へ戻す */
+    const c = v.solverCache && v.solverCache[me];
+    if (c) { if (!st.solverCache) st.solverCache = {}; st.solverCache[me] = c; } else if (st.solverCache) delete st.solverCache[me];
+  }
+  function obsAct(eng, st, me, o, fn) {   /* 関所を通して 1 手決める */
+    const v = obsFor(G, st, me), a = (fn || eng.policyAction).call(eng, v, me, o);
+    obsBack(st, v, me); return a;
+  }
+  function obsAdv(G, st, a, ai) {   /* 1 手進める。ai＝合図の決まりで打つ AI の手。受けの時に、手順の何番目かを控える */
+    const ev = G.advance(st, a);
+    if (ai && a.type === "receive") { if (!st.sigAi) st.sigAi = []; st.sigAi.push(st.history.length - 1); }
+    return ev;
+  }
+  const obsAiMove = (human, src) => !human && src !== "t1" && src !== "naive";
+  const obsEng = eng => Object.create(eng, {policyAction: {value: (st, me, o) => obsAct(eng, st, me, o)}});   /* 最強AI（T1）が決められない時の代わりに渡すエンジン。T1 本体は自分で隠す */
+  app._obs = {obsFor, obsBack, obsAct, obsEng, obsAdv};   /* 試験の口 */
   /* v239.1 GW（OBL の Phase 1b）: 「強い」の 1 手を Web Worker の中の G で決める。エンジンの文字は変えない（ページの G の script を Blob に）。上限を越えたら MC なしで同じ糸で決める */
   const GW = (() => {
     const hashN = (re, d) => { try { const m = re.exec(location.hash || ""); return m ? +m[1] : d; } catch (e) { return d; } };
@@ -15016,7 +15059,7 @@ if (typeof document !== "undefined") (() => {
     }
     function safeFallbackAction(st, seat) {   /* 決められない時は不正な手で代えず null */
       let a;
-      try { a = POLICY0.call(G, st, seat, Object.assign({}, SAFE_OPTS)); } catch { a = null; }
+      try { a = obsAct(G, st, seat, Object.assign({}, SAFE_OPTS), POLICY0); } catch { a = null; }
       if (!legalNow(st, seat, a)) return null;
       return Object.assign({}, a, {fb: true});
     }
@@ -15044,13 +15087,14 @@ if (typeof document !== "undefined") (() => {
       if (!j.live()) { diag.stale++; if (j.drop) j.drop(); return; }
       if (!m.ch || typeof m.ch !== "object" || Array.isArray(m.ch) || !Array.isArray(m.del) || !legalNow(j.st, j.seat, m.a)) { diag.badReply = (diag.badReply || 0) + 1; fbGo(j, "badreply"); return; }   /* v250.15 WF: 局面へ書く前に応答の形と手を確かめる */
       mErrs = 0;   /* 番が変わった・止めた・振り返りを開いた: 局面に書かず手も打たない（戻った時の step() で決め直す） */
-      for (const k in m.ch) j.st[k] = m.ch[k];
-      for (const k of m.del) delete j.st[k];
+      for (const k in m.ch) j.v[k] = m.ch[k];
+      for (const k of m.del) delete j.v[k];
+      obsBack(j.st, j.v, j.seat);   /* v250.55 OB: 本物の局面へ戻すのは、自分の読み切りの予約だけ */
       diag.ok++;
       if (j.pre) {
         let ma = null; try { ma = POLICY0.call(G, j.pre, j.seat, j.opts); } catch (err) {}
         diag.checked++;
-        if (JSON.stringify(ma) !== JSON.stringify(m.a) || JSON.stringify(j.pre) !== JSON.stringify(j.st)) { diag.mismatch++; if (diag.ex.length < 3) diag.ex.push({seat: j.seat, n: j.st.history.length, worker: m.a, main: ma}); }
+        if (JSON.stringify(ma) !== JSON.stringify(m.a) || JSON.stringify(j.pre) !== JSON.stringify(j.v)) { diag.mismatch++; if (diag.ex.length < 3) diag.ex.push({seat: j.seat, n: j.st.history.length, worker: m.a, main: ma}); }
       }
       j.cb(m.a);
     }
@@ -15066,11 +15110,11 @@ if (typeof document !== "undefined") (() => {
       if (!w) spawn();
       if (!w) { fbGo({st, seat, opts, cb, live, drop, kind}, "spawn"); return; }
       const lg = GOITA_ENGINE_REGISTRY.standardSetLog(), id = ++seq;
-      let pre = null;
-      try { if (CHK) pre = structuredClone(st); w.postMessage({id, st, seat, opts, log: lg.slice(sent)}); }
+      let pre = null, v;
+      try { v = obsFor(G, st, seat); if (CHK) pre = structuredClone(v); w.postMessage({id, st: v, seat, opts, log: lg.slice(sent)}); }
       catch (e) { diag.cloneFail++; broken = true; kill(); fbGo({st, seat, opts, cb, live, drop, kind}, "post"); return; }
       sent = lg.length; diag.sent++;
-      job = {id, st, seat, opts, cb, live, drop, kind, pre, timer: setTimeout(onTimeout, TMAX)};
+      job = {id, st, v, seat, opts, cb, live, drop, kind, pre, timer: setTimeout(onTimeout, TMAX)};
     }
     function label() {
       if (!ON) return "同じ糸（#gw=0 で切っている）";
@@ -15130,7 +15174,7 @@ if (typeof document !== "undefined") (() => {
   const DUPW = (() => {
     const hashN = (re, d) => { try { const m = re.exec(location.hash || ""); return m ? +m[1] : d; } catch { return d; } };
     const TMAX = Math.max(1, hashN(/[#&]dupt=(\d{1,6})/, 20000));
-    const SHIM = "\n;(function () { var st = null, O = null; self.onmessage = function (e) { var m = e.data; if (!m || !m.id) return; try { if (m.t === \"init\") { G.setOuSignal(m.ou); G.setAtkCwFlat(1); G.setGoshiModel(1); G.setKyoNextPass(1); st = G.newGameState(m.hands, m.parent); st.matchScores = {NS: 0, EW: 0}; st.matchTarget = m.target; O = m.opts; self.postMessage({id: m.id, ok: true}); return; } var t0 = Date.now(), seat = st.actor, a = G.policyAction(st, seat, O), ev = G.advance(st, a), over = st.phase === \"over\"; self.postMessage({id: m.id, ok: true, seat: seat, a: {type: a.type, koma: a.koma || null, rj: !!(a.intent && a.intent.rejectShi === true), src: a.src || null}, over: over, res: over ? ((ev && ev.gameOver) || null) : null, ms: Date.now() - t0}); } catch (err) { self.postMessage({id: m.id, ok: false, err: String((err && err.message) || err)}); } }; })();\n";
+    const SHIM = "\n;(function () { var obsFor = " + obsFor.toString() + "; var obsBack = " + obsBack.toString() + "; var obsAdv = " + obsAdv.toString() + "; var st = null, O = null; self.onmessage = function (e) { var m = e.data; if (!m || !m.id) return; try { if (m.t === \"init\") { G.setOuSignal(m.ou); G.setAtkCwFlat(1); G.setGoshiModel(1); G.setKyoNextPass(1); st = G.newGameState(m.hands, m.parent); st.matchScores = {NS: 0, EW: 0}; st.matchTarget = m.target; O = m.opts; self.postMessage({id: m.id, ok: true}); return; } var t0 = Date.now(), seat = st.actor, v = obsFor(G, st, seat), a = G.policyAction(v, seat, O); obsBack(st, v, seat); var ev = obsAdv(G, st, a, true), over = st.phase === \"over\"; self.postMessage({id: m.id, ok: true, seat: seat, a: {type: a.type, koma: a.koma || null, rj: !!(a.intent && a.intent.rejectShi === true), src: a.src || null}, over: over, res: over ? ((ev && ev.gameOver) || null) : null, ms: Date.now() - t0}); } catch (err) { self.postMessage({id: m.id, ok: false, err: String((err && err.message) || err)}); } }; })();\n";
     const diag = {spawn: 0, steps: 0, waitBusy: 0, timeout: 0, error: 0, done: 0, maxMs: 0, tmax: TMAX};
     let url = null, w = null, job = null, seq = 0;
     function kill() { if (job && job.timer) { clearTimeout(job.timer); job.timer = null; } if (job && job.pollT) { clearTimeout(job.pollT); job.pollT = null; } if (w) { try { w.terminate(); } catch { /* 続ける */ } } w = null; }
@@ -16158,7 +16202,7 @@ if (typeof document !== "undefined") (() => {
         stShow(id);
         if (all && !doc.aiStop) { doc.aiBusy = true; setTimeout(step, 0); } else { doc.aiStop = false; studyRender(); }
       };
-      try { if (GW.usable(G, opts)) GW.decide(st, seat, opts, done, () => app.study === doc && !doc.aiStop && doc.cur === cur, () => { if (app.study === doc) { doc.aiBusy = false; doc.aiStop = false; studyRender(); } }); else setTimeout(() => done(G.policyAction(st, seat, opts)), 0); }
+      try { if (GW.usable(G, opts)) GW.decide(st, seat, opts, done, () => app.study === doc && !doc.aiStop && doc.cur === cur, () => { if (app.study === doc) { doc.aiBusy = false; doc.aiStop = false; studyRender(); } }); else setTimeout(() => done(obsAct(G, st, seat, opts)), 0); }
       catch { doc.aiBusy = false; toast("AI の手を出せませんでした"); studyRender(); }
     };
     step();
@@ -16177,7 +16221,7 @@ if (typeof document !== "undefined") (() => {
         const r = G.ddParAnalyze(st);
         t = !r.ok ? "全手駒で答え合わせ: 出せません（" + r.msg + "）" : stParText(r);
       } else if (kind === "cand") {
-        const r = G.mcEvalReceive(st, seat, Object.assign({}, adviceOpts(), {mc: true, mcSeed: 1}));
+        const r = G.mcEvalReceive(obsFor(G, st, seat), seat, Object.assign({}, adviceOpts(), {mc: true, mcSeed: 1}));
         t = !(r && r.ok && Array.isArray(r.means) && r.means.length) ? "受けの候補比較: 出せません" : "受けの候補比較（" + seatDisp(seat) + "の見え方・MC）: " + r.means.slice().sort((a, b) => b.m - a.m).slice(0, 3).map(x => (x.c === null ? "なし" : "受" + x.c) + " " + (x.m >= 0 ? "+" : "") + x.m.toFixed(1)).join(" ／ ");
       }
     } catch (e) { t = "評価できませんでした（" + (e && e.message || e) + "）"; }
@@ -16234,12 +16278,7 @@ if (typeof document !== "undefined") (() => {
     if (!c.list.some(x => kfeSame(x, alt))) return {why: "比べる手が合法ではありません"};
     if (kfeSame(alt, c.base)) return {why: "同じ手です"};
     const real = rebuildOk(rec, i); if (!real) return {why: "この手の前の局面を組み直せません"};
-    const me = c.obs.seat, st = Object.assign({}, real, {hands: {}, solverCache: {}, board: {}});
-    for (const s of G.SEATS) {   /* ほかの席の手駒と伏せの中身は渡さない（配り方の推定で埋める） */
-      st.hands[s] = s === me ? real.hands[s].slice() : new Array(real.hands[s].length).fill("?");
-      st.board[s] = (real.board[s] || []).map(r => ({def: r.def ? (r.def.type === "bury" && s !== me ? {koma: null, type: "bury"} : {koma: r.def.koma, type: r.def.type}) : null, atk: r.atk}));
-    }
-    st.history = real.history.map(h => (h.act === "bury" && h.seat !== me) ? {seat: h.seat, koma: null, act: "bury"} : {seat: h.seat, koma: h.koma, act: h.act});
+    const me = c.obs.seat, st = obsFor(G, real, me); st.solverCache = {};   /* ほかの席の手駒と伏せの中身は渡さない（配り方の推定で埋める） */
     const o = c.obs, known = o.scores.source === "recorded" && o.target.source === "recorded" && REC_TARGETS.has(o.target.value);
     const myT = G.team(me), opT = myT === "NS" ? "EW" : "NS";
     const view = G.makeView(st, me);
@@ -17052,9 +17091,9 @@ if (typeof document !== "undefined") (() => {
   Object.assign(app._dup, {dupDiffWord, dupBandTitle, dupSetBtnLabel, dupSetBandText, dupRankMine, dupRankLatest, dupRkName});   /* v244.8 試験の口 */
   app._sec = GoitaSec; Object.assign(app._study, {stResultText, stParText, stSnapOf, stToEditor, snCheck, snBuryFill, snState, snSolve, snPar, snEncodeBytes, snEncode, snDecodeRest, edRandomFill, edOpen, edPlayFull, SN_BADGE});   /* 試験の口 */
   function aiDecide(actor, tok, cb) {   /* v239.1 GW: T1・強い以外・使えない時は今までどおり同じ糸で、すぐ cb を呼ぶ */
-    if (!dupOn() && app.tiers[actor] === "t1") { cb(T1AD.policyAction(app.st, actor, engineFor(actor))); return; }   /* v244.1 DP: 固定の卓では最強AI にしない */
+    if (!dupOn() && app.tiers[actor] === "t1") { cb(T1AD.policyAction(app.st, actor, obsEng(engineFor(actor)))); return; }   /* v244.1 DP: 固定の卓では最強AI にしない */
     const eng = engineFor(actor), o = tierOpts(actor);
-    if (!GW.usable(eng, o)) { cb(eng.policyAction(app.st, actor, o)); return; }
+    if (!GW.usable(eng, o)) { cb(obsAct(eng, app.st, actor, o)); return; }
     GW.decide(app.st, actor, o, a => { if (a && a.fb && app.rec) app.rec.fb = true; cb(a); }, () => isCurrentTurnToken(tok) && !app.stopped && !app.review, () => { const c = cardOf[actor]; if (c) c.classList.remove("pondering"); }, "game");   /* v250.15 WF: rec.fb は保存しない印 */
   }
 
@@ -17873,7 +17912,7 @@ if (typeof document !== "undefined") (() => {
         }
         break;
       }
-      G.advance(st, act);
+      obsAdv(G, st, act, obsAiMove(!!mv.human, mv.src));
       _applied = i + 1;
     }
     _rebuildLast = {rec, upto, applied: _applied, ok: _applied >= Math.min(upto, rec.moves.length)};
@@ -19523,7 +19562,7 @@ if (typeof document !== "undefined") (() => {
     if (app._lbKey === key) return;                             
     app._lbKey = key;
     const ref = app.humanSeat || "S";
-    const eq = G.gameEquityMC(app.st, ref, {k: 40, seed: app.gameNo * 131 + key});
+    const eq = G.gameEquityMC(obsFor(G, app.st, ref), ref, {k: 40, seed: app.gameNo * 131 + key});
     if (eq == null) return;
     const raw = eq * 100;
     
@@ -20099,6 +20138,7 @@ if (typeof document !== "undefined") (() => {
     if (app._recKey === key) return app._rec;
     let rec = null;
     try {
+      st = obsFor(G, st, seat);
       const probe = app.cfg.solver ? G.freshSolverProbe(st, seat) : null;
       if (probe) {
         let cc = null; try { cc = G.coopContext(st, seat); } catch (e) { cc = null; }
@@ -20189,6 +20229,7 @@ if (typeof document !== "undefined") (() => {
     
     
     let r;
+    st = obsFor(G, st, seat);
     if (st.phase === "respond") r = G.mcEvalReceive(st, seat, adviceOpts());
     else { try { r = candEvalPlay(st, seat); } catch { r = null; } }   /* v247.3 CA */
     if (!r || !r.ok || !Array.isArray(r.means) || !r.means.length) { app._crKey = ck; app._cr = null; return null; }
@@ -20299,7 +20340,7 @@ if (typeof document !== "undefined") (() => {
   function adviceContrast(st, hint) {
     if (!app.cfg.adviceContrast || !hint || !st || st.phase === "over") return "";
     if (!(hint.solver === true || hint.src === "mc" || /^solver/.test(hint.src || ""))) return "";
-    let f = null; try { f = G.moveHint(st, app.humanSeat, {mc: false, solver: false, mcDets: 24, mcSeed: aiGameNo() + 1}); } catch (e) { f = null; }
+    let f = null; try { f = G.moveHint(obsFor(G, st, app.humanSeat), app.humanSeat, {mc: false, solver: false, mcDets: 24, mcSeed: aiGameNo() + 1}); } catch (e) { f = null; }
     if (!f || !f.type) return "";
     const fk = f.type === "pass" ? null : (f.koma || null), hk = hint.type === "pass" ? null : (hint.koma || null);
     if (f.type === hint.type && fk === hk) return "";
@@ -20314,7 +20355,7 @@ if (typeof document !== "undefined") (() => {
     let cache; try { cache = G.makePassEvCache(view, true); } catch { cache = null; }
     let w; try { w = cache ? G.sampleWorldW(view, rng, cache, 0.2, 6) : G.sampleWorld(view, rng); } catch { w = null; }
     if (!w) return null;
-    const sim = G.diagnosticCloneStateForRollout(st, seat, w);
+    const sim = G.diagnosticCloneStateForRollout(obsFor(G, st, seat), seat, w);
     const steps = []; let a = first, end = null;
     for (let i = 0; i < LINE_PLIES && sim.phase !== "over"; i++) {
       if (i > 0) a = G.policyAction(sim, sim.actor, {noMC: true}) || {type: "pass"};
@@ -21814,7 +21855,7 @@ if (typeof document !== "undefined") (() => {
       log(`⚠ 不正な受け「${a.koma}」を検出 — 「なし」に補正しました（攻め「${app.st.pendingAttack}」は同駒か王でのみ受け可）`, true);
       a = {type: "pass"};
     }
-    const ev = G.advance(app.st, a);
+    const ev = obsAdv(G, app.st, a, !!a.src && obsAiMove(isHuman(seat), a.src));
     if (!isHuman(seat) && a.type !== "pass") app._slideSeat = seat;   
     if (a.type === "receive" && a.koma === "王") { app._flashKey = seat + ":d:" + (app.st.board[seat].length - 1); floatSeatLabel(seat, "王で切る", "kingcut"); }   
     const hideKoma = a.type === "bury" && !isHuman(seat) && app.st.phase !== "over";
@@ -21863,7 +21904,7 @@ if (typeof document !== "undefined") (() => {
         const lr = G.legalReceives(hand, st.pendingAttack);
         if (!lr.length) return 0;                          
         try {                                              
-          const r = G.mcEvalReceive(st, actor, {mcDets: 14, mcSeed: app.gameNo * 131 + hist.length});
+          const r = G.mcEvalReceive(obsFor(G, st, actor), actor, {mcDets: 14, mcSeed: app.gameNo * 131 + hist.length});
           if (r && r.ok && r.means && r.means.length >= 2) {
             const m = r.means.slice().sort((a, b) => b.m - a.m);
             const margin = m[0].m - m[1].m;                
@@ -24342,7 +24383,7 @@ if (typeof document !== "undefined") (() => {
       
       
       
-      return {st, opts: {mc: app.cfg.mc, solver: app.cfg.solver, mcDets: 96, mcSeed: rec.gameNo + 1,
+      return {st: obsFor(G, st, mv.seat), opts: {mc: app.cfg.mc, solver: app.cfg.solver, mcDets: 96, mcSeed: rec.gameNo + 1,
          attackMC: true, matchEq: true, dd: true, ddLimit: 16, ddDets: 16, wSample: true, danger: true}};
   }
   function coachCf(mv, a) {   /* v250.54 KC: AI の 1 手と比べた結果 */
@@ -25169,9 +25210,7 @@ if (typeof document !== "undefined") (() => {
     if (cands.length < 2 || !cands.some(c => kfeSame(c, played))) return null;
     const real = rebuildOk(rec, i);
     if (!real) return null;
-    const me = k.me, st = Object.assign({}, real, {hands: {}, solverCache: {}});
-    for (const s of G.SEATS) st.hands[s] = s === me ? real.hands[s].slice() : new Array(real.hands[s].length).fill("?");
-    st.history = real.history.map(h => (h.act === "bury" && h.seat !== me) ? {seat: h.seat, koma: null, act: "bury"} : {seat: h.seat, koma: h.koma, act: h.act});
+    const me = k.me, st = obsFor(G, real, me); st.solverCache = {};
     const known = obs.scores.source === "recorded" && obs.target.source === "recorded" && REC_TARGETS.has(obs.target.value);
     if (!known) { st.matchScores = {NS: 0, EW: 0}; st.matchTarget = 150; }
     const cmp = cands.filter(c => !kfeSame(c, played)).sort((a, b) => (G.POINTS[b.koma] || 0) - (G.POINTS[a.koma] || 0)).slice(0, KFE.maxCmp);
@@ -25516,7 +25555,7 @@ if (typeof document !== "undefined") (() => {
       const end = Math.min(N, i + CHUNK);
       for (; i < end; i++) {
         const st = rebuildState(rec, i);
-        cur[i] = G.gameEquityMC(st, ref, {k: 24, seed: rec.gameNo * 977 + i});
+        cur[i] = G.gameEquityMC(obsFor(G, st, ref), ref, {k: 24, seed: rec.gameNo * 977 + i});
       }
       renderEquityGraph(rec);
       if (i < N) app._eqTimer = setTimeout(tick, 0);
@@ -26491,10 +26530,10 @@ if (typeof document !== "undefined") (() => {
   function vidAltFull(rec) {
     if (rec.result) return rec;
     try { const sim = rebuildState(rec, rec.moves.length), moves = rec.moves.map(m => Object.assign({}, m, {action: Object.assign({}, m.action)})); let go = null;
-      for (let it = 0; it < 240 && sim.phase !== "over"; it++) { const seat = sim.actor; let a = G.policyAction(sim, seat, {noMC: true});
+      for (let it = 0; it < 240 && sim.phase !== "over"; it++) { const seat = sim.actor; let a = obsAct(G, sim, seat, {noMC: true});
         if (a.type === "receive" && !G.validReceive(a.koma, sim.pendingAttack)) a = {type: "pass"};
         if ((a.type === "bury" || a.type === "attack") && !sim.hands[seat].includes(a.koma)) a = {type: a.type, koma: sim.hands[seat][0]};
-        moves.push({seat, action: a.type === "pass" ? {type: "pass"} : {type: a.type, koma: a.koma}, aiCont: true}); const ev = G.advance(sim, a); if (ev && ev.gameOver) { go = ev.gameOver; break; } }
+        moves.push({seat, action: a.type === "pass" ? {type: "pass"} : {type: a.type, koma: a.koma}, aiCont: true}); const ev = obsAdv(G, sim, a, true); if (ev && ev.gameOver) { go = ev.gameOver; break; } }
       if (!go) return null;
       return Object.assign({}, rec, {moves, result: {winner: go.winner || null, pts: go.pts || 0, dbl: !!go.dbl, draw: !!go.draw, koma: go.koma || null}});
     } catch { return null; }
@@ -29784,7 +29823,7 @@ if (typeof document !== "undefined") (() => {
     let eq0 = null;
     try {
       const ref = app.humanSeat || "S";
-      let v = (rec.eqCurve && rec.eqCurve.length === N + 1 && rec.eqCurve[0] != null) ? rec.eqCurve[0] : G.gameEquityMC(rebuildState(rec, 0), ref, {k: 24, seed: rec.gameNo * 977});
+      let v = (rec.eqCurve && rec.eqCurve.length === N + 1 && rec.eqCurve[0] != null) ? rec.eqCurve[0] : G.gameEquityMC(obsFor(G, rebuildState(rec, 0), ref), ref, {k: 24, seed: rec.gameNo * 977});
       if (typeof v === "number" && isFinite(v)) eq0 = G.team(ref) === myT ? v : 1 - v;
     } catch { eq0 = null; }
     const luckTier = eq0 == null ? null : eq0 >= 0.57 ? "good" : eq0 < 0.43 ? "bad" : "even";
@@ -30282,9 +30321,9 @@ if (typeof document !== "undefined") (() => {
     while (st.phase !== "over" && it++ < 60) {
       const probe = G.freshSolverProbe(st, st.actor, false);
       const a = probe ? {type: probe.move.type, koma: probe.move.koma}
-                      : G.policyAction(st, st.actor, {mc: false, solver: true});
+                      : obsAct(G, st, st.actor, {mc: false, solver: true});
       steps.push(`${seatDisp(st.actor)}${ACT_JA[a.type]}${a.koma || ""}`);
-      const ev = G.advance(st, a);
+      const ev = obsAdv(G, st, a, !probe);
       if (ev.gameOver) { steps.push(`→ ${seatDisp(ev.gameOver.winner)}上がり${ev.gameOver.pts}点`); break; }
     }
     mv.lineNote = "想定手順の一例（保証は任意の応手に対し成立）: " + steps.join(" ");
@@ -30301,7 +30340,7 @@ if (typeof document !== "undefined") (() => {
     renderReviewList();
     setTimeout(() => {
       const st = rebuildState(rec, i);
-      const r = G.mcEvalReceive(st, mv.seat, {mcDets: MC_REVIEW_DETS, mcSeed: mcReviewSeed(rec, i)});
+      const r = G.mcEvalReceive(obsFor(G, st, mv.seat), mv.seat, {mcDets: MC_REVIEW_DETS, mcSeed: mcReviewSeed(rec, i)});
       mv.mcNote = r.ok
         ? `${r.note}（MCの選択: ${r.pick ? "受「" + r.pick + "」" : "なし"}）— 推定値・誤差あり`
         : `MC評価不可: ${r.msg}`;
@@ -30334,7 +30373,7 @@ if (typeof document !== "undefined") (() => {
       $("rv-stats").textContent = `際どさ分析中… ${k}/${targets.length}`;
       setTimeout(() => {
         const st = rebuildState(rec, e.i);
-        const r = G.mcEvalReceive(st, e.mv.seat, {mcDets: MC_REVIEW_DETS, mcSeed: mcReviewSeed(rec, e.i)});
+        const r = G.mcEvalReceive(obsFor(G, st, e.mv.seat), e.mv.seat, {mcDets: MC_REVIEW_DETS, mcSeed: mcReviewSeed(rec, e.i)});
         if (r.ok && r.means && r.means.length >= 2) {
           const sorted = r.means.slice().sort((a, b) => b.m - a.m);
           const margin = sorted[0].m - sorted[1].m;
@@ -35833,6 +35872,9 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.55", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "AI に渡す情報を、その席から見える物だけにしました", p: [
+      "AI が手を決める時と、推奨手・候補手・形勢バーの計算に、ほかの席の手駒や伏せ駒の中身を渡さない作りにしました。",
+      "ほかの席が相方の「し」攻めを止めたかどうかは、場に出た手順だけから読みます。AI の強さの設定は変えていません。"]},
     {v: "v250.54", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "開いた直後に画面が固まるのを直しました", p: [
       "分析の付いていない局がたくさん残っていると、開いた直後に画面がしばらく動かなくなる事がありました。分析を裏で進めるようにし、その間もボタンを押せます。",
       "苦手な分野の集計は、分析が済んでから出ます。「学ぶ・稽古」・「概念別プロフィール」・「混ぜ稽古」では、残りの局の数を出します。集計の結果は今までと同じです。"]},
