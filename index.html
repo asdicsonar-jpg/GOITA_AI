@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-XIwHtV9A+ZippbM6i/miSFSsNEZ6MoxXA/tdP2wvIDg=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JeC8q2uZd/CnWb6GqKuoYRIt5QbPID+Yn5b6eDHn7LQ=' 'sha256-oDbOAPUSpZSwF+bXfBHfHbmsetl7Ffgl29aUPGv0Ilo=' 'sha256-9qoO5ER/RJHc0eLuUcNPLA+kTP80eHUrBJufAcjiv+Q=' 'sha256-nUPETtls1L7rpeGe/cuM8v/XZIwr9ArFg6tVNPS9T+Q=' 'sha256-AIAQ0m8LK+91toKVhS/Ri3eZGfcWP6NRP1qAdGjelcE=' 'sha256-HTb4ZlSL9gJR/yXTrATDt05H/16OJiBnzXGOLcx5dbQ=' 'sha256-S//6uOxZHWrmXlNug1hDZ8gJIGOhl+dmcbIPBULT+4E='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; script-src-attr 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ごいた — 能登の伝承遊戯</title>
@@ -3289,7 +3289,7 @@ body.theme-hc #modal-body #ed-body select:is(.ed-k,.ed-sh)[data-k]:not([data-k="
 <div id="setup-screen" data-ht="play">
   <!-- build v208: 版数表示は APP_CHANGELOG[0] から起動時に上書きされる(JS が動かない場合の保険としてここにも同じ版数を書いておく)。 -->
   <button type="button" class="setup-version" id="btn-version"
-          aria-label="バージョン v250.58 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.58</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
+          aria-label="バージョン v250.59 — 更新内容を見る" title="更新内容を見る"><span id="btn-version-num">v250.59</span><span class="sv-i" aria-hidden="true">ⓘ</span></button>
   <div id="home-hd"><button type="button" class="setup-version" id="btn-quick-find" aria-label="全機能（一覧と検索）を開く"><span aria-hidden="true">☰</span> 全機能</button><button type="button" class="setup-version" id="btn-home-adjust" aria-label="設定を開く（音・表示・助言）"><span aria-hidden="true">⚙</span> 設定</button></div>
   <div class="title-block">
     <h1 class="serif">ごいた</h1>
@@ -15887,12 +15887,46 @@ if (typeof document !== "undefined") (() => {
     ctx.drawImage(video, 0, 0, cw, ch);
     const im = ctx.getImageData(0, 0, cw, ch); return jsQR(im.data, im.width, im.height, {inversionAttempts: "dontInvert"});
   }
-  function downloadBlob(blob, name) {
+  /* v250.59 MG: 借りた物（カメラ・画面・マイク・録画の canvas）の持ち主。1 回の使用ごとに 1 つの handle を作り、返し方を add で足しておく。
+     close は 1 度だけ働き、足した順と逆に返す。閉じた後に届いた物（許しを待つ間に窓を閉じた時のカメラなど）は、add したその場で返す。
+     win が true の物は窓のもの: 窓を閉じた時も、別の窓に置き替わった時も返す */
+  const MEDIA = {n: 0, cur: new Map()};
+  /** @param {string} scope @param {boolean} [win] */
+  function mediaOpen(scope, win) {
+    mediaClose(scope, "reopen");
+    const subs = /** @type {((why: string) => void)[]} */ ([]), run = fn => { try { fn(h.why); } catch { /* 残りを返し続ける */ } };
+    const h = {id: ++MEDIA.n, scope, win: !!win, alive: true, why: "",
+      add(fn) { if (h.alive) subs.push(fn); else run(fn); return h.alive; },
+      own(stream) { return h.add(() => stream.getTracks().forEach(t => t.stop())); },
+      close(why) { if (!h.alive) return; h.alive = false; h.why = why || ""; if (MEDIA.cur.get(scope) === h) MEDIA.cur.delete(scope); while (subs.length) run(subs.pop()); }};
+    MEDIA.cur.set(scope, h); return h;
+  }
+  function mediaClose(scope, why) { const h = MEDIA.cur.get(scope); if (h) h.close(why); }
+  function mediaCloseWin() { [...MEDIA.cur.values()].forEach(h => { if (h.win) h.close("window"); }); }
+  /* カメラを借りて QR を読む。o: open(stream) 映り始め・text(文字) 読めた・end(訳) 返した後（1 度だけ）・fail 断られた時の文 */
+  async function camScan(video, o) {
+    const h = mediaOpen("cam", true); h.add(o.end);
+    let cam;
+    try { cam = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}); } catch { if (h.alive) { h.close("denied"); toast(o.fail); } return; }
+    if (!h.own(cam)) return;   /* 許しを待つ間に窓が閉じた・替わった */
+    cam.getTracks().forEach(t => t.addEventListener("ended", () => { if (h.alive) { h.close("ended"); toast("カメラが止まりました。もう一度カメラの釦を押すと続けられます"); } }));
+    o.open(cam); video.srcObject = cam; h.add(() => { video.srcObject = null; });
+    try { await video.play(); } catch { /* 続ける */ }
+    const cv = document.createElement("canvas"), ctx = cv.getContext("2d", {willReadFrequently: true}), qst = {t: -1e9};
+    const tick = () => {
+      if (!h.alive) return;
+      if (video.readyState === video.HAVE_ENOUGH_DATA) { const r = qrScanFrame(video, cv, ctx, qst); if (r && r.data) o.text(r.data); }
+      if (h.alive) requestAnimationFrame(tick);
+    };
+    if (h.alive) requestAnimationFrame(tick);
+  }
+  function downloadBlob(blob, name, keep) {   /* keep: URL を残す ms。動画は大きいので長く残す（DL_LONG） */
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = name; a.style.display = "none";
     document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => { try { URL.revokeObjectURL(url); } catch { /* 続ける */ } }, 1500);
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch { /* 続ける */ } }, keep || 1500);
   }
+  const DL_LONG = 300000;   /* v250.59 DL: 端末が「保存しますか」と聞いて待つ間も残す */
   function dupCamStop() { { const v = /** @type {HTMLVideoElement|null} */ (document.getElementById("rk-video")); if (v && v.srcObject) { try { v.srcObject = null; } catch { /* 続ける */ } } } if (_dupCamStream) { try { _dupCamStream.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } _dupCamStream = null; } }
   function dupRankModal(doc) {
     const S0 = app.dupSet;
@@ -15945,31 +15979,17 @@ if (typeof document !== "undefined") (() => {
     };
     q("#rk-clear").onclick = () => { if (!app._dupRank) return; const all = dupLoad(DUP_RANK_KEY) || {}; delete all[doc.sid + ":" + doc.seed]; dupSave(DUP_RANK_KEY, all); paint(); };
     q("#rk-copy").onclick = () => { const rows = app._dupRankRows || []; dupCopy(rows.map(r => r.rank + "位 " + dupRkName(r.e) + " " + (r.diff != null ? r.diff : r.sum) + (r.mp != null ? " MP " + r.mp.toFixed(1) + "%" : "") + (r.e.assisted ? " 助言あり" : "")).join("\n"), "表の文をコピーしました"); };
-    let rkShut = false, rkBusy = false;
-    q("#rk-close").onclick = () => { dupCamStop(); closeModal(); };
-    q("#rk-cam").onclick = async () => {   /* 読み取りの窓を開いたまま、何人分も続けて読む */
+    q("#rk-close").onclick = closeModal;
+    q("#rk-cam").onclick = () => {   /* 読み取りの窓を開いたまま、何人分も続けて読む */
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("このブラウザはカメラ読み取りに対応していません"); return; }
-      if (rkBusy) return;
-      if (_dupCamStream) { dupCamStop(); q("#rk-camwrap").style.display = "none"; q("#rk-cam").textContent = "カメラで続けて読む"; return; }
-      let cam; rkBusy = true;
-      try { cam = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}); } catch { rkBusy = false; if (!rkShut) toast("カメラを起動できませんでした"); return; }
-      rkBusy = false;
-      if (rkShut) { try { cam.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } return; }
-      _dupCamStream = cam;
-      q("#rk-camwrap").style.display = ""; q("#rk-cam").textContent = "カメラを止める";
-      const video = q("#rk-video"); video.srcObject = _dupCamStream; try { await video.play(); } catch { /* 続ける */ }
-      const cv = document.createElement("canvas"), ctx = cv.getContext("2d", {willReadFrequently: true}); let lastTxt = ""; const qst = {t: -1e9};
-      const tick = () => {
-        if (!_dupCamStream || rkShut) return;
-        if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          const r = qrScanFrame(video, cv, ctx, qst);
-          if (r && r.data && r.data !== lastTxt) { lastTxt = r.data; const k = addOne(r.data); paint(); q("#rk-status").textContent = (k === "ok" ? "読み取りました。" : k === "other" ? "別のセットの結果です。" : "読めない QR です。") + q("#rk-status").textContent; }
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      if (_dupCamStream) { mediaClose("cam", "toggle"); return; }
+      if (MEDIA.cur.has("cam")) return;   /* 許しを待っている */
+      let lastTxt = "";
+      camScan(q("#rk-video"), {fail: "カメラを起動できませんでした",
+        open: s => { _dupCamStream = s; q("#rk-camwrap").style.display = ""; q("#rk-cam").textContent = "カメラを止める"; },
+        end: () => { _dupCamStream = null; const w = q("#rk-camwrap"), b = q("#rk-cam"); if (w) w.style.display = "none"; if (b) b.textContent = "カメラで続けて読む"; },
+        text: t => { if (t === lastTxt) return; lastTxt = t; const k = addOne(t); paint(); q("#rk-status").textContent = (k === "ok" ? "読み取りました。" : k === "other" ? "別のセットの結果です。" : "読めない QR です。") + q("#rk-status").textContent; }});
     };
-    _modalOnClose = () => { rkShut = true; dupCamStop(); };
     { const nm = q(".dup-rkname"); if (nm) nm.textContent = doc ? "セット: " + (doc.name ? doc.name : "名前なし") + "・" + doc.n + "局" + (doc.ref ? "" : "（基準が無いので点の合計で並べます）") : ""; }   /* v244.8 SM: どのセットの表か */
     paint();
   }
@@ -21054,6 +21074,7 @@ if (typeof document !== "undefined") (() => {
     requestAnimationFrame(() => { if (stay && stay.isConnected) { try { stay.focus({preventScroll: true}); } catch (e) { stay.focus(); } } });
   }
   function modal(html) {
+    mediaCloseWin();   /* v250.59 MG: 前の窓が借りていたカメラを返す（窓が置き替わる時は _modalOnClose を通らない） */
     _modalPrevFocus = document.activeElement;
     _modalOnClose = null;   
     _modalBeforeClose = null;   
@@ -21091,6 +21112,7 @@ if (typeof document !== "undefined") (() => {
   }
   function closeModal() {
     { const before = _modalBeforeClose; _modalBeforeClose = null; if (before) { try { before(); } catch (e) {} } }   
+    mediaCloseWin();   /* v250.59 MG */
     const onClose = _modalOnClose; _modalOnClose = null;   
     _modalLocked = false;   
     $("ov-modal").classList.remove("show", "mg-sheet");   /* v250.33 XA */
@@ -21250,9 +21272,7 @@ if (typeof document !== "undefined") (() => {
       const payload = {schema: "goita-device-a11y-evidence-v1", version: APP_CHANGELOG[0].v, generatedAt: new Date().toISOString(),
         geometry: report, lastDialogGeometry: previousModalReport, screenReader: {status: srStatus, polite: sr.polite, alert: sr.alert},
         device: {userAgent: navigator.userAgent || "", platform: navigator.platform || "", language: navigator.language || ""}};
-      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + "\n"], {type: "application/json"}));
-      const a = document.createElement("a"); a.href = url; a.download = `goita-a11y-${APP_CHANGELOG[0].v}-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2) + "\n"], {type: "application/json"}), `goita-a11y-${APP_CHANGELOG[0].v}-${new Date().toISOString().slice(0, 10)}.json`);
     };
     m.querySelector("#a11y-close").onclick = closeModal;
     _modalOnClose = clearSrTimers;
@@ -21382,8 +21402,7 @@ if (typeof document !== "undefined") (() => {
   const researchFileId = s => String(s || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32) || "anon";
   function researchDownload(obj, fn) {
     const blob = new Blob([JSON.stringify(obj, null, 2)], {type: "application/json"});
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; a.click();
-    setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch { /* 続ける */ } }, 1500);
+    downloadBlob(blob, fn);
   }
   function researchPartialLog(ck) {   /* 途中ログ: 完了ログに見せない（completed: false・段階・範囲・中断の理由） */
     const L = ck.log;
@@ -26006,9 +26025,7 @@ if (typeof document !== "undefined") (() => {
       const o = {kind: q("#rp-kind").value, alt: q("#rp-alt").value, comment: q("#rp-cmt").value,
         disclosure: q("#rp-pub").checked ? "publicObservation" : "fullRecord"};
       const blob = new Blob([JSON.stringify(reportBuild(rec, i, o), null, 1)], {type: "application/json"});
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-      a.download = `goita_report_${APP_CHANGELOG[0].v}_${new Date().toISOString().slice(0, 10)}_${i + 1}.json`; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      downloadBlob(blob, `goita_report_${APP_CHANGELOG[0].v}_${new Date().toISOString().slice(0, 10)}_${i + 1}.json`);
       closeModal(); toast("報告のファイルを書き出しました");
     };
   }
@@ -26100,8 +26117,7 @@ if (typeof document !== "undefined") (() => {
       else wrap.style.display = "none";
     };
     if (o.blob && q("#sm-imgsave")) q("#sm-imgsave").onclick = () => {
-      const a = document.createElement("a"); a.href = URL.createObjectURL(o.blob);
-      a.download = "goita_position.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast("画像の保存用ファイルを開きました");   /* v250.38 SH: ダウンロードの開始は保存の完了ではない */
+      downloadBlob(o.blob, "goita_position.png"); toast("画像の保存用ファイルを開きました");   /* v250.38 SH: ダウンロードの開始は保存の完了ではない */
     };
     q("#sm-kifu").onclick = async () => { const ok = await copyText(o.kifu); toast(ok ? "棋譜をコピーしました" : "コピーできませんでした"); };
     q("#sm-url").onclick = async () => { const ok = await copyText(pubUrl); toast(ok ? "URLをコピーしました" : "コピーできませんでした"); };
@@ -26111,8 +26127,7 @@ if (typeof document !== "undefined") (() => {
       if (!cvs) { toast("サマリー画像を作れませんでした"); return; }
       cvs.toBlob(bl => {
         if (!bl) { toast("サマリー画像を作れませんでした"); return; }
-        const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "goita_summary.png"; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast("サマリー画像の保存用ファイルを開きました");
+        downloadBlob(bl, "goita_summary.png"); toast("サマリー画像の保存用ファイルを開きました");
       }, "image/png");
     };
     if (canOsShare && q("#sm-os")) q("#sm-os").onclick = async () => {
@@ -26398,7 +26413,7 @@ if (typeof document !== "undefined") (() => {
     const lay = vidLayout(m.asp), cv = document.createElement("canvas"); cv.width = lay.w; cv.height = lay.h; const ctx = cv.getContext("2d"), C = vidColors();
     const plan = vidPlan(recs, "normal", null, m.from, null, m.cp); vidPaint(ctx, C, lay, recs, plan.seg[0], {me, redact: m.redact});
     vidCard(ctx, lay.w, lay.h, C, m.card || vidCardOf(recs, me, vidVis(m.redact), m.from), 0);
-    cv.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b), a = document.createElement("a"), fn = "goita_thumb_" + vidStamp() + ".png"; a.href = u; a.download = fn; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); if (onDone) onDone(fn); }, "image/png");
+    cv.toBlob(b => { if (!b) return; const fn = "goita_thumb_" + vidStamp() + ".png"; downloadBlob(b, fn); if (onDone) onDone(fn); }, "image/png");
   }
   /* v249.30 CU: 台本の下見で切った行・足した字幕（設計書 v1.1 §2.2）。鍵は「局:手」（始め・終わりは intro・end）。足した字幕は声を入れない（u） */
   function vidCueKey(ri, kind, upto) { return ri + ":" + (kind === "move" ? upto : kind); }
@@ -27054,7 +27069,7 @@ if (typeof document !== "undefined") (() => {
   function vidShareWire(q, o) {
     const fileOf = g => new File([g.blob], g.fname, {type: /\.mp4$/.test(g.fname) ? "video/mp4" : /\.gif$/.test(g.fname) ? "image/gif" : "video/webm"});
     const done = t => { const e = q("#vm-done"); if (e) e.textContent = t; };   /* v243.5 SH: 押した結果を窓の中に残す（toast は消える） */
-    q("#vm-save").onclick = () => { const g = o.get(); if (!g.url) return; const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); toast("保存しました"); done("保存しました: " + g.fname + "（ブラウザのダウンロードの置き場）"); };
+    q("#vm-save").onclick = () => { const g = o.get(); if (!g.blob) return; downloadBlob(g.blob, g.fname, DL_LONG);   /* v250.59 DL: 保存の URL は窓の物を使わない（押してすぐ窓を閉じる・捨てると、保存の途中で URL が消えた） */ toast("保存しました"); done("保存しました: " + g.fname + "（ブラウザのダウンロードの置き場）"); };
     q("#vm-os").onclick = async () => { const g = o.get(); if (!g.blob) return;
       try { await navigator.share({files: [fileOf(g)], text: o.desc + (o.url && !(o.hid && o.hid()) ? "\n" + o.url : ""), title: "ごいたの対局の動画"}); } catch (e) { if (!(e && e.name === "AbortError")) toast("共有できませんでした"); } };
     if (o.one) {
@@ -27072,7 +27087,7 @@ if (typeof document !== "undefined") (() => {
         navigator.share({files: [fileOf(g)], text: txt + (pu ? "\n" + pu : ""), title: "ごいたの対局の動画"})
           .then(() => {}, e => { if (!(e && e.name === "AbortError")) toast("共有できませんでした。「保存」してから" + (isX ? " X" : " LINE") + " で添付してください"); });
         toast("共有の一覧から" + (isX ? " X " : " LINE ") + "を選んでください"); done("共有の一覧から" + (isX ? " X " : " LINE ") + "を選ぶと、動画が付いた形で渡せます"); return; }
-      if (g.url) { const a = document.createElement("a"); a.href = g.url; a.download = g.fname; a.click(); }
+      downloadBlob(g.blob, g.fname, DL_LONG);   /* v250.59 DL: 保存してから投稿の画面を開く */
       open();
       { const t = isX ? "動画を保存しました。開いた X の投稿の画面で、保存した動画（" + g.fname + "）を添付してください"
                       : "動画を保存しました（" + g.fname + "）。開いた LINE の画面に渡るのは" + (o.hid && o.hid() ? "文とアプリの URL（棋譜は付けません）" : " URL と文") + "だけです。動画は、LINE のトークで保存した動画を添付してください";
@@ -29174,10 +29189,10 @@ if (typeof document !== "undefined") (() => {
       try { stream = cv.captureStream(VID.FPS); if (adest) adest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
         mr = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: VID.BPS} : {videoBitsPerSecond: VID.BPS}); }
       catch (e) { backToOpt("このブラウザでは動画を作れませんでした。形を GIF にすると作れます。"); return; }
-      const mr0 = mr;
+      const mr0 = mr, jobR = job;   /* v250.59 LV: 録り始めた時の番号。止めた直後に「やめる」を押したら、遅れて届いた録画は使わない */
       mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onerror = () => backToOpt("動画を作る途中で止まりました。もう一度試すか、形を GIF にしてください。");
-      mr.onstop = () => { const type = mr0.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm", bl = new Blob(chunks, {type: type.split(";")[0]}), my = job;
+      mr.onstop = () => { const type = mr0.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm", bl = new Blob(chunks, {type: type.split(";")[0]}), my = jobR;
         (/mp4/.test(type) ? vidMp4Remux(bl).catch(() => null) : Promise.resolve(null)).then(r => { if (my === job) done(r || bl, type, vo && adest ? VVO.NOTE : ""); }); };   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す */   /* 形は、録り終えた時にブラウザが言う物を使う */
       try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(s => { if (mr === mr0) wl = s; else { try { s.release(); } catch (e) {} } }, () => {}); } catch (e) {}   /* 作っている間は画面を消灯させない */
       show("#vm-cv", true);
@@ -29215,13 +29230,13 @@ if (typeof document !== "undefined") (() => {
     q("#vm-redo").onclick = () => { const v = q("#vm-video"); sayStop(); show("#vm-sayrow", false); show("#vm-sayvrow", false); sayNote(""); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} q("#vm-img").removeAttribute("src"); show("#vm-video", false); show("#vm-img", false); show("#vm-share", false); backToOpt(""); };
   }
   /* 打っている画面をそのまま録る（PC のブラウザだけ。スマホのブラウザには画面を録る口が無い）。録った物は「捨てる」か次の録画まで、端末のメモリの中に置く。 */
-  const vidLive = {mr: null, stream: null, chunks: [], t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0, want: "", long: false, mid: 0, mic: null, starting: false, abort: false};   /* v243.5: auto＝「録画して観戦」で始めた録画（勝負がついたら止める・rev1）・dur＝できた録画の長さ ms・long＝長く録る形（上限 AUTO_MAX・ビット数 BPS_LONG。want は次に始める録画への頼み） */
+  const vidLive = {mr: null, stream: null, t0: 0, timer: null, blob: null, url: "", fname: "", pill: null, noAudio: false, why: "", auto: false, armed: false, autoAt: 0, dur: 0, want: "", long: false, mid: 0, mic: null, starting: false, abort: false, fin: false};   /* v243.5: auto＝「録画して観戦」で始めた録画（勝負がついたら止める・rev1）・dur＝できた録画の長さ ms・long＝長く録る形（上限 AUTO_MAX・ビット数 BPS_LONG。want は次に始める録画への頼み） */
   function vidLiveSupported() { try { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && typeof MediaRecorder === "function" && !matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; } }
   /* 録画中・録画できた事を知らせる小さな札。対局の画面では、上の帯の題の隣へ「帯の流れの中に」置く（画面に被せないので、手駒や操作のボタンに重ならない。幅が狭い時は題を隠して場所を空ける）。
      上の帯が見えない画面（はじめの画面など）では、画面の左上に被せて置く。1 秒ごとに置き場を見直す。 */
   function vidLivePlace() {
     const p = vidLive.pill, bar = document.getElementById("topbar"), ttl = bar && bar.querySelector(".ttl");
-    { const rb = document.getElementById("btn-rec"); if (rb) { rb.style.display = (vidLiveSupported() && !vidLive.mr) ? "" : "none"; const l = rb.querySelector(".vrec-lbl"); if (l) l.style.display = matchMedia("(max-width:619px)").matches ? "none" : ""; } }   /* v243.5 RB: 録画中は札の「止める」に替わる。幅が狭い時は印（●）だけ */
+    { const rb = document.getElementById("btn-rec"); if (rb) { rb.style.display = (vidLiveSupported() && !vidLive.mr && !vidLive.fin) ? "" : "none"; const l = rb.querySelector(".vrec-lbl"); if (l) l.style.display = matchMedia("(max-width:619px)").matches ? "none" : ""; } }   /* v243.5 RB: 録画中は札の「止める」に替わる。幅が狭い時は印（●）だけ */
     { const rb = document.getElementById("btn-rec"), tb = document.getElementById("topbar"); if (tb) tb.classList.toggle("has-rec", !!(rb && rb.style.display !== "none")); }   /* v246.1 FX: 録画の釦が出ている印（幅 360〜419px は上の帯の題を隠す） */
     const inBar = !!(p && bar && bar.getClientRects().length);
     if (ttl) ttl.style.display = (inBar && matchMedia("(max-width:619px)").matches) ? "none" : "";
@@ -29255,22 +29270,23 @@ if (typeof document !== "undefined") (() => {
   }
   function vidLiveDiscard() { if (vidLive.url) { try { URL.revokeObjectURL(vidLive.url); } catch (e) {} } vidLive.blob = null; vidLive.url = ""; vidLive.fname = ""; if (!vidLive.mr) vidLivePill(""); }
   function vidLiveStop() {
-    if (vidLive.starting) vidLive.abort = true;   /* v250.1 SR: 始める途中（画面・マイクの問いの間）なら中断の印。何度呼んでもよい */
+    if (vidLive.starting) { vidLive.abort = true; mediaClose("live", "abort"); }   /* v250.1 SR: 始める途中（画面・マイクの問いの間）なら中断の印。何度呼んでもよい */
     const mr = vidLive.mr; if (!mr) return;
     try { if (mr.state !== "inactive") mr.stop(); } catch (e) {}
     if (vidLive.mic) { try { vidLive.mic.stop(); } catch { /* 続ける */ } vidLive.mic = null; }   /* v250.1 SR: マイクは録画の終わりの知らせ（onstop）を待たずに、その場で切る */
     try { if (vidLive.stream) vidLive.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
   }
   /* v250.1 SR: ページを離れる時（再読み込み・別のページ・戻る）に、録画・マイク・QR のカメラ 2 つを止める。タブを替えただけ（visibilitychange）では止めない＝録画は続く */
-  window.addEventListener("pagehide", () => { try { vidLiveStop(); } catch { /* 続ける */ } try { dupCamStop(); } catch { /* 続ける */ } try { qrScanStop(); } catch { /* 続ける */ } });
+  window.addEventListener("pagehide", () => { try { vidLiveStop(); } catch { /* 続ける */ } mediaClose("cam", "pagehide"); try { dupCamStop(); } catch { /* 続ける */ } try { qrScanStop(); } catch { /* 続ける */ } });
   /* v249.34 MC: 画面の録画にマイクの声を混ぜる（設計書 v1.1 §5.3・パソコンだけ・調整の「画面の録画にマイクの声を混ぜる」）。画面の音（駒の音）とマイクを WebAudio で 1 本にまとめる。
      マイクを断られた・使えない時は null（ゲームの音だけで録り続ける）。マイクは録画が止まる時に切る */
   const VMIC = {GAIN: 1, WAIT: 30000};
-  async function vidMicMix(scr) {
+  /** @param {any} scr @param {Promise<any>} [off] 録画をやめた知らせ（マイクの答えを待つのもやめる） */
+  async function vidMicMix(scr, off) {
     let mic = null, ac = null;
     try { if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") return null;
       const p = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}, video: false});   /* 答えが VMIC.WAIT の間に来なければ、マイクなしで進む（後から許しが出たら、すぐ切る） */
-      mic = await Promise.race([p, new Promise(r => setTimeout(() => r(null), VMIC.WAIT))]);
+      mic = await Promise.race([p, new Promise(r => setTimeout(() => r(null), VMIC.WAIT)), ...(off ? [off] : [])]);
       if (!mic) { p.then(s => s.getTracks().forEach(t => t.stop())).catch(() => null); return null; } } catch { return null; }
     try { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); const dst = ac.createMediaStreamDestination(), sa = scr.getAudioTracks(), ac2 = ac;
       if (sa.length) ac.createMediaStreamSource(new MediaStream(sa)).connect(dst);
@@ -29335,13 +29351,13 @@ if (typeof document !== "undefined") (() => {
     const op = document.getElementById("vm-opt"); if (op) op.insertBefore(n, op.firstChild);
   }
   async function vidLiveStart() {   /* v250.1 SR: 始めから録り出すまで（画面の問い・マイクの問い・canvas を待つ間）を 1 つの鍵で守る。前はマイクの問いの間だけで、ほかの待ちの間にもう 1 度始められた */
-    if (vidLive.mr || vidLive.starting) return;
+    if (vidLive.mr || vidLive.starting) { vidLive.want = ""; return; }
+    if (vidLive.fin) { vidLive.want = ""; toast("前の録画をまとめています。できてから、もう一度押してください"); return; }   /* v250.59 LV */
     vidLive.starting = true; vidLive.abort = false;
     try { await vidLiveStart1(); } finally { vidLive.starting = false; vidLive.abort = false; }
   }
   async function vidLiveStart1() {
-    vidLiveDiscard();
-    vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0; vidLive.long = vidLive.want === "long"; vidLive.want = ""; vidLive.mid = 0;   /* v243.5 */
+    const long = vidLive.want === "long"; vidLive.want = "";   /* v250.59 LV: 前の録画は、新しい録画が動き出すまで捨てない（画面を選ぶのをやめた時に、保存していない録画が消えていた） */
     let stream = null;
     try { stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: VID.FPS, max: VID.FPS}, width: {max: 1280}, height: {max: 1024}}, audio: !vidLive.noAudio, preferCurrentTab: true, selfBrowserSurface: "include"}); }
     catch (e) {
@@ -29350,26 +29366,30 @@ if (typeof document !== "undefined") (() => {
       else toast("このブラウザでは画面を録画できませんでした");
       return;
     }
-    const gone = () => vidLive.abort || stream.getVideoTracks().every(t => t.readyState === "ended"), drop = (lc, mx) => { if (lc) lc.stop(); if (mx) mx.stop(); try { stream.getTracks().forEach(t => t.stop()); } catch { /* 続ける */ } toast("録画を始めませんでした"); };   /* v250.1 SR: 待ちの後ごとに見て、止められていたら取った物を全部放す */
-    if (gone()) { drop(null, null); return; }
-    let mix = null; if (app.cfg.recMic) mix = await vidMicMix(stream);   /* v249.34 MC: マイクの問いの間は、もう 1 度押しても始めない */
-    if (gone()) { drop(null, mix); return; }   /* 問いの間に画面の共有を止めた */
+    /* v250.59 LV: 借りた物は handle に足していき、始められない時も終わった時も 1 か所で返す。待ちの後ごとに見る（v250.1 SR） */
+    const h = mediaOpen("live"), off = new Promise(r => { h.add(() => r(null)); }); h.own(stream);
+    const gone = () => !h.alive || vidLive.abort || stream.getVideoTracks().every(t => t.readyState === "ended"), drop = t => { h.close("abort"); toast(t || "録画を始めませんでした"); };
+    stream.getVideoTracks().forEach(t => t.addEventListener("ended", () => { if (h.alive) vidLiveStop(); }));   /* ブラウザの「共有を停止」でも終わる（始める途中ならやめる） */
+    if (gone()) { drop(); return; }
+    let mix = null; if (app.cfg.recMic) { mix = await vidMicMix(stream, off); if (mix) h.add(mix.stop); }   /* v249.34 MC: マイクの問いの間は、もう 1 度押しても始めない */
+    if (gone()) { drop(null); return; }   /* 問いの間に画面の共有を止めた */
     const src = mix ? new MediaStream([...stream.getVideoTracks(), mix.track]) : stream;
-    const lc = await vidLiveCanvas(src).catch(() => null), rs = lc ? lc.stream : src; if (gone()) { drop(lc, mix); return; }   /* v243.2 MP4: 大きさの決まった canvas に描き直して録る（録る途中で画面の大きさが変わると緑のコマが点滅する動画になった） */
+    const lc = await vidLiveCanvas(src).catch(() => null), rs = lc ? lc.stream : src; if (lc) h.add(lc.stop); if (gone()) { drop(); return; }   /* v243.2 MP4: 大きさの決まった canvas に描き直して録る（録る途中で画面の大きさが変わると緑のコマが点滅する動画になった） */
     const mime = vidMime(rs.getAudioTracks().length > 0); let mr = null;
-    const bps = vidLive.long ? VID.BPS_LONG : VID.BPS;   /* v243.5 rev1: 「録画して観戦」は勝負がつくまで録るので、ビット数を半分にして大きさを抑える */
+    const bps = long ? VID.BPS_LONG : VID.BPS;   /* v243.5 rev1: 「録画して観戦」は勝負がつくまで録るので、ビット数を半分にして大きさを抑える */
     try { mr = new MediaRecorder(rs, mime ? {mimeType: mime, videoBitsPerSecond: bps} : {videoBitsPerSecond: bps}); }
-    catch (e) { if (lc) lc.stop(); if (mix) mix.stop(); try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
-    vidLive.mr = mr; vidLive.stream = stream; vidLive.lc = lc; vidLive.mic = mix; vidLive.chunks = []; vidLive.t0 = Date.now();
-    mr.ondataavailable = e => { if (e.data && e.data.size) vidLive.chunks.push(e.data); };
+    catch { drop("このブラウザでは画面を録画できませんでした"); return; }
+    const chunks = /** @type {Blob[]} */ ([]);
+    vidLive.mr = mr; vidLive.stream = stream; vidLive.lc = lc; vidLive.mic = mix; vidLive.t0 = Date.now();
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = () => {
-      const type = mr.mimeType || mime || (vidLive.chunks[0] && vidLive.chunks[0].type) || "video/webm";
-      const bl0 = new Blob(vidLive.chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.chunks = []; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
+      const type = mr.mimeType || mime || (chunks[0] && chunks[0].type) || "video/webm";
+      const bl0 = new Blob(chunks, {type: type.split(";")[0]}), why = vidLive.why; vidLive.mr = null; vidLive.stream = null; vidLive.why = "";
       const dur = Date.now() - vidLive.t0; vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0;
-      if (vidLive.mic) { vidLive.mic.stop(); vidLive.mic = null; }   /* v249.34 MC: マイクを切る */   /* v243.5 */
-      if (vidLive.lc) { vidLive.lc.stop(); vidLive.lc = null; }
+      vidLive.mic = null; vidLive.lc = null; h.close("finish");   /* v250.59 LV: 最後のデータを受けた後で、残りを返す */
       if (bl0.size < 1000) { vidLivePill(""); toast("録画できませんでした"); return; }
-      (/mp4/.test(type) ? vidMp4Remux(bl0).catch(() => null) : Promise.resolve(null)).then(r => { if (vidLive.mr || vidLive.blob) return; const bl = r || bl0;   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す（X は断片の MP4 を受け付けない） */
+      vidLive.fin = true; vidLivePill("<span>録画をまとめています…</span>");   /* v250.59 LV: まとめる間は次の録画を始めない（前は、この間に始めると、どちらかの録画が黙って消えた） */
+      (/mp4/.test(type) ? vidMp4Remux(bl0).catch(() => null) : Promise.resolve(null)).then(r => { vidLive.fin = false; vidLiveDiscard(); const bl = r || bl0;   /* v243.2 MP4: 断片の MP4 は普通の MP4 に詰め直す（X は断片の MP4 を受け付けない） */
       vidLive.blob = bl; vidLive.url = URL.createObjectURL(bl); vidLive.fname = "goita_play_" + vidStamp() + (/mp4/.test(type) ? ".mp4" : ".webm");
       const p = vidLivePill('<button class="btn small primary" type="button" id="vrec-open">録画を開く</button><button class="btn small" type="button" id="vrec-drop" aria-label="録画を捨てる" title="録画を捨てる">✕</button>');
       p.querySelector("#vrec-open").onclick = showRecordingModal; p.querySelector("#vrec-drop").onclick = () => { vidLiveDiscard(); toast("録画を捨てました"); };
@@ -29377,8 +29397,8 @@ if (typeof document !== "undefined") (() => {
       vidLive.dur = dur;
       if (why !== "max" && !$("ov-modal").classList.contains("show")) showRecordingModal(); });   /* v243.5 ST: 止めたら、そのまま保存・共有の窓へ。時間切れで止まった時と、ほかの窓が開いている時は、上の札のまま（打っている途中に窓を被せない・開いている窓を消さない） */
     };
-    stream.getVideoTracks().forEach(t => t.addEventListener("ended", vidLiveStop));   /* ブラウザの「共有を停止」でも終わる */
-    try { mr.start(1000); } catch (e) { if (vidLive.mic) { vidLive.mic.stop(); vidLive.mic = null; } vidLive.mr = null; vidLive.stream = null; if (vidLive.lc) { vidLive.lc.stop(); vidLive.lc = null; } try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {} toast("このブラウザでは画面を録画できませんでした"); return; }
+    try { mr.start(1000); } catch { vidLive.mr = null; vidLive.stream = null; vidLive.mic = null; vidLive.lc = null; drop("このブラウザでは画面を録画できませんでした"); return; }
+    vidLiveDiscard(); vidLive.auto = false; vidLive.armed = false; vidLive.autoAt = 0; vidLive.long = long; vidLive.mid = 0;   /* v243.5・v250.59 LV: 動き出したので前の録画を捨てる */
     const p = vidLivePill('<span style="color:var(--shu)" aria-hidden="true">●</span><span id="vrec-t" aria-hidden="true">0:00</span><span id="vrec-lim" aria-hidden="true" title="X は Premium でない場合 2:20 まで" style="opacity:.7">/ 2:20</span><button class="btn small" type="button" id="vrec-stop" aria-label="録画を止める">止める</button>');
     p.querySelector("#vrec-stop").onclick = vidLiveStop;
     toast("録画を始めました（上の「止める」で終わります）" + (app.cfg.sound ? "" : "。効果音が OFF なので、駒の音は入りません") + (app.cfg.recMic ? (vidLive.mic ? "。マイクの声も入ります" : "。マイクを使えなかったので、ゲームの音だけで録ります") : ""));   /* v243.5 RB */
@@ -29397,6 +29417,7 @@ if (typeof document !== "undefined") (() => {
      画面を録る口は押した操作の中でしか呼べないので、ここまでの道（保存の問い・最強AI の知らせ・効果音の問い）はどれもボタンの押しで続く。断ったら観戦を始めない。 */
   function vidWatchRec() {
     if (vidLive.mr) { toast("録画中です。上の「止める」で止めてから押してください"); return; }
+    if (vidLive.fin) { toast("前の録画をまとめています。できてから、もう一度押してください"); return; }   /* v250.59 LV */
     app._swap = null;
     readSetup(true);
     const go = () => vidLiveAsk(async () => {
@@ -29411,6 +29432,7 @@ if (typeof document !== "undefined") (() => {
   function vidWatchRecNote() { const e = document.getElementById("watchrec-reveal"), c = !!app.cfg.watchReveal; if (e) e.textContent = c ? "今の設定: 4席の手駒を公開して録ります。" : "今の設定: 手駒は伏せたまま録ります（公開するには「調整」の「観戦時に4席の手駒を公開」をON）。"; }
   function showRecordingModal() {
     if (!vidLive.blob) { toast("録画がありません"); return; }
+    if (vidLive.starting) { toast("録画を始める途中です"); return; }   /* v250.59 LV: 動き出すと前の録画を捨てるので、その間は窓を開かない */
     const desc = "能登・宇出津の伝承遊戯「ごいた」の対局の動画";
     const sec = Math.round((vidLive.dur || 0) / 1000), long = (vidLive.dur || 0) > VID.X_MAX;
     const hi = vidHiPick(vidHiGames()), tl = Math.floor((vidLive.dur || 0) / 1000), mm = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");   /* v249.34 MS・TR */
@@ -29674,9 +29696,7 @@ if (typeof document !== "undefined") (() => {
         try {
           const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
           if (!blob) throw new Error("blob化に失敗しました");
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob); a.download = qrFileName(rec, idx); a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          downloadBlob(blob, qrFileName(rec, idx));
           toast("QR画像の保存用ファイルを開きました");
         } catch (e) { toast("保存できませんでした"); }
       };
@@ -29728,9 +29748,7 @@ if (typeof document !== "undefined") (() => {
       '<div class="row" style="margin-top:10px"><button class="btn" id="qs-close">閉じる</button></div>'
     );
     const q = (sel) => mb.querySelector(sel);
-    let qsShut = false, qsBusy = false;   /* v244.11 CQ: Esc・窓の外の押しで閉じた時もカメラと読み取りの輪を止める（前は「閉じる」の釦の時だけ止まった） */
-    _modalOnClose = () => { qsShut = true; qrScanStop(); };
-    q("#qs-close").onclick = closeQrScan;
+    q("#qs-close").onclick = closeQrScan;   /* v250.59 MG: 閉じ方によらず、窓のカメラは mediaCloseWin が返す */
     q("#qs-open").onclick = () => {
       const t = (q("#qs-paste").value || "").trim();
       if (!t) { toast("コードまたはURLを貼り付けてください"); return; }
@@ -29752,33 +29770,17 @@ if (typeof document !== "undefined") (() => {
         else toast("画像からQRコードを認識できませんでした");
       } catch (err) { toast("画像を読み込めませんでした"); }
     };
-    q("#qs-cam").onclick = async () => {
+    q("#qs-cam").onclick = () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         toast("このブラウザはカメラ読み取りに対応していません(画像から読み込みをご利用ください)");
         return;
       }
-      if (qsBusy || _qrScanStream) return;   /* v244.11 CQ: 2 回押しで 2 本目のカメラを開かない */
+      if (MEDIA.cur.has("cam")) return;   /* v244.11 CQ: 2 回押しで 2 本目のカメラを開かない */
       q("#qs-camwrap").style.display = "";
-      const video = q("#qs-video");
-      let cam; qsBusy = true;
-      try { cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); }
-      catch (err) { qsBusy = false; if (!qsShut) toast("カメラを起動できませんでした(権限をご確認ください)"); return; }
-      qsBusy = false;
-      if (qsShut) { try { cam.getTracks().forEach((t) => t.stop()); } catch { /* 続ける */ } return; }   /* 許可を待つ間に窓が閉じた */
-      _qrScanStream = cam;
-      video.srcObject = _qrScanStream;
-      try { await video.play(); } catch (e) {}
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d", { willReadFrequently: true }), qst = {t: -1e9};
-      const tick = () => {
-        if (!_qrScanStream || qsShut) return;
-        if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          const result = qrScanFrame(video, canvas, ctx, qst);
-          if (result && result.data) { closeQrScan(); loadFromSharedText(result.data); return; }
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      camScan(q("#qs-video"), {fail: "カメラを起動できませんでした(権限をご確認ください)",
+        open: s => { _qrScanStream = s; },
+        end: () => { _qrScanStream = null; const w = q("#qs-camwrap"); if (w) w.style.display = "none"; },
+        text: t => { closeQrScan(); loadFromSharedText(t); }});
     };
   }
 
@@ -35950,6 +35952,11 @@ if (typeof document !== "undefined") (() => {
 
 
   const APP_CHANGELOG = [
+    {v: "v250.59", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "録画が消える事と、カメラが止まらない事があったのを直しました", p: [
+      "画面の録画を始めようとして、画面を選ぶのをやめた時に、まだ保存していない前の録画が消えていました。新しい録画が動き出すまで残すようにしました。",
+      "録画を止めた直後にもう一度録画を始めると、録画が残らない事がありました。まとめ終わるまで「録画をまとめています…」と出して待つようにしました。",
+      "QR を読む窓が別の窓に替わった時に、カメラが付いたままになる事がありました。窓が替わった時も止めます。カメラが途中で止まった時は知らせて、もう一度押せるようにしました。",
+      "動画の「保存」を押してすぐ窓を閉じても、保存が途中で切れにくいようにしました。"]},
     {v: "v250.58", d: "2026-12-23", tag: "fix", tagJa: "直し", t: "復習と詰めごいたの採点をそろえ、復習の札が消える事があったのを直しました", p: [
       "復習・詰めごいた・逃し復習で、参考手と違っても、同じ点で確実に上がれる手はその場で正解にします。復習と、詰めごいたの入門・中級は、点の低い手でも確実に上がれれば正解です。",
       "復習で、確実とは言えない手を選んで上がれた時は、間隔を伸ばさず、明日もう一度出します（失敗には数えません）。",

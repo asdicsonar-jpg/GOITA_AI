@@ -1,16 +1,16 @@
-// ごいた — Service Worker（Web 公開版 v250.58）
-// index.html sha256 d7cd26b486a5f1b1a385eb074b42711602842c5d783b2237e3bd32abaa3be4aa
+// ごいた — Service Worker（Web 公開版 v250.59）
+// index.html sha256 9c2d8beccfdf980feb1be9ebf9dc1013c4b3f8e6c2d87348446c3eb2d6dae8f2
 // t1w.84589aaf8f4a.js sha256 84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae
 // gb.0d19fc4a7c99.js sha256 0d19fc4a7c99c67cb96fe68f3716012a74cec377c7445051c23cd02a2657f86b
 
 const SCOPE = new URL(self.registration.scope);
 const PFX = "goita|" + SCOPE.pathname + "|";
-const BUILD = "v250.58+d7cd26b486a5.c4ee1565";
+const BUILD = "v250.59+9c2d8beccfdf.c4ee1565";
 const CACHE_NAME = PFX + "shell|r2|" + BUILD;
 const ASSET_CACHE = PFX + "assets|r2";
 const OLD_ASSETS = PFX + "assets";
-const INDEX_SHA = "d7cd26b486a5f1b1a385eb074b42711602842c5d783b2237e3bd32abaa3be4aa";
-const INDEX_BYTES = 3528308;
+const INDEX_SHA = "9c2d8beccfdf980feb1be9ebf9dc1013c4b3f8e6c2d87348446c3eb2d6dae8f2";
+const INDEX_BYTES = 3530951;
 const ASSETS = [{"u": "t1w.84589aaf8f4a.js", "sha256": "84589aaf8f4af589b76912cb3eb8e3ff71a21434a9cf65ab025c6afb8d03a5ae", "bytes": 2443143}, {"u": "gb.0d19fc4a7c99.js", "sha256": "0d19fc4a7c99c67cb96fe68f3716012a74cec377c7445051c23cd02a2657f86b", "bytes": 514044}];
 const LAZY = [{"u": "vo.eb891424e621.bin", "sha256": "eb891424e62173f0743cc7028ab3646ef3587c179682c76fc5b247953271bf27", "bytes": 6892036}, {"u": "fonts/ZenKakuGothicNew-Regular-core.e8d5b73acec1.woff2", "sha256": "e8d5b73acec156d7d123fa56d6cd04c31c4c11245d7d1b450433e98577aad367", "bytes": 191536}, {"u": "fonts/ZenKakuGothicNew-Regular-ext.c2a7c3dc08b3.woff2", "sha256": "c2a7c3dc08b3348cc7e2efbe99790c45d5d5aaf6621274d8cd677e4665f83880", "bytes": 282428}, {"u": "fonts/ZenKakuGothicNew-Medium-core.c39ce91c5170.woff2", "sha256": "c39ce91c517076e4623944bbe74ef29ab41c06774c6c0bd3bf01ff0f692e95ce", "bytes": 193556}, {"u": "fonts/ZenKakuGothicNew-Medium-ext.4a2d7cb550c1.woff2", "sha256": "4a2d7cb550c199ad7569c100efa5da77195f025fa04245c5868f0c8488628e93", "bytes": 285988}, {"u": "fonts/ZenKakuGothicNew-Bold-core.bb9584a837fd.woff2", "sha256": "bb9584a837fd221ef34784f9c47ad1a3b4e675bd81c68745f702f501a3a97e53", "bytes": 195144}, {"u": "fonts/ZenKakuGothicNew-Bold-ext.d0fc644d9e6e.woff2", "sha256": "d0fc644d9e6ed1c1411ef3ced68276f2f7f414d48e7c4ae3edb83186467158f0", "bytes": 289120}, {"u": "fonts/ShipporiMincho-Medium-core.7441f705d469.woff2", "sha256": "7441f705d469de9ebda1428d3e2e8a3971fafed35bd6eeb5dba01ce4e432f3d2", "bytes": 276144}, {"u": "fonts/ShipporiMincho-Medium-ext.a6c14d2cffa7.woff2", "sha256": "a6c14d2cffa736b1ac24ab0238f8ab4cbee20a72280fbdc1adcd9561c6722e19", "bytes": 390032}, {"u": "fonts/ShipporiMincho-Bold-core.ed36f3a5b5be.woff2", "sha256": "ed36f3a5b5be52446c06edb15a285fb5b980996d0d3e7f3f5d0b7cadacc7f3ac", "bytes": 283880}, {"u": "fonts/ShipporiMincho-Bold-ext.436b4d46939a.woff2", "sha256": "436b4d46939add88624138ea114298ff6d84c4e997fdff0a8f3646df1b277c2e", "bytes": 401316}, {"u": "fonts/YujiBoku-Regular-core.a1de598b49ac.woff2", "sha256": "a1de598b49ac809acb66e1eab6e587dc0a34ca3e6dc42b53f64c8e896c6fa1d0", "bytes": 176092}, {"u": "fonts/YujiBoku-Regular-ext.5895989778cc.woff2", "sha256": "5895989778cc924ee681c1a3b8cf6b63362437d8943eba30fc31bb25d2cb9ccb", "bytes": 496424}, {"u": "fonts/YujiMai-Regular-core.9ca93f7b0dfd.woff2", "sha256": "9ca93f7b0dfd04f12f6605e95d2d5df8513c54210e94331902559bac64655b27", "bytes": 178216}, {"u": "fonts/YujiMai-Regular-ext.11c732d48833.woff2", "sha256": "11c732d4883309b2b7b59c981e0307666bfa610f69aa2b489d117c0ef875123a", "bytes": 495636}, {"u": "fonts/YujiSyuku-Regular-core.936693ffad24.woff2", "sha256": "936693ffad24904774794dfbd5e632ac3b0961a108e9ccef3b63eb0e1236ff06", "bytes": 172788}, {"u": "fonts/YujiSyuku-Regular-ext.82ab146d5eb7.woff2", "sha256": "82ab146d5eb785fdd0fe8281ff7e68474c5c616dd2151bd23b02e449f1581a03", "bytes": 494912}];
 const MANAGED = ASSETS.concat(LAZY);
