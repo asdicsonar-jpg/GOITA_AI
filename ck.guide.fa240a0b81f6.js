@@ -569,6 +569,7 @@ self.GOITA_CK_guide = $ck => {
     applyCfgSideEffects();                                                                        
     syncSetupFormFromCfg();                                                                       
     if (!opts.silent) {                                                                           
+      if ($("setup-screen").style.display === "none") app._nav = (app._nav || 0) + 1;   /* v250.63 NV */
       $("main-screen").classList.remove("show"); $("setup-screen").style.display = "";
       updateTutorialPanel(); renderKeikoPanel(); keikoEvalWeakAsync(); keikoEvalGradAsync();
       if (opts.dest) {   /* v250.52 QP: 「遊ぶ」へ戻る口。home＝再開のカードが在ればそこ・無ければ開始、go＝対局の枠の見出し（自動では始めない） */
@@ -944,6 +945,7 @@ self.GOITA_CK_guide = $ck => {
     document.body.className = document.body.className.replace(/\btut(-[a-z]+)?\b/g, "").trim();
     $("tut-overlay").classList.remove("on");
     if (!silent) { restoreSeatSwap(); app.drill = null; app._mixQueue = null; app.preDrill = null; app.bannerBase = null; modeBanner(null);   /* v223.2 TXS: 「設定へ」と同じ後始末 */
+      if ($("setup-screen").style.display === "none") app._nav = (app._nav || 0) + 1;   /* v250.63 NV */
       $("main-screen").classList.remove("show"); $("setup-screen").style.display = ""; syncSetupFormFromCfg(); initMatchResumeUI(); updateTutorialPanel(); renderKeikoPanel(); keikoEvalWeakAsync(); keikoEvalGradAsync(); }
   }
   function tutSpotlight(sel) {
